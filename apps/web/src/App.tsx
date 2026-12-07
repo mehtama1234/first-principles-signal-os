@@ -8,9 +8,15 @@ import {
   StatusTag,
   UnitSquares,
 } from '@mehtama1234/signal-desk-ui';
-import { api, AdvisorResponse, ExperimentItem, SignalAtom } from './api';
+import { PanelBoundary } from '@mehtama1234/signal-desk-ui/editor';
+import { api, AdvisorResponse, ExperimentItem, LibraryPillar, SignalAtom } from './api';
+import { CommandPalette, PaletteAction } from './components/CommandPalette';
+import { LibraryView } from './views/LibraryView';
+import { RadarView } from './views/RadarView';
+import { AdvisorView } from './views/AdvisorView';
+import { LabView } from './views/LabView';
 
-type ProductTab = 'radar' | 'advisor' | 'lab' | 'learn' | 'review';
+type ProductTab = 'library' | 'radar' | 'advisor' | 'lab' | 'learn' | 'review';
 
 const LIMITS = [
   'information',
@@ -29,70 +35,40 @@ const ARENA_LABELS: Record<string, string> = {
   industry: 'Industry Production',
 };
 
-const ADVISOR_PRESETS = [
-  'We compressed our 400,000-cell fluid combustion solver down to 15 POD modes, yet every timestep is still almost as slow as the full CFD solver because we have to reconstruct the full mesh to evaluate nonlinear reaction terms.',
-  'When we tighten our drone attitude feedback loop to reject slow wind gusts, mid-frequency gyro vibrations suddenly amplify violently and the loop becomes fragile.',
-  'Our navigation filter reports 1-meter certainty while the vehicle has drifted 50 meters off course under small unmodeled wind forces, because we assumed our Newton physics model was exact with Q=0.',
-  'Our offline RL policy looks amazing in our learned reward model during training, but collapses in real deployment because it exploits out-of-distribution actions that hack the proxy reward.',
-];
-
-function EpistemicPill({ claimsAllowed, status }: { claimsAllowed: boolean; status: string }) {
-  return claimsAllowed ? (
-    <span className="sos-pill sos-pill-verified">Verified Claim</span>
-  ) : (
-    <span className="sos-pill sos-pill-draft">Draft · {status.replace(/_/g, ' ')}</span>
-  );
-}
-
-function SweepSvg({ points, label }: { points: { x: number; baseline: number; method: number }[]; label: string }) {
-  if (!points.length) return null;
-  const w = 420;
-  const h = 140;
-  const pad = 24;
-  const maxY = Math.max(...points.flatMap((p) => [p.baseline, p.method]), 1e-6);
-  const minX = points[0].x;
-  const maxX = points[points.length - 1].x || 1;
-  const sx = (x: number) => pad + ((x - minX) / Math.max(maxX - minX, 1e-6)) * (w - 2 * pad);
-  const sy = (y: number) => h - pad - (y / maxY) * (h - 2 * pad);
-  const baseLine = points.map((p) => `${sx(p.x)},${sy(p.baseline)}`).join(' ');
-  const methLine = points.map((p) => `${sx(p.x)},${sy(p.method)}`).join(' ');
-  return (
-    <div style={{ marginTop: '0.6rem' }}>
-      <div className="sos-mono" style={{ marginBottom: '0.25rem', color: '#5c534a' }}>
-        Break-Point Sweep — {label} (dashed = baseline, terracotta = SOTA method)
-      </div>
-      <svg viewBox={`0 0 ${w} ${h}`} style={{ width: '100%', maxWidth: 460, height: 140, background: '#faf8f4', borderRadius: 6, border: '1px solid #e2dbd0' }}>
-        <polyline fill="none" stroke="#8a7f74" strokeWidth="2" strokeDasharray="4 3" points={baseLine} />
-        <polyline fill="none" stroke="#9a4a22" strokeWidth="2.5" points={methLine} />
-        {points.map((p, idx) => (
-          <circle key={idx} cx={sx(p.x)} cy={sy(p.method)} r="3" fill="#9a4a22" />
-        ))}
-      </svg>
-    </div>
-  );
+function parseHashTab(): ProductTab {
+  const h = window.location.hash.replace(/^#\/?/, '') as ProductTab;
+  return (['library', 'radar', 'advisor', 'lab', 'learn', 'review'] as ProductTab[]).includes(h) ? h : 'library';
 }
 
 export function App() {
-  const [tab, setTab] = useState<ProductTab>('radar');
-  const [health, setHealth] = useState<{ signals: number; experiments: number; verified_claims: number } | null>(null);
+  const [tab, setTabState] = useState<ProductTab>(parseHashTab);
+  const [themeMode, setThemeMode] = useState<'light' | 'dark'>('light');
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
-  // Product 1: Radar state
+  const [health, setHealth] = useState<{ signals: number; experiments: number; verified_claims: number } | null>(null);
+  const [pillars, setPillars] = useState<LibraryPillar[]>([]);
+  const [driveUrl, setDriveUrl] = useState('');
+  const [selectedSlug, setSelectedSlug] = useState('svd-low-rank-coordinates');
+
+  // Product 1
   const [radar, setRadar] = useState<any>(null);
   const [diff, setDiff] = useState<any>(null);
   const [bridges, setBridges] = useState<any[]>([]);
 
-  // Product 2: Advisor state
-  const [problem, setProblem] = useState(ADVISOR_PRESETS[0]);
+  // Product 2
+  const [problem, setProblem] = useState(
+    'We compressed our 400,000-cell fluid combustion solver down to 15 POD modes, yet every timestep is still almost as slow as the full CFD solver because we have to reconstruct the full mesh to evaluate nonlinear reaction terms.'
+  );
   const [diagnosis, setDiagnosis] = useState<AdvisorResponse | null>(null);
   const [advisorBusy, setAdvisorBusy] = useState(false);
 
-  // Product 3: Disproof Lab state
+  // Product 3
   const [exps, setExps] = useState<ExperimentItem[]>([]);
   const [labLimit, setLabLimit] = useState('');
   const [runResults, setRunResults] = useState<Record<string, any>>({});
   const [sweepResults, setSweepResults] = useState<Record<string, any>>({});
 
-  // Product 4: Learning & Explorer state
+  // Product 4
   const [signals, setSignals] = useState<SignalAtom[]>([]);
   const [selectedSig, setSelectedSig] = useState<SignalAtom | null>(null);
   const [searchQ, setSearchQ] = useState('');
@@ -103,15 +79,46 @@ export function App() {
   const [puzzleAns, setPuzzleAns] = useState('');
   const [puzzleRubric, setPuzzleRubric] = useState<any>(null);
 
-  // Product 5: Meaning Review state
+  // Product 5
   const [queue, setQueue] = useState<SignalAtom[]>([]);
   const [queueMode, setQueueMode] = useState('lab_first');
   const [reviewer, setReviewer] = useState('human-reviewer');
+  const [toast, setToast] = useState('');
+
+  const setTab = (next: ProductTab) => {
+    setTabState(next);
+    window.location.hash = `#/${next}`;
+  };
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', themeMode);
+  }, [themeMode]);
+
+  useEffect(() => {
+    const onHash = () => setTabState(parseHashTab());
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      }
+    };
+    window.addEventListener('hashchange', onHash);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, []);
 
   const refreshHealth = () => api.health().then(setHealth).catch(() => {});
 
   useEffect(() => {
     refreshHealth();
+    api.library().then((lib) => {
+      setPillars(lib.pillars);
+      setDriveUrl(lib.drive_folder_url);
+      if (lib.pillars.length) setSelectedSlug(lib.pillars[0].slug);
+    }).catch(() => {});
     api.radar('2026-12').then(setRadar).catch(() => {});
     api.diff('2026-11', '2026-12').then(setDiff).catch(() => {});
     api.bridges().then((r) => setBridges(r.bridges)).catch(() => {});
@@ -126,7 +133,7 @@ export function App() {
         arena: filterArena,
         limit: filterLimit,
         lab_verified_only: labOnly ? 'true' : '',
-        page_size: '200',
+        page_size: '250',
       })
       .then((res) => {
         setSignals(res.items);
@@ -139,18 +146,31 @@ export function App() {
     api.reviewQueue(queueMode).then((r) => setQueue(r.items)).catch(() => {});
   }, [queueMode]);
 
-  const jumpToExplorer = (opts: { arena?: string; limit?: string; q?: string }) => {
-    setFilterArena(opts.arena ?? '');
-    setFilterLimit(opts.limit ?? '');
-    setSearchQ(opts.q ?? '');
-    setTab('learn');
+  // Keyboard shortcuts (A / V / X) for top card in Product 5 Meaning-Review Queue
+  useEffect(() => {
+    if (tab !== 'review' || paletteOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) return;
+      const head = queue[0];
+      if (!head) return;
+      const k = e.key.toLowerCase();
+      if (k === 'a') handleReview(head.id, 'accept');
+      else if (k === 'v') handleReview(head.id, 'revise');
+      else if (k === 'x') handleReview(head.id, 'reject');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [tab, queue, paletteOpen, reviewer]);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 2500);
   };
 
   const handleDiagnose = async () => {
     setAdvisorBusy(true);
     try {
-      const res = await api.diagnose(problem);
-      setDiagnosis(res);
+      setDiagnosis(await api.diagnose(problem));
     } finally {
       setAdvisorBusy(false);
     }
@@ -159,6 +179,7 @@ export function App() {
   const handleRunExp = async (expId: string) => {
     const res = await api.runDisproof(expId);
     setRunResults((prev) => ({ ...prev, [expId]: res }));
+    showToast(`${expId}: ${res.status} (${res.runtime_ms}ms)`);
   };
 
   const handleSweepExp = async (expId: string) => {
@@ -175,8 +196,7 @@ export function App() {
   const handleNextPuzzle = async () => {
     setPuzzleAns('');
     setPuzzleRubric(null);
-    const next = await api.nextPuzzle(filterLimit, filterArena);
-    setPuzzle(next);
+    setPuzzle(await api.nextPuzzle(filterLimit, filterArena));
   };
 
   const handleReview = async (signalId: string, decision: 'accept' | 'revise' | 'reject') => {
@@ -184,18 +204,36 @@ export function App() {
     refreshHealth();
     const updated = await api.reviewQueue(queueMode);
     setQueue(updated.items);
+    showToast(`Recorded ${decision} for ${signalId}`);
+  };
+
+  const handlePaletteSelect = (item: PaletteAction) => {
+    if (item.kind === 'view') {
+      setTab(item.id as ProductTab);
+    } else if (item.kind === 'pillar') {
+      setSelectedSlug(item.id);
+      setTab('library');
+    } else if (item.kind === 'lab') {
+      setLabLimit('');
+      setTab('lab');
+      handleSweepExp(item.id);
+    } else if (item.kind === 'signal') {
+      const hit = signals.find((s) => s.id === item.id);
+      if (hit) setSelectedSig(hit);
+      setTab('learn');
+    }
   };
 
   return (
     <div>
       <OpeningBand
-        kicker="First-Principles Signal OS · Built on @mehtama1234/signal-desk-ui"
+        kicker="First-Principles Signal OS · Built on @mehtama1234/signal-desk-ui v0.4.0"
         title={
           <>
             One Verifiable Knowledge Graph, <em>Five Focused Products</em>
           </>
         }
-        dek="182 cross-repo signals across 10 repositories, 26/26 subthemes covered, 14 deterministic Disproof Lab benchmarks, and hard human Meaning-Review governance."
+        dek="8 macro deep surveys, 182 cross-repo signals across 10 repositories, 26/26 subthemes covered, 14 deterministic Disproof Lab benchmarks, and human Meaning-Review governance."
         figure={
           <BandFigure
             value={String(health?.signals ?? 182)}
@@ -207,7 +245,13 @@ export function App() {
                 unit={['signal', 'signals']}
                 groups={[
                   { label: 'Course', count: radar?.arena_counts?.course ?? 148 },
-                  { label: 'External SOTA', count: (radar?.arena_counts?.academia ?? 16) + (radar?.arena_counts?.industrial_lab ?? 10) + (radar?.arena_counts?.industry ?? 8) },
+                  {
+                    label: 'External SOTA',
+                    count:
+                      (radar?.arena_counts?.academia ?? 16) +
+                      (radar?.arena_counts?.industrial_lab ?? 10) +
+                      (radar?.arena_counts?.industry ?? 8),
+                  },
                 ]}
                 legend={false}
               />
@@ -217,21 +261,41 @@ export function App() {
       />
 
       <div className="sos-shell">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', marginBottom: '0.75rem' }}>
-          <StatusTag kind="reading" />
-          <span className="sos-pill sos-pill-accent">{health?.signals ?? 182} signals</span>
-          <span className="sos-pill sos-pill-accent">{health?.experiments ?? 14}/14 Disproof Lab</span>
-          <span className="sos-pill sos-pill-verified">{health?.verified_claims ?? 0} verified claims</span>
-          <span className="sos-pill">26/26 subthemes · 0 gaps</span>
+        <div className="sos-topbar">
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+            <StatusTag kind="reading" />
+            <span className="sos-pill sos-pill-accent">{pillars.length} deep surveys</span>
+            <span className="sos-pill sos-pill-accent">{health?.signals ?? 182} signals</span>
+            <span className="sos-pill sos-pill-accent">{health?.experiments ?? 14}/14 Disproof Lab</span>
+            <span className="sos-pill sos-pill-verified">{health?.verified_claims ?? 0} verified claims</span>
+          </div>
+          <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
+            <button className="sos-nav-btn" onClick={() => setPaletteOpen(true)}>
+              Search <span className="sos-kbd">⌘K</span>
+            </button>
+            <button
+              className="sos-nav-btn"
+              onClick={() => setThemeMode((m) => (m === 'light' ? 'dark' : 'light'))}
+            >
+              {themeMode === 'light' ? 'Dark Mode' : 'Paper Mode'}
+            </button>
+          </div>
         </div>
 
-        <nav className="sos-nav" aria-label="Five Products">
+        {toast && (
+          <div className="sos-pill sos-pill-verified" style={{ marginBottom: '0.6rem' }}>
+            {toast}
+          </div>
+        )}
+
+        <nav className="sos-nav" aria-label="Platform Surfaces">
           {(
             [
+              ['library', '0 · Observatory & Surveys'],
               ['radar', '1 · Frontier Signal Radar'],
-              ['advisor', '2 · Bottleneck & Architecture Advisor'],
+              ['advisor', '2 · Bottleneck Advisor'],
               ['lab', '3 · Executable Disproof Lab'],
-              ['learn', '4 · Learning & Transfer Academy'],
+              ['learn', '4 · Learning & Transfer'],
               ['review', '5 · Meaning-Review OS'],
             ] as [ProductTab, string][]
           ).map(([key, label]) => (
@@ -246,414 +310,255 @@ export function App() {
           ))}
         </nav>
 
-        {/* PRODUCT 1: FRONTIER SIGNAL RADAR */}
-        {tab === 'radar' && radar && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-            {diff && (
-              <BoundaryNote>
-                <strong>Pulse Diff ({diff.old_snapshot} → {diff.new_snapshot}):</strong>{' '}
-                +{diff.total_delta} new signals · Coverage gaps dropped from <strong>{diff.old_gap_count}</strong> to{' '}
-                <strong>{diff.new_gap_count}</strong> (100% of 26 subthemes now have external arena coverage).
-              </BoundaryNote>
-            )}
+        <PanelBoundary title={tab}>
+          {tab === 'library' && (
+            <LibraryView
+              pillars={pillars}
+              driveFolderUrl={driveUrl}
+              selectedSlug={selectedSlug}
+              onSelectSlug={setSelectedSlug}
+              onJumpToLab={(lim) => {
+                setLabLimit(lim);
+                setTab('lab');
+              }}
+            />
+          )}
 
-            <div className="sos-card">
-              <h2 style={{ marginTop: 0 }}>Bottleneck Heatmap (Arena × Fundamental Limit)</h2>
-              <p className="sos-mono" style={{ color: '#5c534a' }}>Click any count to jump directly into those signals in Product 4.</p>
-              <div style={{ overflowX: 'auto' }}>
-                <table className="sos-table">
-                  <thead>
-                    <tr>
-                      <th>Arena</th>
-                      {LIMITS.map((l) => (
-                        <th key={l} className="sos-mono">{l}</th>
-                      ))}
-                      <th>Total</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {ARENAS.map((a) => (
-                      <tr key={a}>
-                        <td><strong>{ARENA_LABELS[a]}</strong></td>
-                        {LIMITS.map((l) => {
-                          const cnt = radar.arena_limit_matrix?.[a]?.[l] ?? 0;
-                          return (
-                            <td key={l} className="sos-mono">
-                              <button
-                                style={{ background: 'none', border: 'none', cursor: 'pointer', textDecoration: cnt ? 'underline' : 'none', color: cnt ? '#9a4a22' : '#999', fontWeight: cnt ? 700 : 400 }}
-                                onClick={() => jumpToExplorer({ arena: a, limit: l })}
-                              >
-                                {cnt}
-                              </button>
-                            </td>
-                          );
-                        })}
-                        <td className="sos-mono"><strong>{radar.arena_counts?.[a] ?? 0}</strong></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+          {tab === 'radar' && (
+            <RadarView
+              radar={radar}
+              diff={diff}
+              bridges={bridges}
+              onJumpToExplorer={(opts) => {
+                setFilterArena(opts.arena ?? '');
+                setFilterLimit(opts.limit ?? '');
+                setTab('learn');
+              }}
+            />
+          )}
 
-            <div className="sos-card">
-              <h2 style={{ marginTop: 0 }}>RFC-001 Cross-Domain Fundamental Limit Bridges (6 Limits ↔ 10 Repos)</h2>
-              <div className="sos-grid-3">
-                {bridges.map((b) => (
-                  <div key={b.limit} className="sos-card" style={{ background: '#faf8f4' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span className="sos-pill sos-pill-accent">{b.limit}</span>
-                      <span className="sos-mono"><strong>{b.total}</strong> signals</span>
+          {tab === 'advisor' && (
+            <AdvisorView
+              problem={problem}
+              onChangeProblem={setProblem}
+              diagnosis={diagnosis}
+              busy={advisorBusy}
+              onDiagnose={handleDiagnose}
+              onOpenLab={(expId) => {
+                setLabLimit('');
+                setTab('lab');
+                handleSweepExp(expId);
+              }}
+            />
+          )}
+
+          {tab === 'lab' && (
+            <LabView
+              experiments={exps}
+              labLimit={labLimit}
+              onChangeLimit={setLabLimit}
+              runResults={runResults}
+              sweepResults={sweepResults}
+              onRunExp={handleRunExp}
+              onSweepExp={handleSweepExp}
+            />
+          )}
+
+          {tab === 'learn' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              {puzzle && (
+                <div className="sos-card sos-card-subtle">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                      <span className="sos-pill sos-pill-accent">Recall-First SM-2 Transfer Gym</span>
+                      <span className="sos-pill">{puzzle.fundamental_limit}</span>
+                      <span className={puzzle.claims_allowed ? 'sos-pill sos-pill-verified' : 'sos-pill sos-pill-draft'}>
+                        {puzzle.claims_allowed ? 'Verified Claim' : 'Draft'}
+                      </span>
                     </div>
-                    <div style={{ fontSize: '0.82rem', marginTop: '0.5rem', color: '#5c534a' }}>
-                      Repos ({Object.keys(b.repos).length}): {Object.keys(b.repos).slice(0, 4).join(', ')}
-                      {Object.keys(b.repos).length > 4 ? '…' : ''}
-                    </div>
-                    <ul style={{ fontSize: '0.8rem', paddingLeft: '1.1rem', margin: '0.5rem 0 0' }}>
-                      {b.examples.map((ex: any) => (
-                        <li key={ex.id}>
-                          <span className="sos-mono">[{ex.arena}]</span> {ex.title}
-                        </li>
-                      ))}
-                    </ul>
+                    <Button onClick={handleNextPuzzle}>Next Puzzle →</Button>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* PRODUCT 2: BOTTLENECK & ARCHITECTURE ADVISOR */}
-        {tab === 'advisor' && (
-          <div className="sos-split">
-            <div className="sos-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <h2 style={{ margin: 0 }}>Diagnose an Engineering Bottleneck</h2>
-              <p style={{ margin: 0, fontSize: '0.86rem', color: '#5c534a' }}>
-                Describe your real system failure mode. The Advisor diagnoses the active Fundamental Limit, surfaces coupled tradeoff risks, and returns strictly DB-verified SOTA mechanisms + runnable Disproof Tests.
-              </p>
-              <textarea
-                className="sos-textarea"
-                value={problem}
-                onChange={(e) => setProblem(e.target.value)}
-                placeholder="Describe your failure mode..."
-              />
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <Button variant="primary" onClick={handleDiagnose} disabled={advisorBusy}>
-                  {advisorBusy ? 'Diagnosing…' : 'Run First-Principles Diagnosis'}
-                </Button>
-              </div>
-              <div style={{ fontSize: '0.8rem', color: '#5c534a' }}>Quick presets from Golden Eval Suite:</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                {ADVISOR_PRESETS.map((p, idx) => (
-                  <button
-                    key={idx}
-                    className="sos-nav-btn"
-                    style={{ textAlign: 'left', borderRadius: 8, fontSize: '0.78rem' }}
-                    onClick={() => setProblem(p)}
-                  >
-                    {p.slice(0, 95)}…
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="sos-card">
-              {!diagnosis ? (
-                <p style={{ color: '#5c534a' }}>Click <strong>Run First-Principles Diagnosis</strong> to inspect the grounded Architecture Blueprint.</p>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' }}>
-                    <span className="sos-pill sos-pill-accent">Primary Limit: {diagnosis.primary_limit}</span>
-                    {diagnosis.secondary_limits.map((s) => (
-                      <span key={s} className="sos-pill">Tradeoff: {s}</span>
-                    ))}
-                    <span className="sos-pill sos-pill-verified">
-                      Ungrounded citations blocked: {diagnosis.ungrounded_citations_blocked}
-                    </span>
+                  <h3 style={{ margin: '0.5rem 0 0.25rem' }}>{puzzle.title}</h3>
+                  <p style={{ margin: '0 0 0.5rem' }}>{puzzle.puzzle}</p>
+                  <textarea
+                    className="sos-textarea"
+                    value={puzzleAns}
+                    onChange={(e) => setPuzzleAns(e.target.value)}
+                    placeholder="Write your mechanism-first answer before revealing the 3-tier rubric..."
+                  />
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
+                    <Button variant="primary" onClick={() => handleGradePuzzle('strong')}>Submit &amp; Grade Strong</Button>
+                    <Button onClick={() => handleGradePuzzle('partial')}>Partial</Button>
+                    <Button onClick={() => handleGradePuzzle('misconception')}>Needs Work</Button>
                   </div>
-                  <p style={{ margin: 0, fontSize: '0.92rem' }}>{diagnosis.plain_diagnosis}</p>
-                  <h3 style={{ margin: '0.4rem 0 0' }}>Grounded SOTA Candidate Approaches</h3>
-                  {diagnosis.candidate_approaches.map((a) => (
-                    <div key={a.signal_id} className="sos-card" style={{ background: '#faf8f4' }}>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.35rem' }}>
-                        <span className="sos-pill sos-pill-accent">{a.arena}</span>
-                        <EpistemicPill claimsAllowed={a.claims_allowed} status={a.review_status} />
-                      </div>
-                      <strong>{a.title}</strong> <span className="sos-mono">({a.org})</span>
-                      <p style={{ fontSize: '0.85rem', margin: '0.4rem 0' }}><strong>Why it helps:</strong> {a.why_it_helps}</p>
-                      <BoundaryNote>
-                        <strong>Where it breaks:</strong> {a.where_it_breaks}
-                      </BoundaryNote>
-                      <p style={{ fontSize: '0.82rem', margin: '0.4rem 0 0', color: '#5c534a' }}>
-                        <strong>Disproof test:</strong> {a.disproof_test}
-                      </p>
-                    </div>
-                  ))}
-                  {diagnosis.recommended_disproof_experiments.length > 0 && (
-                    <div>
-                      <h3 style={{ margin: '0.3rem 0' }}>Runnable Disproof Tests</h3>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                        {diagnosis.recommended_disproof_experiments.map((ex) => (
-                          <Button key={ex.experiment_id} onClick={() => { setLabLimit(''); setTab('lab'); handleSweepExp(ex.experiment_id); }}>
-                            Open {ex.experiment_id} →
-                          </Button>
-                        ))}
-                      </div>
+                  {puzzleRubric && (
+                    <div style={{ marginTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.85rem' }}>
+                      <div><strong>Strong:</strong> {puzzleRubric.strong}</div>
+                      <div><strong>Partial:</strong> {puzzleRubric.partial}</div>
+                      <div><strong>Misconception:</strong> {puzzleRubric.misconception}</div>
                     </div>
                   )}
                 </div>
               )}
-            </div>
-          </div>
-        )}
 
-        {/* PRODUCT 3: EXECUTABLE DISPROOF LAB */}
-        {tab === 'lab' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
-              <select className="sos-select" value={labLimit} onChange={(e) => setLabLimit(e.target.value)}>
-                <option value="">All 6 Fundamental Limits ({exps.length} experiments)</option>
-                {LIMITS.map((l) => (
-                  <option key={l} value={l}>{l}</option>
-                ))}
-              </select>
-              <span className="sos-mono" style={{ color: '#5c534a' }}>
-                SHA-256 allowlisted · isolated subprocess · seed=42
-              </span>
-            </div>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                <input className="sos-input" style={{ flex: 1, minWidth: 200 }} value={searchQ} onChange={(e) => setSearchQ(e.target.value)} placeholder="Filter 182 signals..." />
+                <select className="sos-select" value={filterArena} onChange={(e) => setFilterArena(e.target.value)}>
+                  <option value="">All Arenas</option>
+                  {ARENAS.map((a) => <option key={a} value={a}>{ARENA_LABELS[a]}</option>)}
+                </select>
+                <select className="sos-select" value={filterLimit} onChange={(e) => setFilterLimit(e.target.value)}>
+                  <option value="">All Limits</option>
+                  {LIMITS.map((l) => <option key={l} value={l}>{l}</option>)}
+                </select>
+                <label className="sos-pill" style={{ cursor: 'pointer' }}>
+                  <input type="checkbox" checked={labOnly} onChange={(e) => setLabOnly(e.target.checked)} /> Lab-verified only
+                </label>
+              </div>
 
-            <div className="sos-grid-2">
-              {exps
-                .filter((e) => !labLimit || e.fundamental_limit === labLimit)
-                .map((ex) => {
-                  const liveRun = runResults[ex.id];
-                  const sweep = sweepResults[ex.id];
-                  return (
-                    <div key={ex.id} className="sos-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem' }}>
-                        <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-                          <span className="sos-pill sos-pill-verified">{liveRun?.status ?? ex.status}</span>
-                          <span className="sos-pill sos-pill-accent">{ex.fundamental_limit}</span>
-                        </div>
-                        <span className="sos-mono" style={{ color: '#5c534a' }}>sha256:{ex.script_sha256.slice(0, 10)}</span>
+              <div className="sos-split">
+                <div className="sos-card sos-scroll">
+                  <div className="sos-mono sos-muted">Showing {signals.length} signals</div>
+                  {signals.map((s) => (
+                    <button
+                      key={s.id}
+                      onClick={() => setSelectedSig(s)}
+                      className="sos-card"
+                      style={{
+                        textAlign: 'left',
+                        cursor: 'pointer',
+                        borderColor: selectedSig?.id === s.id ? 'var(--sos-accent)' : undefined,
+                        padding: '0.65rem 0.8rem',
+                      }}
+                    >
+                      <div style={{ fontWeight: 600, fontSize: '0.86rem' }}>{s.title}</div>
+                      <div className="sos-mono sos-muted" style={{ marginTop: '0.2rem' }}>
+                        {s.arena} · {s.fundamental_limit} {s.disproof_receipt ? '· Lab PASSED' : ''}
                       </div>
-                      <h3 style={{ margin: 0 }}>{ex.title}</h3>
-                      <p style={{ margin: 0, fontSize: '0.86rem' }}>{liveRun?.plain_verdict ?? ex.plain_verdict}</p>
-                      <table className="sos-table">
-                        <thead>
-                          <tr><th>Metric</th><th>Baseline</th><th>Method</th><th>Verdict</th></tr>
-                        </thead>
-                        <tbody>
-                          {(liveRun?.metrics ?? ex.metrics).map((m: any, i: number) => (
-                            <tr key={i}>
-                              <td>{m.label}</td>
-                              <td className="sos-mono">{String(m.baseline)}</td>
-                              <td className="sos-mono" style={{ fontWeight: 700, color: '#9a4a22' }}>{String(m.method)}</td>
-                              <td>{m.improvement}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.25rem' }}>
-                        <Button variant="primary" onClick={() => handleRunExp(ex.id)}>
-                          Re-Run in Sandbox {liveRun ? `(${liveRun.runtime_ms}ms)` : ''}
-                        </Button>
-                        {ex.sliders.length > 0 && (
-                          <Button onClick={() => handleSweepExp(ex.id)}>
-                            Sweep to Break-Point
-                          </Button>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="sos-card">
+                  {!selectedSig ? (
+                    <p className="sos-muted">Select a signal to read its 3-Layer MML brief.</p>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                        <span className="sos-pill sos-pill-accent">{ARENA_LABELS[selectedSig.arena]}</span>
+                        <span className="sos-pill">{selectedSig.fundamental_limit}</span>
+                        <span className={selectedSig.claims_allowed ? 'sos-pill sos-pill-verified' : 'sos-pill sos-pill-draft'}>
+                          {selectedSig.claims_allowed ? 'Verified Claim' : 'Draft · Awaiting Meaning Review'}
+                        </span>
+                        {selectedSig.disproof_receipt && (
+                          <span className="sos-pill sos-pill-verified">Disproof Lab: {selectedSig.disproof_receipt.status}</span>
                         )}
                       </div>
-                      {sweep && sweep.points.length > 0 && (
-                        <SweepSvg points={sweep.points} label={`${sweep.param_label} (${sweep.points[0].metric_label})`} />
-                      )}
-                    </div>
-                  );
-                })}
-            </div>
-          </div>
-        )}
-
-        {/* PRODUCT 4: LEARNING & TRANSFER ACADEMY */}
-        {tab === 'learn' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            {/* Recall-First Transfer Gym */}
-            {puzzle && (
-              <div className="sos-card" style={{ background: '#faf8f4' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  <div>
-                    <span className="sos-pill sos-pill-accent">Recall-First Transfer Gym</span>{' '}
-                    <span className="sos-pill">{puzzle.fundamental_limit}</span>{' '}
-                    <EpistemicPill claimsAllowed={puzzle.claims_allowed} status={puzzle.review_status} />
-                  </div>
-                  <Button onClick={handleNextPuzzle}>Next Puzzle →</Button>
-                </div>
-                <h3 style={{ margin: '0.5rem 0 0.25rem' }}>{puzzle.title}</h3>
-                <p style={{ margin: '0 0 0.5rem' }}>{puzzle.puzzle}</p>
-                <textarea
-                  className="sos-textarea"
-                  value={puzzleAns}
-                  onChange={(e) => setPuzzleAns(e.target.value)}
-                  placeholder="Write your mechanism-first answer before revealing the 3-tier rubric..."
-                />
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
-                  <Button variant="primary" onClick={() => handleGradePuzzle('strong')}>Submit &amp; Grade Strong</Button>
-                  <Button onClick={() => handleGradePuzzle('partial')}>Partial</Button>
-                  <Button onClick={() => handleGradePuzzle('misconception')}>Needs Work</Button>
-                </div>
-                {puzzleRubric && (
-                  <div style={{ marginTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.85rem' }}>
-                    <div><strong>Strong:</strong> {puzzleRubric.strong}</div>
-                    <div><strong>Partial:</strong> {puzzleRubric.partial}</div>
-                    <div><strong>Misconception:</strong> {puzzleRubric.misconception}</div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* 3-Layer Signal Explorer */}
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <input className="sos-input" style={{ flex: 1, minWidth: 200 }} value={searchQ} onChange={(e) => setSearchQ(e.target.value)} placeholder="Search 182 signals..." />
-              <select className="sos-select" value={filterArena} onChange={(e) => setFilterArena(e.target.value)}>
-                <option value="">All Arenas</option>
-                {ARENAS.map((a) => <option key={a} value={a}>{ARENA_LABELS[a]}</option>)}
-              </select>
-              <select className="sos-select" value={filterLimit} onChange={(e) => setFilterLimit(e.target.value)}>
-                <option value="">All Limits</option>
-                {LIMITS.map((l) => <option key={l} value={l}>{l}</option>)}
-              </select>
-              <label className="sos-pill" style={{ cursor: 'pointer' }}>
-                <input type="checkbox" checked={labOnly} onChange={(e) => setLabOnly(e.target.checked)} /> Lab-verified only
-              </label>
-            </div>
-
-            <div className="sos-split">
-              <div className="sos-card sos-scroll">
-                <div className="sos-mono" style={{ color: '#5c534a' }}>Showing {signals.length} signals</div>
-                {signals.map((s) => (
-                  <button
-                    key={s.id}
-                    onClick={() => setSelectedSig(s)}
-                    className="sos-card"
-                    style={{
-                      textAlign: 'left',
-                      cursor: 'pointer',
-                      borderColor: selectedSig?.id === s.id ? '#9a4a22' : undefined,
-                      padding: '0.65rem 0.8rem',
-                    }}
-                  >
-                    <div style={{ fontWeight: 600, fontSize: '0.86rem' }}>{s.title}</div>
-                    <div className="sos-mono" style={{ color: '#5c534a', marginTop: '0.2rem' }}>
-                      {s.arena} · {s.fundamental_limit} {s.disproof_receipt ? '· Lab PASSED' : ''}
-                    </div>
-                  </button>
-                ))}
-              </div>
-
-              <div className="sos-card">
-                {!selectedSig ? (
-                  <p>Select a signal to read its 3-Layer MML brief.</p>
-                ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                      <span className="sos-pill sos-pill-accent">{ARENA_LABELS[selectedSig.arena]}</span>
-                      <span className="sos-pill">{selectedSig.fundamental_limit}</span>
-                      <EpistemicPill claimsAllowed={selectedSig.claims_allowed} status={selectedSig.review_status} />
-                      {selectedSig.disproof_receipt && (
-                        <span className="sos-pill sos-pill-verified">Disproof Lab: {selectedSig.disproof_receipt.status}</span>
-                      )}
-                    </div>
-                    <h2 style={{ margin: 0 }}>{selectedSig.title}</h2>
-                    <div className="sos-mono" style={{ color: '#5c534a' }}>{selectedSig.org} · {selectedSig.date} · {selectedSig.subtheme_key}</div>
-
-                    <div>
-                      <h3 style={{ margin: '0.2rem 0' }}>Layer 1 — Everyday Words First</h3>
-                      <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
-                        {selectedSig.mml.layer_1.everyday_words.map((w) => <span key={w} className="sos-pill">{w}</span>)}
+                      <h2 style={{ margin: 0 }}>{selectedSig.title}</h2>
+                      <div className="sos-mono sos-muted">{selectedSig.org} · {selectedSig.date} · {selectedSig.subtheme_key}</div>
+                      <div>
+                        <h3 style={{ margin: '0.2rem 0' }}>Layer 1 — Everyday Words First</h3>
+                        <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
+                          {selectedSig.mml.layer_1.everyday_words.map((w) => <span key={w} className="sos-pill">{w}</span>)}
+                        </div>
+                        <p style={{ margin: '0.25rem 0' }}><strong>Puzzle:</strong> {selectedSig.mml.layer_1.question_and_purpose}</p>
+                        <p style={{ margin: '0.25rem 0' }}>{selectedSig.mml.layer_1.layer_1_plain_answer}</p>
+                        <BoundaryNote>
+                          <strong>Answer-changing condition:</strong> {selectedSig.mml.layer_1.answer_changing_condition}
+                        </BoundaryNote>
                       </div>
-                      <p style={{ margin: '0.25rem 0' }}><strong>Puzzle:</strong> {selectedSig.mml.layer_1.question_and_purpose}</p>
-                      <p style={{ margin: '0.25rem 0' }}>{selectedSig.mml.layer_1.layer_1_plain_answer}</p>
-                      <BoundaryNote>
-                        <strong>Answer-changing condition:</strong> {selectedSig.mml.layer_1.answer_changing_condition}
-                      </BoundaryNote>
-                    </div>
-
-                    <div>
-                      <h3 style={{ margin: '0.2rem 0' }}>5-Rung Why-Ladder</h3>
-                      <ol style={{ margin: '0.25rem 0', paddingLeft: '1.25rem', fontSize: '0.88rem' }}>
-                        <li><strong>What changed:</strong> {selectedSig.why_ladder.what_changed}</li>
-                        <li><strong>Why it helps:</strong> {selectedSig.why_ladder.why_it_helps}</li>
-                        <li><strong>Why that matters ({selectedSig.why_ladder.fundamental_limit}):</strong> {selectedSig.why_ladder.why_that_matters}</li>
-                        <li><strong>Simple picture:</strong> {selectedSig.why_ladder.simple_picture}</li>
-                        <li><strong>Disproof test:</strong> {selectedSig.why_ladder.disproof_test}</li>
-                      </ol>
-                    </div>
-
-                    <div>
-                      <h3 style={{ margin: '0.2rem 0' }}>Layer 2 — Analogy &amp; Break-Point</h3>
-                      <p style={{ margin: '0.25rem 0' }}>{selectedSig.mml.layer_2.familiar_situation}</p>
-                      <BoundaryNote>
-                        <strong>What the analogy does NOT preserve:</strong> {selectedSig.mml.layer_2.what_analogy_does_not_preserve}
-                      </BoundaryNote>
-                    </div>
-
-                    <div>
-                      <h3 style={{ margin: '0.2rem 0' }}>Layer 3 — Precise Terms &amp; Provenance</h3>
-                      <ul style={{ margin: '0.25rem 0', paddingLeft: '1.2rem', fontSize: '0.85rem' }}>
-                        {selectedSig.mml.layer_3.precise_terms.map((pt, idx) => (
-                          <li key={idx}><strong>{pt.term}:</strong> {pt.plain_meaning}</li>
-                        ))}
-                      </ul>
-                      <div className="sos-mono" style={{ color: '#5c534a', marginTop: '0.35rem' }}>Source: {selectedSig.source}</div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* PRODUCT 5: MEANING-REVIEW & PUBLISHING OS */}
-        {tab === 'review' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <select className="sos-select" value={queueMode} onChange={(e) => setQueueMode(e.target.value)}>
-                <option value="lab_first">Disproof-Lab Verified First</option>
-                <option value="lab_only">Disproof-Lab Verified Only</option>
-                <option value="external_only">External Signals Only</option>
-              </select>
-              <input className="sos-input" value={reviewer} onChange={(e) => setReviewer(e.target.value)} placeholder="Reviewer name" />
-              <span className="sos-mono" style={{ color: '#5c534a' }}>
-                Accepting flips claims_allowed=true in DB and records immutable audit row.
-              </span>
-            </div>
-
-            <div className="sos-grid-2">
-              {queue.slice(0, 16).map((s) => (
-                <div key={s.id} className="sos-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.4rem', flexWrap: 'wrap' }}>
-                    <span className="sos-pill sos-pill-accent">{s.arena} · {s.fundamental_limit}</span>
-                    {s.disproof_receipt && <span className="sos-pill sos-pill-verified">Lab PASSED</span>}
-                  </div>
-                  <strong>{s.title}</strong>
-                  <div style={{ fontSize: '0.83rem' }}><strong>Disproof test:</strong> {s.why_ladder.disproof_test}</div>
-                  {s.disproof_receipt && (
-                    <div style={{ fontSize: '0.82rem', color: '#166534' }}>
-                      <strong>Lab receipt:</strong> {s.disproof_receipt.plain_verdict}
+                      <div>
+                        <h3 style={{ margin: '0.2rem 0' }}>5-Rung Why-Ladder</h3>
+                        <ol style={{ margin: '0.25rem 0', paddingLeft: '1.25rem', fontSize: '0.88rem' }}>
+                          <li><strong>What changed:</strong> {selectedSig.why_ladder.what_changed}</li>
+                          <li><strong>Why it helps:</strong> {selectedSig.why_ladder.why_it_helps}</li>
+                          <li><strong>Why that matters ({selectedSig.why_ladder.fundamental_limit}):</strong> {selectedSig.why_ladder.why_that_matters}</li>
+                          <li><strong>Simple picture:</strong> {selectedSig.why_ladder.simple_picture}</li>
+                          <li><strong>Disproof test:</strong> {selectedSig.why_ladder.disproof_test}</li>
+                        </ol>
+                      </div>
+                      <div>
+                        <h3 style={{ margin: '0.2rem 0' }}>Layer 2 — Analogy &amp; Break-Point</h3>
+                        <p style={{ margin: '0.25rem 0' }}>{selectedSig.mml.layer_2.familiar_situation}</p>
+                        <BoundaryNote>
+                          <strong>What the analogy does NOT preserve:</strong> {selectedSig.mml.layer_2.what_analogy_does_not_preserve}
+                        </BoundaryNote>
+                      </div>
+                      <div>
+                        <h3 style={{ margin: '0.2rem 0' }}>Layer 3 — Precise Terms &amp; Provenance</h3>
+                        <ul style={{ margin: '0.25rem 0', paddingLeft: '1.2rem', fontSize: '0.85rem' }}>
+                          {selectedSig.mml.layer_3.precise_terms.map((pt, idx) => (
+                            <li key={idx}><strong>{pt.term}:</strong> {pt.plain_meaning}</li>
+                          ))}
+                        </ul>
+                        <div className="sos-mono sos-muted" style={{ marginTop: '0.35rem' }}>Source: {selectedSig.source}</div>
+                      </div>
                     </div>
                   )}
-                  <BoundaryNote>{s.mml.layer_3.evidence.evidence_boundaries}</BoundaryNote>
-                  <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.25rem' }}>
-                    <Button variant="primary" onClick={() => handleReview(s.id, 'accept')}>Accept (Verify Claim)</Button>
-                    <Button onClick={() => handleReview(s.id, 'revise')}>Needs Revision</Button>
-                    <Button onClick={() => handleReview(s.id, 'reject')}>Reject</Button>
-                  </div>
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+
+          {tab === 'review' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                <select className="sos-select" value={queueMode} onChange={(e) => setQueueMode(e.target.value)}>
+                  <option value="lab_first">Disproof-Lab Verified First</option>
+                  <option value="lab_only">Disproof-Lab Verified Only</option>
+                  <option value="external_only">External Signals Only</option>
+                </select>
+                <input className="sos-input" value={reviewer} onChange={(e) => setReviewer(e.target.value)} placeholder="Reviewer name" />
+                <span className="sos-mono sos-muted">
+                  Keyboard shortcuts for top card: <span className="sos-kbd">A</span> Accept · <span className="sos-kbd">V</span> Revise · <span className="sos-kbd">X</span> Reject
+                </span>
+              </div>
+
+              <div className="sos-grid-2">
+                {queue.slice(0, 16).map((s, idx) => (
+                  <div
+                    key={s.id}
+                    className="sos-card"
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.5rem',
+                      borderColor: idx === 0 ? 'var(--sos-accent)' : undefined,
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.4rem', flexWrap: 'wrap' }}>
+                      <span className="sos-pill sos-pill-accent">{idx === 0 ? 'ACTIVE · ' : ''}{s.arena} · {s.fundamental_limit}</span>
+                      {s.disproof_receipt && <span className="sos-pill sos-pill-verified">Lab PASSED</span>}
+                    </div>
+                    <strong>{s.title}</strong>
+                    <div style={{ fontSize: '0.83rem' }}><strong>Disproof test:</strong> {s.why_ladder.disproof_test}</div>
+                    {s.disproof_receipt && (
+                      <div style={{ fontSize: '0.82rem', color: '#166534' }}>
+                        <strong>Lab receipt:</strong> {s.disproof_receipt.plain_verdict}
+                      </div>
+                    )}
+                    <BoundaryNote>{s.mml.layer_3.evidence.evidence_boundaries}</BoundaryNote>
+                    <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.25rem' }}>
+                      <Button variant="primary" onClick={() => handleReview(s.id, 'accept')}>Accept (A)</Button>
+                      <Button onClick={() => handleReview(s.id, 'revise')}>Revise (V)</Button>
+                      <Button onClick={() => handleReview(s.id, 'reject')}>Reject (X)</Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </PanelBoundary>
       </div>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        pillars={pillars}
+        signals={signals}
+        experiments={exps}
+        onSelect={handlePaletteSelect}
+      />
     </div>
   );
 }

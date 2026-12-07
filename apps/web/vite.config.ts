@@ -9,6 +9,8 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: '@mehtama1234/signal-desk-ui/fonts.css', replacement: path.join(SD_UI_SRC, 'fonts.css') },
+      { find: '@mehtama1234/signal-desk-ui/charts', replacement: path.join(SD_UI_SRC, 'charts/index.ts') },
+      { find: '@mehtama1234/signal-desk-ui/editor', replacement: path.join(SD_UI_SRC, 'editor/index.ts') },
       { find: '@mehtama1234/signal-desk-ui', replacement: path.join(SD_UI_SRC, 'core.ts') },
     ],
   },

@@ -104,6 +104,57 @@ def health() -> dict[str, Any]:
         conn.close()
 
 
+# ---------------- Observatory: Deep Surveys, Pillar MMLs & Podcast Kits ----------------
+@app.get("/api/v1/library")
+def get_library() -> dict[str, Any]:
+    from .seed import DEFAULT_CORPUS_ROOT
+    root = DEFAULT_CORPUS_ROOT.resolve()
+    surveys_dir = root / "research" / "deep-surveys"
+    mml_dir = root / "mml"
+    nb_dir = root / "data" / "exports" / "notebooklm"
+    labs_file = root / "data" / "exports" / "lab-verification-results.json"
+    drive_file = root / "data" / "state" / "gdrive_sync_state.json"
+
+    lab_by_topic: dict[str, Any] = {}
+    if labs_file.is_file():
+        for lab in json.loads(labs_file.read_text(encoding="utf-8")).get("labs", []):
+            lab_by_topic[lab["topic"]] = lab
+
+    drive_url = ""
+    if drive_file.is_file():
+        drive_url = json.loads(drive_file.read_text(encoding="utf-8")).get("subfolder_url", "")
+
+    pillars = []
+    if surveys_dir.exists():
+        for md_path in sorted(surveys_dir.glob("*.md")):
+            slug = md_path.stem
+            mml_path = mml_dir / f"{slug}.json"
+            prompt_path = nb_dir / f"{slug}-podcast-prompt.txt"
+            mml_obj = json.loads(mml_path.read_text(encoding="utf-8")) if mml_path.is_file() else {}
+            pillars.append({
+                "slug": slug,
+                "title": mml_obj.get("title", slug),
+                "fundamental_limit": (mml_obj.get("why_ladder") or {}).get("fundamental_limit", "information"),
+                "everyday_words": mml_obj.get("everyday_words", []),
+                "question_and_purpose": mml_obj.get("question_and_purpose", ""),
+                "layer_1_plain_answer": mml_obj.get("layer_1_plain_answer", ""),
+                "why_ladder": mml_obj.get("why_ladder", {}),
+                "familiar_situation": mml_obj.get("familiar_situation", {}),
+                "boundary": mml_obj.get("boundary", ""),
+                "survey_markdown": md_path.read_text(encoding="utf-8"),
+                "podcast_prompt": prompt_path.read_text(encoding="utf-8").strip() if prompt_path.is_file() else "",
+                "lab": lab_by_topic.get(slug),
+                "review_status": (mml_obj.get("revision_data") or {}).get("review_status", "draft_awaiting_meaning_review"),
+                "claims_allowed": bool((mml_obj.get("revision_data") or {}).get("claims_allowed", False)),
+            })
+
+    return {
+        "total_pillars": len(pillars),
+        "drive_folder_url": drive_url,
+        "pillars": pillars,
+    }
+
+
 # ---------------- Product 1: Signals & Frontier Signal Radar ----------------
 @app.get("/api/v1/signals")
 def list_signals(

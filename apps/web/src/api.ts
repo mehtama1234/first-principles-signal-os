@@ -64,6 +64,30 @@ export interface SignalAtom {
   };
 }
 
+export interface LibraryPillar {
+  slug: string;
+  title: string;
+  fundamental_limit: string;
+  everyday_words: string[];
+  question_and_purpose: string;
+  layer_1_plain_answer: string;
+  why_ladder: Record<string, string>;
+  familiar_situation: { example?: string; what_analogy_does_not_preserve?: string };
+  boundary: string;
+  survey_markdown: string;
+  podcast_prompt: string;
+  lab?: {
+    lab_id: string;
+    topic: string;
+    fundamental_limit: string;
+    passed: boolean;
+    metrics: Record<string, number | string>;
+    takeaway: string;
+  } | null;
+  review_status: string;
+  claims_allowed: boolean;
+}
+
 export interface ExperimentItem {
   id: string;
   title: string;
@@ -78,7 +102,16 @@ export interface ExperimentItem {
   plain_verdict: string;
   disproof_condition: string;
   metrics: DisproofMetric[];
-  sliders: { name: string; label: string; min: number; max: number; step: number; default: number; unit: string; break_point: number | null }[];
+  sliders: {
+    name: string;
+    label: string;
+    min: number;
+    max: number;
+    step: number;
+    default: number;
+    unit: string;
+    break_point: number | null;
+  }[];
   expected_behavior: string;
   linked_signal_ids: string[];
 }
@@ -109,6 +142,14 @@ export interface AdvisorResponse {
 }
 
 const API_BASE = '/api/v1';
+let staticCache: Promise<any> | null = null;
+
+async function loadStaticBundle(): Promise<any> {
+  if (!staticCache) {
+    staticCache = fetch('./static-bundle.json').then((r) => (r.ok ? r.json() : null));
+  }
+  return staticCache;
+}
 
 async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -116,19 +157,63 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
     ...init,
   });
   if (!res.ok) {
-    throw new Error(`API ${res.status}: ${await res.text()}`);
+    throw new Error(`API ${res.status}`);
   }
   return res.json() as Promise<T>;
 }
 
+async function withStaticFallback<T>(apiFn: () => Promise<T>, staticSelector: (bundle: any) => T): Promise<T> {
+  try {
+    return await apiFn();
+  } catch {
+    const b = await loadStaticBundle();
+    if (!b) throw new Error('Neither live API nor static-bundle.json available');
+    return staticSelector(b);
+  }
+}
+
 export const api = {
-  health: () => fetchJson<{ status: string; signals: number; experiments: number; verified_claims: number }>('/health'),
-  radar: (snapshot = '2026-12') => fetchJson<any>(`/trends/radar?snapshot=${encodeURIComponent(snapshot)}`),
-  diff: (oldS = '2026-11', newS = '2026-12') => fetchJson<any>(`/trends/diff?old=${oldS}&new=${newS}`),
-  bridges: () => fetchJson<{ bridges: any[] }>('/trends/bridges'),
+  health: () =>
+    withStaticFallback(
+      () => fetchJson<{ status: string; signals: number; experiments: number; verified_claims: number }>('/health'),
+      (b) => b.health
+    ),
+  library: () =>
+    withStaticFallback(
+      () => fetchJson<{ total_pillars: number; drive_folder_url: string; pillars: LibraryPillar[] }>('/library'),
+      (b) => b.library
+    ),
+  radar: (snapshot = '2026-12') =>
+    withStaticFallback(
+      () => fetchJson<any>(`/trends/radar?snapshot=${encodeURIComponent(snapshot)}`),
+      (b) => b.radar
+    ),
+  diff: (oldS = '2026-11', newS = '2026-12') =>
+    withStaticFallback(
+      () => fetchJson<any>(`/trends/diff?old=${oldS}&new=${newS}`),
+      (b) => b.diff
+    ),
+  bridges: () =>
+    withStaticFallback(
+      () => fetchJson<{ bridges: any[] }>('/trends/bridges'),
+      (b) => b.bridges
+    ),
   signals: (params: Record<string, string>) => {
     const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '')).toString();
-    return fetchJson<{ total: number; items: SignalAtom[] }>(`/signals?${qs}`);
+    return withStaticFallback(
+      () => fetchJson<{ total: number; items: SignalAtom[] }>(`/signals?${qs}`),
+      (b) => {
+        let items: SignalAtom[] = b.signals.items;
+        if (params.arena) items = items.filter((i) => i.arena === params.arena);
+        if (params.limit) items = items.filter((i) => i.fundamental_limit === params.limit);
+        if (params.lab_verified_only === 'true') items = items.filter((i) => !!i.disproof_receipt);
+        if (params.q) {
+          const ql = params.q.toLowerCase();
+          items = items.filter((i) => `${i.title} ${i.org} ${i.subtheme}`.toLowerCase().includes(ql));
+        }
+        return { total: items.length, items };
+      }
+    );
   },
   diagnose: (problem_statement: string) =>
     fetchJson<AdvisorResponse>('/advisor/diagnose', {
@@ -136,8 +221,17 @@ export const api = {
       body: JSON.stringify({ problem_statement }),
     }),
   experiments: (limit = '') =>
-    fetchJson<{ total: number; experiments: ExperimentItem[] }>(
-      `/disproof/experiments${limit ? `?limit=${encodeURIComponent(limit)}` : ''}`
+    withStaticFallback(
+      () =>
+        fetchJson<{ total: number; experiments: ExperimentItem[] }>(
+          `/disproof/experiments${limit ? `?limit=${encodeURIComponent(limit)}` : ''}`
+        ),
+      (b) => {
+        const items = limit
+          ? b.experiments.experiments.filter((e: ExperimentItem) => e.fundamental_limit === limit)
+          : b.experiments.experiments;
+        return { total: items.length, experiments: items };
+      }
     ),
   runDisproof: (experiment_id: string) =>
     fetchJson<any>('/disproof/run', { method: 'POST', body: JSON.stringify({ experiment_id }) }),

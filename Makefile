@@ -1,9 +1,12 @@
 PYTHON ?= python3
 
-.PHONY: seed api web test check
+.PHONY: seed bundle api web test check
 
 seed:
 	PYTHONPATH=services/api $(PYTHON) -m app.seed
+
+bundle:
+	$(PYTHON) scripts/export_static_bundle.py
 
 api:
 	PYTHONPATH=services/api $(PYTHON) -m uvicorn app.main:app --reload --port 8000

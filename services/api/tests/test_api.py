@@ -131,3 +131,14 @@ def test_learning_transfer_and_meaning_review_state_machine(client: TestClient) 
     fetched = client.get(f"/api/v1/signals/{target_id}").json()
     assert fetched["claims_allowed"] is True
     assert len(fetched["reviews"]) == 1
+
+
+def test_library_endpoint(client: TestClient) -> None:
+    lib = client.get("/api/v1/library").json()
+    assert lib["total_pillars"] == 8
+    assert lib["drive_folder_url"].startswith("https://drive.google.com/drive/folders/")
+    for p in lib["pillars"]:
+        assert len(p["survey_markdown"]) > 200
+        assert len(p["podcast_prompt"]) > 50
+        assert p["lab"] is not None and p["lab"]["passed"] is True
+
