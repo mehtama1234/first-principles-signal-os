@@ -88,6 +88,71 @@ export interface LibraryPillar {
   claims_allowed: boolean;
 }
 
+export interface CourseSummary {
+  repo: string;
+  title: string;
+  domain: string;
+  mml_count: number;
+  survey_count: number;
+  lab_count: number;
+  site_pages: number;
+  github_url: string;
+  limit_counts: Record<string, number>;
+  has_notebooklm: boolean;
+}
+
+export interface CourseCatalog {
+  total_courses: number;
+  total_mml: number;
+  total_surveys: number;
+  total_labs: number;
+  courses: CourseSummary[];
+}
+
+export interface CoursePacket {
+  id: string;
+  slug: string;
+  title: string;
+  fundamental_limit: string;
+  review_status: string;
+  claims_allowed: boolean;
+  source: string;
+  sha256: string;
+  inspection_scope: string;
+  why_ladder: Record<string, string>;
+  mml: {
+    question_and_purpose: string;
+    everyday_words: string[];
+    layer_1_plain_answer: string;
+    answer_changing_condition: string;
+    familiar_situation: string;
+    what_analogy_does_not_preserve: string;
+  };
+}
+
+export interface CourseSurvey {
+  slug: string;
+  title: string;
+  survey_markdown: string;
+  mml_packet?: CoursePacket | null;
+  lab_file?: string | null;
+  lab_metrics?: Record<string, any> | null;
+  notebooklm_prompt: string;
+}
+
+export interface CourseDetail {
+  repo: string;
+  title: string;
+  domain: string;
+  github_url: string;
+  mml_count: number;
+  survey_count: number;
+  lab_count: number;
+  surveys: CourseSurvey[];
+  packets: CoursePacket[];
+  labs: { id: string; path: string; metrics?: Record<string, any> | null }[];
+}
+
 export interface ExperimentItem {
   id: string;
   title: string;
@@ -183,6 +248,20 @@ export const api = {
       () => fetchJson<{ total_pillars: number; drive_folder_url: string; pillars: LibraryPillar[] }>('/library'),
       (b) => b.library
     ),
+  courses: () =>
+    withStaticFallback(
+      () => fetchJson<CourseCatalog>('/courses'),
+      (b) => b.courses ?? { total_courses: 0, total_mml: 0, total_surveys: 0, total_labs: 0, courses: [] }
+    ),
+  courseDetail: async (repo: string): Promise<CourseDetail> => {
+    try {
+      return await fetchJson<CourseDetail>(`/courses/${encodeURIComponent(repo)}`);
+    } catch {
+      const res = await fetch(`./courses/${encodeURIComponent(repo)}.json`);
+      if (!res.ok) throw new Error(`Course ${repo} not found`);
+      return res.json() as Promise<CourseDetail>;
+    }
+  },
   radar: (snapshot = '2026-12') =>
     withStaticFallback(
       () => fetchJson<any>(`/trends/radar?snapshot=${encodeURIComponent(snapshot)}`),

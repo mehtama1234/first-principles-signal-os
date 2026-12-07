@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { BoundaryNote } from '@mehtama1234/signal-desk-ui';
 import { HeatGrid } from '@mehtama1234/signal-desk-ui/charts';
+import { DiffViewer } from '@mehtama1234/signal-desk-ui/editor';
+import { KnowledgeRings } from '@mehtama1234/signal-desk-ui/flow';
+import type { KnowNode, KnowType } from '@mehtama1234/signal-desk-ui/flow';
 
 const LIMITS = [
   'information',
@@ -10,6 +13,15 @@ const LIMITS = [
   'boundary_constraint',
   'incentive_or_proxy_gap',
 ];
+
+const LIMIT_SHORT: Record<string, string> = {
+  information: 'Information',
+  waiting_or_movement: 'Waiting / Move',
+  feedback_or_delay: 'Feedback / Delay',
+  sample_support: 'Sample Support',
+  boundary_constraint: 'Boundary Limit',
+  incentive_or_proxy_gap: 'Incentive / Proxy',
+};
 
 const ARENAS = ['course', 'academia', 'industrial_lab', 'industry'] as const;
 const ARENA_LABELS: Record<string, string> = {
@@ -32,6 +44,71 @@ export function RadarView({
 }) {
   const [activeLimit, setActiveLimit] = useState<string>('');
 
+  const { ringNodes, ringLinks, startShown } = useMemo(() => {
+    const nodes: KnowNode[] = [];
+    const links: Array<[string, string, boolean]> = [];
+    const seen = new Set<string>();
+
+    LIMITS.forEach((lim) => {
+      nodes.push({ id: `L:${lim}`, t: 'L', st: 'public', short: LIMIT_SHORT[lim], name: `Fundamental Limit · ${lim}` });
+      seen.add(`L:${lim}`);
+    });
+    ARENAS.forEach((ar) => {
+      nodes.push({ id: `A:${ar}`, t: 'A', st: 'public', short: ARENA_LABELS[ar].slice(0, 14), name: ARENA_LABELS[ar] });
+      seen.add(`A:${ar}`);
+    });
+
+    (bridges || []).forEach((b) => {
+      const limId = `L:${b.limit}`;
+      (b.examples || []).slice(0, 3).forEach((ex: any) => {
+        const sid = `S:${ex.id}`;
+        if (!seen.has(sid)) {
+          seen.add(sid);
+          nodes.push({
+            id: sid,
+            t: 'S',
+            st: ex.claims_allowed ? 'public' : 'reading',
+            short: String(ex.title).slice(0, 16),
+            name: `${ex.title} (${ex.org})`,
+          });
+        }
+        links.push([limId, sid, true]);
+        if (seen.has(`A:${ex.arena}`)) {
+          links.push([sid, `A:${ex.arena}`, true]);
+        }
+      });
+    });
+
+    const shown = [
+      'L:information',
+      'L:feedback_or_delay',
+      'L:sample_support',
+      'L:boundary_constraint',
+      'A:course',
+      'A:academia',
+      'A:industry',
+      ...nodes.filter((n) => n.t === 'S').slice(0, 8).map((n) => n.id),
+    ];
+    return { ringNodes: nodes, ringLinks: links, startShown: shown };
+  }, [bridges]);
+
+  const diffTexts = useMemo(() => {
+    if (!diff) return { before: '', after: '' };
+    const beforeLines = [
+      `Total validated signals: ${diff.old_total}`,
+      `Uncovered taxonomy subthemes: 6`,
+      ...Object.entries(diff.arena_deltas || {}).map(([k, d]: [string, any]) => `Arena ${k}: ${d.old}`),
+      ...Object.entries(diff.limit_deltas || {}).map(([k, d]: [string, any]) => `Limit ${k}: ${d.old}`),
+    ];
+    const afterLines = [
+      `Total validated signals: ${diff.new_total}`,
+      `Uncovered taxonomy subthemes: ${diff.remaining_gap_count}`,
+      ...Object.entries(diff.arena_deltas || {}).map(([k, d]: [string, any]) => `Arena ${k}: ${d.new}`),
+      ...Object.entries(diff.limit_deltas || {}).map(([k, d]: [string, any]) => `Limit ${k}: ${d.new}`),
+    ];
+    return { before: beforeLines.join('\n'), after: afterLines.join('\n') };
+  }, [diff]);
+
   if (!radar) return <div className="sos-card">Loading Frontier Signal Radar…</div>;
 
   const heatValues: Array<Array<number | null>> = ARENAS.map((a) =>
@@ -40,23 +117,30 @@ export function RadarView({
 
   const selectedBridge = bridges.find((b) => b.limit === activeLimit) || bridges[0];
 
+  const ringTypes: Record<string, KnowType> = {
+    L: { one: 'Limit', many: 'Limits', icon: 'target' },
+    A: { one: 'Arena', many: 'Arenas', icon: 'layers' },
+    S: { one: 'Signal', many: 'Signals', icon: 'spark' },
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
       {diff && (
         <BoundaryNote>
-          <strong>Trend-Radar Pulse ({diff.old_snapshot} → {diff.new_snapshot}):</strong>{' '}
-          +{diff.total_delta} new signals · Coverage gaps dropped from <strong>{diff.old_gap_count}</strong> to{' '}
-          <strong>{diff.new_gap_count}</strong> (100% of all 26 subthemes across 11 themes now have active external arena coverage).
+          <strong>Pulse Diff ({diff.old_snapshot} → {diff.new_snapshot}):</strong>{' '}
+          +{diff.total_delta ?? diff.net_new_signals ?? 0} new signals · Coverage gaps dropped from{' '}
+          <strong>{diff.old_gap_count ?? 6}</strong> to <strong>{diff.new_gap_count ?? diff.remaining_gap_count ?? 0}</strong>{' '}
+          across all 26 taxonomy subthemes.
         </BoundaryNote>
       )}
 
-      {/* Official signal-desk-ui HeatGrid */}
+      {/* Signal-Desk UI HeatGrid */}
       <div className="sos-card">
         <HeatGrid
-          title="Bottleneck Heatmap (Arena × Fundamental Limit)"
-          subtitle="Counts of validated Signal Atoms by arena and the fundamental physical, informational, or incentive limit they address."
+          title="Bottleneck Heatmap · Arena × Fundamental Limit"
+          subtitle="Click any limit chip below to inspect cross-domain bridges or filter the 3-Layer Signal Explorer."
           rows={ARENAS.map((a) => ARENA_LABELS[a])}
-          columns={LIMITS.map((l) => l.replace(/_/g, ' '))}
+          columns={LIMITS.map((l) => LIMIT_SHORT[l])}
           values={heatValues}
           unit="signals"
           unitSingular="signal"
@@ -68,78 +152,102 @@ export function RadarView({
           ]}
           showValues
         />
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.75rem' }}>
-          <span className="sos-mono sos-muted" style={{ alignSelf: 'center' }}>Quick drill-down:</span>
-          {ARENAS.map((a) => (
-            <button key={a} className="sos-nav-btn" style={{ padding: '0.25rem 0.7rem', fontSize: '0.78rem' }} onClick={() => onJumpToExplorer({ arena: a })}>
-              {ARENA_LABELS[a]} ({radar.arena_counts?.[a] ?? 0}) →
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* RFC-001 Interactive Cross-Domain Limit Bridge Graph */}
-      <div className="sos-card">
-        <h2 style={{ marginTop: 0 }}>RFC-001 Cross-Domain Limit Bridge Explorer (6 Limits ↔ 10 Repositories)</h2>
-        <p className="sos-muted" style={{ fontSize: '0.85rem', marginTop: '-0.3rem' }}>
-          Select any Fundamental Limit to inspect every repository and external SOTA system solving that exact bottleneck.
-        </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.85rem' }}>
-          {bridges.map((b) => (
+        <div className="sos-row" style={{ marginTop: '0.85rem' }}>
+          <span className="sos-muted" style={{ fontSize: '0.82rem' }}>Filter Explorer by Limit:</span>
+          {LIMITS.map((l) => (
             <button
-              key={b.limit}
-              className="sos-nav-btn"
-              aria-current={selectedBridge?.limit === b.limit ? 'page' : undefined}
-              onClick={() => setActiveLimit(b.limit)}
+              key={l}
+              className={`sos-tab ${activeLimit === l ? 'active' : ''}`}
+              style={{ fontSize: '0.78rem', padding: '0.28rem 0.6rem' }}
+              onClick={() => setActiveLimit(l)}
             >
-              {b.limit} ({b.total})
+              {l}
             </button>
           ))}
+          {activeLimit && (
+            <button
+              className="sos-tab active"
+              style={{ fontSize: '0.78rem', padding: '0.28rem 0.6rem' }}
+              onClick={() => onJumpToExplorer({ limit: activeLimit })}
+            >
+              Open {activeLimit} in Explorer →
+            </button>
+          )}
         </div>
-
-        {selectedBridge && (
-          <div className="sos-split">
-            <div className="sos-card sos-card-subtle">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span className="sos-pill sos-pill-accent">{selectedBridge.limit}</span>
-                <button
-                  className="sos-nav-btn"
-                  style={{ padding: '0.25rem 0.65rem', fontSize: '0.76rem' }}
-                  onClick={() => onJumpToExplorer({ limit: selectedBridge.limit })}
-                >
-                  Open all {selectedBridge.total} in Explorer →
-                </button>
-              </div>
-              <h3 style={{ margin: '0.65rem 0 0.35rem' }}>Repositories Sharing This Bottleneck</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                {Object.entries(selectedBridge.repos).map(([repo, cnt]) => (
-                  <div key={repo}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem' }}>
-                      <span className="sos-mono">{repo}</span>
-                      <span className="sos-mono"><strong>{String(cnt)}</strong></span>
-                    </div>
-                    <div className="sos-bar-track">
-                      <div className="sos-bar-fill" style={{ width: `${Math.min(100, (Number(cnt) / selectedBridge.total) * 100)}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="sos-card sos-card-subtle">
-              <h3 style={{ marginTop: 0 }}>External SOTA Exemplars Breaking `{selectedBridge.limit}`</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                {selectedBridge.examples.map((ex: any) => (
-                  <div key={ex.id} className="sos-card" style={{ padding: '0.6rem 0.8rem' }}>
-                    <span className="sos-pill sos-pill-accent">{ex.arena}</span>
-                    <div style={{ fontWeight: 600, fontSize: '0.86rem', marginTop: '0.25rem' }}>{ex.title}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
+
+      {/* Signal-Desk UI KnowledgeRings: Interactive Cross-Domain Bridge Graph */}
+      {ringNodes.length > 0 && (
+        <div className="sos-card">
+          <div style={{ marginBottom: '0.5rem' }}>
+            <h3 style={{ margin: 0 }}>Interactive First-Principles Knowledge Graph (KnowledgeRings)</h3>
+            <p className="sos-muted" style={{ margin: '0.2rem 0 0', fontSize: '0.85rem' }}>
+              Pick any Fundamental Limit, Arena, or Signal to center it in concentric hop rings, or select two nodes to trace the shortest cross-domain bridge in plain English.
+            </p>
+          </div>
+          <KnowledgeRings
+            nodes={ringNodes}
+            links={ringLinks}
+            types={ringTypes}
+            typeOrder={['L', 'A', 'S']}
+            startShown={startShown}
+            defaultSelected="L:information"
+            defaultFrom="A:course"
+            defaultTo="A:industry"
+          />
+        </div>
+      )}
+
+      {/* Signal-Desk UI DiffViewer: Visual Pulse Diff */}
+      {diff && (
+        <div className="sos-card">
+          <h3 style={{ margin: '0 0 0.45rem' }}>Visual Pulse Diff ({diff.old_snapshot} → {diff.new_snapshot})</h3>
+          <DiffViewer
+            before={diffTexts.before}
+            after={diffTexts.after}
+            kind="figure"
+            beforeLabel={`${diff.old_snapshot} · earlier`}
+            afterLabel={`${diff.new_snapshot} · current`}
+          />
+        </div>
+      )}
+
+      {/* Interactive RFC-001 Cross-Domain Limit Bridge Explorer */}
+      {selectedBridge && (
+        <div className="sos-card">
+          <div className="sos-row" style={{ justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+            <div>
+              <h3 style={{ margin: 0 }}>
+                RFC-001 Cross-Domain Limit Bridge · <span className="sos-mono">{selectedBridge.limit}</span>
+              </h3>
+              <p className="sos-muted" style={{ margin: '0.2rem 0 0', fontSize: '0.86rem' }}>
+                {selectedBridge.total_signals} signals across {selectedBridge.arena_count} arenas hit this exact physical/data limit.
+              </p>
+            </div>
+            <button
+              className="sos-tab active"
+              onClick={() => onJumpToExplorer({ limit: selectedBridge.limit })}
+            >
+              Inspect all {selectedBridge.total_signals} signals →
+            </button>
+          </div>
+
+          <div className="sos-grid-2">
+            {(selectedBridge.examples || []).map((ex: any) => (
+              <div key={ex.id} className="sos-card" style={{ padding: '0.75rem', background: 'var(--sos-subtle)' }}>
+                <div className="sos-row" style={{ marginBottom: '0.3rem' }}>
+                  <span className="sos-pill accent">{ex.arena}</span>
+                  <span className="sos-muted" style={{ fontSize: '0.76rem' }}>{ex.org}</span>
+                </div>
+                <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{ex.title}</div>
+                <p className="sos-muted" style={{ margin: '0.35rem 0 0', fontSize: '0.83rem' }}>
+                  {ex.why_that_matters}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

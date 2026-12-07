@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from .advisor import diagnose_problem
+from .catalog import get_course_detail, list_courses
 from .db import get_conn, init_db
 from .sandbox import run_allowlisted_experiment, run_breakpoint_sweep
 from .seed import seed_from_corpus
@@ -605,3 +606,18 @@ def submit_review(req: MeaningReviewRequest) -> dict[str, Any]:
         }
     finally:
         conn.close()
+
+
+# ---------------- Universal Multi-Course Catalog (v2.0) ----------------
+@app.get("/api/v1/courses")
+def courses_index() -> dict[str, Any]:
+    return list_courses()
+
+
+@app.get("/api/v1/courses/{repo_name}")
+def course_detail(repo_name: str) -> dict[str, Any]:
+    detail = get_course_detail(repo_name)
+    if not detail:
+        raise HTTPException(status_code=404, detail=f"Course repository '{repo_name}' not found")
+    return detail
+

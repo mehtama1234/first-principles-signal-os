@@ -142,3 +142,22 @@ def test_library_endpoint(client: TestClient) -> None:
         assert len(p["podcast_prompt"]) > 50
         assert p["lab"] is not None and p["lab"]["passed"] is True
 
+
+def test_courses_catalog_and_detail_endpoints(client: TestClient) -> None:
+    cat = client.get("/api/v1/courses").json()
+    assert cat["total_courses"] >= 10
+    assert cat["total_mml"] >= 100
+    assert any(c["repo"] == "eigensteve-concepts-research" for c in cat["courses"])
+
+    detail = client.get("/api/v1/courses/eigensteve-concepts-research").json()
+    assert detail["repo"] == "eigensteve-concepts-research"
+    assert detail["survey_count"] == 8
+    assert detail["lab_count"] >= 8
+    for pkt in detail["packets"]:
+        if pkt["review_status"] != "verified":
+            assert pkt["claims_allowed"] is False
+
+    missing = client.get("/api/v1/courses/nonexistent-repo-xyz")
+    assert missing.status_code == 404
+
+

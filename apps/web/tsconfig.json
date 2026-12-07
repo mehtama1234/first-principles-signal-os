@@ -12,7 +12,10 @@
       "@mehtama1234/signal-desk-ui": ["/home/antigravity/mehtama1234/signal-desk-ui/src/core.ts"],
       "@mehtama1234/signal-desk-ui/fonts.css": ["/home/antigravity/mehtama1234/signal-desk-ui/src/fonts.css"],
       "@mehtama1234/signal-desk-ui/charts": ["/home/antigravity/mehtama1234/signal-desk-ui/src/charts/index.ts"],
-      "@mehtama1234/signal-desk-ui/editor": ["/home/antigravity/mehtama1234/signal-desk-ui/src/editor/index.ts"]
+      "@mehtama1234/signal-desk-ui/editor": ["/home/antigravity/mehtama1234/signal-desk-ui/src/editor/index.ts"],
+      "@mehtama1234/signal-desk-ui/flow": ["/home/antigravity/mehtama1234/signal-desk-ui/src/flow/index.ts"],
+      "@mehtama1234/signal-desk-ui/agent": ["/home/antigravity/mehtama1234/signal-desk-ui/src/agent/index.ts"],
+      "@mehtama1234/signal-desk-ui/story": ["/home/antigravity/mehtama1234/signal-desk-ui/src/story/index.ts"]
     }
   },
   "include": ["src"]

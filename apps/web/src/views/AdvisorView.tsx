@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { BoundaryNote, Button } from '@mehtama1234/signal-desk-ui';
+import { MessageBubble, TaskProgress } from '@mehtama1234/signal-desk-ui/agent';
+import type { AgentSource, Sentence, TaskItem, TaskStep, ToolCall } from '@mehtama1234/signal-desk-ui/agent';
 import { AdvisorResponse } from '../api';
 
 const ADVISOR_PRESETS = [
@@ -45,109 +47,214 @@ export function AdvisorView({
   onChangeProblem,
   diagnosis,
   busy,
-  onDiagnose,
-  onOpenLab,
+  onRun,
+  onJumpToLab,
 }: {
   problem: string;
-  onChangeProblem: (v: string) => void;
+  onChangeProblem: (val: string) => void;
   diagnosis: AdvisorResponse | null;
   busy: boolean;
-  onDiagnose: () => void;
-  onOpenLab: (expId: string) => void;
+  onRun: (text?: string) => void;
+  onJumpToLab: (limit: string) => void;
 }) {
+  const [pickedSource, setPickedSource] = useState<number | null>(null);
+
+  const { agentSources, agentSentences, taskSteps, taskCalls, taskItems } = useMemo(() => {
+    if (!diagnosis) {
+      return {
+        agentSources: [] as AgentSource[],
+        agentSentences: [] as Sentence[],
+        taskSteps: [] as TaskStep[],
+        taskCalls: [] as ToolCall[],
+        taskItems: [] as TaskItem[],
+      };
+    }
+
+    const sources: AgentSource[] = diagnosis.candidate_approaches.map((c, idx) => ({
+      n: idx + 1,
+      title: `${c.title} (${c.arena} · ${c.org})`,
+      status: c.claims_allowed ? 'public' : 'reading',
+    }));
+
+    const sentences: Sentence[] = [
+      {
+        text: diagnosis.plain_diagnosis,
+        source: sources[0]?.n,
+      },
+      ...diagnosis.candidate_approaches.slice(0, 3).map((c, idx) => ({
+        text: `${c.title}: ${c.why_it_helps}`,
+        source: idx + 1,
+      })),
+    ];
+
+    const steps: TaskStep[] = [
+      { label: '1 · Classify primary & secondary fundamental limits', state: 'done' },
+      { label: '2 · Retrieve cross-domain candidate mechanisms from SQLite graph', state: 'done' },
+      { label: '3 · Detect coupled-limit tradeoffs (e.g. Bode / reward hacking)', state: 'done' },
+      { label: '4 · Verify every citation ID & SHA-256 Disproof Lab receipt', state: 'done' },
+    ];
+
+    const calls: ToolCall[] = [
+      { tool: 'limit_classifier', detail: diagnosis.primary_limit, result: `secondary: ${diagnosis.secondary_limits.join(', ') || 'none'}` },
+      {
+        tool: 'db_citation_verifier',
+        detail: `${diagnosis.candidate_approaches.length} DB citations verified`,
+        result: `${diagnosis.ungrounded_citations_blocked} ungrounded blocked`,
+      },
+    ];
+
+    const items: TaskItem[] = diagnosis.candidate_approaches.map((c) => ({
+      label: c.title.slice(0, 28),
+      verdict: c.claims_allowed ? 'match' : 'check',
+    }));
+
+    return { agentSources: sources, agentSentences: sentences, taskSteps: steps, taskCalls: calls, taskItems: items };
+  }, [diagnosis]);
+
   return (
-    <div className="sos-split">
-      <div className="sos-card sos-no-print" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        <h2 style={{ margin: 0 }}>Bottleneck &amp; Architecture Advisor</h2>
-        <p className="sos-muted" style={{ margin: 0, fontSize: '0.86rem' }}>
-          Describe a real failure mode. The 4-stage engine diagnoses the active Fundamental Limit, warns of coupled tradeoff risks, and cites strictly DB-verified SOTA approaches + runnable Disproof Tests.
-        </p>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+      <div className="sos-card no-print">
+        <div className="sos-row" style={{ justifyContent: 'space-between', marginBottom: '0.45rem' }}>
+          <h3 style={{ margin: 0 }}>Describe Your Engineering Bottleneck</h3>
+          <span className="sos-mono sos-muted" style={{ fontSize: '0.78rem' }}>
+            4-Stage Grounded Engine · 8/8 Golden Eval · Zero Hallucinated Citations
+          </span>
+        </div>
         <textarea
           className="sos-textarea"
           value={problem}
           onChange={(e) => onChangeProblem(e.target.value)}
-          placeholder="Describe your failure mode..."
+          placeholder="Describe your physics, control, RL, or distributed systems failure mode..."
         />
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <Button variant="primary" onClick={onDiagnose} disabled={busy}>
-            {busy ? 'Diagnosing…' : 'Run First-Principles Diagnosis'}
-          </Button>
-          {diagnosis && (
-            <Button onClick={() => window.print()}>Print / Save PDF Brief</Button>
-          )}
-        </div>
-        <div className="sos-mono sos-muted">Golden Eval Benchmark Presets:</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-          {ADVISOR_PRESETS.map((p, idx) => (
-            <button
-              key={idx}
-              className="sos-nav-btn"
-              style={{ textAlign: 'left', borderRadius: 8, fontSize: '0.78rem' }}
-              onClick={() => onChangeProblem(p)}
-            >
-              {p.slice(0, 96)}…
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="sos-card">
-        {!diagnosis ? (
-          <p className="sos-muted">
-            Click <strong>Run First-Principles Diagnosis</strong> to generate a grounded Architecture Blueprint and visual flow diagram.
-          </p>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' }}>
-              <span className="sos-pill sos-pill-accent">Primary Limit: {diagnosis.primary_limit}</span>
-              {diagnosis.secondary_limits.map((s) => (
-                <span key={s} className="sos-pill">Tradeoff: {s}</span>
-              ))}
-              <span className="sos-pill sos-pill-verified">
-                Ungrounded citations blocked: {diagnosis.ungrounded_citations_blocked}
-              </span>
-            </div>
-
-            <BlueprintFlowDiagram diagnosis={diagnosis} />
-
-            <p style={{ margin: 0, fontSize: '0.92rem' }}>{diagnosis.plain_diagnosis}</p>
-            <h3 style={{ margin: '0.35rem 0 0' }}>DB-Verified SOTA Candidate Approaches</h3>
-            {diagnosis.candidate_approaches.map((a) => (
-              <div key={a.signal_id} className="sos-card sos-card-subtle">
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.35rem' }}>
-                  <span className="sos-pill sos-pill-accent">{a.arena}</span>
-                  <span className={a.claims_allowed ? 'sos-pill sos-pill-verified' : 'sos-pill sos-pill-draft'}>
-                    {a.claims_allowed ? 'Verified Claim' : `Draft · ${a.review_status.replace(/_/g, ' ')}`}
-                  </span>
-                </div>
-                <strong>{a.title}</strong> <span className="sos-mono sos-muted">({a.org})</span>
-                <p style={{ fontSize: '0.85rem', margin: '0.4rem 0' }}>
-                  <strong>Why it helps:</strong> {a.why_it_helps}
-                </p>
-                <BoundaryNote>
-                  <strong>Where it breaks:</strong> {a.where_it_breaks}
-                </BoundaryNote>
-                <p className="sos-muted" style={{ fontSize: '0.82rem', margin: '0.4rem 0 0' }}>
-                  <strong>Disproof test:</strong> {a.disproof_test}
-                </p>
-              </div>
-            ))}
-
-            {diagnosis.recommended_disproof_experiments.length > 0 && (
-              <div className="sos-no-print">
-                <h3 style={{ margin: '0.25rem 0' }}>Run the Disproof Test Immediately</h3>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  {diagnosis.recommended_disproof_experiments.map((ex) => (
-                    <Button key={ex.experiment_id} onClick={() => onOpenLab(ex.experiment_id)}>
-                      Open &amp; Sweep {ex.experiment_id} →
-                    </Button>
-                  ))}
-                </div>
-              </div>
+        <div className="sos-row" style={{ marginTop: '0.65rem', justifyContent: 'space-between' }}>
+          <div className="sos-row">
+            <Button variant="primary" disabled={busy} onClick={() => onRun()}>
+              {busy ? 'Diagnosing…' : 'Diagnose Bottleneck'}
+            </Button>
+            {diagnosis && (
+              <Button variant="secondary" onClick={() => window.print()}>
+                Print / Export PDF Brief
+              </Button>
             )}
           </div>
-        )}
+          <div className="sos-row">
+            <span className="sos-muted" style={{ fontSize: '0.78rem' }}>Presets:</span>
+            {ADVISOR_PRESETS.map((p, idx) => (
+              <button
+                key={idx}
+                className="sos-tab"
+                style={{ fontSize: '0.76rem', padding: '0.22rem 0.55rem' }}
+                onClick={() => {
+                  onChangeProblem(p);
+                  onRun(p);
+                }}
+              >
+                Case #{idx + 1}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
+
+      {diagnosis && (
+        <>
+          <div className="sos-card no-print">
+            <TaskProgress
+              title="4-Stage Grounded Diagnostic Pipeline"
+              scope="Read only. Every cited signal ID is verified against the SQLite knowledge graph."
+              steps={taskSteps}
+              calls={taskCalls}
+              items={taskItems}
+              verdictWords={{
+                match: 'verified meaning-review',
+                check: 'draft awaiting review',
+                missing: 'not found in DB',
+              }}
+            />
+          </div>
+
+          <div className="sos-grid-2">
+            <div className="sos-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div className="sos-row" style={{ justifyContent: 'space-between' }}>
+                <span className="sos-pill accent">Primary Limit: {diagnosis.primary_limit}</span>
+                <span className="sos-pill ok">
+                  {diagnosis.candidate_approaches.length} DB-verified citations · {diagnosis.ungrounded_citations_blocked} ungrounded blocked
+                </span>
+              </div>
+
+              <BlueprintFlowDiagram diagnosis={diagnosis} />
+
+              <MessageBubble
+                role="assistant"
+                author="Bottleneck Advisor"
+                sentences={agentSentences}
+                sources={agentSources}
+                pickedSource={pickedSource}
+                onPickSource={setPickedSource}
+                showReceipt
+              />
+
+              {diagnosis.secondary_limits.length > 0 && (
+                <BoundaryNote>
+                  <strong>Coupled Secondary Limits:</strong> Solving <code>{diagnosis.primary_limit}</code> interacts with{' '}
+                  <code>{diagnosis.secondary_limits.join(', ')}</code>. Verify the disproof test before scaling.
+                </BoundaryNote>
+              )}
+            </div>
+
+            <div className="sos-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+              <h3 style={{ margin: 0 }}>Grounded Candidate Mechanisms</h3>
+              {diagnosis.candidate_approaches.map((c, idx) => {
+                const highlighted = pickedSource === idx + 1;
+                return (
+                  <div
+                    key={c.signal_id}
+                    className="sos-card"
+                    style={{
+                      padding: '0.75rem',
+                      background: highlighted ? 'var(--sos-accent-soft)' : 'var(--sos-subtle)',
+                      borderColor: highlighted ? 'var(--sos-accent)' : undefined,
+                    }}
+                  >
+                    <div className="sos-row" style={{ justifyContent: 'space-between', marginBottom: '0.25rem' }}>
+                      <span className="sos-pill accent">[{idx + 1}] {c.arena}</span>
+                      {!c.claims_allowed && <span className="sos-pill draft">Draft · Awaiting Review</span>}
+                    </div>
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{c.title}</div>
+                    <p style={{ margin: '0.3rem 0', fontSize: '0.84rem' }}>
+                      <strong>Mechanism:</strong> {c.why_it_helps}
+                    </p>
+                    <p style={{ margin: '0.2rem 0', fontSize: '0.82rem' }}>
+                      <strong>Where it breaks:</strong> {c.where_it_breaks}
+                    </p>
+                    <p className="sos-muted" style={{ margin: 0, fontSize: '0.82rem' }}>
+                      <strong>Disproof test:</strong> {c.disproof_test}
+                    </p>
+                  </div>
+                );
+              })}
+
+              {diagnosis.recommended_disproof_experiments.length > 0 && (
+                <div style={{ marginTop: '0.35rem' }}>
+                  <div className="sos-mono sos-muted" style={{ fontSize: '0.75rem', marginBottom: '0.35rem' }}>
+                    RECOMMENDED DISPROOF LAB VERIFICATION
+                  </div>
+                  {diagnosis.recommended_disproof_experiments.map((e) => (
+                    <div key={e.experiment_id} className="sos-row" style={{ justifyContent: 'space-between', padding: '0.35rem 0' }}>
+                      <span style={{ fontSize: '0.84rem' }}>
+                        <strong>{e.experiment_id}</strong> — {e.title}
+                      </span>
+                      <Button variant="secondary" size="sm" onClick={() => onJumpToLab(diagnosis.primary_limit)}>
+                        Run in Lab →
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

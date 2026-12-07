@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: seed bundle api web test check
+.PHONY: seed bundle api web test e2e check
 
 seed:
 	PYTHONPATH=services/api $(PYTHON) -m app.seed
@@ -17,5 +17,9 @@ web:
 test:
 	PYTHONPATH=services/api pytest -v services/api/tests/test_api.py
 
+e2e:
+	$(PYTHON) scripts/verify_e2e.py
+
 check: test
 	cd apps/web && npm run typecheck && npm run build
+	$(PYTHON) scripts/verify_e2e.py

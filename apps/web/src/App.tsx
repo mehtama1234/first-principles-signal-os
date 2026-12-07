@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import '@mehtama1234/signal-desk-ui/fonts.css';
 import {
   BandFigure,
@@ -9,12 +9,13 @@ import {
   UnitSquares,
 } from '@mehtama1234/signal-desk-ui';
 import { PanelBoundary } from '@mehtama1234/signal-desk-ui/editor';
-import { api, AdvisorResponse, ExperimentItem, LibraryPillar, SignalAtom } from './api';
+import { api, AdvisorResponse, CourseCatalog, ExperimentItem, LibraryPillar, SignalAtom } from './api';
 import { CommandPalette, PaletteAction } from './components/CommandPalette';
-import { LibraryView } from './views/LibraryView';
-import { RadarView } from './views/RadarView';
-import { AdvisorView } from './views/AdvisorView';
-import { LabView } from './views/LabView';
+
+const LibraryView = React.lazy(() => import('./views/LibraryView').then((m) => ({ default: m.LibraryView })));
+const RadarView = React.lazy(() => import('./views/RadarView').then((m) => ({ default: m.RadarView })));
+const AdvisorView = React.lazy(() => import('./views/AdvisorView').then((m) => ({ default: m.AdvisorView })));
+const LabView = React.lazy(() => import('./views/LabView').then((m) => ({ default: m.LabView })));
 
 type ProductTab = 'library' | 'radar' | 'advisor' | 'lab' | 'learn' | 'review';
 
@@ -46,6 +47,8 @@ export function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const [health, setHealth] = useState<{ signals: number; experiments: number; verified_claims: number } | null>(null);
+  const [courses, setCourses] = useState<CourseCatalog | null>(null);
+  const [selectedRepo, setSelectedRepo] = useState('eigensteve-concepts-research');
   const [pillars, setPillars] = useState<LibraryPillar[]>([]);
   const [driveUrl, setDriveUrl] = useState('');
   const [selectedSlug, setSelectedSlug] = useState('svd-low-rank-coordinates');
@@ -114,6 +117,7 @@ export function App() {
 
   useEffect(() => {
     refreshHealth();
+    api.courses().then(setCourses).catch(() => {});
     api.library().then((lib) => {
       setPillars(lib.pillars);
       setDriveUrl(lib.drive_folder_url);
@@ -210,7 +214,11 @@ export function App() {
   const handlePaletteSelect = (item: PaletteAction) => {
     if (item.kind === 'view') {
       setTab(item.id as ProductTab);
+    } else if (item.kind === 'course') {
+      setSelectedRepo(item.id);
+      setTab('library');
     } else if (item.kind === 'pillar') {
+      setSelectedRepo('eigensteve-concepts-research');
       setSelectedSlug(item.id);
       setTab('library');
     } else if (item.kind === 'lab') {
@@ -227,13 +235,13 @@ export function App() {
   return (
     <div>
       <OpeningBand
-        kicker="First-Principles Signal OS · Built on @mehtama1234/signal-desk-ui v0.4.0"
+        kicker="First-Principles Signal OS v2.0 · Built on @mehtama1234/signal-desk-ui v0.4.0"
         title={
           <>
-            One Verifiable Knowledge Graph, <em>Five Focused Products</em>
+            Universal First-Principles <em>Course &amp; Research OS</em>
           </>
         }
-        dek="8 macro deep surveys, 182 cross-repo signals across 10 repositories, 26/26 subthemes covered, 14 deterministic Disproof Lab benchmarks, and human Meaning-Review governance."
+        dek={`${courses?.total_courses ?? 35} course & research repos (${courses?.total_mml ?? 500}+ MML packets, ${courses?.total_surveys ?? 100}+ deep surveys, ${courses?.total_labs ?? 100}+ Zero-GPU labs), interactive KnowledgeRings, Grounded Advisor receipts, and 14 Disproof Lab benchmarks.`}
         figure={
           <BandFigure
             value={String(health?.signals ?? 182)}
@@ -264,7 +272,8 @@ export function App() {
         <div className="sos-topbar">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
             <StatusTag kind="reading" />
-            <span className="sos-pill sos-pill-accent">{pillars.length} deep surveys</span>
+            <span className="sos-pill sos-pill-accent">{courses?.total_courses ?? 35} courses</span>
+            <span className="sos-pill sos-pill-accent">{pillars.length} flagship surveys</span>
             <span className="sos-pill sos-pill-accent">{health?.signals ?? 182} signals</span>
             <span className="sos-pill sos-pill-accent">{health?.experiments ?? 14}/14 Disproof Lab</span>
             <span className="sos-pill sos-pill-verified">{health?.verified_claims ?? 0} verified claims</span>
@@ -311,58 +320,62 @@ export function App() {
         </nav>
 
         <PanelBoundary title={tab}>
-          {tab === 'library' && (
-            <LibraryView
-              pillars={pillars}
-              driveFolderUrl={driveUrl}
-              selectedSlug={selectedSlug}
-              onSelectSlug={setSelectedSlug}
-              onJumpToLab={(lim) => {
-                setLabLimit(lim);
-                setTab('lab');
-              }}
-            />
-          )}
+          <Suspense fallback={<div className="sos-card">Loading {tab} surface…</div>}>
+            {tab === 'library' && (
+              <LibraryView
+                pillars={pillars}
+                driveFolderUrl={driveUrl}
+                selectedSlug={selectedSlug}
+                onSelectSlug={setSelectedSlug}
+                courses={courses}
+                selectedRepo={selectedRepo}
+                onSelectRepo={setSelectedRepo}
+                onJumpToLab={(lim) => {
+                  setLabLimit(lim);
+                  setTab('lab');
+                }}
+              />
+            )}
 
-          {tab === 'radar' && (
-            <RadarView
-              radar={radar}
-              diff={diff}
-              bridges={bridges}
-              onJumpToExplorer={(opts) => {
-                setFilterArena(opts.arena ?? '');
-                setFilterLimit(opts.limit ?? '');
-                setTab('learn');
-              }}
-            />
-          )}
+            {tab === 'radar' && (
+              <RadarView
+                radar={radar}
+                diff={diff}
+                bridges={bridges}
+                onJumpToExplorer={(opts) => {
+                  setFilterArena(opts.arena ?? '');
+                  setFilterLimit(opts.limit ?? '');
+                  setTab('learn');
+                }}
+              />
+            )}
 
-          {tab === 'advisor' && (
-            <AdvisorView
-              problem={problem}
-              onChangeProblem={setProblem}
-              diagnosis={diagnosis}
-              busy={advisorBusy}
-              onDiagnose={handleDiagnose}
-              onOpenLab={(expId) => {
-                setLabLimit('');
-                setTab('lab');
-                handleSweepExp(expId);
-              }}
-            />
-          )}
+            {tab === 'advisor' && (
+              <AdvisorView
+                problem={problem}
+                onChangeProblem={setProblem}
+                diagnosis={diagnosis}
+                busy={advisorBusy}
+                onRun={handleDiagnose}
+                onJumpToLab={(lim) => {
+                  setLabLimit(lim);
+                  setTab('lab');
+                }}
+              />
+            )}
 
-          {tab === 'lab' && (
-            <LabView
-              experiments={exps}
-              labLimit={labLimit}
-              onChangeLimit={setLabLimit}
-              runResults={runResults}
-              sweepResults={sweepResults}
-              onRunExp={handleRunExp}
-              onSweepExp={handleSweepExp}
-            />
-          )}
+            {tab === 'lab' && (
+              <LabView
+                experiments={exps}
+                labLimit={labLimit}
+                onChangeLimit={setLabLimit}
+                runResults={runResults}
+                sweepResults={sweepResults}
+                onRunExp={handleRunExp}
+                onSweepExp={handleSweepExp}
+              />
+            )}
+          </Suspense>
 
           {tab === 'learn' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -554,6 +567,7 @@ export function App() {
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
+        courses={courses?.courses ?? []}
         pillars={pillars}
         signals={signals}
         experiments={exps}
