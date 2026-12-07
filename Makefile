@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: seed bundle api web test e2e check
+.PHONY: seed bundle api web test e2e check deploy-pages
 
 seed:
 	PYTHONPATH=services/api $(PYTHON) -m app.seed
@@ -23,3 +23,13 @@ e2e:
 check: test
 	cd apps/web && npm run typecheck && npm run build
 	$(PYTHON) scripts/verify_e2e.py
+
+deploy-pages: check
+	@TMP_DIR=$$(mktemp -d) && \
+	cp -R apps/web/dist/. "$$TMP_DIR/" && \
+	touch "$$TMP_DIR/.nojekyll" && \
+	git -C "$$TMP_DIR" init -b gh-pages && \
+	git -C "$$TMP_DIR" add -A && \
+	git -C "$$TMP_DIR" commit -m "deploy(pages): publish First-Principles Signal OS v2.0" && \
+	git -C "$$TMP_DIR" push --force "$$(git remote get-url origin)" gh-pages && \
+	rm -rf "$$TMP_DIR"
