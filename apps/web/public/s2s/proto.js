@@ -133,17 +133,20 @@
     if (location.hash) { var t = $(location.hash); if (t) t.focus(); }
   };
   R.evidence = function (m) {
-    var counts = {}; P.claims.forEach(function (c) { counts[c.kind] = (counts[c.kind] || 0) + 1; });
+    var CL = P.claims.filter(function (c) { return c.kind !== 'corrected'; }), FX = P.claims.filter(function (c) { return c.kind === 'corrected'; });
+    var counts = {}; CL.forEach(function (c) { counts[c.kind] = (counts[c.kind] || 0) + 1; });
     var mx = Math.max.apply(null, Object.keys(counts).map(function (k) { return counts[k]; })) + 2;
     m.innerHTML = '<section class="sec" style="padding-top:40px"><div class="wrap"><p class="eyebrow">Evidence</p><h1>Every number, <em>with its source line</em></h1><p class="lead">' + esc(P.evLead) + '</p>' +
       '<figure class="sheet" style="margin:28px 0 0"><div class="ev-bars">' + ['sourced', 'worked out', 'conflict', 'unknown'].map(function (k) { return S2S.svg('bar', { label: k[0].toUpperCase() + k.slice(1), value: counts[k] || 0, max: mx, evidence: k, focus: k === 'conflict', unit: 'claims', w: 260, note: k === 'sourced' ? 'matches code or a test' : k === 'worked out' ? 'checked by count or rerun' : k === 'conflict' ? 'text and code disagree' : 'no source in the repo' }); }).join('') + '</div>' +
-      '<div class="figfoot">' + tb(P.dwg + '-03', 420) + '</div>' + cap(3, 'Claims by evidence kind, ' + P.claims.length + ' in all.', 'claims where the repo text and its code disagree.') + '</figure>' +
+      '<div class="figfoot">' + tb(P.dwg + '-03', 420) + '</div>' + cap(3, 'Claims by evidence kind, ' + CL.length + ' in all.', 'claims where the repo text and its code disagree.') + '</figure>' +
       '<div class="ev-grid" style="margin-top:32px"><div class="tbl-wrap"><table><caption class="eyebrow" style="text-align:left;padding:12px">Select a row to read the source</caption><thead><tr><th>#</th><th>Figure</th><th>What it says</th><th>Source</th><th>Kind</th></tr></thead><tbody id="evb"></tbody></table></div>' +
-      '<aside class="card ins" id="ins" tabindex="-1" aria-live="polite"></aside></div></div></section>';
-    var sel = qs.get('c') || P.claims[0].id;
+      '<aside class="card ins" id="ins" tabindex="-1" aria-live="polite"></aside></div>' +
+      (FX.length ? '<h2 style="margin-top:56px;font-size:32px">Corrected <em>in the docs</em></h2><p class="lead">These claims no longer disagree with the code: the docs were changed to match it.</p><ul class="stage-legend" style="margin-top:16px">' + FX.map(function (c) { return '<li><span class="tg">' + esc(c.id) + '</span><span><strong>' + esc(c.label) + '.</strong> Was: “' + esc(c.quote) + '” (' + esc(c.src) + '). Now: ' + esc(c.now) + '</span></li>'; }).join('') + '</ul>' : '') +
+      '</div></section>';
+    var sel = qs.get('c') || CL[0].id;
     function render() {
-      $('#evb').innerHTML = P.claims.map(function (c) { return '<tr class="' + (c.id === sel ? 'sel' : '') + '"><td class="mono">' + esc(c.id) + '</td><td class="n">' + esc(c.value) + '</td><td><button type="button" class="rowbtn" data-id="' + esc(c.id) + '" aria-pressed="' + (c.id === sel) + '">' + esc(c.label) + '</button></td><td><span class="src">' + esc(c.src) + '</span></td><td><span class="kind ' + c.kind.replace(' ', '-') + '">' + esc(c.kind) + '</span></td></tr>'; }).join('');
-      var c = P.claims.filter(function (x) { return x.id === sel; })[0];
+      $('#evb').innerHTML = CL.map(function (c) { return '<tr class="' + (c.id === sel ? 'sel' : '') + '"><td class="mono">' + esc(c.id) + '</td><td class="n">' + esc(c.value) + '</td><td><button type="button" class="rowbtn" data-id="' + esc(c.id) + '" aria-pressed="' + (c.id === sel) + '">' + esc(c.label) + '</button></td><td><span class="src">' + esc(c.src) + '</span></td><td><span class="kind ' + c.kind.replace(' ', '-') + '">' + esc(c.kind) + '</span></td></tr>'; }).join('');
+      var c = CL.filter(function (x) { return x.id === sel; })[0];
       $('#ins').innerHTML = '<p class="eyebrow">' + esc(c.id) + ' · ' + esc(c.kind) + '</p><p style="font:400 44px/1 Fraunces,serif;margin:0" class="num">' + esc(c.value) + '</p><h3>' + esc(c.label) + '</h3><p><span class="eyebrow">Repo text</span><br>“' + esc(c.quote) + '”</p><p class="path">' + esc(c.src) + '</p>' + (c.check ? '<p><span class="eyebrow">Checked against</span><br>' + esc(c.check) + '</p>' : '') + (c.checkSrc ? '<p class="path">' + esc(c.checkSrc) + '</p>' : '');
       $$('.rowbtn').forEach(function (b) { b.addEventListener('click', function () { sel = b.dataset.id; render(); $('#ins').focus(); if (sel === P.tasks[1].claim) done(2); }); });
     }
