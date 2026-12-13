@@ -4,6 +4,8 @@ import { HeatGrid } from '@mehtama1234/signal-desk-ui/charts';
 import { DiffViewer } from '@mehtama1234/signal-desk-ui/editor';
 import { KnowledgeRings } from '@mehtama1234/signal-desk-ui/flow';
 import type { KnowNode, KnowType } from '@mehtama1234/signal-desk-ui/flow';
+import { FrontierLandscapeData } from '../api';
+import { FrontierLandscape } from '../components/FrontierLandscape';
 
 const LIMITS = [
   'information',
@@ -35,12 +37,18 @@ export function RadarView({
   radar,
   diff,
   bridges,
+  landscape,
   onJumpToExplorer,
+  onSelectSignalId,
+  onJumpToSurvey,
 }: {
   radar: any;
   diff: any;
   bridges: any[];
+  landscape: FrontierLandscapeData | null;
   onJumpToExplorer: (opts: { arena?: string; limit?: string }) => void;
+  onSelectSignalId: (id: string) => void;
+  onJumpToSurvey: (slug: string) => void;
 }) {
   const [activeLimit, setActiveLimit] = useState<string>('');
 
@@ -175,6 +183,13 @@ export function RadarView({
           )}
         </div>
       </div>
+
+      {/* Complete Field Map: 11 Topics -> 26 Subtopics -> Research Problems -> Solution Approaches */}
+      <FrontierLandscape
+        landscape={landscape}
+        onSelectSignalId={onSelectSignalId}
+        onJumpToSurvey={onJumpToSurvey}
+      />
 
       {/* Signal-Desk UI KnowledgeRings: Interactive Cross-Domain Bridge Graph */}
       {ringNodes.length > 0 && (

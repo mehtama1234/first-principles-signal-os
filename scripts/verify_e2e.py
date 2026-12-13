@@ -42,6 +42,7 @@ def main() -> None:
         "/api/v1/trends/radar?snapshot=2026-12",
         "/api/v1/trends/diff?old=2026-11&new=2026-12",
         "/api/v1/trends/bridges",
+        "/api/v1/trends/landscape",
         "/api/v1/disproof/experiments",
     ]:
         r = client.get(ep)

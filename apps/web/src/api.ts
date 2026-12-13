@@ -206,6 +206,64 @@ export interface AdvisorResponse {
   ungrounded_citations_blocked: number;
 }
 
+export interface LandscapeApproach {
+  id: string;
+  title: string;
+  arena: string;
+  org: string;
+  date: string;
+  fundamental_limit: string;
+  what_changed: string;
+  why_it_helps: string;
+  disproof_test: string;
+  claims_allowed: boolean;
+  disproof_receipt?: DisproofReceipt | null;
+}
+
+export interface LandscapeSubtheme {
+  id: string;
+  slug: string;
+  description: string;
+  total_signals: number;
+  primary_limit: string;
+  limit_counts: Record<string, number>;
+  arena_counts: Record<string, number>;
+  research_problem: string;
+  approaches: LandscapeApproach[];
+}
+
+export interface LandscapeTheme {
+  id: string;
+  label: string;
+  description: string;
+  total_signals: number;
+  subtheme_count: number;
+  arenas_present: string[];
+  subthemes: LandscapeSubtheme[];
+}
+
+export interface FindingsLedgerEntry {
+  paper_id: string;
+  title: string;
+  theme: string;
+  subtheme: string;
+  fundamental_limit: string;
+  what_changed: string;
+  measured_delta: string;
+  where_it_breaks: string;
+  source_sha256: string;
+  linked_mml_slug: string;
+  linked_lab_id: string;
+}
+
+export interface FrontierLandscapeData {
+  total_themes: number;
+  total_subthemes: number;
+  total_signals: number;
+  themes: LandscapeTheme[];
+  findings_ledger: FindingsLedgerEntry[];
+}
+
 const API_BASE = '/api/v1';
 let staticCache: Promise<any> | null = null;
 
@@ -276,6 +334,11 @@ export const api = {
     withStaticFallback(
       () => fetchJson<{ bridges: any[] }>('/trends/bridges'),
       (b) => b.bridges
+    ),
+  landscape: () =>
+    withStaticFallback(
+      () => fetchJson<FrontierLandscapeData>('/trends/landscape'),
+      (b) => b.landscape ?? { total_themes: 0, total_subthemes: 0, total_signals: 0, themes: [], findings_ledger: [] }
     ),
   signals: (params: Record<string, string>) => {
     const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '')).toString();

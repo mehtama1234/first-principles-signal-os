@@ -17,6 +17,7 @@ from app.main import (  # noqa: E402
     list_signals,
     trends_bridges,
     trends_diff,
+    trends_landscape,
     trends_radar,
 )
 from app.seed import seed_from_corpus  # noqa: E402
@@ -32,6 +33,7 @@ def main() -> None:
         "radar": trends_radar("2026-12"),
         "diff": trends_diff("2026-11", "2026-12"),
         "bridges": trends_bridges(),
+        "landscape": trends_landscape(),
         "signals": list_signals(page=1, page_size=250),
         "experiments": list_experiments(),
     }

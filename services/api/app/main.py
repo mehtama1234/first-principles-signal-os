@@ -621,3 +621,107 @@ def course_detail(repo_name: str) -> dict[str, Any]:
         raise HTTPException(status_code=404, detail=f"Course repository '{repo_name}' not found")
     return detail
 
+
+@app.get("/api/v1/trends/landscape")
+def trends_landscape() -> dict[str, Any]:
+    """Structured Topic -> Subtopic -> Research Problem -> Solution Approaches atlas + Measured Findings Ledger."""
+    conn = get_conn()
+    try:
+        themes_rows = conn.execute(
+            "SELECT id, label, description FROM taxonomy_themes ORDER BY sort_order ASC"
+        ).fetchall()
+        sub_rows = conn.execute(
+            "SELECT id, theme_id, slug, description FROM taxonomy_subthemes ORDER BY id ASC"
+        ).fetchall()
+        sig_rows = conn.execute(
+            """
+            SELECT * FROM signal_atoms
+             WHERE workspace_id = 'ws-default'
+             ORDER BY CASE arena WHEN 'industry' THEN 0 WHEN 'industrial_lab' THEN 1 WHEN 'academia' THEN 2 ELSE 3 END, title ASC
+            """
+        ).fetchall()
+        lab_map = _load_lab_map(conn)
+
+        by_sub: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for r in sig_rows:
+            s = _row_to_signal(r, lab_map)
+            by_sub[s["subtheme_key"]].append(s)
+
+        subs_by_theme: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for sr in sub_rows:
+            sigs = by_sub.get(sr["id"], [])
+            arena_counts = Counter(s["arena"] for s in sigs)
+            limit_counts = Counter(s["fundamental_limit"] for s in sigs)
+            primary_limit = limit_counts.most_common(1)[0][0] if limit_counts else "information"
+            # Pick clearest research problem statement from subtopic signals
+            research_problem = next(
+                (s["mml"]["layer_1"]["question_and_purpose"] for s in sigs if s["mml"]["layer_1"].get("question_and_purpose")),
+                sr["description"],
+            )
+            approaches = [
+                {
+                    "id": s["id"],
+                    "title": s["title"],
+                    "arena": s["arena"],
+                    "org": s["org"],
+                    "date": s["date"],
+                    "fundamental_limit": s["fundamental_limit"],
+                    "what_changed": s["why_ladder"]["what_changed"],
+                    "why_it_helps": s["why_ladder"]["why_it_helps"],
+                    "disproof_test": s["why_ladder"]["disproof_test"],
+                    "claims_allowed": s["claims_allowed"],
+                    "disproof_receipt": s.get("disproof_receipt"),
+                }
+                for s in sigs
+            ]
+            subs_by_theme[sr["theme_id"]].append(
+                {
+                    "id": sr["id"],
+                    "slug": sr["slug"],
+                    "description": sr["description"],
+                    "total_signals": len(sigs),
+                    "primary_limit": primary_limit,
+                    "limit_counts": dict(limit_counts),
+                    "arena_counts": dict(arena_counts),
+                    "research_problem": research_problem,
+                    "approaches": approaches,
+                }
+            )
+
+        themes_out: list[dict[str, Any]] = []
+        for tr in themes_rows:
+            subs = subs_by_theme.get(tr["id"], [])
+            total_sigs = sum(x["total_signals"] for x in subs)
+            arenas_present = sorted({a for x in subs for a in x["arena_counts"].keys()})
+            themes_out.append(
+                {
+                    "id": tr["id"],
+                    "label": tr["label"],
+                    "description": tr["description"],
+                    "total_signals": total_sigs,
+                    "subtheme_count": len(subs),
+                    "arenas_present": arenas_present,
+                    "subthemes": subs,
+                }
+            )
+
+        # Load verified Findings Ledger from eigensteve-concepts-research if present
+        from .seed import DEFAULT_CORPUS_ROOT
+
+        ledger_path = DEFAULT_CORPUS_ROOT / "papers" / "findings-ledger.json"
+        findings_ledger: list[dict[str, Any]] = []
+        if ledger_path.is_file():
+            raw_ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+            findings_ledger = list(raw_ledger.get("papers", []))
+
+        return {
+            "total_themes": len(themes_out),
+            "total_subthemes": sum(t["subtheme_count"] for t in themes_out),
+            "total_signals": sum(t["total_signals"] for t in themes_out),
+            "themes": themes_out,
+            "findings_ledger": findings_ledger,
+        }
+    finally:
+        conn.close()
+
+

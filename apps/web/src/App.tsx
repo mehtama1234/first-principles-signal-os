@@ -9,7 +9,7 @@ import {
   UnitSquares,
 } from '@mehtama1234/signal-desk-ui';
 import { PanelBoundary } from '@mehtama1234/signal-desk-ui/editor';
-import { api, AdvisorResponse, CourseCatalog, ExperimentItem, LibraryPillar, SignalAtom } from './api';
+import { api, AdvisorResponse, CourseCatalog, ExperimentItem, FrontierLandscapeData, LibraryPillar, SignalAtom } from './api';
 import { CommandPalette, PaletteAction } from './components/CommandPalette';
 import { DeepWhyLadder } from './components/DeepWhyLadder';
 import { LimitIllustration } from './components/LimitIllustration';
@@ -59,6 +59,7 @@ export function App() {
   const [radar, setRadar] = useState<any>(null);
   const [diff, setDiff] = useState<any>(null);
   const [bridges, setBridges] = useState<any[]>([]);
+  const [landscape, setLandscape] = useState<FrontierLandscapeData | null>(null);
 
   // Product 2
   const [problem, setProblem] = useState(
@@ -128,6 +129,7 @@ export function App() {
     api.radar('2026-12').then(setRadar).catch(() => {});
     api.diff('2026-11', '2026-12').then(setDiff).catch(() => {});
     api.bridges().then((r) => setBridges(r.bridges)).catch(() => {});
+    api.landscape().then(setLandscape).catch(() => {});
     api.experiments().then((r) => setExps(r.experiments)).catch(() => {});
     api.nextPuzzle().then(setPuzzle).catch(() => {});
   }, []);
@@ -353,10 +355,21 @@ export function App() {
                 radar={radar}
                 diff={diff}
                 bridges={bridges}
+                landscape={landscape}
                 onJumpToExplorer={(opts) => {
                   setFilterArena(opts.arena ?? '');
                   setFilterLimit(opts.limit ?? '');
                   setTab('learn');
+                }}
+                onSelectSignalId={(id) => {
+                  const hit = signals.find((s) => s.id === id);
+                  if (hit) setSelectedSig(hit);
+                  setTab('learn');
+                }}
+                onJumpToSurvey={(slug) => {
+                  setSelectedRepo('eigensteve-concepts-research');
+                  setSelectedSlug(slug);
+                  setTab('library');
                 }}
               />
             )}

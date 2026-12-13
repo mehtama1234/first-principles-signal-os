@@ -161,3 +161,18 @@ def test_courses_catalog_and_detail_endpoints(client: TestClient) -> None:
     assert missing.status_code == 404
 
 
+def test_trends_landscape_matrix(client: TestClient) -> None:
+    land = client.get("/api/v1/trends/landscape").json()
+    assert land["total_themes"] == 11
+    assert land["total_subthemes"] == 26
+    assert land["total_signals"] == 182
+    assert len(land["findings_ledger"]) >= 8
+    for theme in land["themes"]:
+        assert len(theme["subthemes"]) >= 1
+        for sub in theme["subthemes"]:
+            assert sub["total_signals"] >= 1
+            assert len(sub["research_problem"]) > 10
+            assert len(sub["approaches"]) >= 1
+
+
+
