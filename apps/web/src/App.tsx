@@ -11,6 +11,8 @@ import {
 import { PanelBoundary } from '@mehtama1234/signal-desk-ui/editor';
 import { api, AdvisorResponse, CourseCatalog, ExperimentItem, LibraryPillar, SignalAtom } from './api';
 import { CommandPalette, PaletteAction } from './components/CommandPalette';
+import { DeepWhyLadder } from './components/DeepWhyLadder';
+import { LimitIllustration } from './components/LimitIllustration';
 
 const LibraryView = React.lazy(() => import('./views/LibraryView').then((m) => ({ default: m.LibraryView })));
 const RadarView = React.lazy(() => import('./views/RadarView').then((m) => ({ default: m.RadarView })));
@@ -254,7 +256,7 @@ export function App() {
                 groups={[
                   { label: 'Course', count: radar?.arena_counts?.course ?? 148 },
                   {
-                    label: 'External SOTA',
+                    label: 'External Research',
                     count:
                       (radar?.arena_counts?.academia ?? 16) +
                       (radar?.arena_counts?.industrial_lab ?? 10) +
@@ -278,7 +280,16 @@ export function App() {
             <span className="sos-pill sos-pill-accent">{health?.experiments ?? 14}/14 Disproof Lab</span>
             <span className="sos-pill sos-pill-verified">{health?.verified_claims ?? 0} verified claims</span>
           </div>
-          <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <a href="./s2s/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
+              Story ↗
+            </a>
+            <a href="./s2s/deck.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
+              Deck ↗
+            </a>
+            <a href="./s2s/evidence.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
+              Evidence ↗
+            </a>
             <button className="sos-nav-btn" onClick={() => setPaletteOpen(true)}>
               Search <span className="sos-kbd">⌘K</span>
             </button>
@@ -469,6 +480,7 @@ export function App() {
                       </div>
                       <h2 style={{ margin: 0 }}>{selectedSig.title}</h2>
                       <div className="sos-mono sos-muted">{selectedSig.org} · {selectedSig.date} · {selectedSig.subtheme_key}</div>
+                      <LimitIllustration limit={selectedSig.fundamental_limit} compact />
                       <div>
                         <h3 style={{ margin: '0.2rem 0' }}>Layer 1 — Everyday Words First</h3>
                         <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
@@ -480,16 +492,10 @@ export function App() {
                           <strong>Answer-changing condition:</strong> {selectedSig.mml.layer_1.answer_changing_condition}
                         </BoundaryNote>
                       </div>
-                      <div>
-                        <h3 style={{ margin: '0.2rem 0' }}>5-Rung Why-Ladder</h3>
-                        <ol style={{ margin: '0.25rem 0', paddingLeft: '1.25rem', fontSize: '0.88rem' }}>
-                          <li><strong>What changed:</strong> {selectedSig.why_ladder.what_changed}</li>
-                          <li><strong>Why it helps:</strong> {selectedSig.why_ladder.why_it_helps}</li>
-                          <li><strong>Why that matters ({selectedSig.why_ladder.fundamental_limit}):</strong> {selectedSig.why_ladder.why_that_matters}</li>
-                          <li><strong>Simple picture:</strong> {selectedSig.why_ladder.simple_picture}</li>
-                          <li><strong>Disproof test:</strong> {selectedSig.why_ladder.disproof_test}</li>
-                        </ol>
-                      </div>
+                      <DeepWhyLadder
+                        whyLadder={selectedSig.why_ladder}
+                        limit={selectedSig.fundamental_limit}
+                      />
                       <div>
                         <h3 style={{ margin: '0.2rem 0' }}>Layer 2 — Analogy &amp; Break-Point</h3>
                         <p style={{ margin: '0.25rem 0' }}>{selectedSig.mml.layer_2.familiar_situation}</p>

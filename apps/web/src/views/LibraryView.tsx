@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { BoundaryNote, Button, StatusTag } from '@mehtama1234/signal-desk-ui';
 import { MarkdownNote, SplitPane } from '@mehtama1234/signal-desk-ui/editor';
 import { api, CourseCatalog, CourseDetail, LibraryPillar } from '../api';
+import { DeepWhyLadder } from '../components/DeepWhyLadder';
+import { LimitIllustration } from '../components/LimitIllustration';
 
 export function LibraryView({
   pillars,
@@ -115,6 +117,8 @@ export function LibraryView({
           ))}
         </div>
 
+        <LimitIllustration limit={activePillar.fundamental_limit} />
+
         <BoundaryNote>
           <strong>Layer 1 · Plain-Language Mental Model:</strong> {activePillar.question_and_purpose}{' '}
           {activePillar.layer_1_plain_answer}
@@ -133,18 +137,10 @@ export function LibraryView({
 
     inspectorNode = (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-        <div className="sos-card">
-          <div className="sos-mono sos-muted" style={{ fontSize: '0.75rem', marginBottom: '0.45rem' }}>
-            5-RUNG WHY-LADDER · PINNED PROVENANCE
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.84rem' }}>
-            <div><strong>1. What changed:</strong> {activePillar.why_ladder.what_changed}</div>
-            <div><strong>2. Why it helps:</strong> {activePillar.why_ladder.why_it_helps}</div>
-            <div><strong>3. Why that matters ({activePillar.fundamental_limit}):</strong> {activePillar.why_ladder.why_that_matters}</div>
-            <div><strong>4. Simple picture:</strong> {activePillar.why_ladder.simple_picture}</div>
-            <div><strong>5. Disproof test:</strong> {activePillar.why_ladder.disproof_test}</div>
-          </div>
-        </div>
+        <DeepWhyLadder
+          whyLadder={activePillar.why_ladder}
+          limit={activePillar.fundamental_limit}
+        />
 
         {activePillar.familiar_situation?.example && (
           <div className="sos-card">
@@ -257,6 +253,8 @@ export function LibraryView({
                 ))}
           </div>
 
+          {activePacket && <LimitIllustration limit={activePacket.fundamental_limit} />}
+
           {activeSurvey ? (
             <div className="sos-reading-prose">
               <MarkdownNote
@@ -306,23 +304,12 @@ export function LibraryView({
       inspectorNode = (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           {activePacket && (
-            <div className="sos-card">
-              <div className="sos-mono sos-muted" style={{ fontSize: '0.75rem', marginBottom: '0.45rem' }}>
-                5-RUNG WHY-LADDER · {activePacket.fundamental_limit}
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.84rem' }}>
-                <div><strong>1. What changed:</strong> {activePacket.why_ladder.what_changed || '—'}</div>
-                <div><strong>2. Why it helps:</strong> {activePacket.why_ladder.why_it_helps || '—'}</div>
-                <div><strong>3. Why that matters:</strong> {activePacket.why_ladder.why_that_matters || '—'}</div>
-                <div><strong>4. Simple picture:</strong> {activePacket.why_ladder.simple_picture || '—'}</div>
-                <div><strong>5. Disproof test:</strong> {activePacket.why_ladder.disproof_test || '—'}</div>
-              </div>
-              {activePacket.sha256 && (
-                <div className="sos-mono sos-muted" style={{ fontSize: '0.7rem', marginTop: '0.6rem', wordBreak: 'break-all' }}>
-                  SHA-256: {activePacket.sha256.slice(0, 24)}… · {activePacket.inspection_scope}
-                </div>
-              )}
-            </div>
+            <DeepWhyLadder
+              whyLadder={activePacket.why_ladder}
+              limit={activePacket.fundamental_limit}
+              sha256={activePacket.sha256}
+              inspectionScope={activePacket.inspection_scope}
+            />
           )}
 
           {courseDetail.labs.length > 0 && (

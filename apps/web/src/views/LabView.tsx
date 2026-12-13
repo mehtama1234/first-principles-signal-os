@@ -135,7 +135,7 @@ export function LabView({
                         },
                         {
                           key: 'method',
-                          label: 'SOTA Mechanism',
+                          label: 'Tested Method',
                           values: sweep.points.map((p: any) => Number(p.method)),
                           status: 'public',
                         },

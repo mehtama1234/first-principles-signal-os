@@ -3,6 +3,7 @@ import { BoundaryNote, Button } from '@mehtama1234/signal-desk-ui';
 import { MessageBubble, TaskProgress } from '@mehtama1234/signal-desk-ui/agent';
 import type { AgentSource, Sentence, TaskItem, TaskStep, ToolCall } from '@mehtama1234/signal-desk-ui/agent';
 import { AdvisorResponse } from '../api';
+import { LimitIllustration } from '../components/LimitIllustration';
 
 const ADVISOR_PRESETS = [
   'We compressed our 400,000-cell fluid combustion solver down to 15 POD modes, yet every timestep is still almost as slow as the full CFD solver because we have to reconstruct the full mesh to evaluate nonlinear reaction terms.',
@@ -17,7 +18,7 @@ function BlueprintFlowDiagram({ diagnosis }: { diagnosis: AdvisorResponse }) {
   const exp = diagnosis.recommended_disproof_experiments[0];
   const stages = [
     { k: '1 · Primary Limit', v: diagnosis.primary_limit, accent: true },
-    { k: '2 · SOTA Mechanism', v: top ? top.title.slice(0, 34) + (top.title.length > 34 ? '…' : '') : '—', accent: false },
+    { k: '2 · Tested Mechanism', v: top ? top.title.slice(0, 34) + (top.title.length > 34 ? '…' : '') : '—', accent: false },
     { k: '3 · Tradeoff Guard', v: diagnosis.secondary_limits[0] || 'boundary_constraint', accent: false },
     { k: '4 · Disproof Gate', v: exp ? exp.experiment_id : 'verify_script', accent: true },
   ];
@@ -183,6 +184,8 @@ export function AdvisorView({
               </div>
 
               <BlueprintFlowDiagram diagnosis={diagnosis} />
+
+              <LimitIllustration limit={diagnosis.primary_limit} compact />
 
               <MessageBubble
                 role="assistant"
