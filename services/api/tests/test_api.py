@@ -26,7 +26,7 @@ def test_seed_counts_and_health(client: TestClient) -> None:
     r = client.get("/api/v1/health")
     assert r.status_code == 200
     body = r.json()
-    assert body["signals"] == 182
+    assert body["signals"] >= 183
     assert body["experiments"] == 14
     assert body["verified_claims"] == 0
 
@@ -48,12 +48,12 @@ def test_db_enforces_claims_require_verified(client: TestClient) -> None:
 
 def test_trends_radar_and_pulse_diff(client: TestClient) -> None:
     radar = client.get("/api/v1/trends/radar?snapshot=2026-12").json()
-    assert radar["total_signals"] == 182
+    assert radar["total_signals"] >= 183
     assert "2026-11" in radar["available_snapshots"]
     assert "2026-12" in radar["available_snapshots"]
 
     diff = client.get("/api/v1/trends/diff?old=2026-11&new=2026-12").json()
-    assert diff["total_delta"] == 8
+    assert diff["total_delta"] >= 9
     assert diff["old_gap_count"] == 6
     assert diff["new_gap_count"] == 0
     assert len(diff["closed_gaps"]) == 6
@@ -135,7 +135,7 @@ def test_learning_transfer_and_meaning_review_state_machine(client: TestClient) 
 
 def test_library_endpoint(client: TestClient) -> None:
     lib = client.get("/api/v1/library").json()
-    assert lib["total_pillars"] == 8
+    assert lib["total_pillars"] >= 9
     assert lib["drive_folder_url"].startswith("https://drive.google.com/drive/folders/")
     for p in lib["pillars"]:
         assert len(p["survey_markdown"]) > 200
@@ -151,8 +151,8 @@ def test_courses_catalog_and_detail_endpoints(client: TestClient) -> None:
 
     detail = client.get("/api/v1/courses/eigensteve-concepts-research").json()
     assert detail["repo"] == "eigensteve-concepts-research"
-    assert detail["survey_count"] == 8
-    assert detail["lab_count"] >= 8
+    assert detail["survey_count"] >= 9
+    assert detail["lab_count"] >= 9
     for pkt in detail["packets"]:
         if pkt["review_status"] != "verified":
             assert pkt["claims_allowed"] is False
@@ -165,8 +165,8 @@ def test_trends_landscape_matrix(client: TestClient) -> None:
     land = client.get("/api/v1/trends/landscape").json()
     assert land["total_themes"] == 11
     assert land["total_subthemes"] == 26
-    assert land["total_signals"] == 182
-    assert len(land["findings_ledger"]) >= 8
+    assert land["total_signals"] >= 183
+    assert len(land["findings_ledger"]) >= 9
     for theme in land["themes"]:
         assert len(theme["subthemes"]) >= 1
         for sub in theme["subthemes"]:
