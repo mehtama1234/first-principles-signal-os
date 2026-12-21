@@ -239,28 +239,28 @@ export function App() {
   return (
     <div>
       <OpeningBand
-        kicker="First-Principles Signal OS v2.0 · Built on @mehtama1234/signal-desk-ui v0.4.0"
+        kicker="First-Principles Signal OS · Plain-Language Guide to Physics, Control & AI"
         title={
           <>
-            Universal First-Principles <em>Course &amp; Research OS</em>
+            Deep Principles in <em>Plain Everyday Words</em>
           </>
         }
-        dek={`${courses?.total_courses ?? 35} course & research repos (${courses?.total_mml ?? 500}+ MML packets, ${courses?.total_surveys ?? 100}+ deep surveys, ${courses?.total_labs ?? 100}+ Zero-GPU labs), interactive KnowledgeRings, Grounded Advisor receipts, and 14 Disproof Lab benchmarks.`}
+        dek={`No advanced math required. Read ${pillars.length || 9} plain-language white papers and interactive slide decks, explore ${courses?.total_courses ?? 41} course guides, test ideas in live Python checks, and see why real engineering methods work—and exactly where they break.`}
         figure={
           <BandFigure
-            value={String(health?.signals ?? 182)}
+            value={String(health?.signals ?? 183)}
             picture={
               <UnitSquares
                 onDark
                 size="band"
-                title="182 signals across 4 arenas"
-                unit={['signal', 'signals']}
+                title="183 grounded ideas across courses and research"
+                unit={['idea', 'ideas']}
                 groups={[
-                  { label: 'Course', count: radar?.arena_counts?.course ?? 148 },
+                  { label: 'Course Guides', count: radar?.arena_counts?.course ?? 148 },
                   {
-                    label: 'External Research',
+                    label: 'Research & Industry',
                     count:
-                      (radar?.arena_counts?.academia ?? 16) +
+                      (radar?.arena_counts?.academia ?? 17) +
                       (radar?.arena_counts?.industrial_lab ?? 10) +
                       (radar?.arena_counts?.industry ?? 8),
                   },
@@ -276,21 +276,21 @@ export function App() {
         <div className="sos-topbar">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
             <StatusTag kind="reading" />
-            <span className="sos-pill sos-pill-accent">{courses?.total_courses ?? 35} courses</span>
-            <span className="sos-pill sos-pill-accent">{pillars.length} flagship surveys</span>
-            <span className="sos-pill sos-pill-accent">{health?.signals ?? 182} signals</span>
-            <span className="sos-pill sos-pill-accent">{health?.experiments ?? 14}/14 Disproof Lab</span>
-            <span className="sos-pill sos-pill-verified">{health?.verified_claims ?? 0} verified claims</span>
+            <span className="sos-pill sos-pill-accent">{pillars.length} plain white papers</span>
+            <span className="sos-pill sos-pill-accent">{courses?.total_courses ?? 41} course guides</span>
+            <span className="sos-pill sos-pill-accent">{health?.signals ?? 183} tested ideas</span>
+            <span className="sos-pill sos-pill-accent">{health?.experiments ?? 14} live lab tests</span>
+            <span className="sos-pill sos-pill-verified">{health?.verified_claims ?? 0} human-approved</span>
           </div>
           <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <a href="./decks/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               Executive Deck ↗
             </a>
             <a href="./s2s/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
-              Story ↗
+              Overview ↗
             </a>
             <a href="./s2s/evidence.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
-              Evidence ↗
+              Source Proof ↗
             </a>
             <button className="sos-nav-btn" onClick={() => setPaletteOpen(true)}>
               Search <span className="sos-kbd">⌘K</span>
@@ -313,12 +313,12 @@ export function App() {
         <nav className="sos-nav" aria-label="Platform Surfaces">
           {(
             [
-              ['library', '0 · Observatory & Surveys'],
-              ['radar', '1 · Frontier Signal Radar'],
-              ['advisor', '2 · Bottleneck Advisor'],
-              ['lab', '3 · Executable Disproof Lab'],
-              ['learn', '4 · Learning & Transfer'],
-              ['review', '5 · Meaning-Review OS'],
+              ['library', '0 · White Papers & Courses'],
+              ['radar', '1 · Topics & Solution Map'],
+              ['advisor', '2 · Problem Solver'],
+              ['lab', '3 · Interactive Lab Checks'],
+              ['learn', '4 · Practice & Explorer'],
+              ['review', '5 · Human Review Gate'],
             ] as [ProductTab, string][]
           ).map(([key, label]) => (
             <button

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>First-Principles Executive Deck · 9 Plain-Language White Papers</title>
+<title>Plain-Language Executive Deck · 9 Deep Principles</title>
 <style>
   :root { --paper:#f8f5ef; --surface:#ffffff; --ink:#1f1c18; --muted:#5c544b; --accent:#9e3d24; --border:#dfd7ca; }
   * { box-sizing:border-box; }
@@ -11,13 +11,12 @@
   .topbar { display:flex; justify-content:space-between; align-items:center; padding:12px 24px; border-bottom:1px solid var(--border); background:var(--surface); font-family: system-ui, sans-serif; font-size:14px; }
   .topbar a { color:var(--accent); text-decoration:none; font-weight:600; }
   .deck { max-width:1080px; margin:24px auto; padding:0 20px; }
-  .slide { display:none; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:36px 40px; min-height:560px; box-shadow:0 10px 30px rgba(31,28,24,0.06); }
+  .slide { display:none; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:34px 38px; min-height:560px; box-shadow:0 10px 30px rgba(31,28,24,0.06); }
   .slide.active { display:block; }
   .kicker { font-family:monospace; font-size:12px; letter-spacing:0.06em; color:var(--accent); font-weight:700; margin-bottom:10px; }
-  h1 { font-size:38px; line-height:1.15; margin:0 0 16px; }
-  h2 { font-size:26px; line-height:1.22; margin:0 0 10px; }
-  .lead { font-size:19px; line-height:1.55; color:var(--muted); max-width:70ch; }
-  .question { font-size:16px; line-height:1.5; color:var(--muted); margin:0 0 18px; }
+  h1 { font-size:36px; line-height:1.15; margin:0 0 16px; }
+  h2 { font-size:24px; line-height:1.24; margin:0 0 16px; }
+  .lead { font-size:18.5px; line-height:1.58; color:var(--muted); max-width:70ch; }
   .kpi-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin:28px 0; }
   .kpi { background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:18px; }
   .kpi strong { display:block; font-size:32px; color:var(--accent); font-family:system-ui, sans-serif; }
@@ -27,7 +26,7 @@
   .card { background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
   .card.warn { border-left:4px solid var(--accent); }
   .label { font-family:system-ui, sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:6px; }
-  .card p { margin:0; font-size:14.5px; line-height:1.5; font-family:system-ui, sans-serif; }
+  .card p { margin:0; font-size:14.2px; line-height:1.52; font-family:system-ui, sans-serif; }
   .chart-box { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
   .chart-head { display:flex; justify-content:space-between; align-items:center; font-family:system-ui, sans-serif; font-size:13px; font-weight:700; margin-bottom:8px; }
   .badge.ok { background:#e6f4ee; color:#1b7a58; padding:3px 9px; border-radius:999px; font-size:12px; }
@@ -41,388 +40,379 @@
 </head>
 <body>
   <div class="topbar">
-    <strong>First-Principles Signal OS · Bespoke Executive Deck</strong>
-    <div><a href="../index.html">← Back to App</a> · <a href="../s2s/evidence.html">Line-Cited Evidence ↗</a></div>
+    <strong>First-Principles Signal OS · Plain-Language Executive Deck</strong>
+    <div><a href="../index.html">← Back to App</a> · <a href="../s2s/evidence.html">Source Proof ↗</a></div>
   </div>
   <main class="deck">
     
         <section class="slide active" data-idx="0">
-          <div class="kicker">FIRST-PRINCIPLES SIGNAL OS · BESPOKE EXECUTIVE DECK</div>
-          <h1>Nine Core Physical &amp; Data Principles — Explained in Plain Words</h1>
-          <p class="lead">Zero assumed graduate math. Zero buzzwords. Zero analogies. Every slide isolates one real engineering bottleneck, explains why it happens directly, and proves the fix with deterministic Python verification.</p>
+          <div class="kicker">PLAIN-LANGUAGE EXECUTIVE DECK · NO BACKGROUND NEEDED</div>
+          <h1>Nine Deep Physical &amp; Data Principles — Explained from Ground Zero</h1>
+          <p class="lead">No advanced math assumed. No clichés. No analogies. Every slide starts with a concrete real-world problem, explains directly why naive methods fail, shows exact measured numbers from Python tests, and names the hard limit where the fix breaks.</p>
           <div class="kpi-grid">
-            <div class="kpi"><strong>9</strong><span>Plain-Language White Papers</span></div>
-            <div class="kpi"><strong>9 / 9</strong><span>Deterministic Lab Proofs Passed</span></div>
+            <div class="kpi"><strong>9</strong><span>Zero-Background White Papers</span></div>
+            <div class="kpi"><strong>9 / 9</strong><span>Python Verification Checks Passed</span></div>
             <div class="kpi"><strong>6</strong><span>Hard Physical &amp; Data Limits</span></div>
             <div class="kpi"><strong>0</strong><span>Unreviewed Claims Published</span></div>
           </div>
-          <div class="foot-note">Use ← / → arrow keys or click Next · Print / Save PDF anytime · <a href="../index.html">Return to Signal OS App ↗</a></div>
+          <div class="foot-note">Use ← / → arrow keys or click Next · Print / Save PDF anytime · <a href="../index.html">Open Full App ↗</a></div>
         </section>
         <section class="slide" data-idx="1">
-          <div class="kicker">PILLAR 1 OF 9 · LIMIT: INFORMATION · DRAFT AWAITING HUMAN REVIEW</div>
-          <h2>How can changing what you measure turn a curved, twisting system into a straight-line rule?</h2>
-          <p class="question">How can you predict a curving or actively steered system with simple linear steps without confusing outside pushes for natural motion?</p>
+          <div class="kicker">TOPIC 1 OF 9 · LIMIT: MISSING &amp; MIXED INFORMATION · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Turning Curved Motion into Straight Steps — and Separating Natural Drift from External Pushing</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">1 · What Actually Changed</div>
-                <p>Extended standard Dynamic Mode Decomposition (DMD) in two directions: jointly regressing state and control inputs (DMDc) to separate natural drift from forcing, and lifting raw states into nonlinear observable functions (EDMD / Koopman) so curved dynamics evolve linearly.</p>
+                <div class="label">1 · What Is Actually Happening</div>
+                <p>Straight-line (proportional) systems are easy to forecast and steer: if doubling today&#x27;s numbers doubles tomorrow&#x27;s numbers, you can predict hundreds of steps ahead with simple arithmetic. Real machines—heaters, fluids, swinging arms—rarely move in straight proportions. Worse, in real operation you are usually pushing the machine with motors, valves, or heaters while you record it.</p>
               </div>
               <div class="card">
-                <div class="label">2 · Why That Fixes the Bottleneck</div>
-                <p>Separating the control matrix B from the natural operator A prevents forcing signals from biasing stability estimates, while lifting into a Koopman-invariant observable subspace converts polynomial or nonlinear state updates into exact matrix multiplication.</p>
+                <div class="label">2 · Why It Happens (Direct Mechanism)</div>
+                <p>The instant you turn the heater off or turn it up to a new setting, that forecast collapses because natural room cooling and heater pushing were blended into one mixed number. The direct fix: Always fit two separate effects at the same time: next state = (natural drift × current state) + (push effect × control knob). Once both parts are estimated separately, you can accurately predict what happens under brand-new knob settings you never tested before.</p>
               </div>
               <div class="card warn">
-                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
-                <p>If training control inputs are not persistently exciting, A and B remain confounded; if the chosen observable dictionary is not Koopman-invariant, multi-step predictions drift or generate spurious modes.</p>
+                <div class="label">3 · Where This Breaks</div>
+                <p>Most real nonlinear systems do not have a tiny, neat list of extra quantities that stays perfectly closed forever; picking the wrong extra features causes long-range forecasts to drift. Also, if the control knob always copies the state automatically with no independent test nudges, you cannot separate natural drift from knob pushing.</p>
               </div>
             </div>
             <div class="col">
               
     <div class="chart-box">
-      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">Exact separation</span></div>
+      <div class="chart-head"><span>Measured Lab Check</span><span class="badge ok">Exact separation</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Ignoring Push</text>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
-        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">1.616</text>
-        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Separated A + B</text>
-        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Ignoring Control Knob</text>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#b83b2a"/>
+        <text x="342" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">1.616 err</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Separate Drift + Push</text>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#efeae1"/>
         <rect x="0" y="75" width="8" height="16" rx="4" fill="#1b7a58"/>
-        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">9.4×10⁻¹⁶</text>
+        <text x="342" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">~0.000 err</text>
       </svg>
     </div>
               <div class="card">
-                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
-                <p>Fit naive DMD versus DMDc on a forced linear system and test on a new control sequence, and fit linear DMD versus quadratic-lifted EDMD on a system with a known finite Koopman subspace; if DMDc fails to separate A and B or EDMD fails to cut nonlinear forecast error by orders of magnitude, the lifting and disambiguation mechanisms fail.</p>
+                <div class="label">How to Disprove This Explanation</div>
+                <p>Train a mixed predictor and a separated drift-plus-push predictor on forced data, then test both on a brand-new control input (lab05). If ignoring the control knob matches the separated predictor on new inputs, this explanation is wrong.</p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="2">
-          <div class="kicker">PILLAR 2 OF 9 · LIMIT: FEEDBACK_OR_DELAY · DRAFT AWAITING HUMAN REVIEW</div>
-          <h2>Why does crushing one wobble in a feedback loop always make another wobble bulge up?</h2>
-          <p class="question">Why can no feedback controller crush disturbances at every speed at once, and how do safety filters keep hard limits intact?</p>
+          <div class="kicker">TOPIC 2 OF 9 · LIMIT: FEEDBACK &amp; DELAY · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Why Pushing a Feedback Controller Harder Makes It Shake — Hard Conservation Laws in Control</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">1 · What Actually Changed</div>
-                <p>Framed feedback design around exact conservation laws (S + T = 1 and Bode&#x27;s sensitivity integral) paired with optimal LQR cost balancing and Control Barrier Function (CBF-QP) safety filters at hard physical boundaries.</p>
+                <div class="label">1 · What Is Actually Happening</div>
+                <p>Suppose you are tuning the autopilot of a drone. Slow wind gusts push the drone off course, so you turn up the autopilot&#x27;s correction strength to fight those slow gusts harder. At first, slow drifting disappears. Then, suddenly, mid-speed vibrations from the drone&#x27;s own gyro sensors blow up violently and the whole drone starts shaking.</p>
               </div>
               <div class="card">
-                <div class="label">2 · Why That Fixes the Bottleneck</div>
-                <p>Respecting S + T = 1 and Bode&#x27;s integral prevents engineers from chasing impossible zero-sensitivity loops that explode at high frequency, while CBF-QP intercepts unsafe commands with minimal override right before a boundary violation.</p>
+                <div class="label">2 · Why It Happens (Direct Mechanism)</div>
+                <p>So at every vibration speed, two fractions are locked together by simple arithmetic: (Fraction of Wind That Leaks Through) + (Fraction of Sensor Static That Leaks Through) = 1.00 If you tune the autopilot to block 100% of wind at a given speed (0.00 wind leaks through), then 1.00 (100%) of sensor static at that speed must pass straight into the motors!</p>
               </div>
               <div class="card warn">
-                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
-                <p>Bode&#x27;s integral constrains linear time-invariant feedback loops; adding feedforward preview or extra sensors can bypass parts of the tradeoff, while CBF-QP requires feasible actuator authority at the wall.</p>
+                <div class="label">3 · Where This Breaks</div>
+                <p>No clever controller tuning can break the S + T = 1 rule or the mandatory error bulge—only faster motors, shorter sensor delays, or measuring the wind before it hits the craft can widen the budget. Safety gates break if the motors are not strong enough to brake before the wall, or if the position sensor itself is wrong.</p>
               </div>
             </div>
             <div class="col">
               
     <div class="chart-box">
-      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">Hard physical law</span></div>
+      <div class="chart-head"><span>Measured Lab Check</span><span class="badge ok">Hard physical law</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Unstable Pole p=1</text>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
-        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">3.081 (≈ π)</text>
-        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Stable Reference</text>
-        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Tipping Craft Bulge</text>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#b83b2a"/>
+        <text x="342" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">3.081 bulge</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Stable Craft Bulge</text>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#efeae1"/>
         <rect x="0" y="75" width="8" height="16" rx="4" fill="#1b7a58"/>
-        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.013</text>
+        <text x="342" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.013 bulge</text>
       </svg>
     </div>
               <div class="card">
-                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
-                <p>Integrate ln|S(jw)| over frequency for a stable relative-degree-2 loop and an unstable-pole loop (p=1), and test a reckless nominal controller against a CBF-QP wall filter; if S+T deviates from 1, the unstable integral falls below pi*p, or CBF-QP crosses the feasible safety wall, the laws fail.</p>
+                <div class="label">How to Disprove This Explanation</div>
+                <p>Measure Wind Fraction + Static Fraction across speeds and compare the total error bulge of a stable craft vs. a tipping craft (lab07). If S + T ≠ 1 or the tipping craft avoids the extra bulge without saturating motors, this explanation is wrong.</p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="3">
-          <div class="kicker">PILLAR 3 OF 9 · LIMIT: BOUNDARY_CONSTRAINT · DRAFT AWAITING HUMAN REVIEW</div>
-          <h2>Why does zooming in on the exact moment a sound happens always blur its pitch?</h2>
-          <p class="question">Why can no listening window pin down both the exact instant a sound strikes and its exact pitch at the same time?</p>
+          <div class="kicker">TOPIC 3 OF 9 · LIMIT: HARD PHYSICAL BOUNDARY LAW · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Why You Cannot Pinpoint Exact Timing and Exact Pitch at the Same Instant</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">1 · What Actually Changed</div>
-                <p>Replaced global infinite-duration sine transforms and fixed-width spectrograms with smooth Gaussian time-frequency windows and multiresolution wavelet tilings that adapt window width to frequency.</p>
+                <div class="label">1 · What Is Actually Happening</div>
+                <p>Suppose a microphone records a spinning motor for ten seconds. A slow, steady hum runs the whole time. At second 4.20, a tiny metal crack makes a sharp, high-pitched click that lasts one thousandth of a second. If you measure all the pitches across the whole ten-second recording, you get the exact pitch of the slow hum—but you have no idea when the click happened. If you cut out a tiny one-millisecond slice around second 4.20 to catch the click, the pitch of the slow hum blurs out completely.</p>
               </div>
               <div class="card">
-                <div class="label">2 · Why That Fixes the Bottleneck</div>
-                <p>A smooth Gaussian window achieves the tightest mathematically possible time-frequency area (0.500) without boxcar edge ringing, while wavelets give high-frequency bursts narrow time boxes and low-frequency drifts wide frequency precision.</p>
+                <div class="label">2 · Why It Happens (Direct Mechanism)</div>
+                <p>If you look through a tiny window that is only 0.01 seconds wide, a slow wave cannot even finish one full cycle inside that window. Dozens of slightly different slow pitches look almost identical over 0.01 seconds, so the computer cannot tell them apart. That creates a hard mathematical floor: Time Blur × Pitch Blur is always at least 0.500.</p>
               </div>
               <div class="card warn">
-                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
-                <p>Neither Gabor windows nor wavelets can beat the 0.5 time-frequency area floor; wavelets only reshape the box aspect ratio, and periodic Fourier transforms ring at sharp jumps.</p>
+                <div class="label">3 · Where This Breaks</div>
+                <p>Smooth repeating waves struggle near sudden cliffs or sharp jumps—creating small ringing overshoots right next to the jump that never fully disappear. And adaptive windows can reshape the time-vs-pitch box, never beat the 0.500 floor.</p>
               </div>
             </div>
             <div class="col">
               
     <div class="chart-box">
-      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">13.7× sharper</span></div>
+      <div class="chart-head"><span>Measured Lab Check</span><span class="badge ok">13.7× sharper</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Sharp Box Window</text>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
-        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">6.882</text>
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Sharp Square Cut</text>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#b83b2a"/>
+        <text x="342" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">6.882 blur</text>
         <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Smooth Bell Floor</text>
-        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="75" width="25" height="16" rx="4" fill="#1b7a58"/>
-        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.500</text>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="24" height="16" rx="4" fill="#1b7a58"/>
+        <text x="342" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.500 floor</text>
       </svg>
     </div>
               <div class="card">
-                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
-                <p>Compute time spread Delta_t and angular frequency spread Delta_omega for Gaussian windows spanning 16x in width and for a boxcar window; if any window achieves Delta_t * Delta_omega &lt; 0.500 or shrinking Delta_t by 16x fails to expand Delta_omega by 16x, the uncertainty bound is disproved.</p>
+                <div class="label">How to Disprove This Explanation</div>
+                <p>Narrow a smooth window by 4× in lab02 and measure both time blur and pitch blur. If their product ever drops below 0.500, or if a sharp square cut matches a smooth bell window (exp_09), this explanation is wrong.</p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="4">
-          <div class="kicker">PILLAR 4 OF 9 · LIMIT: INCENTIVE_OR_PROXY_GAP · DRAFT AWAITING HUMAN REVIEW</div>
-          <h2>Why does trusting a tidy model too much make trackers drift and test scores lie?</h2>
-          <p class="question">Why do overconfident state trackers ignore fresh evidence and why do leaky validation scores collapse in real deployment?</p>
+          <div class="kicker">TOPIC 4 OF 9 · LIMIT: PROXY SCORE VS. REAL GOAL · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Why an Overconfident Tracker Stops Listening to GPS — State Estimation and Honest Validation</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">1 · What Actually Changed</div>
-                <p>Paired observability verification and disciplined non-zero process-noise tuning (Q &gt; 0) in Kalman filtering with strict held-out cross-validation and ensemble uncertainty quantification (BOP-DMD) in data science.</p>
+                <div class="label">1 · What Is Actually Happening</div>
+                <p>Suppose a navigation tracker estimates a vehicle&#x27;s location by blending two clues every second: 1. Its own physics guess of where the vehicle should have moved since last second. 2. A fresh reading from a slightly noisy GPS receiver. In a classic real-world failure, the tracker reports 1-meter certainty while the actual vehicle has drifted 50 meters off course—even though the GPS receiver is working fine!</p>
               </div>
               <div class="card">
-                <div class="label">2 · Why That Fixes the Bottleneck</div>
-                <p>Injecting realistic process noise keeps the filter&#x27;s covariance floor open so fresh measurements continue correcting unmodeled drift, while strict held-out splits and bagging expose memorized noise before deployment.</p>
+                <div class="label">2 · Why It Happens (Direct Mechanism)</div>
+                <p>Trust in Fresh GPS = (My Model Uncertainty) / (My Model Uncertainty + GPS Static) Now suppose you tell the tracker that your physics equations have zero unknown pushes (no unmodeled wind, bumps, or tire slip). Every second that passes, the tracker combines another reading and shrinks its internal &quot;Model Uncertainty&quot; closer and closer to zero.</p>
               </div>
               <div class="card warn">
-                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
-                <p>Kalman optimality assumes linear dynamics and Gaussian noise; cross-validation detects in-distribution overfitting but cannot by itself predict out-of-distribution physics shifts.</p>
+                <div class="label">3 · Where This Breaks</div>
+                <p>Setting the unknown-push allowance too large makes the tracker trust noisy GPS too much, letting sensor jitter shake the estimate. Standard linear trackers also lose accuracy when motion is strongly curved or when GPS glitches produce giant outliers (which require outlier-resistant L1 filtering).</p>
               </div>
             </div>
             <div class="col">
               
     <div class="chart-box">
-      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">14× tighter lock</span></div>
+      <div class="chart-head"><span>Measured Lab Check</span><span class="badge ok">14× tighter lock</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Zero-Q Blind</text>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
-        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">4.39 RMSE</text>
-        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Calibrated Q &gt; 0</text>
-        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Overconfident Tracker</text>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#b83b2a"/>
+        <text x="342" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">4.39 drift</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Realistic Uncertainty</text>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#efeae1"/>
         <rect x="0" y="75" width="24" height="16" rx="4" fill="#1b7a58"/>
-        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.314 RMSE</text>
+        <text x="342" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.314 drift</text>
       </svg>
     </div>
               <div class="card">
-                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
-                <p>Run a position-only Kalman filter on a target with unmodeled acceleration drift using Q=0 versus tuned Q&gt;0; if Q=0 maintains consistent covariance (NEES near 2.0) and matches tuned-Q tracking error without diverging, process-noise discipline is unnecessary.</p>
+                <div class="label">How to Disprove This Explanation</div>
+                <p>Run a tracker with zero unknown-push allowance (Q = 0) versus realistic allowance (Q &gt; 0) on a vehicle pushed by small unmodeled wind (lab08, exp_11). If Q = 0 tracks closer and keeps honest error bars (score ~ 1–2), this explanation is wrong.</p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="5">
-          <div class="kicker">PILLAR 5 OF 9 · LIMIT: WAITING_OR_MOVEMENT · DRAFT AWAITING HUMAN REVIEW</div>
-          <h2>How can a fast fluid forecast skip 97% of grid points without losing the swirling eddies?</h2>
-          <p class="question">How can a reduced fluid simulation stay fast when nonlinear eddies normally force you to recompute every single cell on the full grid?</p>
+          <div class="kicker">TOPIC 5 OF 9 · LIMIT: WAITING &amp; MOVING DATA · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Making Giant Physics Simulations Fast — Why Shrinking Variables Still Leaves You Waiting on Every Cell</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">1 · What Actually Changed</div>
-                <p>Paired Proper Orthogonal Decomposition (POD) Galerkin projection with Discrete Empirical Interpolation (DEIM) hyper-reduction, evaluating nonlinear field terms only at m &lt;&lt; N greedily selected spatial points rather than lifting back to the full N-point mesh.</p>
+                <div class="label">1 · What Is Actually Happening</div>
+                <p>A detailed jet-engine or airflow simulation divides the space into 400,000 tiny grid cells and recalculates temperature and speed in every single cell thousands of times per second. Testing one wing change can take hours. An engineer notices that the entire airflow can be rebuilt accurately by blending just 15 repeating flow shapes. So they shrink the simulator&#x27;s memory from 400,000 numbers down to just 15 blending weights. Yet when they hit &quot;Run,&quot; the 15-number simulator is still almost as slow as the 400,000-cell original!</p>
               </div>
               <div class="card">
-                <div class="label">2 · Why That Fixes the Bottleneck</div>
-                <p>Evaluating the nonlinear operator exclusively at m DEIM points eliminates the O(N) full-grid bottleneck inside every time step while oblique projection preserves the dominant nonlinear spatial modes.</p>
+                <div class="label">2 · Why It Happens (Direct Mechanism)</div>
+                <p>Curved formulas—like temperature cubed (T × T × T) or chemical burning rates—do not work that way: cubing the sum of two numbers is completely different from adding their cubes. So at every single millisecond, the &quot;compressed&quot; simulator gets stuck doing three slow steps: 1. Rebuild all 400,000 grid cells from the 15 blending weights. 2. Run the curved burning formula at all 400,000 cells. 3. Compress all 400,000 results back down into 15 numbers.</p>
               </div>
               <div class="card warn">
-                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
-                <p>POD+DEIM relies on the test flow staying near the training Reynolds-number regime and spatial basis; moving shocks or unmodeled subgrid energy transfer require symmetry shifting or closure terms.</p>
+                <div class="label">3 · Where This Breaks</div>
+                <p>The 8-anchor shortcut assumes the burning or pressure map stays inside the repeating shapes seen during offline training. If a shock wave moves to a brand-new spot or a flame ignites somewhere never seen before, those 8 fixed spots miss it and the fast model loses accuracy.</p>
               </div>
             </div>
             <div class="col">
               
     <div class="chart-box">
-      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">25× fewer evals</span></div>
+      <div class="chart-head"><span>Measured Lab Check</span><span class="badge ok">25× less work</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Full Mesh Cells</text>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
-        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">200 cells</text>
-        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Greedy Anchors</text>
-        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="75" width="14" height="16" rx="4" fill="#1b7a58"/>
-        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">8 cells</text>
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">All 200 Grid Cells</text>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#b83b2a"/>
+        <text x="342" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">200 cells</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">8 Chosen Anchor Cells</text>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="13" height="16" rx="4" fill="#1b7a58"/>
+        <text x="342" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">8 cells</text>
       </svg>
     </div>
               <div class="card">
-                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
-                <p>Reconstruct held-out parametric nonlinear fields on a 400-point grid using 12 DEIM interpolation points (33x fewer nonlinear evaluations); if held-out full-field relative error exceeds 1% or requires evaluating all 400 points, hyper-reduction fails.</p>
+                <div class="label">How to Disprove This Explanation</div>
+                <p>Evaluate a curved field across 200 grid cells using all 200 cells vs. 8 greedy anchor cells (lab06). If 8 anchor cells fail to rebuild held-out fields within 2% error or fail to cut work proportionally, this explanation is wrong.</p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="6">
-          <div class="kicker">PILLAR 6 OF 9 · LIMIT: INFORMATION · DRAFT AWAITING HUMAN REVIEW</div>
-          <h2>How can we discover clean physical laws from shaky measurements without noise ruining the slopes?</h2>
-          <p class="question">How can you uncover a short, true equation from noisy motion data when taking raw slopes blows up the static?</p>
+          <div class="kicker">TOPIC 6 OF 9 · LIMIT: MISSING &amp; MIXED INFORMATION · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Finding Physical Laws from Noisy Recordings — Why Subtracting Neighboring Readings Explodes Static</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">1 · What Actually Changed</div>
-                <p>Combined sequentially thresholded sparse regression (SINDy) with weak-form integration by parts against smooth, compactly supported bump test functions so derivatives act on exact analytic test functions rather than noisy data.</p>
+                <div class="label">1 · What Is Actually Happening</div>
+                <p>Suppose you film a swinging weight on a spring with a real camera and want software to discover the exact physical rule that moves it—using only a few simple, readable terms. The natural first attempt is: 1. Read the weight&#x27;s position at every video frame. 2. Estimate speed by subtracting neighboring positions and dividing by the tiny time gap between frames. 3. Estimate acceleration by subtracting neighboring speeds and dividing by that tiny time gap again. 4. Check which simple terms (position, speed, position squared, etc.) match the acceleration.</p>
               </div>
               <div class="card">
-                <div class="label">2 · Why That Fixes the Bottleneck</div>
-                <p>Pointwise finite differences amplify high-frequency noise by O(1/dt) and O(1/dx^2), corrupting regression targets and library columns, whereas integrating noisy fields against smooth vanishing-boundary test functions averages out zero-mean noise before sparse pruning.</p>
+                <div class="label">2 · Why It Happens (Direct Mechanism)</div>
+                <p>Now the acceleration numbers you are trying to explain are almost 100% blown-up camera static. When the software searches for a physical law to match that static, it either drops the real spring law or invents fake terms to chase the jitter. 1. Pick a smooth, known bell-shaped test curve that starts at zero and ends at zero over a short stretch of video. 2. Multiply both sides of your candidate physical rule by that smooth bell curve and sum across the whole stretch. 3. Because the bell curve touches zero cleanly at both ends, the rate-of-change step moves completely off the jittery video readings and onto the exact, noise-free bell curve!</p>
               </div>
               <div class="card warn">
-                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
-                <p>Sparse weak-form discovery cannot recover a governing term absent from the candidate library, nor can averaging remove systematic calibration bias or unmeasured hidden variables.</p>
+                <div class="label">3 · Where This Breaks</div>
+                <p>Searching a menu of candidate terms only works if the true physical terms are actually on the menu. If an important hidden variable is never filmed, or if the camera has a steady one-sided bias (always reading +2 too high) instead of random zero-mean jitter, summing over a window will not cancel that steady bias.</p>
               </div>
             </div>
             <div class="col">
               
     <div class="chart-box">
-      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">2,455× lower error</span></div>
+      <div class="chart-head"><span>Measured Lab Check</span><span class="badge ok">2,455× lower error</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Pointwise Diff</text>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
-        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">1006.67%</text>
-        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Weak-Form Test</text>
-        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Subtracting Neighbors</text>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#b83b2a"/>
+        <text x="342" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">1006.67% err</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Smooth Test Curve</text>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#efeae1"/>
         <rect x="0" y="75" width="8" height="16" rx="4" fill="#1b7a58"/>
-        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.41%</text>
+        <text x="342" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.41% err</text>
       </svg>
     </div>
               <div class="card">
-                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
-                <p>Add 10% Gaussian noise to 1D Burgers wave snapshots and run both pointwise finite-difference SINDy and Weak SINDy on the same candidate library; if Weak SINDy fails to recover exact equation support or fails to cut coefficient error by &gt;5x relative to finite-difference SINDy, the derivative-shifting explanation fails.</p>
+                <div class="label">How to Disprove This Explanation</div>
+                <p>Add 5% random jitter to a known spring recording (lab04) or 10% jitter to a fluid wave (exp_01). If subtracting neighboring frames recovers cleaner numbers than smooth test-curve balancing, this explanation is wrong.</p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="7">
-          <div class="kicker">PILLAR 7 OF 9 · LIMIT: SAMPLE_SUPPORT · DRAFT AWAITING HUMAN REVIEW</div>
-          <h2>How can a few well-placed measurements rebuild a whole picture or signal?</h2>
-          <p class="question">How can you recover a full signal or field from far fewer measurements than standard sampling rules demand, without getting fooled by outliers?</p>
+          <div class="kicker">TOPIC 7 OF 9 · LIMIT: FEW MEASUREMENTS &amp; OUTLIERS · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Rebuilding Full Signals from Few Sensors — and Why Squaring Errors Breaks on Glitches</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">1 · What Actually Changed</div>
-                <p>Replaced dense Nyquist sampling and squared-error L2 recovery with incoherent sub-Nyquist L1 basis pursuit, L1 outlier-resistant regression, and QR-pivoted tailored sensor placement.</p>
+                <div class="label">1 · What Is Actually Happening</div>
+                <p>Real sensors cost money, take time to scan, and occasionally spit out wildly broken numbers. An MRI scanner takes time for every slice; ocean buoys cover only a few spots across thousands of miles; factory gauges glitch. That creates three everyday engineering questions:</p>
               </div>
               <div class="card">
-                <div class="label">2 · Why That Fixes the Bottleneck</div>
-                <p>The diamond geometry of the L1 ball meets underdetermined constraint planes at sparse coordinate corners instead of smearing energy across every frequency like L2, while linear L1 penalties cap outlier pull and QR pivoting minimizes measurement matrix condition number.</p>
+                <div class="label">2 · Why It Happens (Direct Mechanism)</div>
+                <p>Look at what squaring does: - Nine clean points each miss by 0.1. Squared, each costs 0.01. Together all nine cost 0.09. - One glitched point misses by 10. Squared, that single point costs 100—over a thousand times more than all nine clean points combined! To shrink that single huge square, the computer yanks the line away from all nine clean points.</p>
               </div>
               <div class="card warn">
-                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
-                <p>Sub-Nyquist L1 recovery fails if the signal is dense (not sparse) in the chosen basis or if sampling aligns coherently with basis spikes; tailored QR sensors fail if test fields leave the training basis span.</p>
+                <div class="label">3 · Where This Breaks</div>
+                <p>Sparse rebuilding fails if the true signal is dense (nearly all 128 waves are active at once), or if sensors line up with blind spots of the waves. Tailored sensor spots fail if a brand-new fault appears in a shape that never existed in the past scans used to choose the sensor spots.</p>
               </div>
             </div>
             <div class="col">
               
     <div class="chart-box">
-      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">150× lower error</span></div>
+      <div class="chart-head"><span>Measured Lab Check</span><span class="badge ok">150× lower error</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Squared Error (L2)</text>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
-        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">75.02%</text>
-        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Absolute Error (L1)</text>
-        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Squared Error Fit</text>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#b83b2a"/>
+        <text x="342" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">75.02% err</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Plain Absolute Fit</text>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#efeae1"/>
         <rect x="0" y="75" width="8" height="16" rx="4" fill="#1b7a58"/>
-        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.50%</text>
+        <text x="342" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.50% err</text>
       </svg>
     </div>
               <div class="card">
-                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
-                <p>Sample a 3-sparse 128-point signal at 32 random points (4x below Nyquist) and compare L1 basis pursuit against L2 minimum-norm, and compare QR-pivoted sensors against 50 random sensor sets on a low-rank spatial basis; if L1 fails to recover the signal or random sensors match QR conditioning, the mechanism fails.</p>
+                <div class="label">How to Disprove This Explanation</div>
+                <p>Corrupt 10% of readings in a line fit (lab03) or keep only 32 of 128 points of a sparse wave (exp_07). If squared error beats plain absolute error under 10% glitches, or squared strength rebuilds the 32/128 signal cleanly, this explanation is wrong.</p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="8">
-          <div class="kicker">PILLAR 8 OF 9 · LIMIT: INFORMATION · DRAFT AWAITING HUMAN REVIEW</div>
-          <h2>Why can a huge noisy table collapse to a few shapes—and when does a moving picture break it?</h2>
-          <p class="question">How can you separate a few true repeating patterns from a giant noisy table of numbers without keeping junk or getting fooled by a sliding shape?</p>
+          <div class="kicker">TOPIC 8 OF 9 · LIMIT: MISSING &amp; MIXED INFORMATION · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Compressing Giant Tables of Numbers Without Copying Static — and Why Moving Shapes Break Fixed Grids</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">1 · What Actually Changed</div>
-                <p>Replaced arbitrary 90%-energy truncation and unaligned pixel grids with Gavish-Donoho optimal hard thresholding above the noise bulk and co-moving coordinate alignment before low-rank factorization.</p>
+                <div class="label">1 · What Is Actually Happening</div>
+                <p>Suppose a thermal camera has 10,000 pixels and takes 100 pictures of a machine warming up. That gives you a giant table of one million numbers: one row for each pixel, and one column for each picture. Almost all one million numbers are redundant. Usually, only a few basic heat shapes appear over and over—just brighter in some pictures and dimmer in others—covered by a thin layer of random camera static.</p>
               </div>
               <div class="card">
-                <div class="label">2 · Why That Fixes the Bottleneck</div>
-                <p>Cutting right above the median-scaled white-noise floor discards pure static modes that naive energy percentages retain, while shifting translating pulses into a shared frame restores rank-1 correlation across snapshots.</p>
+                <div class="label">2 · Why It Happens (Direct Mechanism)</div>
+                <p>Each individual piece of static is tiny, so it looks harmless by itself. The problem is that there are hundreds of them. When you add up hundreds of tiny static pieces, their combined total is huge. If you tell the computer &quot;keep adding patterns until you explain 90% of the whole table,&quot; the computer is forced to pull in dozens of pure-static patterns just to cross the 90% mark. Why a noise-floor cutoff works instead: Pure random static always creates a flat, predictable ceiling whose height depends only on two numbers you already have: the middle (median) strength in the table and the table&#x27;s height-to-width shape. Put one clean cutoff right above that ceiling and drop everything underneath.</p>
               </div>
               <div class="card warn">
-                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
-                <p>Optimal hard thresholding assumes additive white noise and a genuinely low-rank signal; if two waves travel at different speeds in the same frame, one shift cannot align both simultaneously.</p>
+                <div class="label">3 · Where This Breaks</div>
+                <p>The noise-floor cutoff assumes random, independent static and a small number of real shapes. Shifting each picture breaks when two waves move at different speeds or cross each other in the same picture, because one shift cannot hold both waves still at once.</p>
               </div>
             </div>
             <div class="col">
               
     <div class="chart-box">
-      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">4.97× capture gain</span></div>
+      <div class="chart-head"><span>Measured Lab Check</span><span class="badge ok">4.97× capture gain</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Fixed Grid</text>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="27" width="68" height="16" rx="4" fill="#7a6f64"/>
-        <text x="352" y="39" font-size="13" fill="#7a6f64" font-family="monospace" font-weight="700">20.11%</text>
-        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Aligned Frame</text>
-        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="75" width="340" height="16" rx="4" fill="#1b7a58"/>
-        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">100.00%</text>
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Fixed Pixel Grid</text>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="66" height="16" rx="4" fill="#7a6f64"/>
+        <text x="342" y="39" font-size="13" fill="#7a6f64" font-family="monospace" font-weight="700">20.11%</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Aligned to Moving Pulse</text>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#1b7a58"/>
+        <text x="342" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">100.00%</text>
       </svg>
     </div>
               <div class="card">
-                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
-                <p>Add white Gaussian noise to a known rank-5 matrix and compare Gavish-Donoho hard thresholding against a 90%-energy cutoff, and compare SVD of a translating pulse in a fixed grid versus a co-moving frame; if naive energy truncation beats hard thresholding or unaligned SVD compresses the translating pulse into 1 mode, this explanation fails.</p>
+                <div class="label">How to Disprove This Explanation</div>
+                <p>Add random static to a known 5-shape table and compare a 90% rule against the noise-floor cutoff (exp_04), or slide one pulse across a fixed grid (lab01). If the 90% rule beats the noise-floor cutoff or a fixed grid captures a sliding pulse in 1 shape, this explanation is wrong.</p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="9">
-          <div class="kicker">PILLAR 9 OF 9 · LIMIT: BOUNDARY_CONSTRAINT · DRAFT AWAITING HUMAN REVIEW</div>
-          <h2>Why can a tiny PDE residual hide a huge error—and how does one classical idea unite PINNs and neural operators?</h2>
-          <p class="question">How can a physics-trained neural network report an almost-zero equation error inside a domain while giving the wrong answer everywhere, and how do neural operators avoid retraining for each new input?</p>
+          <div class="kicker">TOPIC 9 OF 9 · LIMIT: HARD PHYSICAL BOUNDARY LAW · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>One Simple Idea Behind Physics Neural Networks and Reusable Physics Maps (`arXiv:2612.17513`)</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">1 · What Actually Changed</div>
-                <p>Silva &amp; Coutinho (arXiv:2612.17513) derive PINNs and neural operators (DeepONet, FNO, PINO) from one classical root—the method of weighted residuals—showing PINNs as discrete least squares with a neural trial space and neural operators as learned basis expansions.</p>
+                <div class="label">1 · What Is Actually Happening</div>
+                <p>Imagine a straight metal bar with both ends clamped to ice blocks (0°C) and a heater warming the middle. At every spot inside the bar, heat follows one simple local rule: if a spot is hotter than the average of its left and right neighbors, heat flows out of it; if it is colder, heat flows in. When the heater balances that outflow, the temperature curve stops changing. Notice that this local rule only checks how sharply the temperature bends compared to its immediate neighbors.</p>
               </div>
               <div class="card">
-                <div class="label">2 · Why That Fixes the Bottleneck</div>
-                <p>Tracing PINN failures to classical least squares explains why squaring a differential operator squares its condition number (64 to 4096 in Lab 09) and why a tiny interior residual (0.000589) can hide a 58.18% true error when boundary weights are weak, guiding engineers toward weak forms, hard boundary anchoring, or operator maps.</p>
+                <div class="label">2 · Why It Happens (Direct Mechanism)</div>
+                <p>Changing only how you weight the mismatch gives four classical solvers: That is why a physics neural network fails whenever the two clamped ends are given too little penalty weight during training: the inside local rule alone cannot see a whole-bar shift or tilt.</p>
               </div>
               <div class="card warn">
-                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
-                <p>Strong-form least squares demands high derivative smoothness and breaks when boundary weights are weak; data-trained neural operators break outside their training distribution unless constrained by physics residuals.</p>
+                <div class="label">3 · Where This Breaks</div>
+                <p>Squared local-mismatch training breaks whenever the boundary walls carry too little penalty weight or when sharp jumps make local bends ill-defined. Purely example-trained reusable maps break on brand-new heater patterns far outside their training examples unless checked by the physical law.</p>
               </div>
             </div>
             <div class="col">
               
     <div class="chart-box">
-      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">877× lower error</span></div>
+      <div class="chart-head"><span>Measured Lab Check</span><span class="badge ok">877× lower error</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Weak Wall Weight</text>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
-        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
-        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">58.18% err</text>
-        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Enforced Wall</text>
-        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Weak End-Clamp Weight</text>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#b83b2a"/>
+        <text x="342" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">58.18% err</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Strong End-Clamp Weight</text>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#efeae1"/>
         <rect x="0" y="75" width="8" height="16" rx="4" fill="#1b7a58"/>
-        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.0663% err</text>
+        <text x="342" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.0663% err</text>
       </svg>
     </div>
               <div class="card">
-                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
-                <p>Solve -u&#x27;&#x27;(x) = pi^2 sin(pi*x) with u(0)=u(1)=0 via discrete least squares under weak vs. strong boundary weights (lab09); if strong-form least squares kept the same condition number as weak-form Galerkin or weak boundary weights prevented large true L2 error despite tiny interior residuals, this explanation would fail.</p>
+                <div class="label">How to Disprove This Explanation</div>
+                <p>Run labs/lab09_weighted_residuals_pinn_residual_gap.py. If squaring the local bend kept the same 64× pull ratio as averaged balance, or if a 0.000589 inside mismatch under weak wall weight still forced small real temperature error, this explanation is wrong.</p>
               </div>
             </div>
           </div>
