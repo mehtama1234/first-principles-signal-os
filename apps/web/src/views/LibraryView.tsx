@@ -4,6 +4,7 @@ import { MarkdownNote, SplitPane } from '@mehtama1234/signal-desk-ui/editor';
 import { api, CourseCatalog, CourseDetail, LibraryPillar } from '../api';
 import { DeepWhyLadder } from '../components/DeepWhyLadder';
 import { LimitIllustration } from '../components/LimitIllustration';
+import { PillarMeasuredChart, PillarSlideDeck } from '../components/PillarVisualDeck';
 
 export function LibraryView({
   pillars,
@@ -25,6 +26,7 @@ export function LibraryView({
   onJumpToLab: (limit: string) => void;
 }) {
   const [copiedSlug, setCopiedSlug] = useState<string>('');
+  const [viewMode, setViewMode] = useState<'paper' | 'deck'>('paper');
   const [domainFilter, setDomainFilter] = useState<string>('All');
   const [courseSearch, setCourseSearch] = useState<string>('');
   const [courseDetail, setCourseDetail] = useState<CourseDetail | null>(null);
@@ -99,6 +101,22 @@ export function LibraryView({
             )}
           </div>
           <div className="sos-row">
+            <button
+              type="button"
+              className={`sos-tab ${viewMode === 'paper' ? 'active' : ''}`}
+              style={{ fontSize: '0.78rem', padding: '0.25rem 0.6rem' }}
+              onClick={() => setViewMode('paper')}
+            >
+              White Paper
+            </button>
+            <button
+              type="button"
+              className={`sos-tab ${viewMode === 'deck' ? 'active' : ''}`}
+              style={{ fontSize: '0.78rem', padding: '0.25rem 0.6rem' }}
+              onClick={() => setViewMode('deck')}
+            >
+              5-Slide Deck
+            </button>
             {activePillar.lab && (
               <Button variant="secondary" size="sm" onClick={() => onJumpToLab(activePillar.fundamental_limit)}>
                 Open Disproof Lab →
@@ -107,31 +125,39 @@ export function LibraryView({
           </div>
         </div>
 
-        <h2 style={{ margin: 0 }}>{activePillar.title}</h2>
+        {viewMode === 'deck' ? (
+          <PillarSlideDeck key={activePillar.slug} pillar={activePillar} />
+        ) : (
+          <>
+            <h2 style={{ margin: 0 }}>{activePillar.title}</h2>
 
-        <div className="sos-row">
-          {activePillar.everyday_words.map((w) => (
-            <span key={w} className="sos-pill">
-              {w}
-            </span>
-          ))}
-        </div>
+            <div className="sos-row">
+              {activePillar.everyday_words.map((w) => (
+                <span key={w} className="sos-pill">
+                  {w}
+                </span>
+              ))}
+            </div>
 
-        <LimitIllustration limit={activePillar.fundamental_limit} />
+            <LimitIllustration limit={activePillar.fundamental_limit} />
 
-        <BoundaryNote>
-          <strong>Layer 1 · Plain-Language Mental Model:</strong> {activePillar.question_and_purpose}{' '}
-          {activePillar.layer_1_plain_answer}
-        </BoundaryNote>
+            <PillarMeasuredChart slug={activePillar.slug} />
 
-        <div className="sos-reading-prose" style={{ paddingTop: '0.25rem' }}>
-          <MarkdownNote
-            source={activePillar.survey_markdown}
-            mode="reader"
-            topLevel={2}
-            label={`${activePillar.title} Deep Survey`}
-          />
-        </div>
+            <BoundaryNote>
+              <strong>Plain-Language Core Answer:</strong> {activePillar.question_and_purpose}{' '}
+              {activePillar.layer_1_plain_answer}
+            </BoundaryNote>
+
+            <div className="sos-reading-prose" style={{ paddingTop: '0.25rem' }}>
+              <MarkdownNote
+                source={activePillar.survey_markdown}
+                mode="reader"
+                topLevel={2}
+                label={`${activePillar.title} White Paper`}
+              />
+            </div>
+          </>
+        )}
       </div>
     );
 
@@ -142,15 +168,12 @@ export function LibraryView({
           limit={activePillar.fundamental_limit}
         />
 
-        {activePillar.familiar_situation?.example && (
+        {activePillar.boundary && (
           <div className="sos-card">
             <div className="sos-mono sos-muted" style={{ fontSize: '0.75rem', marginBottom: '0.35rem' }}>
-              LAYER 2 · ANALOGY &amp; BREAK-POINT
+              HARD BOUNDARY · WHERE THIS METHOD BREAKS
             </div>
-            <p style={{ margin: '0 0 0.4rem', fontSize: '0.84rem' }}>{activePillar.familiar_situation.example}</p>
-            <p className="sos-muted" style={{ margin: 0, fontSize: '0.82rem' }}>
-              <strong>Does not preserve:</strong> {activePillar.familiar_situation.what_analogy_does_not_preserve}
-            </p>
+            <p style={{ margin: 0, fontSize: '0.84rem', lineHeight: 1.5 }}>{activePillar.boundary}</p>
           </div>
         )}
 
@@ -281,17 +304,7 @@ export function LibraryView({
               </BoundaryNote>
               {activePacket.mml.answer_changing_condition && (
                 <p style={{ margin: 0, fontSize: '0.88rem' }}>
-                  <strong>Answer-changing condition:</strong> {activePacket.mml.answer_changing_condition}
-                </p>
-              )}
-              {activePacket.mml.familiar_situation && (
-                <p style={{ margin: 0, fontSize: '0.88rem' }}>
-                  <strong>Familiar analogy:</strong> {activePacket.mml.familiar_situation}
-                </p>
-              )}
-              {activePacket.mml.what_analogy_does_not_preserve && (
-                <p className="sos-muted" style={{ margin: 0, fontSize: '0.85rem' }}>
-                  <strong>Does not preserve:</strong> {activePacket.mml.what_analogy_does_not_preserve}
+                  <strong>Where this answer changes:</strong> {activePacket.mml.answer_changing_condition}
                 </p>
               )}
             </div>

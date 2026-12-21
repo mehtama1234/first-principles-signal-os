@@ -119,7 +119,9 @@ def get_library() -> dict[str, Any]:
     lab_by_topic: dict[str, Any] = {}
     if labs_file.is_file():
         for lab in json.loads(labs_file.read_text(encoding="utf-8")).get("labs", []):
-            lab_by_topic[lab["topic"]] = lab
+            key = lab.get("topic") or lab.get("slug") or lab.get("lab_id")
+            if key:
+                lab_by_topic[key] = lab
 
     drive_url = ""
     if drive_file.is_file():

@@ -34,7 +34,7 @@ export function DeepWhyLadder({
     },
     {
       step: '4',
-      question: 'What everyday picture makes this click?',
+      question: 'What concrete physical behavior happens?',
       answer: whyLadder.simple_picture || '—',
       accent: false,
     },
