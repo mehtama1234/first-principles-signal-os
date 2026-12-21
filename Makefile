@@ -7,6 +7,7 @@ seed:
 
 bundle:
 	$(PYTHON) scripts/export_static_bundle.py
+	$(PYTHON) scripts/build_bespoke_deck.py
 
 api:
 	PYTHONPATH=services/api $(PYTHON) -m uvicorn app.main:app --reload --port 8000

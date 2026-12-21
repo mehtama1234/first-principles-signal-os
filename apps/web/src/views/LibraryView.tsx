@@ -4,6 +4,7 @@ import { MarkdownNote, SplitPane } from '@mehtama1234/signal-desk-ui/editor';
 import { api, CourseCatalog, CourseDetail, LibraryPillar } from '../api';
 import { DeepWhyLadder } from '../components/DeepWhyLadder';
 import { LimitIllustration } from '../components/LimitIllustration';
+import { PillarBespokeDiagram } from '../components/PillarBespokeDiagram';
 import { PillarMeasuredChart, PillarSlideDeck } from '../components/PillarVisualDeck';
 
 export function LibraryView({
@@ -139,7 +140,7 @@ export function LibraryView({
               ))}
             </div>
 
-            <LimitIllustration limit={activePillar.fundamental_limit} />
+            <PillarBespokeDiagram slug={activePillar.slug} fallbackLimit={activePillar.fundamental_limit} />
 
             <PillarMeasuredChart slug={activePillar.slug} />
 

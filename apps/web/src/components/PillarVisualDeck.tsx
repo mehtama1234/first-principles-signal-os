@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Button } from '@mehtama1234/signal-desk-ui';
 import { LibraryPillar } from '../api';
-import { LIMIT_META, LimitIllustration } from './LimitIllustration';
+import { LIMIT_META } from './LimitIllustration';
+import { PillarBespokeDiagram } from './PillarBespokeDiagram';
 
 interface ChartSpec {
   headline: string;
@@ -206,9 +207,9 @@ export function PillarSlideDeck({ pillar }: { pillar: LibraryPillar }) {
       ),
     },
     {
-      kicker: `SLIDE 2 OF 5 · VISUAL PRINCIPLE · ${plainLimit.toUpperCase()}`,
+      kicker: `SLIDE 2 OF 5 · BESPOKE DIAGRAM · ${plainLimit.toUpperCase()}`,
       title: LIMIT_META[pillar.fundamental_limit]?.coreQuestion || plainLimit,
-      body: <LimitIllustration limit={pillar.fundamental_limit} />,
+      body: <PillarBespokeDiagram slug={pillar.slug} fallbackLimit={pillar.fundamental_limit} />,
     },
     {
       kicker: 'SLIDE 3 OF 5 · DIRECT MECHANISM (NO ANALOGIES, NO BUZZWORDS)',

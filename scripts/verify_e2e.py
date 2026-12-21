@@ -64,6 +64,7 @@ def main() -> None:
     assert "./assets/" in index_html, "Expected relative ./assets/ paths for GitHub Pages"
     assert (dist / "s2s" / "index.html").is_file(), "Missing s2s/index.html landing page in dist"
     assert (dist / "s2s" / "evidence.html").is_file(), "Missing s2s/evidence.html in dist"
+    assert (dist / "decks" / "index.html").is_file(), "Missing bespoke Executive Deck dist/decks/index.html"
     js_chunks = list((dist / "assets").glob("*.js"))
     assert len(js_chunks) >= 6, f"Expected code-split chunks (>=6), got {len(js_chunks)}"
     max_entry = max((p.stat().st_size for p in js_chunks if p.name.startswith("index-")), default=0)

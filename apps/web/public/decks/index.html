@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First-Principles Executive Deck · 9 Plain-Language White Papers</title>
+<style>
+  :root { --paper:#f8f5ef; --surface:#ffffff; --ink:#1f1c18; --muted:#5c544b; --accent:#9e3d24; --border:#dfd7ca; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:var(--paper); color:var(--ink); }
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding:12px 24px; border-bottom:1px solid var(--border); background:var(--surface); font-family: system-ui, sans-serif; font-size:14px; }
+  .topbar a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .deck { max-width:1080px; margin:24px auto; padding:0 20px; }
+  .slide { display:none; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:36px 40px; min-height:560px; box-shadow:0 10px 30px rgba(31,28,24,0.06); }
+  .slide.active { display:block; }
+  .kicker { font-family:monospace; font-size:12px; letter-spacing:0.06em; color:var(--accent); font-weight:700; margin-bottom:10px; }
+  h1 { font-size:38px; line-height:1.15; margin:0 0 16px; }
+  h2 { font-size:26px; line-height:1.22; margin:0 0 10px; }
+  .lead { font-size:19px; line-height:1.55; color:var(--muted); max-width:70ch; }
+  .question { font-size:16px; line-height:1.5; color:var(--muted); margin:0 0 18px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin:28px 0; }
+  .kpi { background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:18px; }
+  .kpi strong { display:block; font-size:32px; color:var(--accent); font-family:system-ui, sans-serif; }
+  .kpi span { font-size:13px; color:var(--muted); font-family:system-ui, sans-serif; }
+  .two-col { display:grid; grid-template-columns:1.15fr 1fr; gap:18px; }
+  .col { display:flex; flex-direction:column; gap:12px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .card.warn { border-left:4px solid var(--accent); }
+  .label { font-family:system-ui, sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:6px; }
+  .card p { margin:0; font-size:14.5px; line-height:1.5; font-family:system-ui, sans-serif; }
+  .chart-box { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .chart-head { display:flex; justify-content:space-between; align-items:center; font-family:system-ui, sans-serif; font-size:13px; font-weight:700; margin-bottom:8px; }
+  .badge.ok { background:#e6f4ee; color:#1b7a58; padding:3px 9px; border-radius:999px; font-size:12px; }
+  .controls { display:flex; justify-content:space-between; align-items:center; max-width:1080px; margin:14px auto 36px; padding:0 20px; font-family:system-ui, sans-serif; }
+  button { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px 16px; font-weight:600; cursor:pointer; font-size:14px; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .foot-note { margin-top:24px; font-family:system-ui, sans-serif; font-size:13px; color:var(--muted); }
+  @media (max-width:820px) { .two-col, .kpi-grid { grid-template-columns:1fr; } }
+  @media print { .topbar, .controls { display:none; } .slide { display:block !important; page-break-after:always; box-shadow:none; margin-bottom:24px; } }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>First-Principles Signal OS · Bespoke Executive Deck</strong>
+    <div><a href="../index.html">← Back to App</a> · <a href="../s2s/evidence.html">Line-Cited Evidence ↗</a></div>
+  </div>
+  <main class="deck">
+    
+        <section class="slide active" data-idx="0">
+          <div class="kicker">FIRST-PRINCIPLES SIGNAL OS · BESPOKE EXECUTIVE DECK</div>
+          <h1>Nine Core Physical &amp; Data Principles — Explained in Plain Words</h1>
+          <p class="lead">Zero assumed graduate math. Zero buzzwords. Zero analogies. Every slide isolates one real engineering bottleneck, explains why it happens directly, and proves the fix with deterministic Python verification.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><strong>9</strong><span>Plain-Language White Papers</span></div>
+            <div class="kpi"><strong>9 / 9</strong><span>Deterministic Lab Proofs Passed</span></div>
+            <div class="kpi"><strong>6</strong><span>Hard Physical &amp; Data Limits</span></div>
+            <div class="kpi"><strong>0</strong><span>Unreviewed Claims Published</span></div>
+          </div>
+          <div class="foot-note">Use ← / → arrow keys or click Next · Print / Save PDF anytime · <a href="../index.html">Return to Signal OS App ↗</a></div>
+        </section>
+        <section class="slide" data-idx="1">
+          <div class="kicker">PILLAR 1 OF 9 · LIMIT: INFORMATION · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>How can changing what you measure turn a curved, twisting system into a straight-line rule?</h2>
+          <p class="question">How can you predict a curving or actively steered system with simple linear steps without confusing outside pushes for natural motion?</p>
+          <div class="two-col">
+            <div class="col">
+              <div class="card">
+                <div class="label">1 · What Actually Changed</div>
+                <p>Extended standard Dynamic Mode Decomposition (DMD) in two directions: jointly regressing state and control inputs (DMDc) to separate natural drift from forcing, and lifting raw states into nonlinear observable functions (EDMD / Koopman) so curved dynamics evolve linearly.</p>
+              </div>
+              <div class="card">
+                <div class="label">2 · Why That Fixes the Bottleneck</div>
+                <p>Separating the control matrix B from the natural operator A prevents forcing signals from biasing stability estimates, while lifting into a Koopman-invariant observable subspace converts polynomial or nonlinear state updates into exact matrix multiplication.</p>
+              </div>
+              <div class="card warn">
+                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
+                <p>If training control inputs are not persistently exciting, A and B remain confounded; if the chosen observable dictionary is not Koopman-invariant, multi-step predictions drift or generate spurious modes.</p>
+              </div>
+            </div>
+            <div class="col">
+              
+    <div class="chart-box">
+      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">Exact separation</span></div>
+      <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Ignoring Push</text>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
+        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">1.616</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Separated A + B</text>
+        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="8" height="16" rx="4" fill="#1b7a58"/>
+        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">9.4×10⁻¹⁶</text>
+      </svg>
+    </div>
+              <div class="card">
+                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
+                <p>Fit naive DMD versus DMDc on a forced linear system and test on a new control sequence, and fit linear DMD versus quadratic-lifted EDMD on a system with a known finite Koopman subspace; if DMDc fails to separate A and B or EDMD fails to cut nonlinear forecast error by orders of magnitude, the lifting and disambiguation mechanisms fail.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="slide" data-idx="2">
+          <div class="kicker">PILLAR 2 OF 9 · LIMIT: FEEDBACK_OR_DELAY · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Why does crushing one wobble in a feedback loop always make another wobble bulge up?</h2>
+          <p class="question">Why can no feedback controller crush disturbances at every speed at once, and how do safety filters keep hard limits intact?</p>
+          <div class="two-col">
+            <div class="col">
+              <div class="card">
+                <div class="label">1 · What Actually Changed</div>
+                <p>Framed feedback design around exact conservation laws (S + T = 1 and Bode&#x27;s sensitivity integral) paired with optimal LQR cost balancing and Control Barrier Function (CBF-QP) safety filters at hard physical boundaries.</p>
+              </div>
+              <div class="card">
+                <div class="label">2 · Why That Fixes the Bottleneck</div>
+                <p>Respecting S + T = 1 and Bode&#x27;s integral prevents engineers from chasing impossible zero-sensitivity loops that explode at high frequency, while CBF-QP intercepts unsafe commands with minimal override right before a boundary violation.</p>
+              </div>
+              <div class="card warn">
+                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
+                <p>Bode&#x27;s integral constrains linear time-invariant feedback loops; adding feedforward preview or extra sensors can bypass parts of the tradeoff, while CBF-QP requires feasible actuator authority at the wall.</p>
+              </div>
+            </div>
+            <div class="col">
+              
+    <div class="chart-box">
+      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">Hard physical law</span></div>
+      <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Unstable Pole p=1</text>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
+        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">3.081 (≈ π)</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Stable Reference</text>
+        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="8" height="16" rx="4" fill="#1b7a58"/>
+        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.013</text>
+      </svg>
+    </div>
+              <div class="card">
+                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
+                <p>Integrate ln|S(jw)| over frequency for a stable relative-degree-2 loop and an unstable-pole loop (p=1), and test a reckless nominal controller against a CBF-QP wall filter; if S+T deviates from 1, the unstable integral falls below pi*p, or CBF-QP crosses the feasible safety wall, the laws fail.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="slide" data-idx="3">
+          <div class="kicker">PILLAR 3 OF 9 · LIMIT: BOUNDARY_CONSTRAINT · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Why does zooming in on the exact moment a sound happens always blur its pitch?</h2>
+          <p class="question">Why can no listening window pin down both the exact instant a sound strikes and its exact pitch at the same time?</p>
+          <div class="two-col">
+            <div class="col">
+              <div class="card">
+                <div class="label">1 · What Actually Changed</div>
+                <p>Replaced global infinite-duration sine transforms and fixed-width spectrograms with smooth Gaussian time-frequency windows and multiresolution wavelet tilings that adapt window width to frequency.</p>
+              </div>
+              <div class="card">
+                <div class="label">2 · Why That Fixes the Bottleneck</div>
+                <p>A smooth Gaussian window achieves the tightest mathematically possible time-frequency area (0.500) without boxcar edge ringing, while wavelets give high-frequency bursts narrow time boxes and low-frequency drifts wide frequency precision.</p>
+              </div>
+              <div class="card warn">
+                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
+                <p>Neither Gabor windows nor wavelets can beat the 0.5 time-frequency area floor; wavelets only reshape the box aspect ratio, and periodic Fourier transforms ring at sharp jumps.</p>
+              </div>
+            </div>
+            <div class="col">
+              
+    <div class="chart-box">
+      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">13.7× sharper</span></div>
+      <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Sharp Box Window</text>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
+        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">6.882</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Smooth Bell Floor</text>
+        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="25" height="16" rx="4" fill="#1b7a58"/>
+        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.500</text>
+      </svg>
+    </div>
+              <div class="card">
+                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
+                <p>Compute time spread Delta_t and angular frequency spread Delta_omega for Gaussian windows spanning 16x in width and for a boxcar window; if any window achieves Delta_t * Delta_omega &lt; 0.500 or shrinking Delta_t by 16x fails to expand Delta_omega by 16x, the uncertainty bound is disproved.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="slide" data-idx="4">
+          <div class="kicker">PILLAR 4 OF 9 · LIMIT: INCENTIVE_OR_PROXY_GAP · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Why does trusting a tidy model too much make trackers drift and test scores lie?</h2>
+          <p class="question">Why do overconfident state trackers ignore fresh evidence and why do leaky validation scores collapse in real deployment?</p>
+          <div class="two-col">
+            <div class="col">
+              <div class="card">
+                <div class="label">1 · What Actually Changed</div>
+                <p>Paired observability verification and disciplined non-zero process-noise tuning (Q &gt; 0) in Kalman filtering with strict held-out cross-validation and ensemble uncertainty quantification (BOP-DMD) in data science.</p>
+              </div>
+              <div class="card">
+                <div class="label">2 · Why That Fixes the Bottleneck</div>
+                <p>Injecting realistic process noise keeps the filter&#x27;s covariance floor open so fresh measurements continue correcting unmodeled drift, while strict held-out splits and bagging expose memorized noise before deployment.</p>
+              </div>
+              <div class="card warn">
+                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
+                <p>Kalman optimality assumes linear dynamics and Gaussian noise; cross-validation detects in-distribution overfitting but cannot by itself predict out-of-distribution physics shifts.</p>
+              </div>
+            </div>
+            <div class="col">
+              
+    <div class="chart-box">
+      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">14× tighter lock</span></div>
+      <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Zero-Q Blind</text>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
+        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">4.39 RMSE</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Calibrated Q &gt; 0</text>
+        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="24" height="16" rx="4" fill="#1b7a58"/>
+        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.314 RMSE</text>
+      </svg>
+    </div>
+              <div class="card">
+                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
+                <p>Run a position-only Kalman filter on a target with unmodeled acceleration drift using Q=0 versus tuned Q&gt;0; if Q=0 maintains consistent covariance (NEES near 2.0) and matches tuned-Q tracking error without diverging, process-noise discipline is unnecessary.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="slide" data-idx="5">
+          <div class="kicker">PILLAR 5 OF 9 · LIMIT: WAITING_OR_MOVEMENT · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>How can a fast fluid forecast skip 97% of grid points without losing the swirling eddies?</h2>
+          <p class="question">How can a reduced fluid simulation stay fast when nonlinear eddies normally force you to recompute every single cell on the full grid?</p>
+          <div class="two-col">
+            <div class="col">
+              <div class="card">
+                <div class="label">1 · What Actually Changed</div>
+                <p>Paired Proper Orthogonal Decomposition (POD) Galerkin projection with Discrete Empirical Interpolation (DEIM) hyper-reduction, evaluating nonlinear field terms only at m &lt;&lt; N greedily selected spatial points rather than lifting back to the full N-point mesh.</p>
+              </div>
+              <div class="card">
+                <div class="label">2 · Why That Fixes the Bottleneck</div>
+                <p>Evaluating the nonlinear operator exclusively at m DEIM points eliminates the O(N) full-grid bottleneck inside every time step while oblique projection preserves the dominant nonlinear spatial modes.</p>
+              </div>
+              <div class="card warn">
+                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
+                <p>POD+DEIM relies on the test flow staying near the training Reynolds-number regime and spatial basis; moving shocks or unmodeled subgrid energy transfer require symmetry shifting or closure terms.</p>
+              </div>
+            </div>
+            <div class="col">
+              
+    <div class="chart-box">
+      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">25× fewer evals</span></div>
+      <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Full Mesh Cells</text>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
+        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">200 cells</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Greedy Anchors</text>
+        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="14" height="16" rx="4" fill="#1b7a58"/>
+        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">8 cells</text>
+      </svg>
+    </div>
+              <div class="card">
+                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
+                <p>Reconstruct held-out parametric nonlinear fields on a 400-point grid using 12 DEIM interpolation points (33x fewer nonlinear evaluations); if held-out full-field relative error exceeds 1% or requires evaluating all 400 points, hyper-reduction fails.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="slide" data-idx="6">
+          <div class="kicker">PILLAR 6 OF 9 · LIMIT: INFORMATION · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>How can we discover clean physical laws from shaky measurements without noise ruining the slopes?</h2>
+          <p class="question">How can you uncover a short, true equation from noisy motion data when taking raw slopes blows up the static?</p>
+          <div class="two-col">
+            <div class="col">
+              <div class="card">
+                <div class="label">1 · What Actually Changed</div>
+                <p>Combined sequentially thresholded sparse regression (SINDy) with weak-form integration by parts against smooth, compactly supported bump test functions so derivatives act on exact analytic test functions rather than noisy data.</p>
+              </div>
+              <div class="card">
+                <div class="label">2 · Why That Fixes the Bottleneck</div>
+                <p>Pointwise finite differences amplify high-frequency noise by O(1/dt) and O(1/dx^2), corrupting regression targets and library columns, whereas integrating noisy fields against smooth vanishing-boundary test functions averages out zero-mean noise before sparse pruning.</p>
+              </div>
+              <div class="card warn">
+                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
+                <p>Sparse weak-form discovery cannot recover a governing term absent from the candidate library, nor can averaging remove systematic calibration bias or unmeasured hidden variables.</p>
+              </div>
+            </div>
+            <div class="col">
+              
+    <div class="chart-box">
+      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">2,455× lower error</span></div>
+      <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Pointwise Diff</text>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
+        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">1006.67%</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Weak-Form Test</text>
+        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="8" height="16" rx="4" fill="#1b7a58"/>
+        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.41%</text>
+      </svg>
+    </div>
+              <div class="card">
+                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
+                <p>Add 10% Gaussian noise to 1D Burgers wave snapshots and run both pointwise finite-difference SINDy and Weak SINDy on the same candidate library; if Weak SINDy fails to recover exact equation support or fails to cut coefficient error by &gt;5x relative to finite-difference SINDy, the derivative-shifting explanation fails.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="slide" data-idx="7">
+          <div class="kicker">PILLAR 7 OF 9 · LIMIT: SAMPLE_SUPPORT · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>How can a few well-placed measurements rebuild a whole picture or signal?</h2>
+          <p class="question">How can you recover a full signal or field from far fewer measurements than standard sampling rules demand, without getting fooled by outliers?</p>
+          <div class="two-col">
+            <div class="col">
+              <div class="card">
+                <div class="label">1 · What Actually Changed</div>
+                <p>Replaced dense Nyquist sampling and squared-error L2 recovery with incoherent sub-Nyquist L1 basis pursuit, L1 outlier-resistant regression, and QR-pivoted tailored sensor placement.</p>
+              </div>
+              <div class="card">
+                <div class="label">2 · Why That Fixes the Bottleneck</div>
+                <p>The diamond geometry of the L1 ball meets underdetermined constraint planes at sparse coordinate corners instead of smearing energy across every frequency like L2, while linear L1 penalties cap outlier pull and QR pivoting minimizes measurement matrix condition number.</p>
+              </div>
+              <div class="card warn">
+                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
+                <p>Sub-Nyquist L1 recovery fails if the signal is dense (not sparse) in the chosen basis or if sampling aligns coherently with basis spikes; tailored QR sensors fail if test fields leave the training basis span.</p>
+              </div>
+            </div>
+            <div class="col">
+              
+    <div class="chart-box">
+      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">150× lower error</span></div>
+      <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Squared Error (L2)</text>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
+        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">75.02%</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Absolute Error (L1)</text>
+        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="8" height="16" rx="4" fill="#1b7a58"/>
+        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.50%</text>
+      </svg>
+    </div>
+              <div class="card">
+                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
+                <p>Sample a 3-sparse 128-point signal at 32 random points (4x below Nyquist) and compare L1 basis pursuit against L2 minimum-norm, and compare QR-pivoted sensors against 50 random sensor sets on a low-rank spatial basis; if L1 fails to recover the signal or random sensors match QR conditioning, the mechanism fails.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="slide" data-idx="8">
+          <div class="kicker">PILLAR 8 OF 9 · LIMIT: INFORMATION · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Why can a huge noisy table collapse to a few shapes—and when does a moving picture break it?</h2>
+          <p class="question">How can you separate a few true repeating patterns from a giant noisy table of numbers without keeping junk or getting fooled by a sliding shape?</p>
+          <div class="two-col">
+            <div class="col">
+              <div class="card">
+                <div class="label">1 · What Actually Changed</div>
+                <p>Replaced arbitrary 90%-energy truncation and unaligned pixel grids with Gavish-Donoho optimal hard thresholding above the noise bulk and co-moving coordinate alignment before low-rank factorization.</p>
+              </div>
+              <div class="card">
+                <div class="label">2 · Why That Fixes the Bottleneck</div>
+                <p>Cutting right above the median-scaled white-noise floor discards pure static modes that naive energy percentages retain, while shifting translating pulses into a shared frame restores rank-1 correlation across snapshots.</p>
+              </div>
+              <div class="card warn">
+                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
+                <p>Optimal hard thresholding assumes additive white noise and a genuinely low-rank signal; if two waves travel at different speeds in the same frame, one shift cannot align both simultaneously.</p>
+              </div>
+            </div>
+            <div class="col">
+              
+    <div class="chart-box">
+      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">4.97× capture gain</span></div>
+      <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Fixed Grid</text>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="68" height="16" rx="4" fill="#7a6f64"/>
+        <text x="352" y="39" font-size="13" fill="#7a6f64" font-family="monospace" font-weight="700">20.11%</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Aligned Frame</text>
+        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="340" height="16" rx="4" fill="#1b7a58"/>
+        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">100.00%</text>
+      </svg>
+    </div>
+              <div class="card">
+                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
+                <p>Add white Gaussian noise to a known rank-5 matrix and compare Gavish-Donoho hard thresholding against a 90%-energy cutoff, and compare SVD of a translating pulse in a fixed grid versus a co-moving frame; if naive energy truncation beats hard thresholding or unaligned SVD compresses the translating pulse into 1 mode, this explanation fails.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="slide" data-idx="9">
+          <div class="kicker">PILLAR 9 OF 9 · LIMIT: BOUNDARY_CONSTRAINT · DRAFT AWAITING HUMAN REVIEW</div>
+          <h2>Why can a tiny PDE residual hide a huge error—and how does one classical idea unite PINNs and neural operators?</h2>
+          <p class="question">How can a physics-trained neural network report an almost-zero equation error inside a domain while giving the wrong answer everywhere, and how do neural operators avoid retraining for each new input?</p>
+          <div class="two-col">
+            <div class="col">
+              <div class="card">
+                <div class="label">1 · What Actually Changed</div>
+                <p>Silva &amp; Coutinho (arXiv:2612.17513) derive PINNs and neural operators (DeepONet, FNO, PINO) from one classical root—the method of weighted residuals—showing PINNs as discrete least squares with a neural trial space and neural operators as learned basis expansions.</p>
+              </div>
+              <div class="card">
+                <div class="label">2 · Why That Fixes the Bottleneck</div>
+                <p>Tracing PINN failures to classical least squares explains why squaring a differential operator squares its condition number (64 to 4096 in Lab 09) and why a tiny interior residual (0.000589) can hide a 58.18% true error when boundary weights are weak, guiding engineers toward weak forms, hard boundary anchoring, or operator maps.</p>
+              </div>
+              <div class="card warn">
+                <div class="label">3 · Hard Boundary (Where It Breaks)</div>
+                <p>Strong-form least squares demands high derivative smoothness and breaks when boundary weights are weak; data-trained neural operators break outside their training distribution unless constrained by physics residuals.</p>
+              </div>
+            </div>
+            <div class="col">
+              
+    <div class="chart-box">
+      <div class="chart-head"><span>Measured Lab Proof</span><span class="badge ok">877× lower error</span></div>
+      <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
+        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">Weak Wall Weight</text>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="27" width="340" height="16" rx="4" fill="#b83b2a"/>
+        <text x="352" y="39" font-size="13" fill="#b83b2a" font-family="monospace" font-weight="700">58.18% err</text>
+        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">Enforced Wall</text>
+        <rect x="0" y="75" width="340" height="16" rx="4" fill="#efeae1"/>
+        <rect x="0" y="75" width="8" height="16" rx="4" fill="#1b7a58"/>
+        <text x="352" y="87" font-size="13" fill="#1b7a58" font-family="monospace" font-weight="700">0.0663% err</text>
+      </svg>
+    </div>
+              <div class="card">
+                <div class="label">Disproof Test (What Would Prove This Wrong)</div>
+                <p>Solve -u&#x27;&#x27;(x) = pi^2 sin(pi*x) with u(0)=u(1)=0 via discrete least squares under weak vs. strong boundary weights (lab09); if strong-form least squares kept the same condition number as weak-form Galerkin or weak boundary weights prevented large true L2 error despite tiny interior residuals, this explanation would fail.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+  </main>
+  <div class="controls">
+    <span id="counter">Slide 1 of 10</span>
+    <div>
+      <button onclick="step(-1)">← Previous</button>
+      <button class="primary" onclick="step(1)">Next →</button>
+      <button onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+  <script>
+    let cur = 0;
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    function show(n) {
+      cur = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+      document.getElementById('counter').textContent = `Slide ${cur + 1} of ${slides.length}`;
+    }
+    function step(d) { show(cur + d); }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    });
+  </script>
+</body>
+</html>

@@ -283,11 +283,11 @@ export function App() {
             <span className="sos-pill sos-pill-verified">{health?.verified_claims ?? 0} verified claims</span>
           </div>
           <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <a href="./decks/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
+              Executive Deck ↗
+            </a>
             <a href="./s2s/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               Story ↗
-            </a>
-            <a href="./s2s/deck.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
-              Deck ↗
             </a>
             <a href="./s2s/evidence.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               Evidence ↗
@@ -510,10 +510,9 @@ export function App() {
                         limit={selectedSig.fundamental_limit}
                       />
                       <div>
-                        <h3 style={{ margin: '0.2rem 0' }}>Layer 2 — Analogy &amp; Break-Point</h3>
-                        <p style={{ margin: '0.25rem 0' }}>{selectedSig.mml.layer_2.familiar_situation}</p>
+                        <h3 style={{ margin: '0.2rem 0' }}>Hard Boundary &amp; Evidence Scope</h3>
                         <BoundaryNote>
-                          <strong>What the analogy does NOT preserve:</strong> {selectedSig.mml.layer_2.what_analogy_does_not_preserve}
+                          {selectedSig.mml.layer_3.evidence.evidence_boundaries}
                         </BoundaryNote>
                       </div>
                       <div>
