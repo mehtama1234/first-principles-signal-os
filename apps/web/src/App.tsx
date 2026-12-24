@@ -286,10 +286,10 @@ export function App() {
             <a href="./decks/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               Executive Deck ↗
             </a>
-            <a href="./s2s/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
+            <a href="./guide/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               Overview ↗
             </a>
-            <a href="./s2s/evidence.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
+            <a href="./guide/evidence.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               Source Proof ↗
             </a>
             <button className="sos-nav-btn" onClick={() => setPaletteOpen(true)}>

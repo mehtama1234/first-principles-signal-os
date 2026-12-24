@@ -1,4 +1,4 @@
-/* s2s-ux live adapter: First-Principles Signal OS course atlas. Same order as apps/web/src/api.ts: live API, then the static bundle. */
+/* guide-ux live adapter: First-Principles Signal OS course atlas. Same order as apps/web/src/api.ts: live API, then the static bundle. */
 window.LIVE = (function () {
   'use strict';
   var API = '/api/v1';

@@ -1,4 +1,4 @@
-/* S2S prototype v1 — additions on top of kit/site.css */
+/* Guide prototype v1 — additions on top of kit/site.css */
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
@@ -96,7 +96,7 @@ td .src{font:400 13px 'JetBrains Mono',monospace;word-break:break-all;color:#544
 .proto-tag{pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-.s2s-crop .lbl:not(.lf){display:none}
+.guide-crop .lbl:not(.lf){display:none}
 .hd .brand{color:#fbf8f2}.hd .brand:hover{color:#e3b98f}
 @media (max-width:519px){.stg{grid-template-columns:minmax(0,1fr)}.stg h2{overflow-wrap:anywhere}}
 

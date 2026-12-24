@@ -1,7 +1,7 @@
-/* S2S prototype v2 — behaviour + composed scale model. Content comes from window.P (data.js). */
+/* Guide prototype v2 — behaviour + composed scale model. Content comes from window.P (data.js). */
 (function () {
   'use strict';
-  var P = window.P, T = S2S.T, CO = S2S.iso;
+  var P = window.P, T = Guide.T, CO = Guide.iso;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -49,22 +49,22 @@
     tops = st.map(function (s, i) { var z = hs[i] + (s.focus ? lift : 0); return p(i * S + 20, Y0, z); });
     var rows = st.map(function (s, i) { return 26 + i * 50; });
     // plate
-    var pl = S2S.svg('plate', { a: A, b: B, grid: 0 }); var po = p(0, 0, 0);
-    out.push('<g class="s2s-fade"><g transform="translate(' + f1(po[0] - (8 + B * CO)) + ' ' + f1(po[1] - 8) + ')">' + inner(pl) + '</g></g>');
+    var pl = Guide.svg('plate', { a: A, b: B, grid: 0 }); var po = p(0, 0, 0);
+    out.push('<g class="guide-fade"><g transform="translate(' + f1(po[0] - (8 + B * CO)) + ' ' + f1(po[1] - 8) + ')">' + inner(pl) + '</g></g>');
     // spine
-    var sp = S2S.svg('block', { a: A - 60, b: 18, h: 6, tone: 'esp', shadow: false, sx: n * 2, sy: 1, sz: 1 }); var so = p(20, Y0 + a / 2 - 9, 0);
-    out.push('<g class="s2s-drop" style="animation-delay:60ms"><g transform="translate(' + f1(so[0] - 14 - 18 * CO) + ' ' + f1(so[1] - 14 - 6) + ')">' + inner(sp) + '</g></g>');
+    var sp = Guide.svg('block', { a: A - 60, b: 18, h: 6, tone: 'esp', shadow: false, sx: n * 2, sy: 1, sz: 1 }); var so = p(20, Y0 + a / 2 - 9, 0);
+    out.push('<g class="guide-drop" style="animation-delay:60ms"><g transform="translate(' + f1(so[0] - 14 - 18 * CO) + ' ' + f1(so[1] - 14 - 6) + ')">' + inner(sp) + '</g></g>');
     st.forEach(function (s, i) {
       var X = i * S + 20, h = hs[i], z0 = s.focus ? lift : 0, g = '', cls = s.ghost ? ' ghost' : '';
       var q = p(X, Y0, z0);
       if (s.ghost) g = ghostBox(p, X, Y0, a, b, h);
       else {
-        var blk = S2S.svg('block', { a: a, b: b, h: h, focus: !!s.focus, sx: s.sx || 3, sy: s.sy || 3, sz: s.sz || 2, shadow: !lift || !s.focus });
+        var blk = Guide.svg('block', { a: a, b: b, h: h, focus: !!s.focus, sx: s.sx || 3, sy: s.sy || 3, sz: s.sz || 2, shadow: !lift || !s.focus });
         g = '<g transform="translate(' + f1(q[0] - 14 - b * CO) + ' ' + f1(q[1] - 14 - h) + ')">' + inner(blk) + '</g>';
         if (lift && s.focus) { var dl = ''; [[X, Y0 + b], [X + a, Y0 + b], [X + a, Y0]].forEach(function (c) { var u = p(c[0], c[1], lift), d = p(c[0], c[1], 0); dl += 'M' + f1(u[0]) + ' ' + f1(u[1]) + 'L' + f1(d[0]) + ' ' + f1(d[1]); });
           g = '<path d="' + dl + '" stroke="' + T.rust + '" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>' + g; }
       }
-      out.push('<g class="s2s-drop' + cls + '" style="animation-delay:' + (140 + i * 70) + 'ms">' + g + '</g>');
+      out.push('<g class="guide-drop' + cls + '" style="animation-delay:' + (140 + i * 70) + 'ms">' + g + '</g>');
       // leader
       var t = tops[i], ry = rows[i], col = s.focus ? T.rust : T.muted, tc = s.focus ? T.rust : T.ink, L = '';
       L += '<path d="M' + f1(t[0]) + ' ' + f1(t[1]) + 'V' + f1(ry) + 'H' + f1(t[0] + 16) + '" fill="none" stroke="' + col + '" stroke-width="' + (s.focus ? 1.5 : 1) + '"' + (s.ghost ? ' stroke-dasharray="4 3"' : '') + '/>';
@@ -75,14 +75,14 @@
         if (s.ghost) { var gw = sub.length * fs * 0.6 + 14; L += '<path d="M' + f1(t[0] + 18) + ' ' + f1(ry + 11) + 'h' + f1(gw) + 'v22h' + f1(-gw) + 'Z" fill="' + T.paper + '" stroke="' + T.ctl + '" stroke-width="1.5" stroke-dasharray="4 3"/>'; }
         L += '<text x="' + f1(t[0] + 24) + '" y="' + f1(ry + 27) + '" font-family="' + MONO + '" font-size="' + fs + '" fill="' + T.muted + '">' + esc(sub) + '</text>';
       }
-      lab.push('<g class="s2s-fade lbl' + cls + (s.focus ? ' lf' : '') + '" style="animation-delay:' + (600 + i * 50) + 'ms">' + L + '</g>');
+      lab.push('<g class="guide-fade lbl' + cls + (s.focus ? ' lf' : '') + '" style="animation-delay:' + (600 + i * 50) + 'ms">' + L + '</g>');
     });
     var maxLen = Math.max.apply(null, st.map(function (s) { return Math.max((pad(1) + '  ' + s.name).length, ((s.ghost ? '—  ' + (s.ghostTag || '') : s.short) || '').length); }));
     var W = Math.max(p(A, 0, 0)[0] + 10, tops[n - 1][0] + 24 + maxLen * fs * 0.6 + 10), H = p(A, B, 0)[1] + 24;
     var vb = '0 0 ' + f1(W) + ' ' + f1(H);
     if (o.crop) { var fi = st.findIndex(function (s) { return s.focus; }); var ft = tops[fi], fq = p(fi * S + 20, Y0 + b, 0);
       var cw = o.cropW || 360; vb = f1(ft[0] - 76) + ' ' + f1(rows[fi] - 22) + ' ' + cw + ' ' + f1(fq[1] - rows[fi] + 56); }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" class="s2s-model' + (o.crop ? ' s2s-crop' : '') + '" role="img" aria-label="' + esc(o.alt || ('Scale model of ' + P.name + ': ' + st.map(function (s, i) { return (i + 1) + ' ' + s.name + (s.ghost ? ' (unknown)' : '') + (s.focus ? ' (focus)' : ''); }).join(', '))) + '" style="overflow:hidden">' + out.join('') + lab.join('') + '</svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" class="guide-model' + (o.crop ? ' guide-crop' : '') + '" role="img" aria-label="' + esc(o.alt || ('Scale model of ' + P.name + ': ' + st.map(function (s, i) { return (i + 1) + ' ' + s.name + (s.ghost ? ' (unknown)' : '') + (s.focus ? ' (focus)' : ''); }).join(', '))) + '" style="overflow:hidden">' + out.join('') + lab.join('') + '</svg>';
   }
   var gid = 0;
   function ghostBox(p, x, y, a, b, h) {
@@ -124,7 +124,7 @@
     m.innerHTML = '<section class="sec" style="padding-top:40px"><div class="wrap"><p class="eyebrow">How it works</p><h1>' + esc(P.howH[0]) + ' <em>' + esc(P.howH[1]) + '</em></h1><p class="lead">' + esc(P.howLead) + '</p>' +
       '<div style="margin-top:28px">' + figure(2, { lift: 36, cap: P.fig2Cap }) + '</div>' +
       '<div class="grid" style="margin-top:40px">' + P.stages.map(function (s, i) {
-        var ic = s.ghost ? S2S.svg('ghost', { a: 60, b: 60, h: s.h || 56, label: 'Unknown', source: s.ghostTag }) : S2S.svg('block', { a: 60, b: 60, h: s.h || 56, focus: !!s.focus, alt: '' });
+        var ic = s.ghost ? Guide.svg('ghost', { a: 60, b: 60, h: s.h || 56, label: 'Unknown', source: s.ghostTag }) : Guide.svg('block', { a: 60, b: 60, h: s.h || 56, focus: !!s.focus, alt: '' });
         return '<article class="card stg' + (s.focus ? ' focus' : '') + (s.ghost ? ' ghostc' : '') + '" id="stage-' + (i + 1) + '" tabindex="-1"><div class="ic" aria-hidden="true">' + ic + '</div><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><p class="eyebrow">Stage ' + pad(i + 1) + (s.focus ? ' · the focus part' : '') + (s.ghost ? ' · unknown' : '') + '</p><h2 style="font-size:28px">' + esc(s.name) + '</h2><p>' + esc(s.role) + '</p>' +
           (s.why ? '<p><strong>Why it is the focus:</strong> ' + esc(s.why) + '</p>' : '') + (s.ghost ? '<p><span class="gtag">— ' + esc(s.ghostTag) + '</span></p>' : '') + '<p class="path">' + esc(s.path) + '</p></div></article>';
       }).join('') + '</div>' +
@@ -137,7 +137,7 @@
     var counts = {}; CL.forEach(function (c) { counts[c.kind] = (counts[c.kind] || 0) + 1; });
     var mx = Math.max.apply(null, Object.keys(counts).map(function (k) { return counts[k]; })) + 2;
     m.innerHTML = '<section class="sec" style="padding-top:40px"><div class="wrap"><p class="eyebrow">Evidence</p><h1>Every number, <em>with its source line</em></h1><p class="lead">' + esc(P.evLead) + '</p>' +
-      '<figure class="sheet" style="margin:28px 0 0"><div class="ev-bars">' + ['sourced', 'worked out', 'conflict', 'unknown'].map(function (k) { return S2S.svg('bar', { label: k[0].toUpperCase() + k.slice(1), value: counts[k] || 0, max: mx, evidence: k, focus: k === 'conflict', unit: 'claims', w: 260, note: k === 'sourced' ? 'matches code or a test' : k === 'worked out' ? 'checked by count or rerun' : k === 'conflict' ? 'text and code disagree' : 'no source in the repo' }); }).join('') + '</div>' +
+      '<figure class="sheet" style="margin:28px 0 0"><div class="ev-bars">' + ['sourced', 'worked out', 'conflict', 'unknown'].map(function (k) { return Guide.svg('bar', { label: k[0].toUpperCase() + k.slice(1), value: counts[k] || 0, max: mx, evidence: k, focus: k === 'conflict', unit: 'claims', w: 260, note: k === 'sourced' ? 'matches code or a test' : k === 'worked out' ? 'checked by count or rerun' : k === 'conflict' ? 'text and code disagree' : 'no source in the repo' }); }).join('') + '</div>' +
       '<div class="figfoot">' + tb(P.dwg + '-03', 420) + '</div>' + cap(3, 'Claims by evidence kind, ' + CL.length + ' in all.', 'claims where the repo text and its code disagree.') + '</figure>' +
       '<div class="ev-grid" style="margin-top:32px"><div class="tbl-wrap"><table><caption class="eyebrow" style="text-align:left;padding:12px">Select a row to read the source</caption><thead><tr><th>#</th><th>Figure</th><th>What it says</th><th>Source</th><th>Kind</th></tr></thead><tbody id="evb"></tbody></table></div>' +
       '<aside class="card ins" id="ins" tabindex="-1" aria-live="polite"></aside></div>' +
@@ -221,7 +221,7 @@
     window.addEventListener('resize', fit); fit(); go(+(qs.get('s') || 1) - 1);
   };
   function slideBody(s) {
-    if (s.kind === 'model') return '<div style="display:flex;gap:60px;align-items:flex-end;flex:1;min-height:0"><p class="big" style="flex:0 0 640px;max-width:none">' + esc(s.big) + '</p><div class="art" style="flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 24px">' + model({ fs: 17, alt: 'Scale model of ' + P.name }).replace('class="s2s-model"', 'class="s2s-model" style="width:100%;height:auto;max-height:560px"') + '<div style="display:flex;gap:24px;align-items:center;margin-top:12px;width:100%"><div style="width:440px;flex:none">' + S2S.svg('titleblock', { dwg: P.dwg + '-D1', rev: 'B', scale: '1:1 NTS', status: 'PROTOTYPE v2', w: 440 }) + '</div><p class="cap" style="font-size:16px;color:#54493f">FIG. D1 — ' + esc(P.figCap) + ' Rust: ' + esc(P.rustNote) + '</p></div></div></div>';
+    if (s.kind === 'model') return '<div style="display:flex;gap:60px;align-items:flex-end;flex:1;min-height:0"><p class="big" style="flex:0 0 640px;max-width:none">' + esc(s.big) + '</p><div class="art" style="flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 24px">' + model({ fs: 17, alt: 'Scale model of ' + P.name }).replace('class="guide-model"', 'class="guide-model" style="width:100%;height:auto;max-height:560px"') + '<div style="display:flex;gap:24px;align-items:center;margin-top:12px;width:100%"><div style="width:440px;flex:none">' + Guide.svg('titleblock', { dwg: P.dwg + '-D1', rev: 'B', scale: '1:1 NTS', status: 'PROTOTYPE v2', w: 440 }) + '</div><p class="cap" style="font-size:16px;color:#54493f">FIG. D1 — ' + esc(P.figCap) + ' Rust: ' + esc(P.rustNote) + '</p></div></div></div>';
     if (s.kind === 'facts') return '<p class="big">' + esc(s.big) + '</p>' + factsHTML(s.facts).replace('class="facts"', 'class="facts" style="grid-template-columns:repeat(' + s.facts.length + ',1fr)"');
     if (s.kind === 'list') return '<ol class="big">' + s.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
     if (s.kind === 'ghosts') return '<ol class="big">' + s.items.map(function (x) { return '<li>' + esc(x[0]) + ' <span class="gtag">— ' + esc(x[1]) + '</span></li>'; }).join('') + '</ol>';
@@ -235,13 +235,13 @@
     $('#reset').addEventListener('click', function () { store.set('results', {}); store.set('task', null); store.set('t5err', null); R.test(m); $('#reset').focus(); });
   };
   R.notfound = function (m) {
-    m.innerHTML = '<section class="sec"><div class="wrap" style="max-width:760px"><p class="eyebrow">404</p><h1>This page is <em>not in the model</em></h1><p class="lead">The address does not match any of the six pages.</p><div style="margin:24px 0">' + S2S.svg('ghost', { label: 'Page not found', source: 'no file at this address' }) + '</div><a class="cta" href="index.html">Back to the home page</a></div></section>';
+    m.innerHTML = '<section class="sec"><div class="wrap" style="max-width:760px"><p class="eyebrow">404</p><h1>This page is <em>not in the model</em></h1><p class="lead">The address does not match any of the six pages.</p><div style="margin:24px 0">' + Guide.svg('ghost', { label: 'Page not found', source: 'no file at this address' }) + '</div><a class="cta" href="index.html">Back to the home page</a></div></section>';
   };
 
   /* ---------- chrome ---------- */
   var main = $('main');
   (R[page] || R.notfound)(main);
-  $$('[data-tb]').forEach(function (el) { var d = el.dataset; el.innerHTML = S2S.svg('titleblock', { dwg: d.tb, rev: 'B', scale: P.scale || '1:1 NTS', status: 'PROTOTYPE v2', w: +d.w || 420 }); });
+  $$('[data-tb]').forEach(function (el) { var d = el.dataset; el.innerHTML = Guide.svg('titleblock', { dwg: d.tb, rev: 'B', scale: P.scale || '1:1 NTS', status: 'PROTOTYPE v2', w: +d.w || 420 }); });
   var btn = $('.menu-btn'), nav = $('#nav');
   if (btn) btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); btn.textContent = o ? 'Close' : 'Menu'; });
   taskBanner();

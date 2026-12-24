@@ -190,7 +190,7 @@ def main() -> None:
 <body>
   <div class="topbar">
     <strong>First-Principles Signal OS · Plain-Language Executive Deck</strong>
-    <div><a href="../index.html">← Back to App</a> · <a href="../s2s/evidence.html">Source Proof ↗</a></div>
+    <div><a href="../index.html">← Back to App</a> · <a href="../guide/evidence.html">Source Proof ↗</a></div>
   </div>
   <main class="deck">
     {"".join(slides_html)}
