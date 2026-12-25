@@ -26,7 +26,6 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/react')) return 'react-vendor';
-          if (id.startsWith(path.join(SD_UI_SRC, 'charts') + path.sep)) return 'sd-charts';
           if (id.startsWith(path.join(SD_UI_SRC, 'editor') + path.sep)) return 'sd-editor';
           if (id.startsWith(path.join(SD_UI_SRC, 'flow') + path.sep)) return 'sd-flow';
           if (id.startsWith(path.join(SD_UI_SRC, 'agent') + path.sep)) return 'sd-agent';
