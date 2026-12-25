@@ -196,6 +196,70 @@ def list_courses(workspace_root: Path | None = None) -> dict[str, Any]:
     }
 
 
+_CLICHE_SWAPS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bstate-of-the-art\b", re.I), "current leading"),
+    (re.compile(r"\bSOTA\b"), "current leading"),
+    (re.compile(r"\bunlocks\b", re.I), "enables"),
+    (re.compile(r"\bunlock\b", re.I), "enable"),
+    (re.compile(r"\bseamlessly\b", re.I), "smoothly"),
+    (re.compile(r"\bseamless\b", re.I), "smooth"),
+    (re.compile(r"\bholistic\b", re.I), "complete"),
+    (re.compile(r"\brevolutionary\b", re.I), "major"),
+    (re.compile(r"\bparadigm shift\b", re.I), "major change"),
+    (re.compile(r"\bgame-changer\b", re.I), "major shift"),
+    (re.compile(r"\bcutting-edge\b", re.I), "latest"),
+    (re.compile(r"\bworld-class\b", re.I), "top-tier"),
+    (re.compile(r"\bnext-gen\b", re.I), "newer"),
+    (re.compile(r"\btransformative\b", re.I), "major"),
+    (re.compile(r"\bsynergy\b", re.I), "combined effect"),
+    (re.compile(r"\bfrom ground zero\b", re.I), "from scratch"),
+    (re.compile(r"\bno hand-waving\b", re.I), "concrete proof"),
+    (re.compile(r"\bdrop-in\b", re.I), "direct-replacement"),
+    (re.compile(r"\blow-friction\b", re.I), "easy-to-adopt"),
+    (re.compile(r"\baudit-ready\b", re.I), "clearly documented"),
+    (re.compile(r"\bmodel-agnostic\b", re.I), "works with any model"),
+    (re.compile(r"\bpatent moat\b", re.I), "patent protection"),
+]
+
+_HEADING_PREFIX_RE = re.compile(r"^(#{2,3})\s+\d+(?:\.\d+)?\.?\s+", re.M)
+_INTERNAL_HDR_SWAPS: list[tuple[str, str]] = [
+    ("## First-Principles Mechanism: ", "## "),
+    ("## First-Principles Derivation: ", "## "),
+    ("## First-Principles Hardware Asymmetry: ", "## "),
+    ("## The First-Principles Bottleneck: ", "## "),
+    ("## Core Concept: ", "## "),
+    ("## Plain-Language Problem & First-Principles Cause-and-Effect", "## Why This Problem Happens"),
+    ("## Three-Lens Frontier Triangulation (2025–2026)", "## How Academia, Labs, and Industry Compare"),
+    ("## Three-Lens Triangulation", "## How Academia, Labs, and Industry Compare"),
+    ("## Core Engineering Question", "## The Problem to Solve"),
+    ("## Pinned Local Evidence Anchors", "## Source Files"),
+]
+
+
+def _polish_text(text: str) -> str:
+    out = text
+    for pat, repl in _CLICHE_SWAPS:
+        out = pat.sub(repl, out)
+    return out
+
+
+def _polish_obj(obj: Any) -> Any:
+    if isinstance(obj, str):
+        return _polish_text(obj)
+    if isinstance(obj, list):
+        return [_polish_obj(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _polish_obj(v) for k, v in obj.items()}
+    return obj
+
+
+def _polish_course_markdown(md: str) -> str:
+    out = _HEADING_PREFIX_RE.sub(r"\1 ", md)
+    for old, new in _INTERNAL_HDR_SWAPS:
+        out = out.replace(old, new)
+    return _polish_text(out)
+
+
 def get_course_detail(repo_name: str, workspace_root: Path | None = None) -> dict[str, Any] | None:
     if not re.match(r"^[a-zA-Z0-9._-]+$", repo_name) or repo_name in SKIP_REPOS:
         return None
@@ -213,7 +277,7 @@ def get_course_detail(repo_name: str, workspace_root: Path | None = None) -> dic
     for mf in mml_files:
         raw = _safe_load_json(mf)
         if raw:
-            norm = _normalize_packet(raw, mf, repo_name)
+            norm = _polish_obj(_normalize_packet(raw, mf, repo_name))
             packets.append(norm)
             packet_by_slug[mf.stem] = norm
 
@@ -234,7 +298,7 @@ def get_course_detail(repo_name: str, workspace_root: Path | None = None) -> dic
     surveys: list[dict[str, Any]] = []
     for sf in survey_files:
         slug = sf.stem
-        md = sf.read_text(encoding="utf-8", errors="ignore")
+        md = _polish_course_markdown(sf.read_text(encoding="utf-8", errors="ignore"))
         first_h1 = next((line.lstrip("# ").strip() for line in md.splitlines() if line.startswith("# ")), slug.replace("-", " ").title())
         matched_pkt = packet_by_slug.get(slug)
         matched_lab = next((lf for lf in lab_files if slug.replace("-", "_") in lf.stem or lf.stem.endswith(slug.replace("-", "_"))), None)

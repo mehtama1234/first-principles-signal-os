@@ -110,11 +110,27 @@ def main() -> None:
             privacy_hits.append(str(f.relative_to(ROOT)))
     assert not privacy_hits, f"Local machine paths leaked into public files: {privacy_hits}"
 
+    # 6. Course content audit: 0 clichés and 0 numbered ## headings across all 42 course JSONs
+    num_hdr_re = re.compile(r"^##\s+\d+\.\s+", re.M)
+    course_cliche_hits: list[str] = []
+    course_num_hdr_hits: list[str] = []
+    for cf in course_files:
+        cdata = json.loads(cf.read_text(encoding="utf-8"))
+        for s in cdata.get("surveys", []):
+            md = s.get("survey_markdown") or ""
+            if pat.search(md):
+                course_cliche_hits.append(f"{cf.stem}/{s.get('slug')}")
+            if num_hdr_re.search(md):
+                course_num_hdr_hits.append(f"{cf.stem}/{s.get('slug')}")
+    assert not course_cliche_hits, f"Clichés found in course surveys: {course_cliche_hits[:10]}"
+    assert not course_num_hdr_hits, f"Numbered ## headings found in course surveys: {course_num_hdr_hits[:10]}"
+
     print(
         f"E2E PASS: {courses['total_courses']} courses ({courses['total_mml']} MML, "
         f"{courses['total_surveys']} surveys, {courses['total_labs']} labs), "
         f"{len(js_chunks)} code-split JS chunks, entry={max_entry:,} bytes, "
-        f"guide + 16-slide Frontier Keynote bundled, 0 clichés across {len(scan_files)} files, 0 private path leaks"
+        f"guide + 16-slide Keynote bundled, 0 clichés across {len(scan_files)} UI files + {courses['total_surveys']} course surveys, "
+        f"0 numbered course headings, 0 private path leaks"
     )
 
 

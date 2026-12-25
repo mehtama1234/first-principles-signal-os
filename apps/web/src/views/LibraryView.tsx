@@ -240,7 +240,7 @@ export function LibraryView({
           <div className="sos-row" style={{ justifyContent: 'space-between' }}>
             <div className="sos-row">
               <span className="sos-pill accent">{courseDetail.domain}</span>
-              <span className="sos-pill">{courseDetail.mml_count} MML · {courseDetail.survey_count} Surveys · {courseDetail.lab_count} Labs</span>
+              <span className="sos-pill">{courseDetail.mml_count} Guides · {courseDetail.survey_count} Writeups · {courseDetail.lab_count} Tests</span>
             </div>
             <a
               href={courseDetail.github_url}
@@ -366,7 +366,7 @@ export function LibraryView({
           <div className="sos-row" style={{ justifyContent: 'space-between', marginBottom: '0.55rem' }}>
             <div>
               <h3 style={{ margin: 0 }}>
-                Universal Course &amp; Research Atlas ({courses.total_courses} Repos · {courses.total_mml} MML · {courses.total_surveys} Surveys · {courses.total_labs} Labs)
+                Course &amp; Research Library ({courses.total_courses} Courses · {courses.total_mml} Guides · {courses.total_surveys} Writeups · {courses.total_labs} Tests)
               </h3>
               <p className="sos-muted" style={{ margin: '0.15rem 0 0', fontSize: '0.84rem' }}>
                 Switch between the Flagship Eigensteve Observatory or dive into any of your {courses.total_courses} course &amp; research repositories side-by-side.
@@ -424,7 +424,7 @@ export function LibraryView({
                   <div style={{ fontWeight: 700, fontSize: '0.84rem', lineHeight: 1.25 }}>{c.title}</div>
                   <div className="sos-muted" style={{ fontSize: '0.73rem', marginTop: '0.15rem' }}>{c.domain}</div>
                   <div className="sos-mono sos-muted" style={{ fontSize: '0.71rem', marginTop: '0.3rem' }}>
-                    {c.mml_count} MML · {c.survey_count} Surv · {c.lab_count} Labs
+                    {c.mml_count} Guides · {c.survey_count} Writeups · {c.lab_count} Tests
                   </div>
                 </button>
               );
@@ -453,9 +453,9 @@ export function LibraryView({
       <SplitPane
         view="observatory"
         reader={readerNode as any}
-        other={(inspectorNode || <div className="sos-card sos-muted">Select a survey or packet to inspect its 5-Rung Why-Ladder and Lab metrics.</div>) as any}
+        other={(inspectorNode || <div className="sos-card sos-muted">Pick a writeup or guide to read its plain breakdown and test results.</div>) as any}
         readerName="Deep Survey"
-        otherName="Why-Ladder & Lab"
+        otherName="Breakdown & Test"
         defaultSplit={0.62}
       />
     </div>
