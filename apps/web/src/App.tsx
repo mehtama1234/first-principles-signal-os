@@ -378,6 +378,7 @@ export function App() {
                   setSelectedSlug(slug);
                   setTab('library');
                 }}
+                onJumpToLab={() => setTab('lab')}
               />
             )}
 

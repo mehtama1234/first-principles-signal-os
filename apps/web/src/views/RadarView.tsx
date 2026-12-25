@@ -6,6 +6,7 @@ import { KnowledgeRings } from '@house/design-kit/flow';
 import type { KnowNode, KnowType } from '@house/design-kit/flow';
 import { FrontierLandscapeData } from '../api';
 import { FrontierLandscape } from '../components/FrontierLandscape';
+import { StartupPatentExplorer } from '../components/StartupPatentExplorer';
 
 const LIMITS = [
   'information',
@@ -41,6 +42,7 @@ export function RadarView({
   onJumpToExplorer,
   onSelectSignalId,
   onJumpToSurvey,
+  onJumpToLab,
 }: {
   radar: any;
   diff: any;
@@ -49,6 +51,7 @@ export function RadarView({
   onJumpToExplorer: (opts: { arena?: string; limit?: string }) => void;
   onSelectSignalId: (id: string) => void;
   onJumpToSurvey: (slug: string) => void;
+  onJumpToLab?: () => void;
 }) {
   const [activeLimit, setActiveLimit] = useState<string>('');
 
@@ -263,6 +266,8 @@ export function RadarView({
           </div>
         </div>
       )}
+
+      <StartupPatentExplorer onJumpToLab={onJumpToLab} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button } from '@house/design-kit';
 import { LineChart } from '@house/design-kit/charts';
 import { ExperimentItem } from '../api';
+import { LivePhysicsSandboxes } from '../components/LivePhysicsSandboxes';
 
 const LIMITS = [
   'information',
@@ -33,6 +34,8 @@ export function LabView({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      <LivePhysicsSandboxes />
+
       <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
         <select className="sos-select" value={labLimit} onChange={(e) => onChangeLimit(e.target.value)}>
           <option value="">All 6 Fundamental Limits ({experiments.length} experiments)</option>
