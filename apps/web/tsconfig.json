@@ -9,13 +9,13 @@
     "noEmit": true,
     "skipLibCheck": true,
     "paths": {
-      "@mehtama1234/signal-desk-ui": ["/home/antigravity/mehtama1234/signal-desk-ui/src/core.ts"],
-      "@mehtama1234/signal-desk-ui/fonts.css": ["/home/antigravity/mehtama1234/signal-desk-ui/src/fonts.css"],
-      "@mehtama1234/signal-desk-ui/charts": ["/home/antigravity/mehtama1234/signal-desk-ui/src/charts/index.ts"],
-      "@mehtama1234/signal-desk-ui/editor": ["/home/antigravity/mehtama1234/signal-desk-ui/src/editor/index.ts"],
-      "@mehtama1234/signal-desk-ui/flow": ["/home/antigravity/mehtama1234/signal-desk-ui/src/flow/index.ts"],
-      "@mehtama1234/signal-desk-ui/agent": ["/home/antigravity/mehtama1234/signal-desk-ui/src/agent/index.ts"],
-      "@mehtama1234/signal-desk-ui/story": ["/home/antigravity/mehtama1234/signal-desk-ui/src/story/index.ts"]
+      "@house/design-kit": ["./vendor/design-kit/src/core.ts"],
+      "@house/design-kit/fonts.css": ["./vendor/design-kit/src/fonts.css"],
+      "@house/design-kit/charts": ["./vendor/design-kit/src/charts/index.ts"],
+      "@house/design-kit/editor": ["./vendor/design-kit/src/editor/index.ts"],
+      "@house/design-kit/flow": ["./vendor/design-kit/src/flow/index.ts"],
+      "@house/design-kit/agent": ["./vendor/design-kit/src/agent/index.ts"],
+      "@house/design-kit/story": ["./vendor/design-kit/src/story/index.ts"]
     }
   },
   "include": ["src"]

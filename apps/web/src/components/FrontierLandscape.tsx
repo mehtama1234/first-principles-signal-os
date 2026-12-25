@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { BoundaryNote, StatusTag } from '@mehtama1234/signal-desk-ui';
+import { BoundaryNote, StatusTag } from '@house/design-kit';
 import { FrontierLandscapeData } from '../api';
 import { LIMIT_META } from './LimitIllustration';
 

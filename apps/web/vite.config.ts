@@ -2,20 +2,21 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-const SD_UI_SRC = process.env.SIGNAL_DESK_UI_SRC || '/home/antigravity/mehtama1234/signal-desk-ui/src';
+// Design kit source: set DESIGN_KIT_SRC, or check the kit out at apps/web/vendor/design-kit (gitignored).
+const SD_UI_SRC = process.env.DESIGN_KIT_SRC || path.resolve(__dirname, 'vendor/design-kit/src');
 
 export default defineConfig({
   base: './',
   plugins: [react()],
   resolve: {
     alias: [
-      { find: '@mehtama1234/signal-desk-ui/fonts.css', replacement: path.join(SD_UI_SRC, 'fonts.css') },
-      { find: '@mehtama1234/signal-desk-ui/charts', replacement: path.join(SD_UI_SRC, 'charts/index.ts') },
-      { find: '@mehtama1234/signal-desk-ui/editor', replacement: path.join(SD_UI_SRC, 'editor/index.ts') },
-      { find: '@mehtama1234/signal-desk-ui/flow', replacement: path.join(SD_UI_SRC, 'flow/index.ts') },
-      { find: '@mehtama1234/signal-desk-ui/agent', replacement: path.join(SD_UI_SRC, 'agent/index.ts') },
-      { find: '@mehtama1234/signal-desk-ui/story', replacement: path.join(SD_UI_SRC, 'story/index.ts') },
-      { find: '@mehtama1234/signal-desk-ui', replacement: path.join(SD_UI_SRC, 'core.ts') },
+      { find: '@house/design-kit/fonts.css', replacement: path.join(SD_UI_SRC, 'fonts.css') },
+      { find: '@house/design-kit/charts', replacement: path.join(SD_UI_SRC, 'charts/index.ts') },
+      { find: '@house/design-kit/editor', replacement: path.join(SD_UI_SRC, 'editor/index.ts') },
+      { find: '@house/design-kit/flow', replacement: path.join(SD_UI_SRC, 'flow/index.ts') },
+      { find: '@house/design-kit/agent', replacement: path.join(SD_UI_SRC, 'agent/index.ts') },
+      { find: '@house/design-kit/story', replacement: path.join(SD_UI_SRC, 'story/index.ts') },
+      { find: '@house/design-kit', replacement: path.join(SD_UI_SRC, 'core.ts') },
     ],
   },
   build: {
@@ -23,12 +24,12 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/react')) return 'react-vendor';
-          if (id.includes('/signal-desk-ui/src/charts/')) return 'sd-charts';
-          if (id.includes('/signal-desk-ui/src/editor/')) return 'sd-editor';
-          if (id.includes('/signal-desk-ui/src/flow/')) return 'sd-flow';
-          if (id.includes('/signal-desk-ui/src/agent/')) return 'sd-agent';
-          if (id.includes('/signal-desk-ui/src/story/')) return 'sd-story';
-          if (id.includes('/signal-desk-ui/src/')) return 'sd-core';
+          if (id.startsWith(path.join(SD_UI_SRC, 'charts') + path.sep)) return 'sd-charts';
+          if (id.startsWith(path.join(SD_UI_SRC, 'editor') + path.sep)) return 'sd-editor';
+          if (id.startsWith(path.join(SD_UI_SRC, 'flow') + path.sep)) return 'sd-flow';
+          if (id.startsWith(path.join(SD_UI_SRC, 'agent') + path.sep)) return 'sd-agent';
+          if (id.startsWith(path.join(SD_UI_SRC, 'story') + path.sep)) return 'sd-story';
+          if (id.startsWith(SD_UI_SRC + path.sep)) return 'sd-core';
           return undefined;
         },
       },

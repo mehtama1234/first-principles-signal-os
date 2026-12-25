@@ -21,4 +21,4 @@ Reviewers can inspect the live Disproof Lab receipt right beside the 5-Rung Why-
 - PostgreSQL / SQLite `CHECK (NOT claims_allowed OR review_status = 'verified')` enforced at the database engine level.
 - Zero ungrounded citations in `/advisor/diagnose`.
 - SHA-256 allowlist on every `/disproof/run` execution (`/disproof/sweep` checks the experiment id only).
-- All frontend components, tokens, charts, and boards built on **`@mehtama1234/signal-desk-ui` (v0.4.0)**.
+- All frontend components, tokens, charts, and boards built on **`@house/design-kit` (v0.4.0)**.

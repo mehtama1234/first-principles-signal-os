@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { BoundaryNote } from '@mehtama1234/signal-desk-ui';
-import { HeatGrid } from '@mehtama1234/signal-desk-ui/charts';
-import { DiffViewer } from '@mehtama1234/signal-desk-ui/editor';
-import { KnowledgeRings } from '@mehtama1234/signal-desk-ui/flow';
-import type { KnowNode, KnowType } from '@mehtama1234/signal-desk-ui/flow';
+import { BoundaryNote } from '@house/design-kit';
+import { HeatGrid } from '@house/design-kit/charts';
+import { DiffViewer } from '@house/design-kit/editor';
+import { KnowledgeRings } from '@house/design-kit/flow';
+import type { KnowNode, KnowType } from '@house/design-kit/flow';
 import { FrontierLandscapeData } from '../api';
 import { FrontierLandscape } from '../components/FrontierLandscape';
 

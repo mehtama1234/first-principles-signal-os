@@ -8,12 +8,14 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-WORKSPACE_ROOT = Path(os.environ.get("SIGNAL_OS_WORKSPACE_ROOT", "/home/antigravity/mehtama1234"))
+# Default: the folder that holds this repository and its sibling checkouts.
+WORKSPACE_ROOT = Path(os.environ.get("SIGNAL_OS_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[4])))
 
 SKIP_REPOS = {
-    "signal-desk-ui",
     "first-principles-signal-os",
     "agent-os-platform",
+    # Extra sibling checkouts to skip (for example the design kit), comma-separated.
+    *(n.strip() for n in os.environ.get("SIGNAL_OS_SKIP_REPOS", "").split(",") if n.strip()),
 }
 
 DOMAIN_RULES: list[tuple[str, str]] = [

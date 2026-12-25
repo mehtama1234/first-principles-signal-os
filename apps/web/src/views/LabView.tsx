@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Button } from '@mehtama1234/signal-desk-ui';
-import { LineChart } from '@mehtama1234/signal-desk-ui/charts';
+import { Button } from '@house/design-kit';
+import { LineChart } from '@house/design-kit/charts';
 import { ExperimentItem } from '../api';
 
 const LIMITS = [
@@ -41,7 +41,7 @@ export function LabView({
           ))}
         </select>
         <span className="sos-mono sos-muted">
-          SHA-256 allowlisted · isolated subprocess · official <code>signal-desk-ui/charts</code> LineChart break-point curves
+          SHA-256 allowlisted · isolated subprocess · official design-kit <code>charts</code> LineChart break-point curves
         </span>
       </div>
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BoundaryNote, Button, StatusTag } from '@mehtama1234/signal-desk-ui';
-import { MarkdownNote, SplitPane } from '@mehtama1234/signal-desk-ui/editor';
+import { BoundaryNote, Button, StatusTag } from '@house/design-kit';
+import { MarkdownNote, SplitPane } from '@house/design-kit/editor';
 import { api, CourseCatalog, CourseDetail, LibraryPillar } from '../api';
 import { DeepWhyLadder } from '../components/DeepWhyLadder';
 import { LimitIllustration } from '../components/LimitIllustration';
