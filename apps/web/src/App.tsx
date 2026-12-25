@@ -320,12 +320,12 @@ export function App() {
         <nav className="sos-nav" aria-label="Platform Surfaces">
           {(
             [
-              ['library', '0 · White Papers & Courses'],
-              ['radar', '1 · Topics & Solution Map'],
-              ['advisor', '2 · Problem Solver'],
-              ['lab', '3 · Interactive Lab Checks'],
-              ['learn', '4 · Practice & Explorer'],
-              ['review', '5 · Human Review Gate'],
+              ['library', 'Reading & Courses'],
+              ['radar', 'Field Map & Startups'],
+              ['advisor', 'Diagnose a Problem'],
+              ['lab', 'Live Demos'],
+              ['learn', 'Practice & Explorer'],
+              ['review', 'Human Review'],
             ] as [ProductTab, string][]
           ).map(([key, label]) => (
             <button

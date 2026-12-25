@@ -47,8 +47,8 @@ function WallErrorSandbox() {
     <div className="sos-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <div className="sos-row" style={{ justifyContent: 'space-between' }}>
         <div>
-          <div className="sos-kicker">LIVE DEMO A · LAB 09 · WALL CONSTRAINT</div>
-          <h4 style={{ margin: '0.15rem 0 0' }}>Watch a Tiny Inside Score Hide a Large Real Error</h4>
+          <div className="sos-kicker">WALL BOUNDARIES</div>
+          <h4 style={{ margin: '0.15rem 0 0' }}>Why a Small Inside Error Can Hide a Huge Mistake</h4>
         </div>
         <span
           className="sos-pill"
@@ -161,8 +161,8 @@ function SpikeProofSandbox() {
     <div className="sos-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <div className="sos-row" style={{ justifyContent: 'space-between' }}>
         <div>
-          <div className="sos-kicker">LIVE DEMO B · LAB 03 · BROKEN READINGS</div>
-          <h4 style={{ margin: '0.15rem 0 0' }}>Add Broken Sensor Spikes &amp; Compare Two Fit Rules</h4>
+          <div className="sos-kicker">BROKEN SENSORS</div>
+          <h4 style={{ margin: '0.15rem 0 0' }}>Why a Few Bad Spikes Pull a Normal Fit Off Track</h4>
         </div>
         <div className="sos-row" style={{ gap: '0.35rem' }}>
           <span className="sos-pill" style={{ background: RUST_WASH, color: RUST, fontWeight: 700 }}>Squared Err: {sim.errSqPct.toFixed(1)}%</span>
@@ -243,8 +243,8 @@ function SafetyBrakeSandbox() {
     <div className="sos-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <div className="sos-row" style={{ justifyContent: 'space-between' }}>
         <div>
-          <div className="sos-kicker">LIVE DEMO C · LAB 07 · HARD SAFETY WALL</div>
-          <h4 style={{ margin: '0.15rem 0 0' }}>Switch the Hard Safety Brake On or Off Under a Push Past the Wall</h4>
+          <div className="sos-kicker">SAFETY BRAKES</div>
+          <h4 style={{ margin: '0.15rem 0 0' }}>How a Brake Layer Stops a Machine Before the Wall</h4>
         </div>
         <span
           className="sos-pill"
@@ -307,11 +307,11 @@ export function LivePhysicsSandboxes() {
     <section style={{ marginBottom: '1.5rem' }}>
       <div className="sos-row" style={{ justifyContent: 'space-between', marginBottom: '0.75rem' }}>
         <div>
-          <div className="sos-kicker">LIVE BROWSER DEMOS (NO SERVER NEEDED)</div>
-          <h3 style={{ margin: '0.15rem 0 0' }}>Break &amp; Fix the Physics Live in Your Browser</h3>
+          <div className="sos-kicker">INTERACTIVE DEMOS</div>
+          <h3 style={{ margin: '0.15rem 0 0' }}>Try Breaking the Physics Yourself</h3>
         </div>
         <a href="./decks/frontier-keynote.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
-          Open 16-Slide Keynote ↗
+          Open Keynote Deck ↗
         </a>
       </div>
       <div className="sos-grid-2" style={{ gap: '1rem' }}>

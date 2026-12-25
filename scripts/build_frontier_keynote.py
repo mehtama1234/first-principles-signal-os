@@ -135,26 +135,26 @@ SVG_SOTA_TRAJECTORY = """
 
   <g font-family="Inter Tight, sans-serif">
     <circle cx="135" cy="235" r="5" fill="#8A6A4E"/><circle cx="135" cy="76" r="5" fill="#1E1510"/>
-    <text x="135" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#1E1510">1. Full Grid Math</text>
+    <text x="135" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#1E1510">Full Grid Math</text>
     <text x="135" y="64" text-anchor="middle" font-size="10" fill="#4A3728">Safe, hours per run</text>
 
     <circle cx="290" cy="128" r="5" fill="#8A6A4E"/><circle cx="290" cy="195" r="5" fill="#A84223"/>
-    <text x="290" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#1E1510">2. Pure Pattern AI</text>
+    <text x="290" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#1E1510">Pure Pattern AI</text>
     <text x="290" y="213" text-anchor="middle" font-size="10" fill="#A84223">Fast, breaks rules</text>
 
     <circle cx="455" cy="86" r="5" fill="#8A6A4E"/><circle cx="455" cy="156" r="5" fill="#A84223"/>
-    <text x="455" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#1E1510">3. Soft-Penalty AI</text>
-    <text x="455" y="174" text-anchor="middle" font-size="10" fill="#A84223">Lab 09: 58% hidden error</text>
+    <text x="455" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#1E1510">Soft-Penalty AI</text>
+    <text x="455" y="174" text-anchor="middle" font-size="10" fill="#A84223">58% hidden wall error</text>
 
     <circle cx="620" cy="68" r="5" fill="#8A6A4E"/><circle cx="620" cy="112" r="5" fill="#4A3728"/>
-    <text x="620" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#1E1510">4. Shape Maps (2025)</text>
+    <text x="620" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#1E1510">Shape Maps</text>
     <text x="620" y="130" text-anchor="middle" font-size="10" fill="#4A3728">1,000×–1M× faster</text>
 
     <!-- Frontier Highlight (Espresso + Rust accent) -->
     <rect x="698" y="32" width="150" height="60" rx="10" fill="#EDE4D5" stroke="#1E1510" stroke-width="1.6"/>
     <circle cx="775" cy="57" r="6.5" fill="#A84223"/>
-    <text x="773" y="82" text-anchor="middle" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E1510">2026–2028 FRONTIER</text>
-    <text x="775" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#A84223">5. Hard-Wall Hybrids</text>
+    <text x="773" y="82" text-anchor="middle" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E1510">NEXT WAVE</text>
+    <text x="775" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#A84223">Hard-Wall Hybrids</text>
   </g>
 
   <rect x="92" y="16" width="445" height="26" rx="6" fill="#F6F1E7" stroke="#D8CBB8"/>
@@ -182,7 +182,7 @@ SVG_QUADRANT = """
   <text x="28" y="156" text-anchor="middle" transform="rotate(-90 28 156)" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">HARD PHYSICAL GUARANTEES →</text>
 
   <text x="106" y="48" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#6B5340">SAFE BUT TOO SLOW</text>
-  <text x="824" y="48" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#1E1510">★ OPEN WHITE SPACE</text>
+  <text x="824" y="48" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#1E1510">★ OPEN SPACE</text>
   <text x="106" y="272" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#8A6A4E">MANUAL HAND TUNING</text>
   <text x="824" y="272" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#A84223">FAST BUT SILENTLY BREAKS LIMITS</text>
 
@@ -198,7 +198,7 @@ SVG_QUADRANT = """
 
   <!-- First-Gen Surrogates -->
   <circle cx="578" cy="142" r="20" fill="#8A6A4E" opacity="0.25"/><circle cx="578" cy="142" r="6.5" fill="#6B5340"/>
-  <text x="606" y="138" font-size="12" font-family="Inter Tight, sans-serif" font-weight="700" fill="#4A3728">First-Gen Fast AI &amp; Robot Brains</text>
+  <text x="606" y="138" font-size="12" font-family="Inter Tight, sans-serif" font-weight="700" fill="#4A3728">Fast AI Models &amp; Robot Brains</text>
   <text x="606" y="153" font-size="10.5" font-family="Inter Tight, sans-serif" fill="#6B5340">Fast answers; weak edge &amp; drift checks</text>
 
   <!-- White Space Wedge -->
@@ -213,7 +213,7 @@ SVG_QUADRANT = """
 SVG_VERTICAL_1_2_CHART = """
 <svg viewBox="0 0 380 86" style="width:100%;height:auto;display:block;margin-top:0.25rem">
   <rect width="380" height="86" rx="8" fill="#F6F1E7"/>
-  <text x="12" y="20" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">COOLING REACTION DELAY (VERIFIED PRODUCTION)</text>
+  <text x="12" y="20" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">COOLING REACTION DELAY IN PRODUCTION</text>
   <text x="12" y="42" font-size="10.5" font-family="Inter Tight, sans-serif" fill="#6B5340">Old Chiller Loop</text>
   <rect x="112" y="32" width="210" height="12" rx="4" fill="#A84223" opacity="0.8"/>
   <text x="328" y="42" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#A84223">Minutes</text>
@@ -239,7 +239,7 @@ SVG_VERTICAL_2_CHART = """
 SVG_VERTICAL_3_CHART = """
 <svg viewBox="0 0 380 86" style="width:100%;height:auto;display:block;margin-top:0.25rem">
   <rect width="380" height="86" rx="8" fill="#F6F1E7"/>
-  <text x="12" y="20" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">SIMULATION SPEED VS. WALL-ERROR CHECK</text>
+  <text x="12" y="20" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">HEAT ERROR WITH WEAK VS. HARD WALLS</text>
   <text x="12" y="42" font-size="10.5" font-family="Inter Tight, sans-serif" fill="#6B5340">Weak Wall Weight</text>
   <rect x="122" y="32" width="190" height="12" rx="4" fill="#A84223"/>
   <text x="318" y="42" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#A84223">58.2% err</text>
@@ -252,8 +252,7 @@ SVG_VERTICAL_3_CHART = """
 SVG_VERTICAL_4_CHART = """
 <svg viewBox="0 0 380 86" style="width:100%;height:auto;display:block;margin-top:0.25rem">
   <rect width="380" height="86" rx="8" fill="#F6F1E7"/>
-  <text x="12" y="20" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">$61B ACROSS 17 ROBOT-BRAIN BILLION-DOLLAR FIRMS</text>
-  <!-- Stacked horizontal bar -->
+  <text x="12" y="20" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">$61B ACROSS 17 BILLION-DOLLAR ROBOT FIRMS</text>
   <rect x="12" y="34" width="86" height="20" rx="4" fill="#1E1510"/>
   <rect x="102" y="34" width="70" height="20" rx="4" fill="#4A3728"/>
   <rect x="176" y="34" width="192" height="20" rx="4" fill="#D8CBB8"/>
@@ -361,12 +360,12 @@ SVG_PATENT_HEATMAP = """
     <text x="805" y="34">SELF-AUDIT CHECK</text>
   </g>
   <g font-family="Inter Tight, sans-serif" font-size="12" font-weight="700" fill="#1E1510">
-    <text x="22" y="78">1. Fast Physics Models</text>
-    <text x="22" y="136">2. Control &amp; Cooling</text>
-    <text x="22" y="194">3. Sensing &amp; Navigation</text>
-    <text x="22" y="252">4. Live Rule Discovery</text>
+    <text x="22" y="78">Fast Physics Models</text>
+    <text x="22" y="136">Control &amp; Cooling</text>
+    <text x="22" y="194">Sensing &amp; Navigation</text>
+    <text x="22" y="252">Live Rule Finding</text>
   </g>
-  <!-- Rust=Crowded, Toasted Cream=Emerging, Espresso=Wide-Open White Space -->
+  <!-- Rust=Crowded, Toasted Cream=Early, Espresso=Wide Open -->
   <!-- Row 1 -->
   <rect x="262" y="50" width="146" height="44" rx="8" fill="#F3E2DA" stroke="#A84223"/><text x="335" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#A84223">CROWDED</text>
   <rect x="422" y="50" width="146" height="44" rx="8" fill="#EDE4D5" stroke="#B8A68E"/><text x="495" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#6B5340">EARLY</text>
@@ -391,34 +390,34 @@ SVG_PATENT_HEATMAP = """
 """
 
 SVG_VERIFIED_PROOFS = """
-<svg viewBox="0 0 880 300" role="img" aria-label="Seven verified lab improvements from 4.97x to 2455x" style="width:100%;height:auto;display:block">
+<svg viewBox="0 0 880 300" role="img" aria-label="Seven measured improvements in reproducible tests" style="width:100%;height:auto;display:block">
   <rect x="4" y="4" width="872" height="292" rx="14" fill="#FCF9F3" stroke="#D8CBB8" stroke-width="1.4"/>
   <g font-family="Inter Tight, sans-serif">
-    <text x="22" y="44" font-size="12" font-weight="700" fill="#1E1510">Lab 04 · Smooth Weighted Rule Discovery (5% Noise)</text>
+    <text x="22" y="44" font-size="12" font-weight="700" fill="#1E1510">Smooth-Average Rule Finding (5% Noise)</text>
     <rect x="370" y="31" width="380" height="18" rx="5" fill="#1E1510"/>
     <text x="762" y="45" font-size="12.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#1E1510">2,455× lower err</text>
 
-    <text x="22" y="84" font-size="12" font-weight="700" fill="#1E1510">Lab 09 · Hard Wall Enforcement vs. Weak Weight</text>
+    <text x="22" y="84" font-size="12" font-weight="700" fill="#1E1510">Hard Wall Enforcement vs. Weak Weight</text>
     <rect x="370" y="71" width="332" height="18" rx="5" fill="#A84223"/>
     <text x="714" y="85" font-size="12.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#A84223">877× lower err</text>
 
-    <text x="22" y="124" font-size="12" font-weight="700" fill="#1E1510">Lab 03 · Plain Distance Fit Under 10% Broken Spikes</text>
+    <text x="22" y="124" font-size="12" font-weight="700" fill="#1E1510">Plain Distance Fit Under 10% Broken Spikes</text>
     <rect x="370" y="111" width="256" height="18" rx="5" fill="#4A3728"/>
     <text x="638" y="125" font-size="12.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">150× lower err</text>
 
-    <text x="22" y="164" font-size="12" font-weight="700" fill="#1E1510">Lab 06 · 8 Smart Anchor Spots vs. Full 200-Spot Grid</text>
+    <text x="22" y="164" font-size="12" font-weight="700" fill="#1E1510">8 Smart Anchor Spots vs. Full 200-Spot Grid</text>
     <rect x="370" y="151" width="186" height="18" rx="5" fill="#6B5340"/>
     <text x="568" y="165" font-size="12.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#6B5340">25× less work</text>
 
-    <text x="22" y="204" font-size="12" font-weight="700" fill="#1E1510">Lab 08 · Self-Checking Tracker vs. Blind Forecast</text>
+    <text x="22" y="204" font-size="12" font-weight="700" fill="#1E1510">Self-Checking Tracker vs. Blind Forecast</text>
     <rect x="370" y="191" width="160" height="18" rx="5" fill="#8A6A4E"/>
     <text x="542" y="205" font-size="12.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#6B5340">14× tighter lock</text>
 
-    <text x="22" y="244" font-size="12" font-weight="700" fill="#1E1510">Lab 02 · Smooth Fade Window vs. Sharp Cliff Cut</text>
+    <text x="22" y="244" font-size="12" font-weight="700" fill="#1E1510">Smooth Fade Window vs. Sharp Cliff Cut</text>
     <rect x="370" y="231" width="154" height="18" rx="5" fill="#8A6A4E"/>
     <text x="536" y="245" font-size="12.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#6B5340">13.7× sharper</text>
 
-    <text x="22" y="280" font-size="12" font-weight="700" fill="#1E1510">Lab 01 · Following a Moving Wave vs. Fixed Camera</text>
+    <text x="22" y="280" font-size="12" font-weight="700" fill="#1E1510">Following a Moving Wave vs. Fixed Camera</text>
     <rect x="370" y="267" width="114" height="18" rx="5" fill="#B8A68E"/>
     <text x="496" y="281" font-size="12.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">4.97× capture (100%)</text>
   </g>
@@ -427,33 +426,33 @@ SVG_VERIFIED_PROOFS = """
 
 SVG_ARCHITECTURE_STACK = """
 <svg viewBox="0 0 880 285" role="img" aria-label="Three-layer system architecture" style="width:100%;height:auto;display:block">
-  <!-- Layer 3 -->
+  <!-- Top -->
   <rect x="20" y="14" width="840" height="74" rx="12" fill="#FCF9F3" stroke="#8A6A4E" stroke-width="1.6"/>
-  <text x="42" y="42" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#6B5340">LAYER 3 · HUMAN SIGN-OFF &amp; PROOF GATE</text>
+  <text x="42" y="42" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#6B5340">HUMAN SIGN-OFF &amp; PROOF GATE</text>
   <text x="42" y="68" font-size="15" font-family="Inter Tight, sans-serif" font-weight="600" fill="#1E1510">Plain-word records, exact break tests, and human approval before any claim controls hardware</text>
 
   <path d="M440 88 L440 106" stroke="#8A6A4E" stroke-width="2"/>
 
-  <!-- Layer 2 -->
+  <!-- Middle -->
   <rect x="20" y="106" width="840" height="74" rx="12" fill="#EDE4D5" stroke="#4A3728" stroke-width="1.6"/>
-  <text x="42" y="134" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">LAYER 2 · SELF-CHECKING SENSOR &amp; NOISE ENGINE</text>
+  <text x="42" y="134" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">SELF-CHECKING SENSOR &amp; NOISE ENGINE</text>
   <text x="42" y="160" font-size="15" font-family="Inter Tight, sans-serif" font-weight="600" fill="#1E1510">Live drift alarms, spike-proof sensor blending (150×), and smooth-average rule finding (2,455×)</text>
 
   <path d="M440 180 L440 198" stroke="#8A6A4E" stroke-width="2"/>
 
-  <!-- Layer 1 -->
+  <!-- Bottom -->
   <rect x="20" y="198" width="840" height="74" rx="12" fill="#1E1510"/>
-  <text x="42" y="226" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#D8CBB8">LAYER 1 · HARD PHYSICAL WALLS &amp; FAST KERNEL</text>
+  <text x="42" y="226" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#D8CBB8">HARD PHYSICAL WALLS &amp; FAST KERNEL</text>
   <text x="42" y="252" font-size="15" font-family="Inter Tight, sans-serif" font-weight="600" fill="#FCF9F3">Millisecond safety brakes (0 wall crossings), hard-wall models (877×), and 8 smart anchor spots (25×)</text>
 </svg>
 """
 
 SVG_GTM_ROADMAP = """
-<svg viewBox="0 0 880 240" role="img" aria-label="Three-stage commercial rollout" style="width:100%;height:auto;display:block">
-  <!-- Stage 1 -->
+<svg viewBox="0 0 880 240" role="img" aria-label="Three-step commercial rollout" style="width:100%;height:auto;display:block">
+  <!-- First -->
   <rect x="10" y="20" width="268" height="200" rx="14" fill="#FCF9F3" stroke="#A84223" stroke-width="1.8"/>
   <rect x="26" y="36" width="96" height="22" rx="11" fill="#F3E2DA"/>
-  <text x="74" y="51" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#A84223">STAGE 1 · NOW</text>
+  <text x="74" y="51" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#A84223">START NOW</text>
   <text x="26" y="84" font-size="17" font-family="Fraunces, Georgia, serif" font-weight="700" fill="#1E1510">Drop-In Safety Wrapper</text>
   <text x="26" y="114" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#4A3728">Sit in front of existing cooling,</text>
   <text x="26" y="132" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#4A3728">robot, or simulation software.</text>
@@ -463,10 +462,10 @@ SVG_GTM_ROADMAP = """
 
   <path d="M284 120 L304 120" stroke="#8A6A4E" stroke-width="2.2" stroke-linecap="round"/>
 
-  <!-- Stage 2 -->
+  <!-- Next -->
   <rect x="306" y="20" width="268" height="200" rx="14" fill="#EDE4D5" stroke="#4A3728" stroke-width="1.8"/>
   <rect x="322" y="36" width="118" height="22" rx="11" fill="#FCF9F3"/>
-  <text x="381" y="51" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">STAGE 2 · YR 1–2</text>
+  <text x="381" y="51" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">YEAR 1–2</text>
   <text x="322" y="84" font-size="17" font-family="Fraunces, Georgia, serif" font-weight="700" fill="#1E1510">Verified Fast Simulator</text>
   <text x="322" y="114" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#4A3728">Replace slow grid runs with</text>
   <text x="322" y="132" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#4A3728">hard-wall fast models.</text>
@@ -476,10 +475,10 @@ SVG_GTM_ROADMAP = """
 
   <path d="M580 120 L600 120" stroke="#8A6A4E" stroke-width="2.2" stroke-linecap="round"/>
 
-  <!-- Stage 3 -->
+  <!-- Long Term -->
   <rect x="602" y="20" width="268" height="200" rx="14" fill="#1E1510"/>
   <rect x="618" y="36" width="118" height="22" rx="11" fill="#4A3728"/>
-  <text x="677" y="51" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#FCF9F3">STAGE 3 · YR 3+</text>
+  <text x="677" y="51" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#FCF9F3">YEAR 3+</text>
   <text x="618" y="84" font-size="17" font-family="Fraunces, Georgia, serif" font-weight="700" fill="#FCF9F3">Physical Operating Layer</text>
   <text x="618" y="114" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#EDE4D5">Closed-loop sensing, modeling,</text>
   <text x="618" y="132" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#EDE4D5">and safe control across fleets</text>
@@ -494,7 +493,7 @@ def build_html() -> str:
     slides: list[dict[str, str]] = [
         # SLIDE 1: COVER
         {
-            "kicker": "CONFERENCE & INVESTOR KEYNOTE · DECEMBER 2026",
+            "kicker": "PHYSICAL-WORLD AI · DECEMBER 2026",
             "title": "Where Physical-World AI Is Headed: Research, Startups & Open Patent Space",
             "notes": "Open by framing the shift from word-predicting AI to machine-controlling AI. Every number on this deck is pinned to a verified December 2026 source or a live reproducible test.",
             "body": f"""
@@ -505,11 +504,11 @@ def build_html() -> str:
                   <div class="kpi"><div class="kpi-val">$803B–$828B</div><div class="kpi-lbl">2026 Top-5 AI Build Budget</div></div>
                   <div class="kpi"><div class="kpi-val">17 Leaders</div><div class="kpi-lbl">$61B Robot-Brain Value</div></div>
                   <div class="kpi"><div class="kpi-val">+1,400%</div><div class="kpi-lbl">Physics-AI Patent Surge</div></div>
-                  <div class="kpi"><div class="kpi-val">15 / 15 Pass</div><div class="kpi-lbl">Verified Break-Test Labs</div></div>
+                  <div class="kpi"><div class="kpi-val">15 / 15 Pass</div><div class="kpi-lbl">Reproducible Break Tests</div></div>
                 </div>
                 <div class="cover-links">
                   <a class="btn-solid" href="../index.html">Open Interactive Guide →</a>
-                  <a class="btn-ghost" href="./index.html">9-Topic Technical Deck</a>
+                  <a class="btn-ghost" href="./index.html">Technical Deck</a>
                   <a class="btn-ghost" href="../guide/index.html">Overview</a>
                 </div>
               </div>
@@ -519,8 +518,8 @@ def build_html() -> str:
         },
         # SLIDE 2: THE REAL PROBLEM
         {
-            "kicker": "01 · THE CORE PROBLEM",
-            "title": "Why AI Built for Words Fails on Real Physical Machines",
+            "kicker": "THE PROBLEM",
+            "title": "Why Software Built for Words Fails on Real Machines",
             "notes": "Focus on failure cost. Buyers ship a 99%-accurate word tool immediately, but a 99%-accurate cooling or flight controller still breaks expensive hardware.",
             "body": f"""
             {SVG_TEXT_VS_PHYSICAL}
@@ -531,72 +530,72 @@ def build_html() -> str:
         },
         # SLIDE 3: WHERE RESEARCH IS HEADED
         {
-            "kicker": "02 · WHERE RESEARCH IS HEADED (2018 → 2028)",
-            "title": "Five Stages of Physical-World AI — and Why Stage 5 Wins Real Factories",
-            "notes": "Walk left to right: Stage 1 was accurate but slow; Stage 2 was fast but broke physical laws; Stage 3 hid 58% wall errors; Stage 4 gave 1,000x speed; Stage 5 builds hard walls and live drift alarms inside.",
+            "kicker": "RESEARCH ARC · 2018 TO 2028",
+            "title": "How Physical-World AI Evolved — and What Wins Real Factories",
+            "notes": "Walk left to right: Full Grid Math was accurate but slow; Pure Pattern AI was fast but broke physical laws; Soft-Penalty AI hid 58% wall errors; Shape Maps gave 1,000x speed; Hard-Wall Hybrids build safety inside.",
             "body": f"""
             {SVG_SOTA_TRAJECTORY}
             <div class="three-col">
-              <div class="mini-card"><strong>2019–2024 Trap:</strong> Soft penalties look clean on training charts while hiding large errors at physical walls.</div>
-              <div class="mini-card"><strong>2025–2026 Leap:</strong> Shape-to-shape learned maps run 1,000× to 1,000,000× faster than full grids.</div>
-              <div class="mini-card dark-card"><strong>2026–2028 Winner:</strong> Hard physical walls + live drift alarms built directly into the solver and controller.</div>
+              <div class="mini-card"><strong>The Soft-Penalty Trap:</strong> Training charts look clean while large errors hide along physical walls.</div>
+              <div class="mini-card"><strong>The Speed Leap:</strong> Shape-to-shape learned maps run 1,000× to 1,000,000× faster than full grids.</div>
+              <div class="mini-card dark-card"><strong>What Wins Production:</strong> Hard physical walls + live drift alarms built directly into the solver and controller.</div>
             </div>
             """,
         },
-        # SLIDE 4: THE 6 HARD LIMITS (WITH 6 MINI-ILLUSTRATIONS)
+        # SLIDE 4: SIX REASONS REAL-WORLD AI FAILS
         {
-            "kicker": "03 · SIX HARD PHYSICAL & DATA LIMITS",
-            "title": "Every Physical-World Startup Hits the Same Six Walls",
+            "kicker": "SIX FAILURE MODES",
+            "title": "Six Reasons Physical-World AI Stalls in the Real World",
             "notes": "Each card pairs a simple visual of the failure with the exact error measured in our reproducible tests.",
             "body": f"""
             <div class="six-grid">
-              <div class="limit-card">{MINI_NOISE}<div class="tag">1 · INFORMATION</div><h4>Noisy Readings Explode</h4><p>Subtracting noisy neighbors blows up rule error to <strong>1,006.7%</strong> (Lab 04). Smooth averages cut it 2,455×.</p></div>
-              <div class="limit-card">{MINI_WALL}<div class="tag">2 · BOUNDARY WALL</div><h4>Soft Walls Hide Drift</h4><p>A tiny inside score (0.00059) still hides a <strong>58.18%</strong> real heat error when walls are weak (Lab 09).</p></div>
-              <div class="limit-card">{MINI_SPIKE}<div class="tag">3 · SAMPLE SUPPORT</div><h4>Broken Spikes Pull Fits</h4><p>Just 10% broken readings pull squared-error lines off by <strong>75.02%</strong> vs. 0.50% for plain distance (Lab 03).</p></div>
-              <div class="limit-card">{MINI_WATERBED}<div class="tag">4 · FEEDBACK &amp; DELAY</div><h4>Pushing One Speed Bulges Another</h4><p>Quieting slow shake on a tipping machine forces a hard <strong>3.081</strong> extra bulge elsewhere (Lab 07).</p></div>
-              <div class="limit-card">{MINI_ANCHORS}<div class="tag">5 · WAITING &amp; MOVEMENT</div><h4>Full Grids Stall Live Decisions</h4><p>Checking every spot slows flow 25×; checking 8 smart anchor spots keeps error at <strong>0.63%</strong> (Lab 06).</p></div>
-              <div class="limit-card">{MINI_TRACKER}<div class="tag">6 · BLIND CONFIDENCE</div><h4>Overconfident Trackers Ignore Fresh Data</h4><p>Trusting math 100% makes trackers ignore fresh GPS, drifting <strong>4.39</strong> vs. <strong>0.314</strong> when self-checked (Lab 08).</p></div>
+              <div class="limit-card">{MINI_NOISE}<div class="tag">NOISY SENSORS</div><h4>Noisy Readings Explode</h4><p>Subtracting noisy neighbors blows up rule error to <strong>1,006.7%</strong>. Smooth averages cut it 2,455×.</p></div>
+              <div class="limit-card">{MINI_WALL}<div class="tag">SOFT WALLS</div><h4>Walls Hide Real Drift</h4><p>A tiny inside score (0.00059) still hides a <strong>58.18%</strong> real heat error when walls are weak.</p></div>
+              <div class="limit-card">{MINI_SPIKE}<div class="tag">BROKEN SPIKES</div><h4>Bad Readings Pull Fits</h4><p>Just 10% broken readings pull squared-error lines off by <strong>75.02%</strong> vs. 0.50% for plain distance.</p></div>
+              <div class="limit-card">{MINI_WATERBED}<div class="tag">CONTROL TRADEOFF</div><h4>Quieting One Speed Bulges Another</h4><p>Quieting slow shake on a tipping machine forces a hard <strong>3.081</strong> extra bulge elsewhere.</p></div>
+              <div class="limit-card">{MINI_ANCHORS}<div class="tag">SLOW GRIDS</div><h4>Full Grids Stall Live Decisions</h4><p>Checking every spot slows flow 25×; checking 8 smart anchor spots keeps error at <strong>0.63%</strong>.</p></div>
+              <div class="limit-card">{MINI_TRACKER}<div class="tag">BLIND CONFIDENCE</div><h4>Overconfident Trackers Ignore Fresh Data</h4><p>Trusting math 100% makes trackers ignore fresh GPS, drifting <strong>4.39</strong> vs. <strong>0.314</strong> when self-checked.</p></div>
             </div>
             """,
         },
         # SLIDE 5: 2x2 STRATEGIC QUADRANT
         {
-            "kicker": "04 · WHERE THE OPEN SPACE SITS",
-            "title": "The 2×2 Map: Fast Decisions Without Giving Up Hard Safety Guarantees",
+            "kicker": "MARKET POSITION",
+            "title": "Fast Enough to Act, Safe Enough to Trust",
             "notes": "Old vendors sit top-left (safe, slow). Most new AI startups sit bottom-right or middle-right (fast, uncertified). Top-right is the wide-open commercial wedge.",
             "body": f"""
             {SVG_QUADRANT}
             <div class="callout-bar dark-bar">
-              <strong>The Core Buyer Truth:</strong> Energy, aerospace, defense, and factory buyers will not pay for speed alone — they pay for <em>fast decisions that cannot silently cross physical limits</em>.
+              <strong>The Buyer Truth:</strong> Energy, aerospace, defense, and factory buyers will not pay for speed alone — they pay for <em>fast decisions that cannot silently cross physical limits</em>.
             </div>
             """,
         },
-        # SLIDE 6: 6-VERTICAL STARTUP ECOSYSTEM MAP
+        # SLIDE 6: SIX MARKETS
         {
-            "kicker": "05 · SIX STARTUP ARENAS",
-            "title": "Six Physical-World Markets Solving Hardware Bottlenecks Right Now",
-            "notes": "Give a crisp 30-second overview of all six arenas before walking through each pair with verified data charts on Slides 7–9.",
+            "kicker": "STARTUP LANDSCAPE",
+            "title": "Six Physical-World Markets Solving Hardware Bottlenecks Today",
+            "notes": "Give a crisp 30-second overview of all six markets before walking through each pair with verified data charts.",
             "body": f"""
             <div class="six-grid">
-              <div class="vert-card"><div class="vert-ico">{ICON_ENERGY}</div><h4>1. Energy &amp; Cooling Control</h4><p><strong>Active:</strong> Phaidra, Camus Energy</p><p class="muted">Server-hall liquid cooling &amp; flexible grid power.</p></div>
-              <div class="vert-card"><div class="vert-ico">{ICON_SENSING}</div><h4>2. Sensing &amp; GPS-Free Nav</h4><p><strong>Active:</strong> SandboxAQ, Q-CTRL, Gecko, Augury</p><p class="muted">Magnetic-map navigation &amp; climbing inspection robots.</p></div>
-              <div class="vert-card"><div class="vert-ico">{ICON_SIM}</div><h4>3. Fast Engineering Simulation</h4><p><strong>Active:</strong> PhysicsX, Luminary Cloud, BeyondMath</p><p class="muted">Real-time airflow, heat, and part strength checks.</p></div>
-              <div class="vert-card"><div class="vert-ico">{ICON_ROBOT}</div><h4>4. Robotics &amp; Safe Motion</h4><p><strong>Active:</strong> Skild AI, Physical Intelligence, Figure</p><p class="muted">General robot brains for factories &amp; warehouses.</p></div>
-              <div class="vert-card"><div class="vert-ico">{ICON_WEATHER}</div><h4>5. Weather &amp; Earth Systems</h4><p><strong>Active:</strong> Tomorrow.io, WindBorne, OroraTech</p><p class="muted">Satellite + AI extreme storm &amp; wildfire alerts.</p></div>
-              <div class="vert-card"><div class="vert-ico">{ICON_MATERIALS}</div><h4>6. Materials &amp; Molecules</h4><p><strong>Active:</strong> CuspAI, Lila Sciences, Periodic, Orbital</p><p class="muted">Computer-designed battery liquids, chips &amp; filters.</p></div>
+              <div class="vert-card"><div class="vert-ico">{ICON_ENERGY}</div><h4>Energy &amp; Cooling Control</h4><p><strong>Active:</strong> Phaidra, Camus Energy</p><p class="muted">Server-hall liquid cooling &amp; flexible grid power.</p></div>
+              <div class="vert-card"><div class="vert-ico">{ICON_SENSING}</div><h4>Sensing &amp; GPS-Free Nav</h4><p><strong>Active:</strong> SandboxAQ, Q-CTRL, Gecko, Augury</p><p class="muted">Magnetic-map navigation &amp; climbing inspection robots.</p></div>
+              <div class="vert-card"><div class="vert-ico">{ICON_SIM}</div><h4>Fast Engineering Simulation</h4><p><strong>Active:</strong> PhysicsX, Luminary Cloud, BeyondMath</p><p class="muted">Real-time airflow, heat, and part strength checks.</p></div>
+              <div class="vert-card"><div class="vert-ico">{ICON_ROBOT}</div><h4>Robotics &amp; Safe Motion</h4><p><strong>Active:</strong> Skild AI, Physical Intelligence, Figure</p><p class="muted">General robot brains for factories &amp; warehouses.</p></div>
+              <div class="vert-card"><div class="vert-ico">{ICON_WEATHER}</div><h4>Weather &amp; Earth Systems</h4><p><strong>Active:</strong> Tomorrow.io, WindBorne, OroraTech</p><p class="muted">Satellite + AI extreme storm &amp; wildfire alerts.</p></div>
+              <div class="vert-card"><div class="vert-ico">{ICON_MATERIALS}</div><h4>Materials &amp; Molecules</h4><p><strong>Active:</strong> CuspAI, Lila Sciences, Periodic, Orbital</p><p class="muted">Computer-designed battery liquids, chips &amp; filters.</p></div>
             </div>
             """,
         },
-        # SLIDE 7: VERTICALS 1 & 2 DEEP DIVE (WITH 2 BESPOKE GRAPHS)
+        # SLIDE 7: ENERGY & SENSING
         {
-            "kicker": "06 · STARTUP DEEP DIVE · ENERGY & SENSING",
-            "title": "Arenas 1 & 2: Server-Hall Cooling, Grid Power & GPS-Free Navigation",
+            "kicker": "ENERGY & SENSING",
+            "title": "Cooling Power, Jammed Skies, and Inspection Robots",
             "notes": "Point to the two verified bar charts: Phaidra cut liquid-cooling delay from minutes to under 10 seconds, while GPS jamming hit 1,500+ flights every day.",
             "body": f"""
             <div class="two-col">
               <div class="deep-card">
                 <div>
-                  <div class="tag">ARENA 1 · ENERGY &amp; COOLING</div>
+                  <div class="tag">ENERGY &amp; COOLING</div>
                   <h3>Stopping Heat Spikes Before They Build</h3>
                   <ul>
                     <li><strong>Phaidra:</strong> Reads live rack power early to steer liquid cooling (CoreWeave &amp; Applied Digital, Mar 2026) — boosting monthly AI output <strong>10%–15%</strong> without extra power lines.</li>
@@ -604,11 +603,11 @@ def build_html() -> str:
                   </ul>
                 </div>
                 {SVG_VERTICAL_1_2_CHART}
-                <div class="gap-box"><strong>Open Gap:</strong> Hard safety brakes wrapped around learned cooling agents so sudden power drops never trip heat or breaker walls.</div>
+                <div class="gap-box"><strong>Missing Piece:</strong> Hard safety brakes wrapped around learned cooling agents so sudden power drops never trip heat or breaker walls.</div>
               </div>
               <div class="deep-card">
                 <div>
-                  <div class="tag">ARENA 2 · SENSING &amp; GPS-FREE NAV</div>
+                  <div class="tag">SENSING &amp; NAVIGATION</div>
                   <h3>Flying &amp; Inspecting When GPS Drops Out</h3>
                   <ul>
                     <li><strong>SandboxAQ &amp; Q-CTRL:</strong> Match Earth's magnetic field to maps when GPS is jammed; flight-tested on Northrop Grumman's unmanned aircraft (Sep 2026).</li>
@@ -616,21 +615,21 @@ def build_html() -> str:
                   </ul>
                 </div>
                 {SVG_VERTICAL_2_CHART}
-                <div class="gap-box"><strong>Open Gap:</strong> Self-checking trackers that spot their own drift live (14× tighter lock) and ignore 10%+ broken sensor spikes (150× cleaner).</div>
+                <div class="gap-box"><strong>Missing Piece:</strong> Self-checking trackers that spot their own drift live (14× tighter lock) and ignore 10%+ broken sensor spikes (150× cleaner).</div>
               </div>
             </div>
             """,
         },
-        # SLIDE 8: VERTICALS 3 & 4 DEEP DIVE (WITH 2 BESPOKE GRAPHS)
+        # SLIDE 8: SIMULATION & ROBOTICS
         {
-            "kicker": "07 · STARTUP DEEP DIVE · SIMULATION & ROBOTICS",
-            "title": "Arenas 3 & 4: Instant Engineering Models & $61B Robot Brains",
+            "kicker": "SIMULATION & ROBOTICS",
+            "title": "Instant Engineering Tests and $61B Robot Brains",
             "notes": "Highlight both the speed and the missing safety layer: fast simulators still need hard wall checks, and $61B of robot-brain startups still need hard contact brakes.",
             "body": f"""
             <div class="two-col">
               <div class="deep-card">
                 <div>
-                  <div class="tag">ARENA 3 · FAST ENGINEERING SIMULATION</div>
+                  <div class="tag">FAST SIMULATION</div>
                   <h3>Hardware Teams Cannot Wait Days Per Test</h3>
                   <ul>
                     <li><strong>PhysicsX:</strong> Pre-trained physics models claiming <strong>10,000×–1,000,000×</strong> faster runs than old grid tools, paired with embedded customer engineers.</li>
@@ -638,11 +637,11 @@ def build_html() -> str:
                   </ul>
                 </div>
                 {SVG_VERTICAL_3_CHART}
-                <div class="gap-box"><strong>Open Gap:</strong> Hard-wall fast models checking only 8 smart anchor spots (25× less work) with a proven error bound on every answer.</div>
+                <div class="gap-box"><strong>Missing Piece:</strong> Hard-wall fast models checking only 8 smart anchor spots (25× less work) with a proven error bound on every answer.</div>
               </div>
               <div class="deep-card">
                 <div>
-                  <div class="tag">ARENA 4 · ROBOTICS &amp; SAFE MOTION</div>
+                  <div class="tag">ROBOTICS &amp; MOTION</div>
                   <h3>Massive Capital — Still Missing Hard Contact Brakes</h3>
                   <ul>
                     <li><strong>Skild AI ($14B+):</strong> Raised $1.4B (Jan 2026), reports <strong>$100M+ yearly sales</strong> across 60+ buyers for its general robot brain.</li>
@@ -650,21 +649,21 @@ def build_html() -> str:
                   </ul>
                 </div>
                 {SVG_VERTICAL_4_CHART}
-                <div class="gap-box"><strong>Open Gap:</strong> A fast safety-brake layer sitting between any robot brain and its motors — guaranteeing zero collisions or force spikes on new weights.</div>
+                <div class="gap-box"><strong>Missing Piece:</strong> A fast safety-brake layer sitting between any robot brain and its motors — guaranteeing zero collisions or force spikes on new weights.</div>
               </div>
             </div>
             """,
         },
-        # SLIDE 9: VERTICALS 5 & 6 DEEP DIVE (WITH 2 BESPOKE FLOW DIAGRAMS)
+        # SLIDE 9: WEATHER & MATERIALS
         {
-            "kicker": "08 · STARTUP DEEP DIVE · WEATHER & MATERIALS",
-            "title": "Arenas 5 & 6: Extreme Storm Forecasting & Computer-Designed Materials",
+            "kicker": "WEATHER & MATERIALS",
+            "title": "Extreme Storm Forecasting and Computer-Designed Materials",
             "notes": "Software predictions alone are never enough: winners pair fast physics models with real satellites, weather balloons, and automated wet labs.",
             "body": f"""
             <div class="two-col">
               <div class="deep-card">
                 <div>
-                  <div class="tag">ARENA 5 · WEATHER &amp; EARTH SYSTEMS</div>
+                  <div class="tag">WEATHER &amp; EARTH</div>
                   <h3>Extreme Storms &amp; Fires Move Faster Than Old Grids</h3>
                   <ul>
                     <li><strong>Tomorrow.io:</strong> Own satellites + radar + AI forecasts; picked by the U.S. weather agency (NOAA) for its national forecast center (Sep 2026).</li>
@@ -672,128 +671,128 @@ def build_html() -> str:
                   </ul>
                 </div>
                 {SVG_VERTICAL_5_FLOW}
-                <div class="gap-box"><strong>Open Gap:</strong> Physics-checked extreme-storm forecasts paired with smart sensor steering (deciding where to aim the next balloon or satellite).</div>
+                <div class="gap-box"><strong>Missing Piece:</strong> Physics-checked extreme-storm forecasts paired with smart sensor steering (deciding where to aim the next balloon or satellite).</div>
               </div>
               <div class="deep-card">
                 <div>
-                  <div class="tag">ARENA 6 · MATERIALS &amp; MOLECULES</div>
-                  <h3>Turning Software Proposals Into Real Factory Materials</h3>
+                  <div class="tag">MATERIALS &amp; MOLECULES</div>
+                  <h3>Turning Software Ideas Into Real Factory Materials</h3>
                   <ul>
                     <li><strong>CuspAI ($580M raised, $3.0B–$5.6B est.):</strong> Launched its Materials Foundry (Jul 2026) with NVIDIA, Meta, Samsung, Hyundai, Henkel &amp; Applied Materials.</li>
                     <li><strong>Lila Sciences, Periodic Labs, Orbital &amp; SandboxAQ:</strong> Pairing computer molecule design with automated lab synthesis.</li>
                   </ul>
                 </div>
                 {SVG_VERTICAL_6_FLOW}
-                <div class="gap-box"><strong>Open Gap:</strong> Rotation-locked 3D predictors tied directly to real lab break-tests so early trials convert into repeat factory orders.</div>
+                <div class="gap-box"><strong>Missing Piece:</strong> Rotation-locked 3D predictors tied directly to real lab break-tests so early trials convert into repeat factory orders.</div>
               </div>
             </div>
             """,
         },
-        # SLIDE 10: PATENT & IP LANDSCAPE
+        # SLIDE 10: PATENT TRENDS
         {
-            "kicker": "09 · PATENT LANDSCAPE (VERIFIED DATA)",
-            "title": "Physics-AI Patents Surged +1,400% — Yet No Single Company Owns the Field",
+            "kicker": "PATENT TRENDS",
+            "title": "Physics-AI Patents Surged +1,400% — Yet Nobody Owns the Field",
             "notes": "Walk through all three verified PatSnap charts (Sep 2026): 1 to 15 to 36 filings, top-5 hold only 21%, and 59 of 81 are routed through China — leaving US/EU space wide open.",
             "body": f"""
             {SVG_PATENT_CHARTS}
             <div class="callout-bar">
-              <strong>Key Patent Read-Out:</strong> Two-thirds of all filings sit across small one- or two-patent entrants. Western industrial software giants (such as Siemens, <code>WO2025023920A1</code>, Jan 2025) are only beginning to file.
+              <strong>Key Read-Out:</strong> Two-thirds of all filings sit across small one- or two-patent entrants. Western industrial software giants (such as Siemens, <code>WO2025023920A1</code>, Jan 2025) are only beginning to file.
             </div>
             """,
         },
-        # SLIDE 11: PATENT WHITE-SPACE HEATMAP
+        # SLIDE 11: OPEN PATENT SPACE
         {
-            "kicker": "10 · OPEN PATENT SPACE",
-            "title": "Patent Heatmap: Where Filings Are Crowded vs. Wide Open to Stake",
+            "kicker": "OPEN PATENT SPACE",
+            "title": "Where Patent Filings Are Crowded vs. Wide Open",
             "notes": "Skip generic offline soft-penalty models (rust boxes). File in the dark espresso boxes: hard safety walls, live self-audits, and noise-proof edge rule finding.",
             "body": f"""
             {SVG_PATENT_HEATMAP}
             <div class="callout-bar dark-bar">
-              <strong>4 Priority Patent Families to File Next:</strong> (1) Hard-wall fast physics models · (2) Live safety-brake wrappers for AI controllers · (3) Self-checking drift &amp; spike-proof trackers · (4) Noise-proof live rule finding.
+              <strong>Four Wide-Open Patent Areas:</strong> Hard-wall fast physics models · Live safety-brake wrappers for AI controllers · Self-checking drift &amp; spike-proof trackers · Noise-proof live rule finding.
             </div>
             """,
         },
-        # SLIDE 12: VERIFIED PROOF NUMBERS
+        # SLIDE 12: TEST RESULTS
         {
-            "kicker": "11 · MEASURED LAB PROOF (ZERO HAND-WAVING)",
-            "title": "Seven Measured Improvements Proven in Reproducible Python Tests",
+            "kicker": "TEST RESULTS",
+            "title": "What Actually Works When You Test It",
             "notes": "Every bar comes from a fixed-seed test anyone can re-run in two seconds with no special hardware.",
             "body": f"""
             {SVG_VERIFIED_PROOFS}
             <div class="callout-bar">
-              <strong>Why This Wins Technical Review:</strong> Every architectural claim is backed by an open break-test that shows the naive method failing and proves the exact fix.
+              <strong>Why This Holds Up Under Scrutiny:</strong> Every claim is backed by an open break-test that shows the naive method failing and proves the exact fix.
             </div>
             """,
         },
-        # SLIDE 13: UNIQUE VALUE PROPOSITION & MOAT
+        # SLIDE 13: ARCHITECTURE
         {
-            "kicker": "12 · UNIQUE VALUE & DEFENSIBLE MOAT",
-            "title": "Three-Layer System: Fast Decisions, Hard Walls & Human Sign-Off",
+            "kicker": "HOW IT FITS TOGETHER",
+            "title": "Three Layers That Keep Real Machines Fast and Safe",
             "notes": "Old vendors sell slow safety; new startups sell fast uncertified guesses. Combining all three layers creates a durable moat.",
             "body": f"""
             {SVG_ARCHITECTURE_STACK}
             <div class="three-col">
-              <div class="mini-card"><strong>Technical Edge:</strong> Directly solves the exact 6 hard walls where black-box AI stalls in real plants.</div>
-              <div class="mini-card"><strong>Growing Data Moat:</strong> Every caught near-miss and break-test makes the next deployment safer.</div>
+              <div class="mini-card"><strong>Technical Edge:</strong> Directly solves the exact six hard walls where black-box AI stalls in real plants.</div>
+              <div class="mini-card"><strong>Compounding Evidence:</strong> Every caught near-miss and break-test makes the next deployment safer.</div>
               <div class="mini-card dark-card"><strong>Audit-Ready Trust:</strong> Plain-word records + cryptographic source pinning for safety teams and regulators.</div>
             </div>
             """,
         },
-        # SLIDE 14: 3-STAGE GTM WEDGE
+        # SLIDE 14: ROLLOUT
         {
-            "kicker": "13 · HOW THIS BECOMES A PRODUCT",
-            "title": "Three-Stage Rollout: Start as a 30-Day Safety Wrapper, Grow Into the Core Layer",
+            "kicker": "COMMERCIAL ROLLOUT",
+            "title": "Start With a 30-Day Safety Wrapper, Grow Into the Core Layer",
             "notes": "Never ask a plant leader to rip out working gear on day one. Land fast as a protective wrapper, then expand.",
             "body": f"""
             {SVG_GTM_ROADMAP}
             <div class="callout-bar dark-bar">
-              <strong>Land-and-Expand Path:</strong> Stage 1 requires zero hardware replacement, prevents outages right away, and gathers the exact operating evidence needed for Stages 2 and 3.
+              <strong>Low-Friction Adoption:</strong> Starting as a drop-in wrapper requires zero hardware replacement, prevents outages right away, and gathers the operating evidence needed for full expansion.
             </div>
             """,
         },
-        # SLIDE 15: TARGET BUYERS & ROI
+        # SLIDE 15: BUYERS
         {
-            "kicker": "14 · TARGET BUYERS & MEASURABLE PAYOFF",
-            "title": "Four Urgent Buyer Groups Ready to Deploy Today",
-            "notes": "Tie each buyer's budget directly to an urgent operational pain and a verified lab benchmark.",
+            "kicker": "WHO NEEDS THIS TODAY",
+            "title": "Four Urgent Buyer Groups Ready to Deploy Now",
+            "notes": "Tie each buyer's budget directly to an urgent operational pain and a measured benchmark.",
             "body": f"""
             <table class="buyer-table">
               <thead>
-                <tr><th>Buyer Group</th><th>Urgent Daily Pain</th><th>30-Day Drop-In Entry</th><th>Verified Lab Benchmark</th></tr>
+                <tr><th>Buyer Group</th><th>Urgent Daily Pain</th><th>30-Day Drop-In Entry</th><th>Measured Benchmark</th></tr>
               </thead>
               <tbody>
                 <tr>
                   <td><div class="buyer-cell"><span class="mini-ico">{ICON_ENERGY}</span><strong>AI Server Halls &amp; Grids</strong></div></td>
                   <td>Cooling lag &amp; power limits cap compute output</td>
                   <td>Hard-wall cooling &amp; load safety wrapper</td>
-                  <td>&lt;10s reaction · 0 heat breaches (Lab 07)</td>
+                  <td>&lt;10s reaction · 0 heat breaches</td>
                 </tr>
                 <tr>
                   <td><div class="buyer-cell"><span class="mini-ico">{ICON_SIM}</span><strong>Aerospace &amp; Auto Teams</strong></div></td>
                   <td>Slow grid runs stall wing, battery &amp; heat design</td>
                   <td>Hard-wall 8-anchor fast design models</td>
-                  <td>25× less work · 877× lower wall error (Labs 06, 09)</td>
+                  <td>25× less work · 877× lower wall error</td>
                 </tr>
                 <tr>
                   <td><div class="buyer-cell"><span class="mini-ico">{ICON_SENSING}</span><strong>Aviation, Drones &amp; Defense</strong></div></td>
                   <td>1,500+ daily GPS-jammed flights &amp; sensor spikes</td>
                   <td>Self-checking magnetic &amp; motion sensor blending</td>
-                  <td>14× tighter lock · 150× spike defense (Labs 03, 08)</td>
+                  <td>14× tighter lock · 150× spike defense</td>
                 </tr>
                 <tr>
                   <td><div class="buyer-cell"><span class="mini-ico">{ICON_ROBOT}</span><strong>Robotics &amp; Factory Lines</strong></div></td>
                   <td>Learned policies fail on new loads &amp; noisy sensors</td>
                   <td>Live smooth rule finding + hard safety brake</td>
-                  <td>2,455× lower noise error · 0 wall breaches (Labs 04, 07)</td>
+                  <td>2,455× lower noise error · 0 wall breaches</td>
                 </tr>
               </tbody>
             </table>
             """,
         },
-        # SLIDE 16: PLAIN GLOSSARY & SOURCES
+        # SLIDE 16: GLOSSARY & SOURCES
         {
-            "kicker": "15 · PLAIN-WORD GLOSSARY & VERIFIED SOURCES",
-            "title": "Formal Engineering Names & December 2026 Source Ledger",
+            "kicker": "GLOSSARY & SOURCES",
+            "title": "Formal Engineering Names & Source Ledger",
             "notes": "All formal engineering terms and patent codes live here so non-technical listeners and specialists both get complete precision.",
             "body": """
             <div class="two-col compact">
@@ -810,7 +809,7 @@ def build_html() -> str:
                 </ul>
               </div>
               <div class="deep-card">
-                <div class="tag">VERIFIED DECEMBER 2026 SOURCES</div>
+                <div class="tag">DECEMBER 2026 SOURCES</div>
                 <ul class="gloss">
                   <li><strong>Contrary Research (2026):</strong> $803B–$828B AI build budget; $149B chip-fab gear; PhysicsX.</li>
                   <li><strong>Phaidra / Camus (Mar–Dec 2026):</strong> &lt;10s cooling; +10–15% output; grid energy alliance.</li>
