@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why a Power Delay or Building Rule Can Sink a Funded Server Deal Before It Earns a Dollar — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/gpu-compute-financing-neoclouds--colocation-power-and-deployment-schedule-risk.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Gpu Compute Financing Neoclouds</span>
+    <p class="eyebrow">Waiting and Moving Data</p>
+    <h1>Why a Power Delay or Building Rule Can Sink a Funded Server Deal Before <em>It Earns a Dollar</em></h1>
+    <p class="lead">A server owner inside a shared data center sits there as a revocable guest, not a protected real-estate tenant, while waiting in a strict single-file line for power and cooling. Every week that line stalls, loan interest and building standby fees burn cash while the racks earn zero revenue. If that wait crosses the customer&#x27;s outside delivery date, the buyer can walk away without penalty.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec boundary"><h2>Why Can Waiting on Building Power Break a Fully Funded Server Project Before Customers Ever Log In?</h2><p>A server owner inside a shared data center sits there as a revocable guest, not a protected real-estate tenant, while waiting in a strict single-file line for power and cooling. Every week that line stalls, loan interest and building standby fees burn cash while the racks earn zero revenue. If that wait crosses the customer&#x27;s outside delivery date, the buyer can walk away without penalty.</p></section><section class="sec boundary"><h2>Why Treating Data-Center Hosting Like a Normal Lease Breaks Down</h2><p>Financial models often treat data-center hosting as a routine commercial lease. Standard U.S. data-center hosting agreements explicitly state the opposite: there is no landlord-tenant relationship. The building grants a revocable services pass, leaving the server owner with none of the legal protections a normal tenant has.</p>
+<p>Under standard hosting terms, the building owner can enter the server cage at any time, move racks on five calendar days&#x27; notice or even zero notice, and cut power or change access codes upon missed payment without going through a court eviction. Even worse, many agreements grant the building a legal security claim over the servers inside. Upon a missed bill, the building can cut power, move the servers seven days later, and sell them fourteen days after that—roughly three weeks from default to liquidation. The harshest clauses let the building keep 100 percent of the sale proceeds, meaning a building owed \$900,000 in unpaid fees could sell a \$25 million cluster and keep the surplus unless that clause is removed before signing.</p>
+<p>Power billing and liability caps stack more risk on top. Power makes up roughly 55 percent of the monthly hosting bill for dense AI racks pulling 40 to 120 kilowatts or more. Standard contracts bake in annual fee hikes such as inflation plus 2 percent, pass through utility rate jumps immediately (a 10 percent jump on a 2 megawatt site at \$150 per kilowatt per month adds \$30,000 a month, or \$360,000 a year), and meter power every five minutes. If usage spikes more than 10 percent above the committed level in one month, an upward-only ratchet locks the higher bill in permanently. Meanwhile, dual backup feeds cannot be loaded past 80 percent of either feed&#x27;s rating, or the building&#x27;s outage responsibility disappears. If the building&#x27;s negligence destroys \$25 million in servers, standard contracts cap total building liability at the prior three months of fees—just \$900,000 on a \$300,000 monthly bill—and bar the server owner&#x27;s insurer from suing the building.</p>
+<p>Finally, turning a cluster on is a strict serial chain: utility substation and switchgear first, then liquid-cooling fit-out, then eight weeks to three months of server delivery, then cabling and burn-in testing, and only then customer acceptance. Early termination accelerates 100 percent of remaining monthly fees (\$300,000 a month times 18 months equals \$5.4 million due at once), and missing a 30-to-60-day cancellation window auto-renews a 36-month contract for another full 36 months.</p></section><section class="sec"><h2>Why Auditing the Serial Power Chain and Tri-Party Access Terms Fixes the Root Limit</h2><p>Lenders and server owners fix this failure by auditing the exact utility energization schedule and executing a three-party building access agreement before signing the hosting contract or releasing loan funds.</p>
+<p>That change directly targets the two mechanisms that kill projects during setup. First, mapping every serial step before drawing debt exposes whether a 45-to-60-day substation or cooling slip will burn millions in negative interest carry (on 20 to 30 percent upfront hardware deposits) and breach the buyer&#x27;s delivery cutoff. Second, a signed landlord waiver before funding strips out the building&#x27;s seizure claim, requires two days&#x27; default notice to the lender, lets the lender cure missed payments or step in with a named backup manager, guarantees a 90-to-120-day removal window at daily rent, caps power escalators, removes permanent upward ratchets, requires return of any foreclosure surplus, and shortens auto-renewal notice to 14 days.</p>
+<p>This bottoms out in <strong>Waiting and Moving Data</strong>: physical substation energization, high-density liquid-cooling retrofits, and serial burn-in testing impose rigid waiting times that cannot be compressed after servers ship. Combined with revocable guest status and rapid seizure clauses, physical waiting directly turns funded deals into negative-carry defaults.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>Schedule risk drops sharply when a server owner deploys into a pre-energized turnkey building that already has active liquid cooling and a signed three-party lender access agreement in place. Those ready-to-run sites remove the substation wait, though they normally charge higher monthly hosting fees.</p>
+<p>To disprove this explanation, compare funded AI cluster projects whose utility substation delays exceeded the customer&#x27;s contract cure window against projects delivered on schedule. If delayed projects neither burn uncompensated negative interest carry nor lose customer contracts at the delivery cutoff, the claim that serial physical waiting times drive pre-revenue failure is false.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Colocation Master Service Agreement (MSA) &amp; Services License</td><td>A revocable guest pass to host servers in a data center, explicitly disclaiming real-property tenant protections</td></tr><tr><td>Ready-for-Service (RFS) Critical Path</td><td>The strict serial line of substation power, liquid-cooling fit-out, server delivery, burn-in, and customer acceptance before billing starts</td></tr><tr><td>Power Ratchet &amp; 80% A/B Redundant Feed Limit</td><td>A clause that permanently raises the minimum power bill after a 5-minute usage spike, plus the 80% ceiling on each backup power feed</td></tr><tr><td>SLA Credit &amp; 3-Month Liability Cap</td><td>Narrow downtime fee credits capped at one month&#x27;s circuit bill and a 3-month total damage ceiling against multi-million-dollar server losses</td></tr><tr><td>UCC Article 9 Colocation Lien</td><td>A security claim letting a data center lock out, move, and auction unpaid servers in roughly three weeks</td></tr><tr><td>Collateral Access Agreement (Landlord Waiver / Step-In Rights)</td><td>A pre-signed three-party contract waiving the building&#x27;s lien and giving lenders notice, cure, step-in, and 90–120 day removal rights</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Verified Upstream Survey:</strong> <code>gpu-compute-financing-neoclouds-concepts-research/research/deep-surveys/colocation-power-and-deployment-schedule-risk.md</code></li><li><strong>Pinned Source SHA-256:</strong> <code>047d045385a6428975ed14a77d85ee628db2530cd47e68f03f9df58ad34e0f33</code></li><li><strong>Upstream MML Packet:</strong> <code>gpu-compute-financing-neoclouds-concepts-research/mml/colocation-power-and-deployment-schedule-risk.json</code></li><li><strong>Evidence Boundary:</strong> Private U.S. hosting contract reviews and March 2026 litigation alerts prove that buildings hold these legal relocation and seizure rights absent lender amendments; they do not prove every building operator will exercise them in every dispute.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/gpu-compute-financing-neoclouds--colocation-power-and-deployment-schedule-risk.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="gpu-compute-financing-neoclouds--compute-price-indices-and-market-risk.html">Next: Why Published Computing Rental Charts… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/gpu-compute-financing-neoclouds-concepts-research/colocation-power-and-deployment-schedule-risk.md</code></p>
+  </article>
+</main>
+</body>
+</html>

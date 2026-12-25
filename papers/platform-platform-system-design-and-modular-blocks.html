@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why One Shared Set of Six Physical Building Blocks Beats Rebuilding Software for Every Machine — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/platform-platform-system-design-and-modular-blocks.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Platform Architecture &amp; Field SOTA</span>
+    <p class="eyebrow">Hard Physical Boundary Law  &amp; Waiting and Moving Data</p>
+    <h1>Why One Shared Set of Six Physical Building Blocks Beats Rebuilding Software <em>for Every Machine</em></h1>
+    <p class="lead">A cooling engineer fighting server-hall heat waves, a flight team keeping a drone steady in wind, and a chip team stopping fast math units from sitting idle all look like they work in completely separate worlds. Each team buys different tools, writes custom glue code, and rediscovers the same painful failures years apart.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Platform System Design · Five-Layer Architecture From Evidence to Safe Hardware" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PLATFORM SYSTEM DESIGN · FIVE-LAYER ARCHITECTURE FROM EVIDENCE TO SAFE HARDWARE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">One canonical Markdown core and six reusable physical building blocks power every white paper, deck, and live sandbox.</text>
+  
+  <rect x="24" y="66" width="832" height="268" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="36" y="74" width="808" height="42" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/><text x="54" y="91" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#fbf8f2" letter-spacing="0.06em">LAYER 5 · FIVE SHARED PRODUCT SURFACES &amp; HUMAN SIGN-OFF</text><text x="54" y="107" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#e3b98f">Field Map · Problem Advisor · Live Demos · White Papers &amp; Decks · Human Review Gate</text><line x1="440" y1="116" x2="440" y2="126" stroke="#9b4019" stroke-width="1.8"/><rect x="36" y="126" width="808" height="42" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="54" y="143" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16" letter-spacing="0.06em">LAYER 4 · LIVE BREAK-TEST SANDBOX</text><text x="54" y="159" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Repeatable Python checks &amp; interactive browser sliders that show the exact failure live</text><line x1="440" y1="168" x2="440" y2="178" stroke="#9b4019" stroke-width="1.8"/><rect x="36" y="178" width="808" height="42" rx="6" fill="rgba(155,64,25,0.12)" stroke="#9b4019" stroke-width="1.5"/><text x="54" y="195" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#9b4019" letter-spacing="0.06em">LAYER 3 · SIX REUSABLE MODULAR BUILDING BLOCKS</text><text x="54" y="211" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Moving-Frame · Smooth-Window · Plain-Distance · Hard-Wall · Safety Brake · Doubt Audit</text><line x1="440" y1="220" x2="440" y2="230" stroke="#9b4019" stroke-width="1.8"/><rect x="36" y="230" width="808" height="42" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="54" y="247" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16" letter-spacing="0.06em">LAYER 2 · CANONICAL PLAIN-LANGUAGE MARKDOWN CORPUS</text><text x="54" y="263" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Standalone conceptual headings · Deep Why? puzzles · Explicit break conditions · Zero jargon</text><line x1="440" y1="272" x2="440" y2="282" stroke="#9b4019" stroke-width="1.8"/><rect x="36" y="282" width="808" height="42" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.5"/><text x="54" y="299" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16" letter-spacing="0.06em">LAYER 1 · PINNED EVIDENCE VAULT</text><text x="54" y="315" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Exact primary source files · Permanent fingerprint hashes · Honest reading scope</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Do Engineering Teams Keep Rebuilding the Same Fixes From Scratch on Every New Machine?</h2><p>A cooling engineer fighting server-hall heat waves, a flight team keeping a drone steady in wind, and a chip team stopping fast math units from sitting idle all look like they work in completely separate worlds. Each team buys different tools, writes custom glue code, and rediscovers the same painful failures years apart.</p>
+<p>Yet when real hardware breaks, the root cause almost never belongs to just one industry. It bottoms out in one of six shared physical or data limits: missing information, waiting on data movement, delayed feedback, too few clean readings, unpinned physical walls, or chasing a stand-in score. Once you separate those six physical laws from surface details, one small set of reusable building blocks can protect cooling loops, aircraft, power grids, robots, and AI chips alike.</p></section><section class="sec"><h2>How the Five-Layer Platform Architecture Turns Raw Evidence Into Verified Hardware Decisions</h2><p>Instead of one tangled pile of code, the platform separates work into five clean, independent layers where every claim traces back to a pinned file and a live break test:</p>
+<ol class="s2s-olist"><li><strong>Pinned Evidence Vault:</strong> Every source paper, lecture note, and lab measurement is stored with a permanent fingerprint hash and an honest reading scope. Nothing enters the system without a verifiable origin.</li><li><strong>Plain-Language Meaning Layer:</strong> Every topic is written first in ordinary everyday words with a deep conceptual question, an explicit condition where the answer flips, and a bottom table mapping plain ideas to formal engineering names.</li><li><strong>Six Reusable Modular Building Blocks:</strong> Independent, plug-together math and safety modules that enforce physical laws — moving-wave coordinates, smooth bump static filtering, plain-distance spike rejection, hard physical wall pinning, millisecond safety braking, and live tracker doubt checks.</li><li><strong>Live Break-Test Sandbox:</strong> Repeatable zero-cost checks and interactive browser sliders that let anyone drag wall weights, inject broken sensor spikes, or weaken a brake to watch the exact failure appear live.</li><li><strong>Five Shared Product Surfaces &amp; Human Sign-Off Gate:</strong> One shared backend and static bundle powers the Reading &amp; White-Paper Library, the Field &amp; Startup Map, the Problem Advisor, the Live Demos Lab, and the Human Sign-Off Desk. No draft claim is marked trusted until a human inspects the break test and signs off.</li></ol></section><section class="sec"><h2>Six Reusable Modular Building Blocks That Snap Together Across Any Physical System</h2><p>Each building block solves one exact physical limit and exposes a clean input-output boundary so teams can swap or stack blocks without rewriting their whole stack:</p>
+<div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Reusable Building Block</th><th>Physical Limit It Solves</th><th>What Goes In → What Comes Out</th><th>Where Teams Reuse It</th></tr></thead><tbody><tr><td><strong>Moving-Frame Coordinate Adapter</strong></td><td>Missing or split shape information</td><td>Fixed-grid snapshots → centered single-shape coordinates</td><td>Fluid flows, shock waves, radar &amp; medical imaging</td></tr><tr><td><strong>Smooth-Window Static Filter</strong></td><td>Tiny time steps magnifying sensor jitter</td><td>Noisy live sensor stream → clean averaged rate-of-change rules</td><td>Turbine wear, battery aging, factory vibration</td></tr><tr><td><strong>Plain-Distance Spike Guard</strong></td><td>Squared error obeying rare broken readings</td><td>Corrupted sensor array → honest line &amp; mostly-zero signal recovery</td><td>GPS-free navigation, plant gauges, finance feeds</td></tr><tr><td><strong>Hard-Wall Boundary Wrapper</strong></td><td>Local inside rules missing whole-part shifts</td><td>Unpinned model guess → exact edge-locked physical field</td><td>Heat transfer, airflow design, chip thermal maps</td></tr><tr><td><strong>Millisecond Safety Brake</strong></td><td>Speed-shaking tradeoff crossing hard walls</td><td>Proposed AI motor push → minimally trimmed safe command</td><td>Server-hall cooling, drones, robots, power grids</td></tr><tr><td><strong>Live Doubt Self-Check</strong></td><td>Zero motion doubt ignoring fresh sensors</td><td>Forecast + live fix → calibrated blend + drift alarm</td><td>Autonomous vehicles, aircraft, chemical reactors</td></tr></tbody></table></div></section><section class="sec"><h2>Why Separating Core Physical Blocks From Product Surfaces Prevents Drift and Lock-In</h2><p>When a team hardcodes its safety checks inside one vendor&#x27;s software or one model&#x27;s training loop, upgrading the model breaks every safety check. Separating the platform into a canonical Markdown corpus, modular physical blocks, and thin presentation surfaces gives three immediate structural advantages:</p>
+<ul class="s2s-list"><li><strong>One source of truth across every format:</strong> Landing pages, editorial white papers, 16:9 conference slide decks, and the interactive web app all compile from the exact same handcrafted Markdown files. Fixing one explanation updates every surface automatically.</li><li><strong>Zero-server portability:</strong> The full library, white papers, slide decks, and browser sandboxes export into a clean static bundle that runs anywhere — laptops, conference rooms, or air-gapped factory floors — with zero cloud dependency.</li><li><strong>Swap the learned model without losing safety:</strong> Because the hard-wall wrapper, millisecond safety brake, and live doubt self-check sit around the learned guess as independent modular blocks, teams can swap in a newer model tomorrow without re-proving physical safety from zero.</li></ul></section><section class="sec boundary"><h2>Where Modular Building Blocks Stop Working — and How to Disprove This Architecture</h2><p>Modular separation is not free. This architecture breaks under three concrete physical conditions:</p>
+<ul class="s2s-list"><li><strong>Tight timing budgets across chained blocks:</strong> Stacking a spike filter, a wall wrapper, and a safety brake adds real milliseconds. If the physical machine tips faster than the combined loop time, modular handoffs arrive too late.</li><li><strong>Hidden coupling across shared hardware:</strong> If two blocks secretly pull power from the same motor or heat the same chip zone, tuning each block alone can still trigger combined overload unless their shared budget is wired explicitly.</li><li><strong>Unmeasured physical blind spots:</strong> No stack of modular software blocks can protect a temperature, crack, or tilt that no sensor can physically observe.</li></ul>
+<p><strong>Exact disproof test:</strong> Wire a learned controller to a tipping system with and without the standalone millisecond safety brake and live doubt self-check, then swap the underlying learned model for a brand-new untrained guess. If the modular wrapper fails to stop wall crossings on the swapped model — or if its combined loop delay exceeds the system&#x27;s tipping time — this modular separation claim is disproved for that hardware regime.</p></section><section class="sec ref"><h2>Formal Names &amp; Pinned Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Plain Architecture Name</th><th>Formal Systems &amp; Control Engineering Name</th></tr></thead><tbody><tr><td><strong>Pinned Evidence Vault</strong></td><td>SHA-256 Content-Addressed Provenance Store &amp; Inspection-Scope Ledger</td></tr><tr><td><strong>Moving-Frame Coordinate Adapter</strong></td><td>Co-Moving Frame Alignment + Singular Value Decomposition (SVD / POD)</td></tr><tr><td><strong>Smooth-Window Static Filter</strong></td><td>Weak-Form SINDy (Integration by Parts) &amp; Gaussian/Gabor Windowing</td></tr><tr><td><strong>Plain-Distance Spike Guard</strong></td><td>L1 Absolute-Distance Regression &amp; Compressed Sensing</td></tr><tr><td><strong>Hard-Wall Boundary Wrapper</strong></td><td>Hard-Constraint Projection + DEIM Sparse Anchor Selection</td></tr><tr><td><strong>Millisecond Safety Brake</strong></td><td>Control Barrier Function Quadratic Program (CBF-QP) Safety Filter</td></tr><tr><td><strong>Live Doubt Self-Check</strong></td><td>Calibrated-Q Kalman Filter + Normalized Estimation Error Squared (NEES)</td></tr><tr><td><strong>Human Sign-Off Gate</strong></td><td>Meaning-Review State Machine (<code>draft_awaiting_meaning_review</code> → <code>verified</code>)</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Canonical Platform Sources:</strong> <code>content/landing/guide-overview.md</code>, <code>content/whitepapers/*.md</code>, <code>content/landscape/IP-01..IP-04.md</code></li><li><strong>Verification Harness:</strong> <code>scripts/verify_e2e.py</code>, <code>scripts/audit_markdown_corpus.py</code>, <code>services/api/tests/test_api.py</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/platform-platform-system-design-and-modular-blocks.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="wp-dmd-koopman-linear-lifting.html">Next: Why Separating Natural Drift From Motor… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/platform/platform-system-design-and-modular-blocks.md</code></p>
+  </article>
+</main>
+</body>
+</html>

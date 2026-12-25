@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scaling Up One Percent of High-Signal Channels Preserves Model Quality Under Coarse Four-Bit Rounding — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/small-language-models-production-serving--03-post-training-quantization-awq-fp4.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Small Language Models Production Serving</span>
+    <p class="eyebrow">Missing or Mixed Information</p>
+    <h1>Scaling Up One Percent of High-Signal Channels Preserves Model Quality Under <em>Coarse Four-Bit Rounding</em></h1>
+    <p class="lead">When a text model writes one word at a time, the chip spends almost all its time hauling stored weights out of memory rather than doing math. On a desktop graphics card running a 7-billion-weight model, reading a 200-word prompt takes 10 milliseconds, while writing just 20 reply words takes 310 milliseconds. Weight reads outnumber live signal reads by 79 times in cross-checking layers (134 megabytes versus 1.7 megabytes) and 1,700 times in feed-forward layers (271 megabytes versus 0.2 megabytes).</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does rounding every model weight to three or four bits wreck answers unless you protect one tiny percent of channels?</h2><p>When a text model writes one word at a time, the chip spends almost all its time hauling stored weights out of memory rather than doing math. On a desktop graphics card running a 7-billion-weight model, reading a 200-word prompt takes 10 milliseconds, while writing just 20 reply words takes 310 milliseconds. Weight reads outnumber live signal reads by 79 times in cross-checking layers (134 megabytes versus 1.7 megabytes) and 1,700 times in feed-forward layers (271 megabytes versus 0.2 megabytes).</p>
+<p>Shrinking stored weights from 16 bits down to 4 bits cuts memory traffic fourfold. Yet naively rounding every weight to a coarse 3-bit or 4-bit grid ruins the model&#x27;s answers.</p>
+<p>The reason sits in simple multiplication. Every layer multiplies a stored weight by a live incoming signal. Any rounding mistake in the weight gets multiplied directly by the incoming signal passing through that channel. Roughly 99% of channels carry modest signals and tolerate rough rounding, while a tiny 0.1% to 1% of channels carry huge live signals that blow up small rounding noise into broken outputs.</p></section><section class="sec boundary"><h2>Why Picking Vital Channels by Weight Size or Mixing Bit Widths Breaks</h2><p>Two common shortcuts fail when compressing weights:</p>
+<ul class="s2s-list"><li><strong>Protecting the largest weights instead of the largest live signals:</strong> On a 6.7-billion-weight model compressed to 3-bit blocks of 128 weights, naive rounding pushes text-prediction error (perplexity, where lower is better) from 10.86 up to 23.54. Keeping 1% of channels at 16 bits based on live input signal size drops that error all the way back to 11.39. Picking the top 1% by weight size barely helps (22.37)—almost no better than picking random channels (24.23).</li><li><strong>Storing 1% in 16 bits and 99% in 4 bits:</strong> Mixing two different bit widths inside the same table breaks aligned chip memory reads and adds branching overhead, wiping out the real-world speed gain.</li></ul></section><section class="sec"><h2>Why Per-Channel Pre-Rounding Scaling Fixes the Root Limit</h2><p>This failure bottoms out in <strong>missing or mixed information</strong>: coarse bit grids destroy the exact 1% of feature lanes where huge live signals amplify rounding error.</p>
+<p>A simple algebraic trick protects those vital channels while keeping every stored weight in the exact same uniform 4-bit or 3-bit format:</p>
+<ul class="s2s-list"><li><strong>Scale weights up before rounding, divide the live signal by the same factor:</strong> Multiply a vital weight column by a scale factor greater than 1 before rounding, and fold the inverse division into the preceding layer. Because boosting a tiny fraction of weights rarely changes the largest value in a 128-weight block, the block&#x27;s rounding step stays almost flat while the vital channel&#x27;s relative rounding error shrinks by nearly 1 divided by the scale factor.</li><li><strong>Balance vital versus ordinary channels with one tuning knob:</strong> On the 6.7-billion model, scaling vital channels by 2 changed the block maximum in only 8.2% of blocks (raising the step size by just 1.038x), cutting vital-channel error nearly in half (0.519x) and dropping error from 23.54 down to 11.92—and searching one smooth exponent brought it all the way to 11.39 without overfitting to a small calibration dataset.</li><li><strong>Pair uniform 4-bit packing with fused unpacking code:</strong> Keeping uniform 4-bit tables lets specialized chip routines unpack weights on the fly, delivering a measured 3.2 to 3.3 times wall-clock speedup over 16-bit serving (such as 30 words per second for a 13-billion model on an 8-gigabyte laptop chip, and fitting a 20-billion selective-slice model inside 16 gigabytes with native 4-bit floating-point storage).</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Where it stops working:</strong> Pushing the scale factor too high backfires. At a scale of 4 on the 6.7-billion model, 21.2% of blocks expanded their maximum step size (1.213x), adding noise to the other 99% of channels and pushing error back up to 12.36. In addition, studies across 1.5-billion to 70-billion reasoning models show 8-bit and 4-bit weight storage are nearly lossless, whereas dropping below 4 bits (3 bits or fewer) carries sharp accuracy losses on smaller models and harder multi-step reasoning tasks. Without fused on-the-fly unpacking routines, 4-bit storage also fails to yield wall-clock speedups.</p>
+<p><strong>How to disprove it:</strong> On 3-bit 128-weight blocks of the 6.7-billion model, select the protected 1% of channels by weight magnitude instead of live input signal magnitude, or push the scale factor up to 4. If weight-magnitude selection matched live-signal selection, or if a scale of 4 beat a scale of 2, this explanation would be proved wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Activation-aware Weight Quantization (AWQ)</strong></td><td>Selecting vital channels to scale up before rounding using live input signal size instead of weight size</td></tr><tr><td><strong>W4A16 Weight-Only Quantization</strong></td><td>Storing weights in 4 bits while keeping live signals in 16 bits to cut memory traffic fourfold during generation</td></tr><tr><td><strong>Group-Wise Quantization Scaler (<code>Delta</code>)</strong></td><td>The rounding step size set by the largest weight in a 128-weight block</td></tr><tr><td><strong>MXFP4 / NVFP4</strong></td><td>Native 4-bit floating-point formats fitting 20B–26B sparse models inside 16–20 GB of memory</td></tr><tr><td><strong>Fused Dequantization Kernels (<code>TinyChat</code>)</strong></td><td>On-the-fly 4-bit unpacking routines that convert memory savings into 3.2–3.3x wall-clock speedup</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>small-language-models-production-serving-concepts-research/raw-material/auto-ingested/awq-activation-aware-quantization-2306-00978.txt</code></li><li><strong>Source SHA-256:</strong> <code>1caf3363986e0594f8e4e063a98f94b0d705064b4d3916492923fde80cfa855e</code></li><li><strong>Inspection Scope:</strong> <code>selected_sections_read</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/small-language-models-production-serving--03-post-training-quantization-awq-fp4.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="small-language-models-production-serving--04-speculative-drafting-with-slms-eagle3.html">Next: Multi-Layer Clues and Rollout-Matched… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/small-language-models-production-serving-concepts-research/03-post-training-quantization-awq-fp4.md</code></p>
+  </article>
+</main>
+</body>
+</html>

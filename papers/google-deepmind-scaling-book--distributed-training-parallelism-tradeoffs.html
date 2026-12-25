@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Way of Splitting Training Work Hits a Linked Hardware Wall — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/google-deepmind-scaling-book--distributed-training-parallelism-tradeoffs.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Google Deepmind Scaling Book</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>Every Way of Splitting Training Work Hits a <em>Linked Hardware Wall</em></h1>
+    <p class="lead">Training a large model across hundreds or thousands of chips means balancing four separate ways of splitting the work: splitting training examples across copies of the model, splitting model weights across chips, splitting each layer&#x27;s inner math across chips, and splitting layers into sequential stages. Each split relieves one physical wall only by pushing closer to another.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Equal Step-Up, Half Cut-Down Sharing" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · EQUAL STEP-UP, HALF CUT-DOWN SHARING</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Adding equal small steps and cutting by half on congestion drives independent senders to an equal share.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="72" y1="278" x2="824" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="72" y1="104" x2="72" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Fair share line -->
+  <line x1="72" y1="186" x2="824" y2="186" stroke="#8f7d69" stroke-dasharray="5 4"/>
+  <text x="720" y="178" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Fair wire share</text>
+  <!-- Sender A sawtooth (starts high, drops by half, climbs +1) -->
+  <polyline points="84,124 220,108 220,192 380,152 380,214 540,174 540,224 700,180 700,226 810,186" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+  <!-- Sender B sawtooth (starts low, climbs +1, converges) -->
+  <polyline points="84,264 220,240 220,258 380,218 380,248 540,206 540,238 700,194 700,232 810,190" fill="none" stroke="#211a16" stroke-width="2.2"/>
+  <text x="104" y="114" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">Busy sender (halves on drop)</text>
+  <text x="104" y="252" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">New sender (+1 steady climb)</text>
+  <text x="72" y="304" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Round trips → Both senders converge to equal share without a central boss</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does a cluster layout that ran smoothly on one machine crash out of memory or stall on another?</h2><p>Training a large model across hundreds or thousands of chips means balancing four separate ways of splitting the work: splitting training examples across copies of the model, splitting model weights across chips, splitting each layer&#x27;s inner math across chips, and splitting layers into sequential stages. Each split relieves one physical wall only by pushing closer to another.</p>
+<p>Copying a winning split from a blog post onto a cluster with a different total batch size, prompt length, or cable speed routinely causes immediate memory crashes or drops useful chip speed below 25 percent. The layout has to sit inside every physical limit at once.</p></section><section class="sec"><h2>Pushing Any Single Split Too Far Triggers Memory Crashes or Stalls</h2><p>Each of the four splits runs into its own hard ceiling:</p>
+<ul class="s2s-list"><li><strong>Copying the full model onto every chip:</strong> Works only when the model weights and update tracking state fit in one chip&#x27;s memory. At roughly 16 bytes per weight, a 70-billion-weight model needs about 1.1 trillion bytes—far past a single chip holding 80 to 192 billion bytes.</li><li><strong>Splitting weights across chips and fetching them per layer:</strong> Cuts per-chip memory linearly, but forces every chip to pull weights across the wires before each layer. If splitting across too many chips shrinks each chip&#x27;s local batch of words below the wire-speed balance point, every layer stalls waiting for weights to arrive.</li><li><strong>Splitting each layer&#x27;s inner math across chips:</strong> Shrinks working-value memory and cuts per-chip batch size, but triggers two cross-chip sums per layer. Past roughly 8 chips on standard switched servers (or 8 to 16 chips on direct-wired grids), layer-by-layer wire traffic exceeds layer math.</li><li><strong>Splitting layers into sequential stages:</strong> Moves only small intermediate handoffs between stages, making it fit slower cross-rack cables. However, while the first and last micro-batches fill and drain the chain, chips sit idle for a bubble share equal to <code>(stages - 1) / (stages - 1 + micro_batches)</code>.</li></ul></section><section class="sec"><h2>Solving All Four Boundaries Together Keeps Every Chip Fed</h2><p>Over 4,100 empirical experiments across up to 512 AI chips confirm there is no single universal split. Instead, engineers solve all four inequalities together:</p>
+<ol class="s2s-olist"><li><strong>Meet the memory floor first.</strong> Ensure the product of weight splits, layer-math splits, and sequential stages brings per-chip weights plus working values safely under fast chip memory capacity.</li><li><strong>Keep frequent splits inside fast links.</strong> Keep per-layer math splits strictly inside the fast local server domain (at most 8 chips on standard 8-chip servers), and cap weight-splitting so each chip&#x27;s local batch of words stays above the wire-transfer balance point.</li><li><strong>Use outer links for infrequent handoffs.</strong> Place sequential layer stages or pure data copies across slower cross-server links, and supply far more micro-batches than stages (or use bidirectional stage schedules) to shrink startup and drain bubbles. For example, a 671-billion-weight split-expert model trained across 2,048 chips used zero per-layer math splitting, combining 16 bidirectional layer stages, 64-way expert splitting capped at 4 servers per word, and data splitting to stay inside every wire boundary at once.</li></ol>
+<p>This directly obeys a <strong>Hard Physical Boundary Law</strong>: memory capacity, global batch size, wire speed, and stage count form a tight feasible zone where violating any single inequality stalls the entire cluster.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>Global batch size cannot be raised without limit just to keep weight-splitting fed, because past the statistical batch limit, larger batches waste total training math per unit of learning progress. If the allowed global batch size is too small for the total chip count, no static layout can keep every chip math-bound at once. Analytical bounds also do not capture slow outlier chips, network congestion jitter, or uneven expert loads.</p>
+<p><strong>Disproof test:</strong> Double the number of chips sharing split weights past the point where each chip&#x27;s local word count drops below the wire-speed balance point. If step-time scaling stays flat with no drop in useful math rate, then the linked wire-speed boundary is not binding.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Pure Data Parallelism (DP)</td><td>Copying full weights onto every chip and averaging gradients once per step</td></tr><tr><td>Fully-Sharded Data Parallelism (FSDP / ZeRO-3)</td><td>Splitting weights and optimizer state across chips, fetching weights per layer via <code>AllGather</code></td></tr><tr><td>FSDP Critical Batch Size</td><td>Minimum per-chip tokens ($B_{\text{local}} \ge \frac{C_{\text{peak}}}{W_{\text{ICI}}} \cdot \text{bytes/weight}$) needed to hide weight fetches</td></tr><tr><td>Tensor Parallelism (TP / Megatron)</td><td>Splitting hidden layer dimensions across fast intra-node links ($Y \le 8$ on Hopper)</td></tr><tr><td>Pipeline Parallelism (PP) &amp; Bubble Fraction</td><td>Splitting layers into $P$ stages with idle bubble $\frac{P - 1}{P - 1 + M}$ across $M$ micro-batches (shrunk by DualPipe)</td></tr><tr><td>4D/5D Parallelism Feasible Polytope</td><td>The coupled memory, batch-size, bandwidth, and bubble inequalities across DP, FSDP, TP, PP, and EP</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>research/deep-surveys/distributed-training-parallelism-tradeoffs.md</code></li><li><strong>Source SHA-256:</strong> <code>af2bbb522f19275f527572fdab0d5bf8455fa4980062770c83c8890398a3c45b</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li><li><strong>Verification Lab:</strong> <code>labs/lab05_distributed_training_parallelism_tradeoffs.py</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/google-deepmind-scaling-book--distributed-training-parallelism-tradeoffs.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="google-deepmind-scaling-book--inference-prefill-decode-roofline.html">Next: Reading Prompts Is Math-Bound While… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/google-deepmind-scaling-book-concepts-research/distributed-training-parallelism-tradeoffs.md</code></p>
+  </article>
+</main>
+</body>
+</html>

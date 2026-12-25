@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faster Math Chips Give Zero Speedup Below the Weight-Reuse Threshold — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/jax-ml-scaling-book--rooflines-and-arithmetic-intensity.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Jax Ml Scaling Book</span>
+    <p class="eyebrow">Waiting and Moving Data</p>
+    <h1>Faster Math Chips Give Zero Speedup Below <em>the Weight-Reuse Threshold</em></h1>
+    <p class="lead">Every operation on an AI chip runs against three physical limits: how fast the chip multiplies numbers, how fast memory wires deliver bytes from main chip memory, and how many total bytes that memory can hold. For any job doing a fixed amount of math while moving a fixed number of bytes, total run time can never beat the slower of math time and memory transfer time.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does upgrading to a faster math chip leave total run time unchanged until enough items reuse the same loaded weights?</h2><p>Every operation on an AI chip runs against three physical limits: how fast the chip multiplies numbers, how fast memory wires deliver bytes from main chip memory, and how many total bytes that memory can hold. For any job doing a fixed amount of math while moving a fixed number of bytes, total run time can never beat the slower of math time and memory transfer time.</p>
+<p>Dividing math operations by bytes moved gives the workload&#x27;s math-per-byte ratio. Dividing the chip&#x27;s peak math speed by its memory wire speed gives the chip&#x27;s hardware balance point. Whenever a workload sits below that balance point, the math circuits finish early and sit idle waiting for the next batch of weights to cross the wires—so buying a chip with twice the peak math speed gives zero speedup.</p></section><section class="sec"><h2>Counting Only Math Operations Misses the Real Hardware Wall</h2><p>Engineers often judge model cost purely by counting multiplications. On real chips, moving bytes out of main memory governs almost every small-batch, element-by-element, or unfused operation.</p>
+<p>Take a standard 16-bit table multiplication between a batch of input words and a large weight table. Every weight requires 2 bytes from main memory and performs 2 math operations per word in the batch. When the table width is large compared to the batch size, reading the weights dominates memory traffic, so the workload&#x27;s math-per-byte ratio simplifies directly to the batch size in words.</p>
+<p>On modern AI chips whose 16-bit balance point sits around 240 to 287 math operations per byte, any batch smaller than roughly 240 words leaves the grid-multiply circuits starved. Meanwhile, newer chip generations keep raising peak math speed faster than memory wire speed, pushing that balance point higher every cycle.</p></section><section class="sec"><h2>Crossing the Hardware Balance Point Shifts Work From Wires to Math Circuits</h2><p>Comparing a job&#x27;s math-per-byte ratio directly against the chip&#x27;s balance point tells engineers which physical lever will actually cut run time:</p>
+<ol class="s2s-olist"><li><strong>Below the balance point, shrink bytes or raise reuse.</strong> Do not waste money upgrading math circuits. Instead, bundle more words into the batch so every weight load feeds more multiplications, store weights in fewer bits (halving bytes moved doubles math per byte immediately), or fuse consecutive element-by-element steps so intermediate results stay in fast local chip memory instead of making extra round trips.</li><li><strong>Above the balance point, speed up math.</strong> Once batch reuse crosses roughly 240 to 287 words in 16-bit, math time exceeds wire transfer time. Only in this regime do faster grid-math circuits or lower-math methods cut step wait time directly.</li></ol>
+<p>This directly resolves <strong>Waiting and Moving Data</strong>: it targets the exact wire-delivery wall before writing optimization code or buying new hardware.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>The clean balance-point model assumes steady-state streaming with smooth overlap between memory transfers and grid math. For very tiny kernels, host launch delay, unaligned memory blocks, memory-bank conflicts, or un-overlapped host sync barriers can slow execution below both the wire ceiling and the math ceiling.</p>
+<p><strong>Disproof test:</strong> Sweep batch size from 1 to 1,024 words on a 16-bit dense weight layer of width 4,096 by 4,096 running on a chip rated at 459 trillion math operations per second and 1.6 trillion bytes per second of memory wire speed (balance point near 287). If step wait time grows proportionally with batch size while the batch is well below 287 instead of staying nearly flat at the memory-read floor until crossing 287, then the memory-wire ceiling explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Roofline Model (Williams-Waterman-Patterson)</td><td>Runtime lower bound $T_{\text{roof}} = \max(F / C, \; B / W)$ separating memory-bound and compute-bound regimes</td></tr><tr><td>Arithmetic Intensity ($I = F / B$)</td><td>Floating-point operations performed per byte moved from HBM</td></tr><tr><td>Hardware Ridge Point ($I^* = C / W$)</td><td>Critical intensity (~240–287 FLOPs/byte in BF16 on TPU v5e/v5p and H100) where math time equals memory time</td></tr><tr><td>Kernel / Operator Fusion</td><td>Combining adjacent elementwise passes in fast on-chip memory so intermediate tensors skip HBM round trips</td></tr><tr><td>Double Buffering</td><td>Overlapping asynchronous HBM fetches with active matrix math to approach $\max(T_{\text{math}}, T_{\text{comms}})$</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>research/deep-surveys/rooflines-and-arithmetic-intensity.md</code></li><li><strong>Source SHA-256:</strong> <code>1628beefa02360602a446d4a6d13089219f460e0fc23bedcae248c3cadf6dfcf</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li><li><strong>Verification Lab:</strong> <code>labs/lab01_roofline_and_arithmetic_intensity.py</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/jax-ml-scaling-book--rooflines-and-arithmetic-intensity.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="jax-ml-scaling-book--sharded-matmuls-and-collectives.html">Next: Cutting a Shared Summing Edge Forces… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/jax-ml-scaling-book-concepts-research/rooflines-and-arithmetic-intensity.md</code></p>
+  </article>
+</main>
+</body>
+</html>

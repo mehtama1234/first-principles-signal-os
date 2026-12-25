@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step-by-Step Refilling and Shared Prefix Trees Cut Server Waiting — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/cmu-11868-llm-systems-inference--03-continuous-batching-and-radixattention.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Cmu 11868 Llm Systems Inference</span>
+    <p class="eyebrow">Waiting and Moving Data</p>
+    <h1>Step-by-Step Refilling and <em>Shared Prefix Trees Cut Server Waiting</em></h1>
+    <p class="lead">Older AI servers group incoming user requests into fixed batches and run the entire batch until the single longest reply finishes. Every short reply finishes early yet stays trapped inside its active slot, doing empty padding work while new users wait outside in the queue.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Does One Long Reply Stall Everyone Else in an AI Server Line?</h2><p>Older AI servers group incoming user requests into fixed batches and run the entire batch until the single longest reply finishes. Every short reply finishes early yet stays trapped inside its active slot, doing empty padding work while new users wait outside in the queue.</p>
+<p>At the same time, chat sessions, coding tools, and document-reading prompts repeat the exact same opening instructions thousands of times. Throwing away saved opening states after each request forces the chips to re-read identical text over and over. Checking slots after every single generated word and keeping finished opening states in a shared branching lookup tree eliminates both forms of waiting.</p></section><section class="sec"><h2>Why Fixed Batches and Discarded Prompts Waste Chip Time</h2><p>Large serving clusters handle tens of thousands of concurrent requests per second (for example, 30,000 requests per second across 2.5 billion daily prompts). Under static request-level batching, two structural delays compound each other:</p>
+<ol class="s2s-olist"><li><strong>Straggler bubbles:</strong> Because user replies vary wildly in length, a batch of 16 requests cannot release any finished user or admit any waiting user until the single slowest request emits its stop marker. Active chip slots sit idle on padding steps while queued users wait.</li><li><strong>Repeated opening work:</strong> Multi-turn conversations, tool instructions, and shared-document questions reuse long identical openings. Freeing every saved word state the instant a request finishes forces the server to re-run full prompt reading from scratch on the next turn.</li></ol></section><section class="sec"><h2>Why Per-Word Scheduling and Prefix Trees Remove Both Delays</h2><p>Two paired changes directly attack the fundamental limit of <strong>Waiting and Moving Data</strong>:</p>
+<ol class="s2s-olist"><li><strong>Step-by-step slot refilling with selective grouping:</strong> Instead of scheduling whole requests, the server schedules <strong>one single generated word at a time</strong>. The instant any user&#x27;s reply ends, that slot empties and a waiting request enters on the very next word step. Mixing requests at different word positions breaks naive grouped word comparison, so the engine splits only the weight-free word-comparison step per request while still grouping all weight-heavy multiply-and-add and transformation layers across the whole batch. That way, the chip still reads model weights from main memory only once per step. On a 175-billion-weight model, this delivered <strong>36.9× higher completion rate</strong> at the same response speed compared to static batching, and typically delivers roughly <strong>10×</strong> higher work rate in production.</li><li><strong>Persistent branching prefix index:</strong> Instead of erasing saved opening states when a request exits, the host computer indexes those chip memory blocks inside a compressed branching prefix tree. When a new prompt arrives, the host walks the tree to find the longest already-saved opening, pins those chip blocks with a reference count, and reads only the new unmatched tail. When chip memory fills up, unreferenced outer branches are dropped in least-recently-used order, so saved prefixes consume only otherwise-idle chip space.</li><li><strong>Cache-aware ordering, steering, and overlap:</strong> Sorting waiting requests by matched opening length raises reuse before cold branches get dropped. Across multiple servers, sending each prompt to the server that already holds its opening—instead of blind round-robin spreading—lifted cache hit rate from <strong>20% to 75%</strong> and raised total speed from <strong>82,665 to 158,596 words per second</strong> (+91.9%). Overlapping host tree lookups with active chip execution via asynchronous queues added another <strong>1.3×</strong> speedup by removing host stalls.</li></ol></section><section class="sec boundary"><h2>Where Per-Word Refilling and Prefix Trees Stop Working — and How to Disprove It</h2><p>Both gains depend on <strong>reply-length spread</strong> and <strong>shared opening text</strong>:</p>
+<ul class="s2s-list"><li><strong>Zero shared openings:</strong> If every incoming request is a one-off unique prompt with no shared opening text, the prefix hit rate drops toward 0% and the branching tree adds pure host bookkeeping overhead with no saved reading work.</li><li><strong>Fairness and hot spots:</strong> Always running the longest matched opening first can starve unique prompts under heavy traffic unless bounded by fairness rules. Likewise, always sending a viral system prompt to one server can overload that server unless balanced against live queue depth.</li></ul>
+<p><strong>How to disprove this explanation:</strong> Run a workload where every request produces the exact same number of output words and shares zero opening words. If step-by-step refilling and prefix trees still beat fixed batching in total speed or prompt-reading time, the straggler-waiting and opening-reuse explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Technical Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Iteration-Level Continuous Batching (Orca)</strong></td><td>Evicting finished requests and admitting queued requests after every single generated token instead of waiting for the whole batch.</td></tr><tr><td><strong>Selective Batching</strong></td><td>Grouping parameter-heavy linear, LayerNorm, and GeLU layers across mixed-length requests while running attention separately per request.</td></tr><tr><td><strong>RadixAttention &amp; CPU Radix Tree (SGLang)</strong></td><td>Indexing retained GPU KV-cache blocks in a host-side compressed prefix trie to skip redundant prefill on shared prompt prefixes.</td></tr><tr><td><strong>LRU Leaf Eviction</strong></td><td>Keeping unreferenced prefix KV blocks in idle GPU memory and evicting the least-recently-used tree leaves only when memory overflows.</td></tr><tr><td><strong>Cache-Aware Load Balancing &amp; Overlapped Scheduler</strong></td><td>Routing prompts to replicas with the longest cached prefix and overlapping CPU scheduling with GPU execution via CUDA streams.</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Pinned Source:</strong> <code>cmu-11868-llm-systems-inference-concepts-research/research/deep-surveys/03-continuous-batching-and-radixattention.md</code></li><li><strong>Source SHA-256:</strong> <code>2ffe3f65af3a067d426f234f7ba1afd2f1b7192e7d307cf724bd367d9d91b7a2</code></li><li><strong>Verification Lab:</strong> <code>cmu-11868-llm-systems-inference-concepts-research/labs/lab03_continuous_batching_radix.py</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/cmu-11868-llm-systems-inference--03-continuous-batching-and-radixattention.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="cmu-11868-llm-systems-inference--04-prefill-decode-disaggregation-distserve.html">Next: Separating Prompt Reading from Word… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/cmu-11868-llm-systems-inference-concepts-research/03-continuous-batching-and-radixattention.md</code></p>
+  </article>
+</main>
+</body>
+</html>

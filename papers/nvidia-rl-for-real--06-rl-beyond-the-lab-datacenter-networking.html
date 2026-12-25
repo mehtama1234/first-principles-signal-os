@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Network Cards Can Stop Traffic Jams and Save Power Without Talking to Each Other — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/nvidia-rl-for-real--06-rl-beyond-the-lab-datacenter-networking.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Nvidia Rl For Real</span>
+    <p class="eyebrow">Feedback and Delay</p>
+    <h1>Why Network Cards Can Stop Traffic Jams and <em>Save Power Without Talking to Each Other</em></h1>
+    <p class="lead">Inside a large datacenter, thousands of senders push data through shared cables at once. Every time a network card changes its sending speed, it must wait a full round-trip delay before seeing whether the queue ahead grew or shrank. Worse, the tiny chip on a network card has only about 2 microseconds to make each decision and often lacks floating-point math hardware.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Equal Step-Up, Half Cut-Down Sharing" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · EQUAL STEP-UP, HALF CUT-DOWN SHARING</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Adding equal small steps and cutting by half on congestion drives independent senders to an equal share.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="72" y1="278" x2="824" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="72" y1="104" x2="72" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Fair share line -->
+  <line x1="72" y1="186" x2="824" y2="186" stroke="#8f7d69" stroke-dasharray="5 4"/>
+  <text x="720" y="178" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Fair wire share</text>
+  <!-- Sender A sawtooth (starts high, drops by half, climbs +1) -->
+  <polyline points="84,124 220,108 220,192 380,152 380,214 540,174 540,224 700,180 700,226 810,186" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+  <!-- Sender B sawtooth (starts low, climbs +1, converges) -->
+  <polyline points="84,264 220,240 220,258 380,218 380,248 540,206 540,238 700,194 700,232 810,190" fill="none" stroke="#211a16" stroke-width="2.2"/>
+  <text x="104" y="114" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">Busy sender (halves on drop)</text>
+  <text x="104" y="252" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">New sender (+1 steady climb)</text>
+  <text x="72" y="304" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Round trips → Both senders converge to equal share without a central boss</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why can thousands of fast senders share one cable and sleep during quiet gaps without sending coordination messages?</h2><p>Inside a large datacenter, thousands of senders push data through shared cables at once. Every time a network card changes its sending speed, it must wait a full round-trip delay before seeing whether the queue ahead grew or shrank. Worse, the tiny chip on a network card has only about 2 microseconds to make each decision and often lacks floating-point math hardware.</p>
+<p>At the same time, networking draws about <strong>20%</strong> of datacenter power, while links sit idle <strong>50% to 80%</strong> of the time during heavy AI compute phases. Yet putting a link to sleep and waking it up takes <strong>more than 100 microseconds</strong>—roughly 10 times a datacenter round-trip delay. Both ends of a cable must sleep and wake in lockstep in roughly <strong>175 nanoseconds</strong> per decision with zero extra messages.</p></section><section class="sec boundary"><h2>Why standard neural controllers and offline copying break on live hardware</h2><p>Lecture 10 exposes three physical walls that break textbook learning loops in datacenter networks:</p>
+<ol class="s2s-olist"><li><strong>Slow models miss the traffic jam:</strong> On a live network card with a 2-microsecond budget, a recurrent neural network takes <strong>450 microseconds</strong> and a small standard neural network takes <strong>17 microseconds</strong>. By the time a slow model decides to slow down, packets have already overflowed the switch waiting queue. On a real rack, the slow 17-microsecond neural network delivered only <strong>0.33</strong> useful on-time data flow compared to <strong>0.86</strong> for tiny integer decision trees.</li><li><strong>Copying from neural networks to trees drifts in a loop:</strong> Training a big neural network offline and repeatedly copying it into fast decision trees for the card is slow, and each tiny copy error changes live traffic patterns, causing errors to pile up round after round.</li><li><strong>Thousands of uncoordinated senders destabilize value estimators:</strong> Because senders cannot message each other and traffic shifts constantly, standard value-guessing critics become noisy and unstable, causing packet drops when thousands of flows collide at once.</li></ol></section><section class="sec"><h2>Why hardware-matched trees, fair-point scores, and mirror-image inputs fix the delay limit</h2><p>The root limit is <strong>Feedback and Delay</strong>: every speed tweak or link nap only shows its effect after a round-trip delay or a &gt;100-microsecond wake-up penalty, while decisions must happen in nanoseconds to microseconds without talking. Lecture 10 demonstrates four verified fixes:</p>
+<ol class="s2s-olist"><li><strong>Design fairness into the score itself:</strong> Because every flow sharing a crowded cable sees the exact same round-trip delay spike, defining a per-flow score whose only balance point is globally fair makes every sender settle onto a fair speed using only local delay readings. Dropping the noisy value critic and using a small 2,700-weight fixed rule trained on one-switch simulations generalized to an <strong>8,192-to-1 traffic flood</strong> with <strong>92% link use and zero packet drops</strong>, where standard controllers dropped packets. On a live 64-host cluster, it hit <strong>0 drops</strong> on 128-flow floods (versus 886 for the standard industrial controller) and <strong>2.8 drops per flow</strong> on 4,096-flow floods (versus 25.7 and 9.1 for production baselines).</li><li><strong>Train tiny integer decision trees directly on live hardware:</strong> Up to 10 small integer if-else trees run in <strong>0.9 microseconds</strong>—inside the 2-microsecond card budget. By updating those trees directly on live traffic via distributed host updates every <strong>2 to 3 seconds</strong>, the network card runs the exact rule being trained, eliminating copy drift. On a live 3-host ConnectX-8 test trained from scratch in 45 minutes, direct tree learning achieved roughly <strong>3 times lower delay</strong> at identical cable speed (<strong>46.2 vs. 46.3 gigabits per second</strong>): <strong>5.9 vs. 19.2 microseconds</strong> on 1 unseen connection and <strong>6.9 vs. 19.9 microseconds</strong> on 4 unseen connections. Using training-only guidance to split conflicting tree updates also made constrained tasks feasible on <strong>15 out of 15</strong> scenarios (next best: 11 of 15).</li><li><strong>Guarantee lockstep link sleep by mirror-image inputs:</strong> To let both ends of a cable nap and wake together with zero messages in <strong>175 nanoseconds</strong>, run one shared fixed rule (a 9,300-weight 8-bit integer network) strictly on symmetric history seen identically by both ends: past idle gaps, time in current state, and recent wake-ups. Identical inputs plus a fixed rule force identical choices. On 6 real AI training traces in a simulator validated within 5% of hardware, this saved <strong>10.9% datacenter power</strong> with only <strong>0.9% job-time overhead</strong>, yielding <strong>+8.9% net AI chip output</strong> from reallocated power (versus +2.7% for pattern predictors and +1.3% for simple thresholds).</li></ol></section><section class="sec boundary"><h2>Where this stops working — and how to disprove it</h2><p>Lockstep agreement breaks immediately if either cable end reads private local signals the other end cannot see. In the Lecture 10 ablation, <strong>removing strict input symmetry dropped the net AI chip output gain from 8.9% down to 1.6%</strong>. Likewise, Lecture 10 flags five open production boundaries that remain unsolved: exploring safely on live customer traffic, learning continuously without forgetting old traffic patterns, keeping growing tree ensembles bounded in size, handling continuous actions in tree space, and assigning credit across thousands of simultaneous flows.</p>
+<p><strong>How to disprove this explanation:</strong> Remove symmetric-only inputs on the two cable ends and test whether net output stays near 8.9%. Or deploy the 17-microsecond neural network directly on a live 2-microsecond network card and test whether it matches the 0.86 useful data flow of 0.9-microsecond integer trees. If asymmetric inputs stay in lockstep or slow models match fast trees on live racks, this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>RLCC &amp; ADPG (Analytic Deterministic Policy Gradient)</td><td>Critic-free congestion control with a fair-fixed-point reward so flows balance a shared cable from local RTT alone</td></tr><tr><td>GBRL (Gradient Boosting Reinforcement Learning)</td><td>Updating integer if-else decision trees directly via functional policy gradients on live NIC hardware</td></tr><tr><td>Split-RL</td><td>Separating conflicting tree updates into distinct leaves using training-only guidance labels</td></tr><tr><td>LinkRL (Agreement by Construction)</td><td>Running one shared deterministic INT8 policy on strictly symmetric link-end features for zero-message sleep/wake lockstep</td></tr><tr><td>RTT &amp; RoCE Incast</td><td>Round-trip network delay and many-to-one traffic floods on 100G RDMA datacenter fabrics</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Survey Source:</strong> <code>nvidia-rl-for-real-concepts-research/research/deep-surveys/06-rl-beyond-the-lab-datacenter-networking.md</code> (<code>sha256: 8dc95728535f2fd1ed09c6773e1cb03905e80d98d4146922a58ea823960b485f</code>, <code>complete_source_read</code>)</li><li><strong>Primary Lecture 10:</strong> <code>raw-material/auto-ingested/10.txt</code> (<code>sha256: ed5c41594ebcbb53d9d6bb0ffde023b91b67c2e223305fff509e1d755f98621f</code>, 32 pages)</li><li><strong>Evidence Boundary:</strong> All live ConnectX-6Dx/ConnectX-8 measurements and simulator-validated LinkRL numbers come directly from Lecture 10; no live NIC hardware was attached locally.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/nvidia-rl-for-real--06-rl-beyond-the-lab-datacenter-networking.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="nvidia-rl-for-real--07-rl-for-llms-rlhf-rlvr-and-agentic-credit.html">Next: Why Chasing a Learned Score Turns a… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/nvidia-rl-for-real-concepts-research/06-rl-beyond-the-lab-datacenter-networking.md</code></p>
+  </article>
+</main>
+</body>
+</html>

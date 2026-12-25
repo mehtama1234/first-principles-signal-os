@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Waiting for the Final Score Hides Which Early Move Actually Helped — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/nvidia-rl-for-real--02-foundations-bellman-and-value-approximation.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Nvidia Rl For Real</span>
+    <p class="eyebrow">Feedback and Delay</p>
+    <h1>Why Waiting for the Final Score Hides Which Early <em>Move Actually Helped</em></h1>
+    <p class="lead">Suppose a soccer player makes a sharp forward pass, and twenty seconds later a striker misses the shot because of a gust of wind or a diving goalkeeper. The final score for the possession is zero. If you only judge the pass by the final score, you blame a good pass for bad luck that happened much later.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Delayed Feedback &amp; Backward Credit" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · DELAYED FEEDBACK &amp; BACKWARD CREDIT</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When rewards arrive many steps late, updating each step from the next step&#x27;s estimate keeps credit sharp.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Timeline steps -->
+  <line x1="88" y1="196" x2="788" y2="196" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="120" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="290" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="460" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="630" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="776" cy="196" r="16" fill="#9b4019" stroke="#211a16" stroke-width="1.8"/>
+  <text x="92" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 1</text>
+  <text x="262" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 2</text>
+  <text x="432" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 3</text>
+  <text x="602" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 4</text>
+  <text x="728" y="232" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Late Outcome</text>
+  <!-- Backward credit propagation arcs -->
+  <path d="M768 176 Q702 126 638 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M622 176 Q540 126 468 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M452 176 Q370 126 298 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M282 176 Q200 126 128 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="276" y="118" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">← Step-by-step value updates carry late credit backward</text>
+  <text x="88" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Waiting for the final score blurs which early choice helped; local step updates pass credit back cleanly</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why can a learner not tell which early move helped when the final score arrives much later?</h2><p>Suppose a soccer player makes a sharp forward pass, and twenty seconds later a striker misses the shot because of a gust of wind or a diving goalkeeper. The final score for the possession is zero. If you only judge the pass by the final score, you blame a good pass for bad luck that happened much later.</p>
+<p>Now add a second problem: real tasks have far too many situations to list in a lookup table. Even a small building with 2 elevators and 10 floors has about 10 billion distinct combinations of elevator positions and waiting passengers. Large games and physical robots have even more. Waiting for final scores floods learning with late random noise, while lookup tables cannot even fit in memory.</p></section><section class="sec boundary"><h2>Why lookup tables and raw final-score updates break</h2><p>Lookup-table planning works cleanly on tiny worlds. In Lecture 02&#x27;s 4-situation ring example (with moves +1 or -1, future weight 1/2, and step scores equal to the spot number 0 through 3), you can solve exact long-term scores directly: 5/3, 7/3, 11/3, and 13/3. Repeated one-step updates shrink the gap to the true scores by half on every sweep.</p>
+<p>Real systems break that clean setup in three ways:</p>
+<ol class="s2s-olist"><li><strong>Explosion of situations:</strong> A lookup table needs at least one slot per situation. At 10 billion elevator-and-passenger combinations (10,000 elevator states times 1,000,000 user states), visiting and storing every slot is impossible.</li><li><strong>Past scores add pure noise:</strong> When updating an early move using the whole run&#x27;s score, rewards earned before that move had nothing to do with it. Including them adds pure random scatter to every update.</li><li><strong>Unshifted scores praise bad moves:</strong> Lecture 03 gives a clear 1-step example with two moves scoring 4 and 8. Both numbers are positive. If a small sample happens to try only the worse move four times in a row, raw positive scores push the learner to pick the worse move even more often.</li></ol></section><section class="sec"><h2>Why step-ahead guesses and baselines fix the delay limit</h2><p>The root limit is <strong>Feedback and Delay</strong>: waiting for distant outcomes mixes an early choice with every later choice and random event. Lectures 02 and 03 show how four stacked changes cut through that delay without needing a giant table:</p>
+<ol class="s2s-olist"><li><strong>Replace giant tables with smooth predictors:</strong> Instead of storing a separate number for all 10 billion situations, train a compact predictor that estimates the future score of similar situations, or directly adjust the move-picking rule itself.</li><li><strong>Count only future scores:</strong> When judging a move at step <code>t</code>, drop all scores earned before step <code>t</code>. Only outcomes after the move can belong to it. This keeps the average update exact while cutting scatter.</li><li><strong>Compare against a situation baseline:</strong> Subtract the average expected score of the current situation before rewarding or penalizing a move. In the two-move example (scores 4 and 8, average 6), subtracting 6 turns the feedback into -2 for the worse move and +2 for the better move. Mediocre moves stop getting praised.</li><li><strong>Blend short-step guesses with longer runs:</strong> Instead of waiting until the end of the play, judge a move by its immediate score plus how much the predicted value of the next situation went up. For the soccer pass, the next situation has a much higher scoring chance, so the pass gets positive credit even if the striker later slips. A tunable blending dial lets you mix 1-step updates with multi-step runs, balancing late random noise against errors in your running guess.</li></ol></section><section class="sec boundary"><h2>Where this stops working — and how to disprove it</h2><p>Short-step guessing trades away late random noise for <strong>guess error</strong>. When your running score predictor is freshly initialized or badly miscalibrated, trusting 1-step comparisons too heavily feeds the predictor&#x27;s own mistakes straight into the decision rule. Furthermore, as Lecture 02 warns on page 72, once you replace an exact lookup table with a restricted predictor class, the mathematical guarantee that repeated updates settle to the exact best scores no longer holds.</p>
+<p><strong>How to disprove this explanation:</strong> Run a long-horizon noisy decision task with equal trial budgets, comparing raw full-run updates (no baseline, no step-ahead predictor) against baseline-subtracted blended updates. If raw full-run updates match or beat the baseline-and-blend method at the same sample budget, this explanation is wrong. Likewise, if pure 1-step updates still learn cleanly when the running predictor is badly biased, the noise-versus-guess-error tradeoff does not hold.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Markov Decision Process (MDP)</td><td>A step-by-step decision setup where the current situation holds what you need to predict the next transition and score</td></tr><tr><td>Bellman Equation &amp; Contraction Operator</td><td>The step-ahead rule linking a situation&#x27;s value to immediate score plus discounted next-situation value, shrinking errors by factor $\gamma$ per sweep</td></tr><tr><td>Value Iteration / Policy Iteration / Q-Learning</td><td>Lookup-table methods that sweep step-ahead updates to find exact best values and moves</td></tr><tr><td>Deep Q-Network (DQN)</td><td>Replacing a giant value lookup table with a neural network predictor</td></tr><tr><td>Reward-to-Go (REINFORCE)</td><td>Crediting a move only with scores earned after it, dropping earlier scores</td></tr><tr><td>Actor-Critic Baseline</td><td>Subtracting a situation&#x27;s expected value $V(s)$ so only better-than-expected moves get pushed up</td></tr><tr><td>Generalized Advantage Estimation (GAE) / TD($\lambda$)</td><td>A blending dial between 1-step guess comparisons (low noise, higher guess bias) and full-run outcomes (zero guess bias, high late noise)</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Survey Source:</strong> <code>nvidia-rl-for-real-concepts-research/research/deep-surveys/02-foundations-bellman-and-value-approximation.md</code> (<code>sha256: b1ee35f9ed6eeb389f91d6178b1d4ef30157d51b5708b1ea909510a5abcda114</code>, <code>complete_source_read</code>)</li><li><strong>Primary Lecture 02:</strong> <code>raw-material/auto-ingested/02.txt</code> (<code>sha256: 4feac8e1b9853df0af41ac8bd8c1f19e4a66f5360e2678b652e838e7ca8b9ce8</code>, 77 pages)</li><li><strong>Primary Lecture 03:</strong> <code>raw-material/auto-ingested/03.txt</code> (<code>sha256: 758c227e8f1d0c374f7719095d7905bdb86de83e962525a70a88e17f1f81332d</code>, 40 pages)</li><li><strong>Evidence Boundary:</strong> Both lectures provide analytical derivations and worked examples rather than large-scale runtime benchmarks; tabular contraction guarantees do not automatically carry over to neural predictors.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/nvidia-rl-for-real--02-foundations-bellman-and-value-approximation.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="nvidia-rl-for-real--03-trust-regions-ppo-and-policy-stability.html">Next: Why One Oversized Update Poisons Every… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/nvidia-rl-for-real-concepts-research/02-foundations-bellman-and-value-approximation.md</code></p>
+  </article>
+</main>
+</body>
+</html>

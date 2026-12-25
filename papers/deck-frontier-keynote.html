@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physical-World AI: Hard Walls, Not Just Faster Guesses — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/deck-frontier-keynote.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Keynote Source Brief</span>
+    <p class="eyebrow">First-Principles Physical &amp; Data Law</p>
+    <h1>Physical-World AI: Hard Walls, Not <em>Just Faster Guesses</em></h1>
+    <p class="lead">Plain everyday words anyone can follow. No advanced math assumed. Every market figure, startup milestone, patent trend, and lab test is tied to a verified source.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Delayed Feedback &amp; Backward Credit" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · DELAYED FEEDBACK &amp; BACKWARD CREDIT</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When rewards arrive many steps late, updating each step from the next step&#x27;s estimate keeps credit sharp.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Timeline steps -->
+  <line x1="88" y1="196" x2="788" y2="196" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="120" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="290" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="460" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="630" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="776" cy="196" r="16" fill="#9b4019" stroke="#211a16" stroke-width="1.8"/>
+  <text x="92" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 1</text>
+  <text x="262" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 2</text>
+  <text x="432" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 3</text>
+  <text x="602" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 4</text>
+  <text x="728" y="232" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Late Outcome</text>
+  <!-- Backward credit propagation arcs -->
+  <path d="M768 176 Q702 126 638 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M622 176 Q540 126 468 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M452 176 Q370 126 298 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M282 176 Q200 126 128 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="276" y="118" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">← Step-by-step value updates carry late credit backward</text>
+  <text x="88" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Waiting for the final score blurs which early choice helped; local step updates pass credit back cleanly</text>
+
+</svg></figure>
+    <section class="sec"><h2>Slide 01</h2><ul class="s2s-list"><li><strong>Kicker:</strong> PHYSICAL-WORLD AI · DECEMBER 2026</li><li><strong>Title:</strong> Physical-World AI Needs <em>Hard Walls</em>, Not Just Faster Guesses</li><li><strong>Subhead:</strong> Why does a 1% mistake in text cost nothing, while a 1% mistake in a server hall, aircraft, or factory breaks real hardware?</li><li><strong>Visual:</strong> <code>cover</code></li><li><strong>Notes:</strong> Open by framing the shift from word-predicting AI to machine-controlling AI. Every number on this deck is pinned to a verified December 2026 source or a live reproducible test.</li></ul>
+<p>Plain everyday words anyone can follow. No advanced math assumed. Every market figure, startup milestone, patent trend, and lab test is tied to a verified source.</p>
+<ul class="s2s-list"><li><strong>KPI:</strong> <code>$803B–$828B</code> | 2026 Top-5 AI Build Budget</li><li><strong>KPI:</strong> <code>17 Leaders</code> | $61B Robot-Brain Value</li><li><strong>KPI:</strong> <code>+1,400%</code> | Physics-AI Patent Surge</li><li><strong>KPI:</strong> <code>58% → 0.07%</code> | Error Drop When Walls Lock</li></ul></section><section class="sec"><h2>Slide 02</h2><ul class="s2s-list"><li><strong>Kicker:</strong> THE PROBLEM</li><li><strong>Title:</strong> Word Software Can Retry for Free — <em>Physical Machines Cannot</em></li><li><strong>Subhead:</strong> Why do old simulators arrive too late while unchecked AI drifts past heat, weight, and power limits?</li><li><strong>Visual:</strong> <code>text_vs_physical</code></li><li><strong>Callout:</strong> <strong>The Market Wall:</strong> Old step-by-step physics simulators take hours per run, while pure pattern-matching AI breaks the moment real heat, wind, or weight shifts outside past recordings.</li><li><strong>Notes:</strong> Focus on failure cost. Buyers ship a 99%-accurate word tool immediately, but a 99%-accurate cooling or flight controller still breaks expensive hardware.</li></ul></section><section class="sec"><h2>Slide 03</h2><ul class="s2s-list"><li><strong>Kicker:</strong> RESEARCH ARC · 2018 TO 2028</li><li><strong>Title:</strong> Ten Years of Physics AI Led to One Gap: <em>Speed With Guaranteed Walls</em></li><li><strong>Subhead:</strong> Why did 1,000× to 1,000,000× faster learned maps still fail to replace slow grid tools in safety-critical plants?</li><li><strong>Visual:</strong> <code>sota_trajectory</code></li><li><strong>Notes:</strong> Walk left to right: Full Grid Math was accurate but slow; Pure Pattern AI was fast but broke physical laws; Soft-Penalty AI hid 58% wall errors; Shape Maps gave 1,000x speed; Hard-Wall Models build safety inside.</li></ul>
+<ul class="s2s-list"><li><strong>Card:</strong> <strong>The Soft-Penalty Trap:</strong> Training charts look clean while large errors hide along physical walls.</li><li><strong>Card:</strong> <strong>The Speed Leap:</strong> Shape-to-shape learned maps run 1,000× to 1,000,000× faster than full grids.</li><li><strong>DarkCard:</strong> <strong>What Wins Production:</strong> Hard physical walls + live drift alarms built directly into the solver and controller.</li></ul></section><section class="sec"><h2>Slide 04</h2><ul class="s2s-list"><li><strong>Kicker:</strong> SIX FAILURE MODES</li><li><strong>Title:</strong> Six Physical and Data Laws <em>Break Unchecked AI</em> in Real Plants</li><li><strong>Subhead:</strong> Why do noise, weak walls, broken spikes, shaking tradeoffs, slow grids, and blind trackers each fail in a measured way?</li><li><strong>Visual:</strong> <code>six_limits</code></li><li><strong>Notes:</strong> Each card pairs a simple visual of the failure with the exact error measured in our reproducible tests.</li></ul>
+<ul class="s2s-list"><li><strong>LimitCard:</strong> <code>noise</code> | NOISY SENSORS | Noisy Readings Explode | Subtracting noisy neighbors blows up rule error to <strong>1,006.7%</strong>. Smooth averages cut it 2,455×.</li><li><strong>LimitCardFocus:</strong> <code>wall</code> | SOFT WALLS | Walls Hide Real Drift | A tiny inside score (0.00059) still hides a <strong>58.18%</strong> real heat error when walls are weak.</li><li><strong>LimitCard:</strong> <code>spike</code> | BROKEN SPIKES | Bad Readings Pull Fits | Just 10% broken readings pull squared-error lines off by <strong>75.02%</strong> vs. 0.50% for plain distance.</li><li><strong>LimitCard:</strong> <code>waterbed</code> | CONTROL TRADEOFF | Quieting One Speed Bulges Another | Quieting slow shake on a tipping machine forces a hard <strong>3.081</strong> extra bulge elsewhere.</li><li><strong>LimitCard:</strong> <code>anchors</code> | SLOW GRIDS | Full Grids Stall Live Decisions | Checking every spot slows flow 25×; checking 8 smart anchor spots keeps error at <strong>0.63%</strong>.</li><li><strong>LimitCard:</strong> <code>tracker</code> | BLIND CONFIDENCE | Overconfident Trackers Ignore Fresh Data | Trusting math 100% makes trackers ignore fresh GPS, drifting <strong>4.39</strong> vs. <strong>0.314</strong> when self-checked.</li></ul></section><section class="sec"><h2>Slide 05</h2><ul class="s2s-list"><li><strong>Kicker:</strong> MARKET POSITION</li><li><strong>Title:</strong> Buyers Pay for Fast Decisions That <em>Cannot Silently Cross a Limit</em></li><li><strong>Subhead:</strong> Why do old tools stay trapped in the safe-but-slow corner while most new AI sits in the fast-but-unproven corner?</li><li><strong>Visual:</strong> <code>quadrant</code></li><li><strong>CalloutDark:</strong> <strong>The Buyer Truth:</strong> Energy, aerospace, defense, and factory buyers will not pay for speed alone — they pay for <em>fast decisions that cannot silently cross physical limits</em>.</li><li><strong>Notes:</strong> Old vendors sit top-left (safe, slow). Most new AI startups sit bottom-right or middle-right (fast, uncertified). Top-right is the wide-open commercial target.</li></ul></section><section class="sec"><h2>Slide 06</h2><ul class="s2s-list"><li><strong>Kicker:</strong> STARTUP LANDSCAPE</li><li><strong>Title:</strong> Six Physical Industries Are Racing to Replace <em>Slow Guesswork</em></li><li><strong>Subhead:</strong> Why do cooling, GPS-free flight, part design, robotics, storm alerts, and new materials all hit the same math wall?</li><li><strong>Visual:</strong> <code>six_markets</code></li><li><strong>Notes:</strong> Give a crisp 30-second overview of all six markets before walking through each pair with verified data charts.</li></ul>
+<ul class="s2s-list"><li><strong>VertCard:</strong> <code>energy</code> | Energy &amp; Cooling Control | Phaidra, Camus Energy | Server-hall liquid cooling &amp; flexible grid power.</li><li><strong>VertCard:</strong> <code>sensing</code> | Sensing &amp; GPS-Free Nav | SandboxAQ, Q-CTRL, Gecko, Augury | Magnetic-map navigation &amp; climbing inspection robots.</li><li><strong>VertCard:</strong> <code>sim</code> | Fast Engineering Simulation | PhysicsX, Luminary Cloud, BeyondMath | Instant airflow, heat, and part strength checks.</li><li><strong>VertCard:</strong> <code>robot</code> | Robotics &amp; Safe Motion | Skild AI, Physical Intelligence, Figure | General robot brains for factories &amp; warehouses.</li><li><strong>VertCard:</strong> <code>weather</code> | Weather &amp; Earth Systems | Tomorrow.io, WindBorne, OroraTech | Satellite + AI extreme storm &amp; wildfire alerts.</li><li><strong>VertCard:</strong> <code>materials</code> | Materials &amp; Molecules | CuspAI, Lila Sciences, Periodic, Orbital | Computer-designed battery liquids, chips &amp; filters.</li></ul></section><section class="sec"><h2>Slide 07</h2><ul class="s2s-list"><li><strong>Kicker:</strong> ENERGY &amp; SENSING</li><li><strong>Title:</strong> Cooling Lag Costs Server Output, While GPS Jamming Hits <em>1,500+ Flights Daily</em></li><li><strong>Subhead:</strong> Why does early-power cooling react in under 10 seconds, and how do magnetic maps keep aircraft flying without satellites?</li><li><strong>Visual:</strong> <code>pair_energy_sensing</code></li><li><strong>Notes:</strong> Point to the two verified bar charts: Phaidra cut liquid-cooling delay from minutes to under 10 seconds, while GPS jamming hit 1,500+ flights every day.</li></ul></section><section class="sec"><h2>Slide 08</h2><ul class="s2s-list"><li><strong>Kicker:</strong> SIMULATION &amp; ROBOTICS</li><li><strong>Title:</strong> Fast Design Models and $61B Robot Brains Still Lack <em>Hard Safety Brakes</em></li><li><strong>Subhead:</strong> Why is speed alone not enough when a weak wall hides 58% heat error or a new box weight triggers a collision?</li><li><strong>Visual:</strong> <code>pair_sim_robotics</code></li><li><strong>Notes:</strong> Highlight both the speed and the missing safety layer: fast simulators still need hard wall checks, and $61B of robot-brain startups still need hard contact brakes.</li></ul></section><section class="sec"><h2>Slide 09</h2><ul class="s2s-list"><li><strong>Kicker:</strong> WEATHER &amp; MATERIALS</li><li><strong>Title:</strong> Software Predictions Only Matter When Tied to <em>Real Satellites and Wet Labs</em></li><li><strong>Subhead:</strong> Why do weather leaders steer their own sensors while materials leaders build foundries to test ideas in real labs?</li><li><strong>Visual:</strong> <code>pair_weather_materials</code></li><li><strong>Notes:</strong> Software predictions alone are never enough: winners pair fast physics models with real satellites, weather balloons, and automated wet labs.</li></ul></section><section class="sec"><h2>Slide 10</h2><ul class="s2s-list"><li><strong>Kicker:</strong> PATENT TRENDS</li><li><strong>Title:</strong> Physics-AI Patents Grew <em>+1,400% Since 2021</em>, Yet Two-Thirds Sit With Small Filers</li><li><strong>Subhead:</strong> Why does no single company own this field yet, and why are Western industrial leaders only starting to file?</li><li><strong>Visual:</strong> <code>patent_charts</code></li><li><strong>CalloutDark:</strong> <strong>What This Means:</strong> Two-thirds of all filings sit across small one- or two-patent entrants. Western industrial software giants (such as Siemens, <code>WO2025023920A1</code>, Jan 2025) are only beginning to file.</li><li><strong>Notes:</strong> Walk through all three verified PatSnap charts (Sep 2026): 1 to 15 to 36 filings, top-5 hold only 21%, and 59 of 81 are routed through China — leaving US/EU space wide open.</li></ul></section><section class="sec"><h2>Slide 11</h2><ul class="s2s-list"><li><strong>Kicker:</strong> OPEN PATENT SPACE</li><li><strong>Title:</strong> Offline Training Is Crowded — <em>Hard Walls and Live Self-Checks</em> Are Wide Open</li><li><strong>Subhead:</strong> Why do four unclaimed patent areas sit exactly where live speed meets guaranteed physical limits?</li><li><strong>Visual:</strong> <code>patent_heatmap</code></li><li><strong>CalloutDark:</strong> <strong>Four Wide-Open Patent Areas:</strong> Hard-wall fast physics models · Live safety-brake wrappers for AI controllers · Self-checking drift &amp; spike-proof trackers · Noise-proof live rule finding.</li><li><strong>Notes:</strong> Skip generic offline soft-penalty models (dashed boxes). File in the dark espresso boxes: hard safety walls, live self-audits, and noise-proof edge rule finding.</li></ul></section><section class="sec"><h2>Slide 12</h2><ul class="s2s-list"><li><strong>Kicker:</strong> MEASURED BREAK TESTS</li><li><strong>Title:</strong> Fixing the Root Physical Limit Beats <em>Brute-Force Tuning</em> Every Time</li><li><strong>Subhead:</strong> Why does removing the exact cause of noise, drift, or wall error outperform throwing more data at the problem?</li><li><strong>Visual:</strong> <code>verified_proofs</code></li><li><strong>CalloutDark:</strong> <strong>Why This Holds Up Under Scrutiny:</strong> Every claim is backed by an open break-test that shows the naive method failing and proves the exact fix.</li><li><strong>Notes:</strong> Every bar comes from a fixed-seed test anyone can re-run in two seconds with no special hardware.</li></ul></section><section class="sec"><h2>Slide 13</h2><ul class="s2s-list"><li><strong>Kicker:</strong> HOW IT FITS TOGETHER</li><li><strong>Title:</strong> Hard Walls at the Bottom, Self-Checking Sensors in the Middle, <em>Human Sign-Off on Top</em></li><li><strong>Subhead:</strong> Why does combining all three layers prevent silent failures without slowing down live decisions?</li><li><strong>Visual:</strong> <code>architecture_stack</code></li><li><strong>Notes:</strong> Old vendors sell slow safety; new startups sell fast uncertified guesses. Combining all three layers stops silent failure without slowing down decisions.</li></ul>
+<ul class="s2s-list"><li><strong>Card:</strong> <strong>Why It Works:</strong> Directly solves the exact six hard walls where unchecked AI fails in real plants.</li><li><strong>Card:</strong> <strong>Gets Safer Over Time:</strong> Every caught near-miss and break-test makes the next deployment safer.</li><li><strong>DarkCard:</strong> <strong>Clear Written Records:</strong> Plain-word logs and exact source records for safety teams and regulators.</li></ul></section><section class="sec"><h2>Slide 14</h2><ul class="s2s-list"><li><strong>Kicker:</strong> COMMERCIAL ROLLOUT</li><li><strong>Title:</strong> Land in 30 Days as a <em>Safety Layer</em> — Never Ask a Plant to Rip Out Working Gear</li><li><strong>Subhead:</strong> Why do plants adopt a protective wrapper in 30 days instead of ripping out working cooling, robot, or design tools?</li><li><strong>Visual:</strong> <code>gtm_roadmap</code></li><li><strong>CalloutDark:</strong> <strong>Why Plants Adopt This Fast:</strong> Adding a safety layer needs no new hardware, stops outages right away, and collects the field data needed to expand.</li><li><strong>Notes:</strong> Never ask a plant leader to rip out working gear on day one. Land fast as a protective wrapper, then expand.</li></ul></section><section class="sec"><h2>Slide 15</h2><ul class="s2s-list"><li><strong>Kicker:</strong> WHO NEEDS THIS TODAY</li><li><strong>Title:</strong> Four Buyer Groups Have <em>Urgent Daily Losses</em> We Can Measure Today</li><li><strong>Subhead:</strong> Why do server halls, aerospace teams, aviation operators, and factory lines each map directly to a tested fix?</li><li><strong>Visual:</strong> <code>buyer_table</code></li><li><strong>Notes:</strong> Tie each buyer&#x27;s budget directly to an urgent operational pain and a measured result.</li></ul></section><section class="sec"><h2>Slide 16</h2><ul class="s2s-list"><li><strong>Kicker:</strong> GLOSSARY &amp; SOURCES</li><li><strong>Title:</strong> Plain Words Matched to <em>Formal Engineering Names</em> and December 2026 Sources</li><li><strong>Subhead:</strong> Where does every technical term and December 2026 public figure in this deck come from?</li><li><strong>Visual:</strong> <code>glossary_sources</code></li><li><strong>Notes:</strong> All formal engineering terms and patent codes live here so non-technical listeners and specialists both get complete precision.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/deck-frontier-keynote.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="landing-guide-overview.html">Next: A Model Can Obey the Heat Rule Inside… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/decks/frontier-keynote.md</code></p>
+  </article>
+</main>
+</body>
+</html>

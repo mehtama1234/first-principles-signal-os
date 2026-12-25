@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Software Know-How Can Become Cheap to Copy Years Before Physical Robots Fill Factories — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/salp-letter-5-q3-2026--general-robotics-moment-and-asi-obsolescence.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Salp Letter 5 Q3 2026</span>
+    <p class="eyebrow">Few Measurements and Broken Readings</p>
+    <h1>Software Know-How Can Become Cheap to Copy Years Before <em>Physical Robots Fill Factories</em></h1>
+    <p class="lead">Most of the stock market value of large corporations does not sit in buildings or machines. Out of roughly \$77 trillion in market value across the largest US companies, more than \$44 trillion sits off the balance sheet in skilled employees, private software code, and office know-how.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Six Physical Laws · From Sensor Stream to Hard Hardware Safety" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">SIX PHYSICAL LAWS · FROM SENSOR STREAM TO HARD HARDWARE SAFETY</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Every real-world failure across physics, control, sensing, and AI chips maps back to six hard physical laws.</text>
+  
+  <rect x="24" y="68" width="832" height="262" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="40" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="58" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ride With the Wave</text><text x="58" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Moving coordinates</text><rect x="312" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Average Static Away</text><text x="330" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Smooth bump curves</text><rect x="584" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ignore Broken Spikes</text><text x="602" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Plain distance fit</text><rect x="40" y="198" width="256" height="96" rx="6" fill="#3a2e26" stroke="#9b4019" stroke-width="1.6"/><text x="58" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#fbf8f2">Pin Physical Walls</text><text x="58" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#e3b98f">Zero whole-bar shift</text><rect x="312" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Brake Before Limits</text><text x="330" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Hard safety margin</text><rect x="584" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Keep Trackers Honest</text><text x="602" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Live doubt self-check</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why can smart software erase old business advantages faster than robots take over physical work?</h2><p>Most of the stock market value of large corporations does not sit in buildings or machines. Out of roughly \$77 trillion in market value across the largest US companies, more than \$44 trillion sits off the balance sheet in skilled employees, private software code, and office know-how.</p>
+<p>Once automated systems can copy cognitive work and write software at near-zero cost, the replacement price of those intangible advantages plunges. A company whose value depends on 15 to 20 years of future office-software profits loses most of its worth as soon as that clock shortens to 5 years.</p>
+<p>Physical robots face a much slower wall. You cannot download 15 trillion examples of real hands gripping slippery parts, feeling resistance, and adjusting in milliseconds from the public internet. Teaching mechanical hands to handle real-world contact requires scarce, expensive physical trials, fast on-the-spot reaction times, and years of factory hardware building.</p></section><section class="sec boundary"><h2>Why Treating Physical Robots and Digital Know-How on the Same Timeline Breaks</h2><p>Two common shortcuts break when people blend digital capability with physical deployment:</p>
+<ul class="s2s-list"><li><strong>Assuming robot hands scale as fast as text:</strong> Even after giant sight-and-action robot brains scaled up to 552 billion adjustable weights, real-world dexterity still stalls on the gap between computer simulations and real contact physics, live reaction delays on moving objects, and the sheer scarcity of recorded physical touch data.</li><li><strong>Owning yesterday&#x27;s software winners as if they survive super-capable automation:</strong> Buying established software firms works well during early automation, yet leaves an investor exposed if future systems make legacy code and knowledge-work teams cheap to replicate. When most of a company&#x27;s price comes from profits expected a decade from now, a shorter obsolescence clock wipes out its value long before the cash arrives.</li></ul></section><section class="sec"><h2>Why Auditing Payback Speed and Physical Data Scarcity Fixes the Root Limit</h2><p>This divide bottoms out in <strong>few measurements and broken readings</strong> on the physical side, paired with vanishing replacement cost on the digital side.</p>
+<p>Separating the two worlds clarifies both robotics timelines and asset valuation:</p>
+<ul class="s2s-list"><li><strong>Measure real-world contact data, not just brain size:</strong> Bigger sight-and-language backbones improve high-level planning, yet physical factory deployment remains gated by real-world interaction samples, tight reaction speeds, actuator and battery supply chains, safety certification, and maintenance economics.</li><li><strong>Price assets by cash payback speed and physical scarcity:</strong> Auditing how much of a business&#x27;s price comes from near-term cash flow or physically scarce assets versus distant, copyable software know-how prevents holding long-duration intangible businesses into rapid obsolescence. Assets that either return their purchase price quickly or own physically or socially irreproducible scarcity hold their value when cognitive labor becomes cheap.</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Where it stops working:</strong> If generative physics simulators completely close the gap between simulated touch and real-world contact without needing real physical trials, the data logjam for robot hands shrinks dramatically. On the business side, incumbents with deeply locked-in customer distribution and proprietary live data can hold margins longer than pure code-complexity businesses.</p>
+<p><strong>How to disprove it:</strong> Compare the present value of two firms as the arrival time of zero-cost software replication shortens from 20 years to 5 years: Firm A relies on copyable software know-how with a 15-year cash-return horizon and 80% of its value in distant years, while Firm B owns a scarce physical asset that returns its capital within 4 years. If shortening the obsolescence clock did not erase most of Firm A&#x27;s present value while preserving Firm B&#x27;s, this explanation would be proved wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Vision-Language-Action (VLA) Foundation Models (arXiv:2611.21607)</strong></td><td>Large sight-and-language models scaled to 552B weights and coupled to robot action controllers</td></tr><tr><td><strong>Sim-to-Real Gap &amp; Physical Sample Support (arXiv:2603.18532)</strong></td><td>The mismatch between simulated physics and real contact, plus the scarcity of real-world touch data</td></tr><tr><td><strong>Long AGI / Short ASI Obsolescence Trap</strong></td><td>Owning today&#x27;s intangible-advantage winners whose distant terminal value vanishes under superintelligence</td></tr><tr><td><strong>Terminal-Value Cash-Return Duration</strong></td><td>How quickly an asset pays back its price in cash before its advantage becomes cheap to copy</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>salp-letter-5-q3-2026-concepts-research/research/deep-surveys/general-robotics-moment-and-asi-obsolescence.md</code></li><li><strong>Source SHA-256:</strong> <code>4ffbeabc66e25a12238bc9f1dc028d038ffbe03ac9cf733645f48b7897b57305</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/salp-letter-5-q3-2026--general-robotics-moment-and-asi-obsolescence.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="salp-letter-5-q3-2026--hbm-memory-wall-and-rl-era-supply-chains.html">Next: Step-by-Step Reasoning Clogs Chip Memory… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/salp-letter-5-q3-2026-concepts-research/general-robotics-moment-and-asi-obsolescence.md</code></p>
+  </article>
+</main>
+</body>
+</html>

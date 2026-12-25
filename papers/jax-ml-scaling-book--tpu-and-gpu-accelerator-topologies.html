@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapping Frequent Splits Across Slow Cross-Rack Links Stalls Every Chip — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/jax-ml-scaling-book--tpu-and-gpu-accelerator-topologies.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Jax Ml Scaling Book</span>
+    <p class="eyebrow">Waiting and Moving Data</p>
+    <h1>Mapping Frequent Splits Across Slow Cross-Rack Links <em>Stalls Every Chip</em></h1>
+    <p class="lead">High-level model code looks identical no matter how chips are wired together, yet physical datacenter wiring has a steep speed hierarchy. Inside a local group of chips, short direct cables move 450 to 900 billion bytes per second per chip. Across separate server racks, network links often drop to around 50 billion bytes per second—an order-of-magnitude cliff.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does mapping frequent model splits across slow inter-node cables instead of fast local links waste most of a cluster&#x27;s math power?</h2><p>High-level model code looks identical no matter how chips are wired together, yet physical datacenter wiring has a steep speed hierarchy. Inside a local group of chips, short direct cables move 450 to 900 billion bytes per second per chip. Across separate server racks, network links often drop to around 50 billion bytes per second—an order-of-magnitude cliff.</p>
+<p>When a training layout places frequent per-layer exchanges across those slower cross-rack links, every chip finishes its local grid math and then sits idle waiting on messages over the narrow wire.</p></section><section class="sec"><h2>Ignoring Asymmetric Silicon and Multi-Tier Wiring Collapses Utilization</h2><p>Two physical realities inside and between modern AI chips break naive hardware-agnostic code:</p>
+<ol class="s2s-olist"><li><strong>Steep inter-chip wire-speed cliffs:</strong> Standard server clusters connect 8 chips (or 72 chips inside newer rack-scale fabrics) through fast local switches, then fall back to slower multi-tier datacenter networks across servers. By contrast, direct-wired 2D and 3D grid supercomputers connect each chip straight to its nearest neighbors with uniform link speed and use optical switches to rewire 4,096-chip slices around failed cubes and match job shapes—at less than 5 percent of system cost and less than 3 percent of power, delivering 2.1x higher speed and 2.7x higher speed per watt than the prior generation, alongside specialized embedding cores that speed up embedding workloads 5x to 7x using 5 percent of chip area and power.</li><li><strong>Asymmetric scaling inside each chip:</strong> On newer flagship chips, grid-multiply circuits doubled in speed while on-chip shared memory wire speed and special math units (like exponentials) scaled more slowly. Older kernel designs stall on those slower support units until engineers redesign asynchronous work streams and emulate exponentials in software—reaching 1,613 trillion 16-bit math operations per second (71 percent utilization).</li></ol></section><section class="sec"><h2>Matching Each Communication Pattern to Its Physical Link Tier Keeps Circuits Fed</h2><p>Keeping large clusters busy requires aligning software message pace directly with hardware wire tiers:</p>
+<ol class="s2s-olist"><li><strong>Confine per-layer math splits to fast local links.</strong> Keep frequent per-layer sums strictly inside the fast local server fabric or nearest-neighbor grid links where wire speed is 450 to 900 billion bytes per second per chip.</li><li><strong>Reserve outer datacenter links for infrequent updates.</strong> Place batch-level weight-update averages and sequential stage handoffs onto slower cross-rack cables where exchanges happen far less often and can overlap with compute.</li><li><strong>Use reconfigurable optics or wider local fabrics to expand fast domains.</strong> Optical circuit switches dynamically shape 3D grid slices without expensive multi-tier electrical switches, while 72-chip switched racks push the local wire-speed cliff outward.</li></ol>
+<p>This directly addresses <strong>Waiting and Moving Data</strong>: it prevents narrow cross-rack links and slower on-chip support units from starving grid-math circuits.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>If an entire model and batch fit comfortably inside one fast local domain (such as a single 8-chip server or a 64-chip direct-wired cube), cross-rack cable limits never activate. Likewise, hardware advances like optical switches or redesigned lookback work streams only pay off when user code actually maps frequent splits onto the fast links.</p>
+<p><strong>Disproof test:</strong> Run an 8-way per-layer split across fast 450 billion bytes per second local links and compare it against running the exact same split across 50 billion bytes per second cross-server links at fixed model width. If moving the frequent sync onto the slower cables fails to inflate communication time by roughly 9x and sharply cut useful math utilization, then the physical wiring hierarchy explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>TPU Systolic MXU, VPU &amp; SparseCores</td><td>Large $128 \times 128$ matrix arrays, vector units, fast on-chip VMEM, and 5%-area embedding units (5x–7x speedup)</td></tr><tr><td>TPU v4 3D Torus ICI &amp; OCS (<code>arXiv:2304.01433</code>)</td><td>Direct neighbor Inter-Chip Interconnect plus Optical Circuit Switches (&lt;5% cost, &lt;3% power, 2.1x perf, 2.7x perf/W over v3)</td></tr><tr><td>GPU SMs, NVLink/NVSwitch vs. InfiniBand Fat-Tree</td><td>Streaming Multiprocessors with fast intra-node/NVL72 fabric versus narrower cross-node RDMA links</td></tr><tr><td>Asymmetric Hardware Scaling (<code>arXiv:2603.05451</code>)</td><td>Blackwell B200 Tensor Cores outpacing SRAM bandwidth and exponential units; FlashAttention-4 hits 1,613 TFLOPs/s (71% BF16)</td></tr><tr><td>Bisection Bandwidth</td><td>Total traffic capacity across the narrowest cut dividing a cluster in half ($O(N^{(k-1)/k})$ on a $k$-D torus)</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>research/deep-surveys/tpu-and-gpu-accelerator-topologies.md</code></li><li><strong>Source SHA-256:</strong> <code>09563fe2581c639a91102c5a3a45457941f7940f152cd368d3dd0b0d9a7187dd</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li><li><strong>Verification Lab:</strong> <code>labs/lab02_tpu_gpu_topologies.py</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/jax-ml-scaling-book--tpu-and-gpu-accelerator-topologies.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="jax-ml-scaling-book--transformer-flops-memory-and-kv-math.html">Next: Training State and Saved Layer Values… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/jax-ml-scaling-book-concepts-research/tpu-and-gpu-accelerator-topologies.md</code></p>
+  </article>
+</main>
+</body>
+</html>

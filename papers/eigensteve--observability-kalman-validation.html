@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why an Overconfident Tracker Stops Listening to Fresh GPS Readings — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/eigensteve--observability-kalman-validation.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Eigensteve</span>
+    <p class="eyebrow">Stand-In Score vs. True Goal Gap  &amp; Hidden Information</p>
+    <h1>Why an Overconfident Tracker Stops Listening to <em>Fresh GPS Readings</em></h1>
+    <p class="lead">A navigation tracker estimates a vehicle&#x27;s position by blending two clues every second. First, it predicts motion using its physics rule. Second, it reads a fresh, slightly noisy GPS fix.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Overconfident Tracker vs. Live Self-Check" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · OVERCONFIDENT TRACKER VS. LIVE SELF-CHECK</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When motion doubt shrinks to zero, a tracker ignores fresh sensors; realistic doubt preserves lock under surprise.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="68" y1="280" x2="824" y2="280" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="68" y1="104" x2="68" y2="280" stroke="#211a16" stroke-width="1.5"/>
+  <!-- True path curving under wind -->
+  <path d="M84 236 C220 232 340 218 460 184 C580 150 690 132 806 122" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <!-- Overconfident tracker (zero doubt) drifting straight -->
+  <path d="M84 236 L806 254" fill="none" stroke="#8f7d69" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- Self-checked tracker staying locked -->
+  <path d="M84 236 C220 234 340 222 460 190 C580 156 690 136 806 126" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+  <!-- Fresh GPS fixes -->
+  <circle cx="240" cy="226" r="4.5" fill="#9b4019"/>
+  <circle cx="420" cy="196" r="4.5" fill="#9b4019"/>
+  <circle cx="580" cy="152" r="4.5" fill="#9b4019"/>
+  <circle cx="740" cy="128" r="4.5" fill="#9b4019"/>
+  <!-- Drift gap callout -->
+  <line x1="740" y1="134" x2="740" y2="246" stroke="#9b4019" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <text x="546" y="218" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Zero motion doubt ignores fresh GPS →</text>
+  <text x="270" y="148" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">Self-checked tracker stays locked on live fixes</text>
+  <text x="68" y="304" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Time (wind pushes real path off forecast) →</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Telling a Tracker Your Physics Rule Is Exact Makes It Ignore Live Sensors</h2><p>A navigation tracker estimates a vehicle&#x27;s position by blending two clues every second. First, it predicts motion using its physics rule. Second, it reads a fresh, slightly noisy GPS fix.</p>
+<p>In a classic failure, the tracker reports 1-meter confidence while the real vehicle drifts 50 meters off course, even though GPS works fine. This raises two practical questions:</p>
+<ol class="s2s-olist"><li>Why does assuming zero unknown pushes make a tracker stop listening to GPS?</li><li>Why can a learned model score near-perfect on seen data while failing badly on unseen runs?</li></ol></section><section class="sec"><h2>How Keeping Realistic Motion Doubt Forces a Tracker to Keep Listening to Fresh Sensors</h2><h3>Why does zero model uncertainty make a tracker go blind?</h3>
+<p>Every second, the tracker weights fresh GPS against its own physics guess using one simple ratio: model uncertainty divided by model uncertainty plus GPS static.</p>
+<p>If you tell the tracker that your physics rule has zero unknown pushes, every new reading shrinks its internal model uncertainty toward zero. Once model uncertainty hits zero, GPS weight drops to zero too. From then on, the tracker ignores live GPS completely and proudly reports tiny false error bars while wind pushes the vehicle off course.</p>
+<p>Admitting a realistic nonzero allowance for unmodeled wind and bumps keeps model uncertainty alive. The tracker keeps listening to GPS and keeps its error bars honest.</p>
+<h3>Why can no software recover a hidden state invisible to sensors?</h3>
+<p>Before building any tracker, check whether two different internal states produce identical sensor logs over time. If they do, no math trick can separate them. You must move or add sensors first.</p>
+<h3>Why does chasing training scores fool models the same way?</h3>
+<p>A tracker that trusts its own formula over fresh GPS mirrors a model graded only on seen training points. Testing on held-out unseen runs and checking whether reported error bars match real errors is the only honest check.</p></section><section class="sec"><h2>Where Even a Self-Checking Tracker Cannot Recover Unmeasured Directions</h2><p>Setting the unknown-push allowance too high makes the tracker trust noisy GPS too much, letting static shake the estimate. Standard straight-line trackers also struggle when motion bends sharply or when GPS glitches inject giant outlier jumps.</p></section><section class="sec"><h2>Measured Tracker Drift: Zero Motion Doubt vs. Live Self-Checked Doubt</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>What Was Tested</th><th>Overconfident Baseline (Zero Push Allowance)</th><th>Tuned Uncertainty Fix</th><th>Measured Result</th></tr></thead><tbody><tr><td><strong>Position Tracking Error</strong></td><td>Average drift error <strong>4.39</strong> (loses vehicle)</td><td>Average drift error <strong>0.314</strong> (locked on vehicle)</td><td><strong>14×</strong> lower tracking error</td></tr><tr><td><strong>Error-Bar Honesty Score</strong></td><td>Honesty score <strong>409,372.9</strong> (wildly overconfident; ideal is <strong>2.0</strong>)</td><td>Honesty score <strong>1.78</strong> (honest, calibrated bars)</td><td><strong>230,000×</strong> more honest uncertainty</td></tr></tbody></table></div></section><section class="sec"><h2>Five-Step Cause Chain: From Zero Model Doubt to Ignoring Fresh GPS</h2><ol class="s2s-olist"><li><em>Why did the zero-allowance tracker drift to 4.39 position error?</em> Its internal uncertainty collapsed to zero, causing it to ignore fresh GPS updates.</li><li><em>Why did its error-bar honesty score explode to 409,372.9?</em> The tracker kept shrinking its claimed error bars while actual drift grew larger every step.</li><li><em>Why did admitting realistic unknown pushes cut position error 14× to 0.314?</em> Nonzero push allowance kept GPS weight positive so live fixes corrected wind drift every step.</li><li><em>Why did the honesty score land at 1.78 near the ideal value of 2.0?</em> Realistic uncertainty kept reported error bars matched to actual tracking errors.</li><li><em>What bottom limit does this hit?</em> Stand-In Score vs. True Goal Gap — internal confidence scores lie whenever unmodeled reality is assumed away.</li></ol></section><section class="sec boundary"><h2>Exact Disproof Test for Tracker Overconfidence and Sensor Blind Spots</h2><p>Run a tracker with zero unknown-push allowance versus realistic push allowance on a vehicle pushed by small unmodeled wind. If zero allowance tracks closer and keeps error-bar honesty near 2.0, this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Pinned Sources</h2><ul class="s2s-list"><li><strong>Transcript corpus:</strong> <code>raw-material/youtube/transcripts/control-bootcamp/clean/</code> and <code>raw-material/youtube/transcripts/intro-to-data-science/clean/</code> (20 lectures).</li><li><strong>Validated lecture briefs:</strong> <code>analysis/why-ladder/cb-016-observability.md</code>, <code>analysis/why-ladder/cb-018-kalman-filter.md</code>, <code>analysis/why-ladder/cb-021-kalman-filter-matlab.md</code>, <code>analysis/why-ladder/ids-001-overview.md</code>, <code>analysis/why-ladder/ids-011-cross-validation.md</code>, <code>analysis/why-ladder/ids-015-neural-networks-caveats.md</code>.</li><li><strong>Verification scripts:</strong> <code>labs/lab08_observability_kalman_validation.py</code>, <code>scripts/disproof_lab/exp_11_kalman_q_divergence.py</code>.</li></ul>
+<blockquote class="s2s-quote"><strong>Paper names (optional reference):</strong> Observability, Kalman Filter, Process Noise Covariance (Q), Normalized Estimation Error Squared (NEES), Cross-Validation.</blockquote></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/eigensteve--observability-kalman-validation.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="eigensteve--reduced-order-models-fluids.html">Next: Why Checking Only a Handful of Key… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/eigensteve-concepts-research/observability-kalman-validation.md</code></p>
+  </article>
+</main>
+</body>
+</html>

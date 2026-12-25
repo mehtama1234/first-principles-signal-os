@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device Memory Ceilings, Memory Pipe Speed, and Chip Heat Govern On-Device Models More Than Raw Math Speed — Slide Deck</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--dark:#1a1410;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:var(--dark);color:var(--ink);font-family:var(--sans);overflow:hidden}
+.deck-chrome{height:100vh;display:flex;flex-direction:column}
+.deck-bar{height:56px;background:var(--espresso);color:var(--paper);border-bottom:1.5px solid #0f0b09;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0}
+.deck-bar a{color:var(--paper);text-decoration:none;font:500 13px/1 var(--mono)}
+.deck-bar a:hover{color:var(--peach)}
+.deck-bar .btn-sm{background:var(--peach);color:var(--ink);padding:8px 12px;border-radius:6px;border:1.5px solid var(--peach)}
+.deck-bar .btn-sm:hover{background:var(--paper)}
+.stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 24px;min-height:0}
+.stage{width:min(100%,calc((100vh - 140px) * 16 / 9));aspect-ratio:16/9;position:relative;border-radius:6px;overflow:hidden;border:1.5px solid var(--ink);box-shadow:8px 8px 0 rgba(15,11,9,.45);background:var(--paper)}
+.slide{position:absolute;inset:0;padding:48px 60px;display:none;flex-direction:column;justify-content:space-between;background:var(--paper);color:var(--ink);overflow:hidden}
+.slide.active{display:flex}
+.slide.cream{background:var(--page)}
+.slide.dark{background:var(--espresso);color:var(--paper)}
+.slide.dark .eyebrow{color:var(--peach)}
+.slide.dark h1,.slide.dark h2{color:var(--paper)}
+.slide.dark h1 em,.slide.dark h2 em{color:var(--peach)}
+.slide.dark .lead-lg,.slide.dark li,.slide.dark p{color:#e8dfd2}
+.eyebrow{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.slide h1{font:400 clamp(30px,3.6vw,50px)/1.1 var(--serif);margin:0 0 18px;letter-spacing:-.015em}
+.slide h1 em,.slide h2 em{font-style:italic;color:var(--rust)}
+.slide h2{font:400 clamp(24px,2.7vw,36px)/1.16 var(--serif);margin:0 0 16px}
+.lead-lg{font:400 clamp(16px,1.5vw,21px)/1.52 var(--sans);color:var(--muted);max-width:66ch;margin:0}
+.slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.slide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.scard{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:18px 20px;font-size:15.5px;line-height:1.48;color:var(--ink)}
+.slide.dark .scard{background:#2a211b;border-color:var(--peach);color:var(--paper)}
+.scard strong{color:var(--rust)}
+.slide.dark .scard strong{color:var(--peach)}
+.slide-diagram{width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+.slide-diagram .s2s-diagram{max-height:330px;width:auto;max-width:100%}
+.boundary-card{border:1.5px dashed var(--seam);background:var(--page);border-radius:6px;padding:22px 26px}
+.slide-tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--paper);border:1.5px solid var(--line)}
+.slide.dark .slide-tbl{background:#2a211b;border-color:#54493f;color:var(--paper)}
+.slide-tbl th{text-align:left;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;background:var(--sand);color:var(--ink);padding:9px 12px;border-bottom:1.5px solid var(--ink)}
+.slide.dark .slide-tbl th{background:#211a16;color:var(--peach);border-bottom-color:var(--peach)}
+.slide-tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.slide.dark .slide-tbl td{border-bottom-color:#44372d}
+.slide-foot{display:flex;align-items:center;justify-content:space-between;font:400 12px/1 var(--mono);color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+.slide.dark .slide-foot{color:var(--peach);border-top-color:#54493f}
+.deck-ctrl{height:58px;background:#140f0c;border-top:1.5px solid var(--espresso);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--paper);flex-shrink:0}
+.ctrl-btns{display:flex;gap:10px;align-items:center}
+.ctrl-btns button{font:500 13px/1 var(--mono);background:transparent;color:var(--paper);border:1.5px solid var(--peach);border-radius:6px;padding:8px 14px;cursor:pointer}
+.ctrl-btns button:hover{background:var(--peach);color:var(--ink)}
+.prog{flex:1;max-width:320px;height:6px;background:#2a211b;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--peach);width:0;transition:width 200ms ease}
+@media (max-width:860px){
+  .slide{padding:24px 28px}
+  .slide-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="deck-chrome">
+  <header class="deck-bar">
+    <a href="../../papers/index.html">← All Papers &amp; Decks</a>
+    <div style="display:flex;gap:14px;align-items:center">
+      <a href="../../guide/index.html">Field Guide</a>
+      <a class="btn-sm" href="../../papers/small-language-models-production-serving--07-on-device-and-edge-slm-serving.html">Read White Paper ↗</a>
+    </div>
+  </header>
+  <main class="stage-wrap">
+    <div class="stage">
+    <section class="slide dark active">
+      <div>
+        <p class="eyebrow">Small Language Models Production Serving · Hard Physical Boundary Law</p>
+        <h1>Device Memory Ceilings, Memory Pipe Speed, and <em>Chip Heat Govern On-Device Models More Than Raw Math Speed</em></h1>
+      </div>
+      <div class="slide-body">
+        <p class="lead-lg">Moving a text model off cloud servers onto a smartphone, laptop, or 8-gigabyte, 15-watt embedded board removes network wait time, works offline, and keeps private data on the device.</p>
+      </div>
+      <div class="slide-foot">
+        <span>Built directly from content/courses/small-language-models-production-serving-concepts-research/07-on-device-and-edge-slm-serving.md</span>
+        <span>Use ← → keys or Space to advance</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Visual Mechanism</p>
+        <h2>Why does a small text model that looks tiny on paper still run out of memory or slow to a crawl after two turns <em>on a smartphone?</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Local Bend vs. Pinned Walls" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · LOCAL BEND VS. PINNED WALLS</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Adding a constant shift leaves every neighbor-to-neighbor bend unchanged until both physical ends are pinned.</text>
+  
+  <!-- Left panel: Unpinned bar -->
+  <rect x="24" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">WEAK WALL WEIGHT · LOCAL BEND LOOKS CLEAN</text>
+  <line x1="56" y1="278" x2="394" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="56" y1="112" x2="56" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Grid lines -->
+  <line x1="56" y1="168" x2="394" y2="168" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="56" y1="223" x2="394" y2="223" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- True curve (grounded at 0) -->
+  <path d="M56 278 Q225 142 394 278" fill="none" stroke="#211a16" stroke-width="2.2"/>
+  <!-- Shifted curve (+50 deg, identical curvature!) -->
+  <path d="M56 218 Q225 82 394 218" fill="none" stroke="#9b4019" stroke-width="2.4" stroke-dasharray="7 5"/>
+  <!-- Shift arrows -->
+  <line x1="120" y1="242" x2="120" y2="188" stroke="#9b4019" stroke-width="1.5"/>
+  <polygon points="120,183 116,191 124,191" fill="#9b4019"/>
+  <line x1="330" y1="242" x2="330" y2="188" stroke="#9b4019" stroke-width="1.5"/>
+  <polygon points="330,183 326,191 334,191" fill="#9b4019"/>
+  <text x="150" y="182" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">+50° whole-bar shift</text>
+  <text x="150" y="197" font-family="'Inter Tight',sans-serif" font-size="12" fill="#54493f">Same inside bend everywhere</text>
+  <text x="64" y="298" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Left end (0°)</text>
+  <text x="310" y="298" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Right end (0°)</text>
+
+  <!-- Right panel: Pinned walls -->
+  <rect x="460" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="476" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">PINNED WALLS · SHIFT &amp; TILT LOCKED OUT</text>
+  <line x1="492" y1="278" x2="830" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="492" y1="112" x2="492" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="492" y1="168" x2="830" y2="168" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="492" y1="223" x2="830" y2="223" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- Locked curve -->
+  <path d="M492 278 Q661 142 830 278" fill="none" stroke="#9b4019" stroke-width="2.6"/>
+  <!-- Hard wall clamps -->
+  <rect x="484" y="266" width="16" height="24" rx="3" fill="#211a16"/>
+  <rect x="822" y="266" width="16" height="24" rx="3" fill="#211a16"/>
+  <circle cx="492" cy="278" r="5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <circle cx="830" cy="278" r="5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="580" y="148" font-family="'Inter Tight',sans-serif" font-size="13" font-weight="500" fill="#211a16">Unique true curve locked</text>
+  <text x="580" y="166" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Both ends clamped hard at 0°</text>
+  <text x="502" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Pinned wall</text>
+  <text x="752" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Pinned wall</text>
+
+</svg></div>
+      </div>
+      <div class="slide-foot">
+        <span>Hard Physical Boundary Law</span>
+        <span>Handcrafted mechanism diagram</span>
+      </div>
+    </section>
+    <section class="slide ">
+      <div>
+        <p class="eyebrow">First-Principles Mechanism</p>
+        <h2>Why does a small text model that looks tiny on paper still run out of memory or slow to a crawl after two turns <em>on a smartphone?</em></h2>
+      </div>
+      <div class="slide-body"><div class="slide-cards"><div class="scard"><strong>Total workspace memory:</strong> Both the stored model weights and the growing saved conversation history must fit inside fixed device memory alongside the operating system, or the app crashes outright.</div><div class="scard"><strong>Memory pipe speed:</strong> Every single generated word requires reading the entire active weight set from memory into the processor, capping output speed at memory transfer rate divided by active weight bytes plus…</div><div class="scard"><strong>Chip heat:</strong> Compact battery-powered devices cannot shed heat fast enough for continuous generation, forcing the chip to cut its own clock speed within seconds.</div></div></div>
+      <div class="slide-foot">
+        <span>Device Memory Ceilings, Memory Pipe Speed, and Chip Heat Govern On-Devic</span>
+        <span>Small Language Models Production Serving</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Honest Boundary & Disproof Test</p>
+        <h2>Why Cold-Start Tests and <em>Naive Mobile Offloading Break</em></h2>
+      </div>
+      <div class="slide-body"><div class="boundary-card"><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>Cold-start speed hides rapid heat slowdowns:</strong> Testing a 4-bit 1.5-billion model across two flagship smartphones, a single-board computer, and a laptop showed heat is the binding limit on phones—a flagship phone…</p><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>Sending work to a dedicated mobile accelerator can backfire:</strong> Stage-by-stage profiling found general phone processors beat mobile neural accelerators by up to 1.6 times when reading prompts, mobile accelerators…</p><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>Selective total weights still hit the memory wall:</strong> A selective 21-billion model that activates only 3.6 billion weights per word has small per-word math cost, yet still requires 16 gigabytes of memory even in…</p></div></div>
+      <div class="slide-foot">
+        <span>Device Memory Ceilings, Memory Pipe Speed, and Chip Heat Govern On-Devic</span>
+        <span>Small Language Models Production Serving</span>
+      </div>
+    </section>
+    <section class="slide ">
+      <div>
+        <p class="eyebrow">First-Principles Mechanism</p>
+        <h2>Why Co-Designing Four-Bit Weights, Lean History Layers, and <em>Heat-Aware Runners Fixes the Root Limit</em></h2>
+      </div>
+      <div class="slide-body"><div class="slide-cards"><div class="scard"><strong>Shrink weight storage to 4 bits or fewer:</strong> Protecting the top 0.1% to 1% of high-signal channels with 4-bit packing and fused unpacking delivers 3 to 4 times speedups over 16-bit serving and runs inside an…</div><div class="scard"><strong>Replace most full-history layers with fixed-size state layers:</strong> A 2.7-billion model using 80% running-state layers and 20% full-check layers needs only 1.55 gibibytes of memory at a 64,000-word context versus 7.50…</div></div></div>
+      <div class="slide-foot">
+        <span>Device Memory Ceilings, Memory Pipe Speed, and Chip Heat Govern On-Devic</span>
+        <span>Small Language Models Production Serving</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Honest Boundary & Disproof Test</p>
+        <h2>Where This Stops Working — <em>and How to Disprove It</em></h2>
+      </div>
+      <div class="slide-body"><div class="boundary-card"><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>Where it stops working:</strong> Dropping below 4 bits per weight triggers sharp reasoning accuracy drops—especially on smaller models and harder multi-step tasks—requiring compression-aware training rather than simple…</p><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>How to disprove it:</strong> Measure sustained words per second, peak memory, and battery draw across ten consecutive long-context turns on the real target phone or 8-gigabyte board. If speed drops by half from chip heat…</p></div></div>
+      <div class="slide-foot">
+        <span>Device Memory Ceilings, Memory Pipe Speed, and Chip Heat Govern On-Devic</span>
+        <span>Small Language Models Production Serving</span>
+      </div>
+    </section>
+    <section class="slide dark">
+      <div>
+        <p class="eyebrow">Formal Names & Pinned Sources</p>
+        <h2>Formal Names &amp; <em>Verified Sources</em></h2>
+      </div>
+      <div class="slide-body"><table class="slide-tbl"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Activation-Aware Weight Quantization (AWQ)</strong></td><td>4-bit weight compression protecting the top 0.1%–1% high-signal channels via activation magnitudes</td></tr><tr><td><strong>KV-Cache Memory Footprint</strong></td><td>Growing workspace memory holding prior conversation tokens during long-context generation</td></tr><tr><td><strong>Hybrid SSM / Gated DeltaNet Architecture</strong></td><td>Replacing most full-attention layers with fixed-state layers (<code>1.55 GiB</code> vs. <code>7.50 GiB</code> at 64K context)</td></tr><tr><td><strong>Thermal Throttling</strong></td><td>Chip heat buildup forcing a smartphone (e.g., iPhone 16 Pro) to lose nearly half its speed within two turns</td></tr><tr><td><strong>Sub-4-Bit QAT (<code>BitNet b1.58</code>, <code>EdgeRazor</code>)</strong></td><td>Training directly for 1.58-bit or mixed-bit weights to shrink edge memory up to 10x</td></tr></tbody></table></div>
+      <div class="slide-foot">
+        <span>Device Memory Ceilings, Memory Pipe Speed, and Chip Heat Govern On-Devic</span>
+        <span>Small Language Models Production Serving</span>
+      </div>
+    </section></div>
+  </main>
+  <footer class="deck-ctrl">
+    <div class="ctrl-btns">
+      <button id="prevBtn" type="button">← Prev</button>
+      <button id="nextBtn" type="button">Next →</button>
+      <button id="fsBtn" type="button">Fullscreen</button>
+    </div>
+    <div class="prog"><div class="prog-fill" id="progFill"></div></div>
+    <span id="slideCounter" style="font:500 13px/1 var(--mono)">1 / 7</span>
+  </footer>
+</div>
+<script>
+(function(){
+  var slides = Array.from(document.querySelectorAll('.slide'));
+  var cur = 0;
+  var counter = document.getElementById('slideCounter');
+  var fill = document.getElementById('progFill');
+  function show(idx){
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach(function(s, i){ s.classList.toggle('active', i === cur); });
+    if(counter) counter.textContent = (cur + 1) + ' / ' + slides.length;
+    if(fill) fill.style.width = (((cur + 1) / slides.length) * 100) + '%';
+  }
+  document.getElementById('prevBtn').addEventListener('click', function(){ show(cur - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ show(cur + 1); });
+  document.getElementById('fsBtn').addEventListener('click', function(){
+    if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(function(){}); }
+    else { document.exitFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); show(cur + 1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); show(cur - 1); }
+    else if(e.key === 'Home'){ show(0); }
+    else if(e.key === 'End'){ show(slides.length - 1); }
+    else if(e.key === 'f' || e.key === 'F'){
+      if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(function(){}); }
+      else { document.exitFullscreen().catch(function(){}); }
+    }
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

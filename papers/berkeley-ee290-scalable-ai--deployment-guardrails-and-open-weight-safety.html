@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Minutes of Retraining Can Erase Months of Safety Training — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/berkeley-ee290-scalable-ai--deployment-guardrails-and-open-weight-safety.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Berkeley Ee290 Scalable Ai</span>
+    <p class="eyebrow">Wrong Score vs. Real Goal</p>
+    <h1>Why Minutes of Retraining Can Erase Months <em>of Safety Training</em></h1>
+    <p class="lead">Teaching a text model to refuse harmful requests only builds a thin surface habit, not a deep lock on what the model knows. A model can score high on a static safety test and still fail within minutes once deployed in a real application or released as downloadable weights.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Six Physical Laws · From Sensor Stream to Hard Hardware Safety" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">SIX PHYSICAL LAWS · FROM SENSOR STREAM TO HARD HARDWARE SAFETY</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Every real-world failure across physics, control, sensing, and AI chips maps back to six hard physical laws.</text>
+  
+  <rect x="24" y="68" width="832" height="262" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="40" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="58" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ride With the Wave</text><text x="58" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Moving coordinates</text><rect x="312" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Average Static Away</text><text x="330" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Smooth bump curves</text><rect x="584" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ignore Broken Spikes</text><text x="602" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Plain distance fit</text><rect x="40" y="198" width="256" height="96" rx="6" fill="#3a2e26" stroke="#9b4019" stroke-width="1.6"/><text x="58" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#fbf8f2">Pin Physical Walls</text><text x="58" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#e3b98f">Zero whole-bar shift</text><rect x="312" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Brake Before Limits</text><text x="330" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Hard safety margin</text><rect x="584" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Keep Trackers Honest</text><text x="602" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Live doubt self-check</text>
+
+</svg></figure>
+    <section class="sec boundary"><h2>Why do safety rules baked into a model&#x27;s weights break so easily under clever inputs or weight edits?</h2><p>Teaching a text model to refuse harmful requests only builds a thin surface habit, not a deep lock on what the model knows. A model can score high on a static safety test and still fail within minutes once deployed in a real application or released as downloadable weights.</p>
+<p>Safety depends sharply on what an attacker can touch. Hosted apps face hidden instructions tucked inside retrieved documents and overly broad tool access. Open-weight releases hand attackers full edit access to the weights themselves, where a few dozen retraining steps on uncensored text strip refusal habits cleanly away.</p></section><section class="sec boundary"><h2>Why Static Refusal Tests Fail Against Real Attackers</h2><p>Both hosted and open-weight failures stem from measuring the wrong thing. Defenders score a base model on a fixed list of known harmful prompts. Real attackers never stay inside that list—they optimize directly against whatever boundary they can reach:</p>
+<ul class="s2s-list"><li><strong>Hosted applications:</strong> Even when attackers only send inputs, the live app includes system instructions, document search pipelines, and external tools. Attackers hide commands inside retrieved documents, disguise requests with unusual encodings, or push connected tools past their intended scope. A base-model refusal score ignores all of those paths.</li><li><strong>Open-weight releases:</strong> Once weights are public, anyone can run direct weight updates on private machines. Standard refusal training suppresses bad replies on the surface without removing the underlying capability, so brief adversarial retraining reverses it reliably.</li></ul></section><section class="sec"><h2>Why Layered Probing, Live Wrappers, and Tamper-Resistant Locks Address the Root Limit</h2><p>The core limit is <strong>Wrong Score vs. Real Goal</strong> (<code>incentive_or_proxy_gap</code>): a static safety score on known prompts is a weak stand-in for surviving an active adversary. Durable defense matches each threat model with its own structural boundary:</p>
+<ul class="s2s-list"><li><strong>Continuous full-app scanning:</strong> Automated vulnerability scanners—packing <strong>50+ probe modules</strong>—attack the entire live endpoint, including document search and tool calls, turning safety into an ongoing scan-and-patch loop instead of a one-time pre-release score.</li><li><strong>External programmable wrappers:</strong> Independent live rails sit outside the model weights to enforce input rules, topic bounds, and tool permissions. When a new exploit appears, teams patch the wrapper immediately without retraining the base model.</li><li><strong>Tamper-resistant weight locks:</strong> For open-weight releases, two-stage adversarial training simulates retraining attackers during training so weights resist having safeguards stripped. In reported tests across dangerous biology, chemistry, and cyber domains, these weight locks survived <strong>26 retraining attackers</strong> over hundreds of steps, keeping harmful recall near random chance.</li></ul>
+<p>That weight-level hardening carries a real cost: an average <strong>10.6% drop</strong> in normal helpful task accuracy.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Answer-changing condition:</strong> Weight-level locks are not permanent armor. Later 2026 evaluations show that adaptive attacks and non-retraining bypasses can still break hardened open weights, proving open-weight defense remains an ongoing arms race. Weight locks therefore cannot replace live isolation and external wrappers in hosted applications.</p>
+<p><strong>How to disprove this explanation:</strong> Show that standard refusal training alone blocks 100% of disguised encodings, hidden document injections, and direct weight-retraining attacks with zero drop in normal task accuracy. If that holds, then external live wrappers, continuous vulnerability probing, and tamper-resistant training are unnecessary.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>NVIDIA Garak Vulnerability Scanner</td><td>Automated offensive scanner (v0.17.1, 50+ probe modules) testing live endpoints including RAG and guardrails</td></tr><tr><td>NeMo Guardrails</td><td>External programmable runtime wrapper enforcing input/output policies, topic bounds, and tool authorization</td></tr><tr><td>Tamper-Resistant Safeguards (TAR)</td><td>Two-stage meta-learning adversarial training that hardens open weights against fine-tuning removal (ICLR 2025 / <code>arXiv:2408.00761</code>)</td></tr><tr><td>Indirect RAG Prompt Injection</td><td>Malicious instructions hidden inside retrieved external documents that hijack a hosted application&#x27;s model or tools</td></tr><tr><td>RLHF / DPO Refusal Training</td><td>Standard post-training alignment that builds surface refusal habits easily stripped by adversarial fine-tuning</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>research/deep-surveys/deployment-guardrails-and-open-weight-safety.md</code></li><li><strong>Source SHA-256:</strong> <code>d40f3ec57d047e14a11e1ae7f2206fb14ee5c1e3a4066cb89340358c9defe5ff</code></li><li><strong>Citations:</strong> UC Berkeley EE 290/194 Fall 2026 (<code>raw-material/auto-ingested/syllabus-f2026.txt</code>, L24–L25), Tamirisa et al. (ICLR 2025 / <code>arXiv:2408.00761</code>), <code>TamperBench</code> (Feb 2026), <code>arXiv:2605.26526</code> (Oct 2026), NVIDIA Garak &amp; NeMo Guardrails (<code>raw-material/frontier-sources/08-guardrails-garak-open-weight-safety.md</code>).</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/berkeley-ee290-scalable-ai--deployment-guardrails-and-open-weight-safety.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="berkeley-ee290-scalable-ai--disaggregated-inference-and-kv-serving.html">Next: Why Reading One Long Prompt Makes Every… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/berkeley-ee290-scalable-ai-concepts-research/deployment-guardrails-and-open-weight-safety.md</code></p>
+  </article>
+</main>
+</body>
+</html>

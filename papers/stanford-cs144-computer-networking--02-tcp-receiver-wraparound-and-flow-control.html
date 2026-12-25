@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Anchor Unwrapping and Advertised Room Track Endless Streams Inside Fixed Header Limits — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/stanford-cs144-computer-networking--02-tcp-receiver-wraparound-and-flow-control.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Stanford Cs144 Computer Networking</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>Local Anchor Unwrapping and <em>Advertised Room Track Endless Streams Inside Fixed Header Limits</em></h1>
+    <p class="lead">Inside a single computer, numbering every byte with a 64-bit counter takes nearly 50 years to run out even at 100 gigabits per second. On the wire, however, the standard transport header gives sequence numbers only 32 bits—4 gibibytes—which wraps back to zero in roughly one-third of a second at 100 gigabits per second.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Full-Grid Work vs. Eight Chosen Anchor Spots" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · FULL-GRID WORK VS. EIGHT CHOSEN ANCHOR SPOTS</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When a smooth field repeats a few core shapes, checking only key anchor spots rebuilds the entire grid.</text>
+  
+  <rect x="24" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">8 CHOSEN ANCHOR SPOTS ON A FULL FLOW GRID</text>
+  <circle cx="76" cy="132" r="2.6" fill="#8f7d69"/><circle cx="76" cy="174" r="2.6" fill="#8f7d69"/><circle cx="76" cy="216" r="2.6" fill="#8f7d69"/><circle cx="76" cy="258" r="2.6" fill="#8f7d69"/><circle cx="106" cy="132" r="2.6" fill="#8f7d69"/><circle cx="106" cy="174" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="106" cy="216" r="2.6" fill="#8f7d69"/><circle cx="106" cy="258" r="2.6" fill="#8f7d69"/><circle cx="136" cy="132" r="2.6" fill="#8f7d69"/><circle cx="136" cy="174" r="2.6" fill="#8f7d69"/><circle cx="136" cy="216" r="2.6" fill="#8f7d69"/><circle cx="136" cy="258" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="166" cy="132" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="166" cy="174" r="2.6" fill="#8f7d69"/><circle cx="166" cy="216" r="2.6" fill="#8f7d69"/><circle cx="166" cy="258" r="2.6" fill="#8f7d69"/><circle cx="196" cy="132" r="2.6" fill="#8f7d69"/><circle cx="196" cy="174" r="2.6" fill="#8f7d69"/><circle cx="196" cy="216" r="2.6" fill="#8f7d69"/><circle cx="196" cy="258" r="2.6" fill="#8f7d69"/><circle cx="226" cy="132" r="2.6" fill="#8f7d69"/><circle cx="226" cy="174" r="2.6" fill="#8f7d69"/><circle cx="226" cy="216" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="226" cy="258" r="2.6" fill="#8f7d69"/><circle cx="256" cy="132" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="256" cy="174" r="2.6" fill="#8f7d69"/><circle cx="256" cy="216" r="2.6" fill="#8f7d69"/><circle cx="256" cy="258" r="2.6" fill="#8f7d69"/><circle cx="286" cy="132" r="2.6" fill="#8f7d69"/><circle cx="286" cy="174" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="286" cy="216" r="2.6" fill="#8f7d69"/><circle cx="286" cy="258" r="2.6" fill="#8f7d69"/><circle cx="316" cy="132" r="2.6" fill="#8f7d69"/><circle cx="316" cy="174" r="2.6" fill="#8f7d69"/><circle cx="316" cy="216" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="316" cy="258" r="2.6" fill="#8f7d69"/><circle cx="346" cy="132" r="2.6" fill="#8f7d69"/><circle cx="346" cy="174" r="2.6" fill="#8f7d69"/><circle cx="346" cy="216" r="2.6" fill="#8f7d69"/><circle cx="346" cy="258" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="376" cy="132" r="2.6" fill="#8f7d69"/><circle cx="376" cy="174" r="2.6" fill="#8f7d69"/><circle cx="376" cy="216" r="2.6" fill="#8f7d69"/><circle cx="376" cy="258" r="2.6" fill="#8f7d69"/>
+  <text x="48" y="302" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Rust dots = 8 anchor spots · Grey dots = skipped cells</text>
+
+  <rect x="460" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="476" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">RECONSTRUCTED SMOOTH FIELD WITHOUT FULL-GRID WORK</text>
+  <path d="M490 250 C550 130 620 130 660 198 C700 264 760 256 826 146" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <circle cx="536" cy="176" r="5" fill="#9b4019"/>
+  <circle cx="604" cy="148" r="5" fill="#9b4019"/>
+  <circle cx="672" cy="214" r="5" fill="#9b4019"/>
+  <circle cx="748" cy="236" r="5" fill="#9b4019"/>
+  <circle cx="804" cy="174" r="5" fill="#9b4019"/>
+  <text x="490" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Smooth repeating shapes lock the whole curve from key spots</text>
+
+</svg></figure>
+    <section class="sec boundary"><h2>Why can a receiver track an endless stream and stop a fast sender from overflowing its memory when packet numbers wrap back to zero?</h2><p>Inside a single computer, numbering every byte with a 64-bit counter takes nearly 50 years to run out even at 100 gigabits per second. On the wire, however, the standard transport header gives sequence numbers only 32 bits—4 gibibytes—which wraps back to zero in roughly one-third of a second at 100 gigabits per second.</p>
+<p>Three wire rules complicate matters further: numbers wrap modulo $2^{32}$, every new connection starts from a random 32-bit starting number (so old delayed packets from earlier connections are not confused with new ones), and the invisible start-of-stream and end-of-stream markers each consume one sequence number so they can be confirmed reliably.</p>
+<p>To translate each compact 32-bit wire number back into the true 64-bit stream slot, the receiver picks the 64-bit count closest to its current known position (its first unassembled byte). At the same time, every reply tells the sender two numbers: the next needed wire number (left edge) and how many free bytes remain in the receiver&#x27;s holding space (window width), capping how far ahead the sender may transmit.</p></section><section class="sec boundary"><h2>Why Treating Raw Wire Numbers as Absolute Positions or Ignoring Holding Room Breaks</h2><p>Two shortcuts fail immediately on real connections:</p>
+<ul class="s2s-list"><li><strong>Comparing 32-bit numbers directly:</strong> When a 3-byte message <code>&quot;cat&quot;</code> starts at $2^{32} - 2$, the start marker takes $2^{32} - 2$, <code>&#x27;c&#x27;</code> takes $2^{32} - 1$, <code>&#x27;a&#x27;</code> wraps to <code>0</code>, <code>&#x27;t&#x27;</code> takes <code>1</code>, and the end marker takes <code>2</code>. Treating <code>0</code> as older than $2^{32} - 1$ throws away live data right across the wrap point.</li><li><strong>Letting a fast sender transmit without an explicit room ceiling:</strong> Without a receiver advertising its remaining free holding space—capped at 65,535 bytes in the base 16-bit header field—a fast sender floods a slow reader&#x27;s memory. When one side advertises only 4 bytes of room and the other advertises 3 bytes, the start marker itself uses 1 of those 4 slots, leaving room for only 3 data bytes (<code>&quot;Hel&quot;</code>) and forcing 6 back-and-forth segments instead of 1 or 2 under a 1,000-byte window.</li></ul></section><section class="sec"><h2>Why Closest-Anchor Unwrapping and Left-Plus-Width Window Advertising Fix the Root Limit</h2><p>This design bottoms out in a <strong>hard physical boundary law</strong>: fixed 32-bit sequence fields and 16-bit window fields impose strict mathematical ceilings on every packet header.</p>
+<p>Separating three coordinate spaces—32-bit wrapping wire numbers, 64-bit absolute numbers (including start and end markers), and 64-bit data-only stream indices—solves both header limits cleanly:</p>
+<ul class="s2s-list"><li><strong>Constant-space unwrapping:</strong> Computing the signed 32-bit modular offset between the arriving wire number and the wrapped local anchor, then adding it to the 64-bit anchor (clamping below zero), always finds the unique closest true position—provided in-flight data stays strictly within $2^{31}$ bytes (half the 32-bit cycle) of the anchor.</li><li><strong>Exact flow control without duplicate storage:</strong> The receiver stores no separate copy of payload bytes. On every reply, it wraps <code>1 + bytes_pushed + (1 if closed else 0)</code> as the next needed position and advertises <code>min(available_capacity, 65535)</code> as open room. The sum of those two edges marks the exact byte beyond which the receiver refuses data.</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Where it stops working:</strong> If the true gap between the receiver&#x27;s anchor and an arriving packet ever reaches or exceeds half the 32-bit cycle ($2^{31}$ bytes), two different wrap laps sit equally close and unwrapping maps the packet to the wrong lap (off by $2^{32}$). Similarly, base closest-anchor unwrapping cannot reject a stale packet delayed from a previous $2^{32}$-byte lap if it lands inside the active window without extra timestamp checks, and the base 16-bit field caps single-window flight at 65,535 bytes unless window-scaling extensions are negotiated.</p>
+<p><strong>How to disprove it:</strong> Pass a 32-bit wire number whose true 64-bit offset from the receiver&#x27;s anchor is $2^{31} + 100$ bytes into the unwrapper. It returns the wrong wrap lap (off by $2^{32}$), directly demonstrating the half-cycle mathematical boundary.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong><code>Wrap32</code> (<code>wrap</code> / <code>unwrap</code>)</strong></td><td>32-bit modular sequence-number converter anchored to a 64-bit local checkpoint</td></tr><tr><td><strong>Initial Sequence Number (<code>ISN</code>)</strong></td><td>Random 32-bit starting number assigned to the <code>SYN</code> flag of a new stream</td></tr><tr><td><strong><code>ackno</code> &amp; <code>window_size</code></strong></td><td>Left edge (next needed sequence number) and 16-bit open buffer width (<code>&lt;= 65,535</code>) advertised to the sender</td></tr><tr><td><strong><code>SYN</code> / <code>FIN</code> Sequence Consumption</strong></td><td>Spending one sequence number each on stream start and stream end so both are reliably acknowledged</td></tr><tr><td><strong>PAWS &amp; RFC 7323 Window Scaling</strong></td><td>Optional extensions adding timestamps to reject stale-lap packets and scaling windows past 65,535 bytes</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>stanford-cs144-computer-networking-concepts-research/research/deep-surveys/02-tcp-receiver-wraparound-and-flow-control.md</code></li><li><strong>Source SHA-256:</strong> <code>b7bc3adf1b0f92fed9c1603c99a6a1b0da8e3ddef72a232bf843961050fc56a1</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/stanford-cs144-computer-networking--02-tcp-receiver-wraparound-and-flow-control.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="stanford-cs144-computer-networking--03-tcp-sender-retransmission-and-rtt-feedback.html">Next: Doubling Wait Timers and Zero-Room… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/stanford-cs144-computer-networking-concepts-research/02-tcp-receiver-wraparound-and-flow-control.md</code></p>
+  </article>
+</main>
+</body>
+</html>

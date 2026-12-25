@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Plain Distance Ignores Broken Sensor Spikes and Rebuilds Mostly-Zero Signals — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/wp-sparsity-compressed-sensing.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Flagship White Papers</span>
+    <p class="eyebrow">Missing Data Coverage</p>
+    <h1>Why Plain Distance Ignores Broken Sensor Spikes and <em>Rebuilds Mostly-Zero Signals</em></h1>
+    <p class="lead">Real sensors cost money, take time to scan, and occasionally spit out broken spikes. Ocean buoys cover only a few spots, and factory gauges glitch.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Squared Error vs. Plain Absolute Distance" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · SQUARED ERROR VS. PLAIN ABSOLUTE DISTANCE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Squaring gaps lets a tiny handful of broken spikes hijack the line; plain distance follows the honest majority.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="78" y1="286" x2="824" y2="286" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="78" y1="96" x2="78" y2="286" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="78" y1="158" x2="824" y2="158" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="78" y1="222" x2="824" y2="222" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- True / Plain-distance line -->
+  <line x1="94" y1="268" x2="800" y2="174" stroke="#211a16" stroke-width="2.8"/>
+  <!-- Hijacked Squared-error line -->
+  <line x1="94" y1="262" x2="800" y2="108" stroke="#9b4019" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- Honest sensor dots -->
+  <circle cx="130" cy="262" r="4.5" fill="#211a16"/>
+  <circle cx="195" cy="254" r="4.5" fill="#211a16"/>
+  <circle cx="260" cy="245" r="4.5" fill="#211a16"/>
+  <circle cx="330" cy="237" r="4.5" fill="#211a16"/>
+  <circle cx="400" cy="227" r="4.5" fill="#211a16"/>
+  <circle cx="470" cy="218" r="4.5" fill="#211a16"/>
+  <circle cx="540" cy="208" r="4.5" fill="#211a16"/>
+  <circle cx="620" cy="198" r="4.5" fill="#211a16"/>
+  <circle cx="700" cy="187" r="4.5" fill="#211a16"/>
+  <circle cx="770" cy="178" r="4.5" fill="#211a16"/>
+  <!-- 2 Broken spike readings -->
+  <circle cx="645" cy="108" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <circle cx="735" cy="102" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <line x1="645" y1="115" x2="645" y2="194" stroke="#9b4019" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <text x="530" y="98" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">Broken spikes (10× gap = 100× squared pull)</text>
+  <text x="480" y="142" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">Squared-error fit dragged off course</text>
+  <text x="480" y="254" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Plain-distance fit stays locked on honest readings</text>
+  <text x="78" y="308" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Input reading →</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why a Few Broken Sensor Spikes Pull Squared-Error Lines Way Off Track</h2><p>Real sensors cost money, take time to scan, and occasionally spit out broken spikes. Ocean buoys cover only a few spots, and factory gauges glitch.</p>
+<p>This creates three practical engineering questions:</p>
+<ol class="s2s-olist"><li>Why does one broken sensor reading pull a squared-error line far off course?</li><li>How can 32 readings uniquely rebuild a full 128-point wave?</li><li>Why does choosing smart sensor spots cut error amplification by 200 billion times?</li></ol></section><section class="sec"><h2>How Plain Absolute Distance Ignores Broken Spikes and Rebuilds Mostly-Zero Signals</h2><h3>Why does one glitch hijack a squared-error fit?</h3>
+<p>Standard line fitting squares every point&#x27;s miss distance. Nine clean points missing by 0.1 each cost 0.01 squared, totaling 0.09. One glitched point missing by 10 costs 100 squared. That single spike outweighs all nine clean points by over 1,000×, yanking the line off track.</p>
+<p>Adding plain, unsquared miss distances fixes this directly. Each unit of miss gets the exact same pull, so the clean majority easily outvotes the broken spike.</p>
+<h3>How can 32 readings rebuild 128 unknown numbers?</h3>
+<p>Normally, 32 dots leave infinitely many curves through 128 unknowns. Yet real signals are usually built from only a few active pieces in the right building blocks. Out of 128 possible waves, only a few are active while the rest sit at exact zero.</p>
+<p>Minimizing squared wave strengths punishes big numbers much harder than tiny ones, spreading blurry slop across all 128 waves. Minimizing plain absolute wave strengths has sharp corners that push unused waves to exact zero. That snaps recovery straight onto the few true waves.</p>
+<h3>Why does sensor placement change error amplification by 200 billion times?</h3>
+<p>Evenly spaced sensors can land right on the zero crossings of a wave, leaving it invisible. Spreading sensors irregularly prevents waves from hiding. When you know past system shapes, picking spots where remaining shapes disagree most stops duplicate readings and prevents rounding errors from exploding.</p></section><section class="sec boundary"><h2>Where Plain Distance Breaks When Over Half of Sensors Lie Together</h2><p>Plain-distance fitting breaks when too many readings fail together in the same direction. Few-active rebuilding fails if the true signal is crowded, with nearly all 128 waves active at once. Tailored sensor spots also fail if a brand-new fault appears in a shape never seen in past scans.</p></section><section class="sec"><h2>Measured Slope Error Under Spikes: Squared Error vs. Plain Absolute Distance</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>What Was Tested</th><th>Naive Baseline</th><th>First-Principles Fix</th><th>Measured Result</th></tr></thead><tbody><tr><td><strong>10% Broken Sensor Readings</strong></td><td>Squared-error slope error <strong>75.02%</strong> (true slope <strong>2.5</strong>)</td><td>Plain absolute-error slope error <strong>0.50%</strong> (median gap <strong>0.0699</strong>)</td><td><strong>150×</strong> lower slope error</td></tr><tr><td><strong>Rebuilding 128 Points from 32</strong></td><td>Squared-strength guess error <strong>0.840</strong></td><td>Plain absolute-strength guess error <strong>1.75 × 10⁻¹⁵</strong></td><td>Exact few-wave recovery</td></tr><tr><td><strong>Choosing Sensor Spots</strong></td><td>Poorly placed sensors error amplification <strong>2.97 × 10¹¹</strong></td><td>Tailored sensor spots error amplification <strong>1.47</strong></td><td><strong>200-billion×</strong> cleaner solve</td></tr></tbody></table></div></section><section class="sec"><h2>Five-Step Cause Chain: From Squared Outliers to Hijacked Lines</h2><ol class="s2s-olist"><li><em>Why did 10% broken readings drag the squared-error slope off by 75.02%?</em> Squaring magnifies big errors far faster than small ones, letting a few spikes overpower clean readings.</li><li><em>Why did plain absolute distance cut slope error 150× down to 0.50%?</em> Every point pulls with equal weight per unit distance, so the 90% clean points anchor the true slope.</li><li><em>Why did plain absolute strength rebuild 128 points from 32 with 1.75 × 10⁻¹⁵ error?</em> Sharp corners in absolute-value sums force unused waves to exact zero instead of spreading blurry slop.</li><li><em>Why did tailored sensor placement drop error amplification from 2.97 × 10¹¹ to 1.47?</em> Placing each sensor where known shapes disagree most eliminates near-duplicate rows and blind spots.</li><li><em>What bottom limit does this hit?</em> Missing Data Coverage — mostly-zero structure and smart placement let few readings stand in for a full grid.</li></ol></section><section class="sec boundary"><h2>Exact Disproof Test for Spike Resistance and Mostly-Zero Recovery</h2><p>Corrupt 10% of readings in a line fit and compare squared error against plain absolute error. Next, rebuild a mostly-zero 128-point wave from 32 readings using squared vs. absolute wave sums. If squared error beats plain distance under 10% glitches, or rebuilds the 32-sample wave cleanly, this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Pinned Sources</h2><ul class="s2s-list"><li><strong>Transcript corpus:</strong> <code>raw-material/youtube-extended/transcripts/sparsity-compressed-sensing-chapter-3/clean/</code> (20 clean lectures).</li><li><strong>Validated lecture briefs:</strong> <code>analysis/why-ladder/cs-002-vastness-of-image-space.md</code>, <code>analysis/why-ladder/cs-004-compressed-sensing-overview.md</code>, <code>analysis/why-ladder/cs-008-beating-nyquist.md</code>, <code>analysis/why-ladder/cs-012-sparsity-l1-norm.md</code>, <code>analysis/why-ladder/cs-013-when-compressed-sensing-works.md</code>, <code>analysis/why-ladder/cs-014-robust-regression-l1.md</code>, <code>analysis/why-ladder/cs-019-robust-pca.md</code>.</li><li><strong>Verification scripts:</strong> <code>labs/lab03_sparsity_compressed_sensing.py</code>, <code>scripts/disproof_lab/exp_06_qr_sensor_placement.py</code>, <code>scripts/disproof_lab/exp_07_compressed_sensing_l1.py</code>.</li></ul>
+<blockquote class="s2s-quote"><strong>Paper names (optional reference):</strong> L1 Norm, Basis Pursuit, L2 Norm, Least Squares, Compressed Sensing, QR-Pivoted Sensor Placement.</blockquote></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/wp-sparsity-compressed-sensing.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="wp-svd-low-rank-coordinates.html">Next: Why Following a Moving Wave Shrinks… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/whitepapers/sparsity-compressed-sensing.md</code></p>
+  </article>
+</main>
+</body>
+</html>

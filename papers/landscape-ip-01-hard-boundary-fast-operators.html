@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hard-Wall Fast Physics Models with Live Error Bounds — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/landscape-ip-01-hard-boundary-fast-operators.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Industry &amp; Patent Briefs</span>
+    <p class="eyebrow">Hard Physical Boundary Law  &amp; Waiting and Moving Data</p>
+    <h1>Hard-Wall Fast Physics Models with <em>Live Error Bounds</em></h1>
+    <p class="lead">Engineers build fast learned physics models to replace slow step-by-step grid runs that take hours. Most teams train these models by adding two soft penalty scores together: one score checks whether the inside of a metal part or airflow obeys the local physical rule, and a second score gently penalizes error along the outer walls.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Local Bend vs. Pinned Walls" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · LOCAL BEND VS. PINNED WALLS</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Adding a constant shift leaves every neighbor-to-neighbor bend unchanged until both physical ends are pinned.</text>
+  
+  <!-- Left panel: Unpinned bar -->
+  <rect x="24" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">WEAK WALL WEIGHT · LOCAL BEND LOOKS CLEAN</text>
+  <line x1="56" y1="278" x2="394" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="56" y1="112" x2="56" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Grid lines -->
+  <line x1="56" y1="168" x2="394" y2="168" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="56" y1="223" x2="394" y2="223" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- True curve (grounded at 0) -->
+  <path d="M56 278 Q225 142 394 278" fill="none" stroke="#211a16" stroke-width="2.2"/>
+  <!-- Shifted curve (+50 deg, identical curvature!) -->
+  <path d="M56 218 Q225 82 394 218" fill="none" stroke="#9b4019" stroke-width="2.4" stroke-dasharray="7 5"/>
+  <!-- Shift arrows -->
+  <line x1="120" y1="242" x2="120" y2="188" stroke="#9b4019" stroke-width="1.5"/>
+  <polygon points="120,183 116,191 124,191" fill="#9b4019"/>
+  <line x1="330" y1="242" x2="330" y2="188" stroke="#9b4019" stroke-width="1.5"/>
+  <polygon points="330,183 326,191 334,191" fill="#9b4019"/>
+  <text x="150" y="182" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">+50° whole-bar shift</text>
+  <text x="150" y="197" font-family="'Inter Tight',sans-serif" font-size="12" fill="#54493f">Same inside bend everywhere</text>
+  <text x="64" y="298" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Left end (0°)</text>
+  <text x="310" y="298" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Right end (0°)</text>
+
+  <!-- Right panel: Pinned walls -->
+  <rect x="460" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="476" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">PINNED WALLS · SHIFT &amp; TILT LOCKED OUT</text>
+  <line x1="492" y1="278" x2="830" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="492" y1="112" x2="492" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="492" y1="168" x2="830" y2="168" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="492" y1="223" x2="830" y2="223" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- Locked curve -->
+  <path d="M492 278 Q661 142 830 278" fill="none" stroke="#9b4019" stroke-width="2.6"/>
+  <!-- Hard wall clamps -->
+  <rect x="484" y="266" width="16" height="24" rx="3" fill="#211a16"/>
+  <rect x="822" y="266" width="16" height="24" rx="3" fill="#211a16"/>
+  <circle cx="492" cy="278" r="5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <circle cx="830" cy="278" r="5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="580" y="148" font-family="'Inter Tight',sans-serif" font-size="13" font-weight="500" fill="#211a16">Unique true curve locked</text>
+  <text x="580" y="166" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Both ends clamped hard at 0°</text>
+  <text x="502" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Pinned wall</text>
+  <text x="752" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Pinned wall</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Can a Clean Inside Score Still Allow a Whole-Part Error in Fast Physics Models?</h2><p>Engineers build fast learned physics models to replace slow step-by-step grid runs that take hours. Most teams train these models by adding two soft penalty scores together: one score checks whether the inside of a metal part or airflow obeys the local physical rule, and a second score gently penalizes error along the outer walls.</p>
+<p>That shortcut breaks silently. You can shift an entire temperature curve upward by 50 degrees without changing how sharply it bends between neighboring inside spots. Because the local inside rule only checks bends between neighbors, the inside score can look nearly perfect (<code>0.000589</code>) while the real temperature everywhere along the part is off by <strong><code>58.18%</code></strong> when wall weights are weak (<code>0.005</code>). At the same time, squaring local bends magnifies fast wiggles <strong><code>64×</code></strong> more harshly than averaged balances (<code>4,096×</code> vs. <code>64×</code> pull ratio across 8 wave shapes), making training slow and fragile.</p></section><section class="sec"><h2>Why Enforcing Walls Inside the Model and Checking 8 Smart Anchor Spots Fixes Both Limits</h2><p>Instead of hoping a soft training penalty keeps a fast model pinned to physical walls, this design changes three concrete steps:</p>
+<ol class="s2s-olist"><li><strong>Build the wall rule into the model&#x27;s structure.</strong> A hard wall layer locks every prediction to the known edge temperatures, pressures, or speeds before the answer leaves the model. The curve cannot float away from the physical boundary.</li><li><strong>Check curved physical forces at only a handful of smart anchor spots.</strong> Full grids waste time recalculating smooth regions at hundreds of points. Picking <code>8</code> high-signal anchor spots out of <code>200</code> cuts spatial work <strong><code>25×</code></strong> while holding full-field error to <strong><code>0.6273%</code></strong> on unseen cases.</li><li><strong>Attach a live inside-versus-wall check to every answer.</strong> Before an engineer or controller trusts a fast prediction, a dual check scores both the inside balance and the wall match, flagging unfamiliar shapes immediately.</li></ol>
+<p>In repeatable verification (<code>lab09</code>), enforcing hard wall weight cuts true temperature error <strong><code>877×</code></strong> — from <code>58.18%</code> down to <strong><code>0.0663%</code></strong>.</p></section><section class="sec boundary"><h2>Where Does This Stop Working — and How Could You Disprove It?</h2><ul class="s2s-list"><li><strong>When the answer flips:</strong> Hard-wall enforcement only locks predictions to the wall readings you supply. If the wall temperature sensor itself is broken, or if a sharp shock wave breaks smoothness across the anchor spots, the bound loses accuracy and must trigger fallback to a full grid check.</li><li><strong>Exact break test:</strong> Run <code>labs/lab09_weighted_residuals_pinn_residual_gap.py</code> and <code>labs/lab06_reduced_order_models_fluids.py</code>. If weak wall weight (<code>0.005</code>) with a <code>0.000589</code> inside score prevented large real error, or if <code>8</code> smart anchor spots could not hold full-field error under <code>1%</code>, this mechanism would be disproved.</li></ul></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning You Just Learned</th></tr></thead><tbody><tr><td><strong>Physics-Informed Neural Network (PINN)</strong></td><td>A neural network trained with soft penalty scores on local physical equation mismatches.</td></tr><tr><td><strong>Hard-Boundary Projection / Distance Lift</strong></td><td>A structural layer that forces predicted fields to match known wall values identically.</td></tr><tr><td><strong>DEIM Anchor-Spot Hyper-Reduction</strong></td><td>Greedy selection of a tiny subset of grid points (<code>8 / 200</code>) to evaluate nonlinear terms <code>25×</code> faster.</td></tr><tr><td><strong>Dual-Residual Runtime Certificate</strong></td><td>Independent live scoring of interior equation mismatch and boundary mismatch on every call.</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Target Patent Classes:</strong> <code>G06F 30/27</code> (ML-assisted engineering simulation), <code>G06N 3/04</code> (network architectures), <code>G06F 17/13</code> (differential equation solving).</li><li><strong>Prior Art Reviewed:</strong> PatSnap Sep 2026 fluid-AI dataset (<code>81</code> published records; <code>G06F</code> <code>86.4%</code>, <code>G06N</code> <code>85.2%</code>) focuses on unconstrained soft-penalty training over fixed meshes. Siemens Industry Software (<code>WO2025023920A1</code>, Jan 30, 2025) feeds boundary conditions as <em>inputs</em> to a turbulence model rather than structurally locking zero boundary drift with anchor-spot hyper-reduction and live dual error certification.</li><li><strong>Commercial Fit:</strong> Aerospace and automotive heat/airflow design, chip-package and server-hall cooling models, and live plant twins.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/landscape-ip-01-hard-boundary-fast-operators.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="landscape-ip-02-realtime-safety-filter-wrappers.html">Next: Live Hard Safety-Brake Wrappers Over… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/landscape/IP-01-hard-boundary-fast-operators.md</code></p>
+  </article>
+</main>
+</body>
+</html>

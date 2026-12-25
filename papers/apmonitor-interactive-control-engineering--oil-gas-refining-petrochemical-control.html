@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Equalizing Outlet Temperatures Forces Early Furnace Shutdowns — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/apmonitor-interactive-control-engineering--oil-gas-refining-petrochemical-control.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Apmonitor Interactive Control Engineering</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>Why Equalizing Outlet Temperatures Forces <em>Early Furnace Shutdowns</em></h1>
+    <p class="lead">In an ethane steam-cracking furnace, parallel metal coils heat process gas to high temperature. Over weeks of operation, solid carbon coke builds up unevenly inside the tubes. That coke layer insulates the inner wall.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Speed-Shaking Tradeoff &amp; Millisecond Safety Brake" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · SPEED-SHAKING TRADEOFF &amp; MILLISECOND SAFETY BRAKE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Quieting slow wobble on a tipping system forces shaking elsewhere; a hard safety brake trims commands before the wall.</text>
+  
+  <rect x="24" y="70" width="440" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">SPEED-SHAKING TRADEOFF · PUSH DOWN HERE, BULGE THERE</text>
+  <line x1="56" y1="204" x2="438" y2="204" stroke="#211a16" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="366" y="196" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">1× neutral line</text>
+  <!-- Waterbed curve: pushed below 1 on left, bulges above 1 in middle -->
+  <path d="M56 266 C120 264 168 258 210 204 C252 146 284 114 328 148 C362 174 396 198 438 202" fill="none" stroke="#9b4019" stroke-width="2.6"/>
+  <path d="M56 204 L56 266 C120 264 168 258 210 204 Z" fill="rgba(58,46,38,0.10)"/>
+  <path d="M210 204 C252 146 284 114 328 148 C362 174 396 198 438 202 L438 204 Z" fill="rgba(155,64,25,0.14)"/>
+  <text x="66" y="250" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#211a16">Slow wobble</text>
+  <text x="66" y="263" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#211a16">pushed down</text>
+  <text x="242" y="128" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Mandatory</text>
+  <text x="242" y="142" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">shaking bulge</text>
+  <text x="56" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Slow disturbance → Fast disturbance</text>
+
+  <rect x="484" y="70" width="372" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="500" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">MILLISECOND SAFETY BRAKE · ZERO WALL BREACH</text>
+  <!-- Hard physical wall -->
+  <rect x="782" y="114" width="16" height="170" fill="#211a16"/>
+  <text x="720" y="128" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#211a16">Hard wall</text>
+  <!-- Unsafe command trajectory crossing wall -->
+  <path d="M510 246 Q650 220 822 152" fill="none" stroke="#8f7d69" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Safe trimmed trajectory curving along wall -->
+  <path d="M510 246 Q670 222 764 176 Q774 166 774 126" fill="none" stroke="#9b4019" stroke-width="2.8"/>
+  <circle cx="712" cy="198" r="5" fill="#9b4019"/>
+  <text x="520" y="176" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Unchecked guess crosses wall</text>
+  <text x="520" y="280" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Brake trims only the unsafe push</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does equalizing outlet temperatures across furnace tubes force an early shutdown when one tube has more coke?</h2><p>In an ethane steam-cracking furnace, parallel metal coils heat process gas to high temperature. Over weeks of operation, solid carbon coke builds up unevenly inside the tubes. That coke layer insulates the inner wall.</p>
+<p>Because of that insulation, a fouled tube&#x27;s metal wall can run 20 °C to 40 °C hotter than a clean tube even when both tubes send out gas at the exact same outlet temperature. The entire furnace must shut down for decoking the moment the single hottest tube wall hits its metal ceiling. Equalizing outlet gas temperatures pushes that dirtiest tube straight into its wall limit while cleaner tubes still sit well below limit.</p></section><section class="sec"><h2>Why Controlling an Easy Stand-In Wastes Capacity on Hard Boundaries</h2><p>Across oil wells, refineries, and chemical plants, the highest-profit operating point almost always sits right against a <strong>Hard Physical Boundary Law</strong>:</p>
+<ul class="s2s-list"><li><strong>Narrow drilling pressure windows:</strong> In managed pressure drilling, lowering bottomhole pressure speeds up drilling, yet pressure must stay strictly inside a narrow corridor between formation pore pressure (below which underground fluid kicks into the well) and rock fracture pressure (above which drilling mud fractures the rock and disappears).</li><li><strong>Hidden emulsion layers:</strong> In a crude oil desalter, raising mixing-valve pressure drop improves salt removal up to a peak; pushing harder shears oil and brine into tiny droplets that refuse to settle, building a thick middle rag layer that fools the level probe.</li><li><strong>Dominant recycle flows:</strong> In an ammonia synthesis loop with only about 4% conversion per pass, recycle flow dominates plant inventory; leaving recycle unfixed while locking fresh makeup invites plantwide flow snowballs.</li></ul></section><section class="sec"><h2>Why Balancing Room to the True Limit and Shrinking Swing Fixes the Limit</h2><p>Active boundary control attacks the real ceiling directly instead of steering an easier stand-in:</p>
+<ul class="s2s-list"><li><strong>Equalize room below the hottest wall:</strong> Instead of matching outlet gas temperatures across parallel cracking coils, the controller shifts feed or firing so every coil shares equal safety room below its actual tube metal ceiling. That extends run length and raises total output without waiting for one fouled tube to trip the unit.</li><li><strong>Cut temperature swing to shrink safety backoff:</strong> Every degree of random controller swing forces operators to back away from the wall limit. If a furnace metal ceiling is 1050 °C and temperature swings by ±20 °C, the plant must hold average metal temperature down at 1030 °C. Tightening swing to ±5 °C lets the plant safely run at 1045 °C—gaining free extra output from the exact same steel.</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>Running closer to a hard ceiling pays off only when the sensor watching that ceiling is trustworthy. A miscalibrated furnace pyrometer, a rag-fouled desalter interface probe, or a sticky control valve forces operators to widen safety margins manually—or risks tube rupture and unannounced trips. Once every parallel tube approaches its metallurgical limit, decoking is still unavoidable.</p>
+<p><strong>Disproof test:</strong> Run a multi-pass cracking furnace where one coil has heavier internal coke fouling than the others. If a controller that equalizes coil outlet gas temperatures reaches the same total output before the hottest tube hits its 1050 °C metal ceiling as a controller that equalizes tube metal headroom, then this explanation fails.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Technical Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Active-Constraint Control</td><td>Steering a plant directly against the physical boundary that actually caps profit or safety</td></tr><tr><td>Constraint Backoff</td><td>The safety margin kept below a ceiling (e.g., 1030 °C vs. 1045 °C below a 1050 °C limit) to absorb controller swing</td></tr><tr><td>Tube Metal Temperature (TMT) vs. Coil Outlet Temperature (COT)</td><td>Balancing headroom to the hottest metal wall instead of equalizing bulk outlet gas temperature</td></tr><tr><td>Managed Pressure Drilling (MPD) Window</td><td>Holding bottomhole pressure strictly between pore-pressure kick and rock-fracture loss</td></tr><tr><td>Crude Desalter Rag Layer</td><td>A stable oil-brine emulsion created by excessive mixing shear that fools level sensors</td></tr><tr><td>Self-Optimizing Control &amp; Refinery MPC</td><td>Selecting measurements and coordinated multi-unit planners that push multiple physical limits safely</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Survey Source:</strong> <code>research/deep-surveys/oil-gas-refining-petrochemical-control.md</code></li><li><strong>Source SHA-256:</strong> <code>34e0227830d63ced3aaa5d061d3bddcbc6a7e172fce7589620e90304a7e7d367</code></li><li><strong>Inspection Scope:</strong> <code>selected_sections_read</code> (Volumes 10–13 oil &amp; gas, refining, petrochemicals, chemical plants; Qin &amp; Badgwell 2003; Skogestad 2004; industrial loop health survey)</li><li><strong>Evidence Boundary:</strong> Steady-state boundary balancing does not replace pyrometer calibration, valve maintenance, or scheduled decoking once all coils approach their metallurgical ceiling.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/apmonitor-interactive-control-engineering--oil-gas-refining-petrochemical-control.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="apmonitor-interactive-control-engineering--override-constraint-safety-control.html">Next: Why Sharing One Valve Between Production… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/apmonitor-interactive-control-engineering-concepts-research/oil-gas-refining-petrochemical-control.md</code></p>
+  </article>
+</main>
+</body>
+</html>

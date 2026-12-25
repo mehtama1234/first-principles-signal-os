@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Smooth Weighted Averages Cancel Noise Before Finding Physical Laws — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/wp-sindy-governing-equations.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Flagship White Papers</span>
+    <p class="eyebrow">Hidden Information</p>
+    <h1>Why Smooth Weighted Averages Cancel Noise Before <em>Finding Physical Laws</em></h1>
+    <p class="lead">Suppose you film a swinging weight on a spring and want software to uncover its exact physical rule. The naive plan subtracts neighboring positions to estimate speed, then subtracts neighboring speeds to estimate acceleration.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Neighbor Subtraction vs. Smooth Bump Averages" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · NEIGHBOR SUBTRACTION VS. SMOOTH BUMP AVERAGES</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Tiny time steps amplify sensor jitter; shifting the rate check onto smooth bump curves cancels random static.</text>
+  
+  <rect x="24" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">RAW NEIGHBOR SUBTRACTION · STATIC EXPLODES</text>
+  <line x1="48" y1="264" x2="396" y2="264" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Jagged noisy signal -->
+  <polyline points="54,230 74,170 94,250 114,132 134,242 154,120 174,252 194,128 214,246 234,116 254,254 274,136 294,240 314,122 334,248 354,142 374,234 390,158" fill="none" stroke="#9b4019" stroke-width="1.9"/>
+  <text x="48" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Dividing jitter by a tiny time step magnifies static</text>
+
+  <rect x="460" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="476" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">SMOOTH BUMP AVERAGING · STATIC CANCELS OUT</text>
+  <line x1="484" y1="264" x2="832" y2="264" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Smooth bell bump envelope -->
+  <path d="M510 264 C560 264 590 128 658 128 C726 128 756 264 806 264 Z" fill="rgba(155,64,25,0.12)" stroke="#9b4019" stroke-width="2.4"/>
+  <!-- True clean trend line -->
+  <path d="M492 238 Q658 148 824 186" fill="none" stroke="#211a16" stroke-width="2.4"/>
+  <text x="602" y="118" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">Smooth bump window</text>
+  <text x="484" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Up-and-down jitter cancels inside each smooth window</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Dividing Tiny Random Static by a Tiny Time Step Destroys the Real Physical Rule</h2><p>Suppose you film a swinging weight on a spring and want software to uncover its exact physical rule. The naive plan subtracts neighboring positions to estimate speed, then subtracts neighboring speeds to estimate acceleration.</p>
+<p>With even 5% camera jitter, that naive plan breaks completely. This raises two sharp questions:</p>
+<ol class="s2s-olist"><li>Why does subtracting neighboring noisy frames destroy the real physical signal?</li><li>How can you test an acceleration rule without ever subtracting noisy frames?</li></ol></section><section class="sec"><h2>How Smooth Test Curves Cancel Camera Jitter Before Selecting the Physical Rule</h2><h3>Why does subtracting neighboring frames blow up small camera jitter?</h3>
+<p>Suppose each frame has 0.05 camera jitter and the camera shoots every 0.01 seconds. Subtracting two neighboring noisy frames and dividing by 0.01 multiplies that jitter by 100. Subtracting again to get acceleration multiplies that same jitter by 10,000.</p>
+<p>Now the acceleration numbers are almost pure blown-up static. Searching for a physical law to match that static either drops the true spring pull or invents fake terms.</p>
+<h3>How do smooth test curves check acceleration without noisy subtraction?</h3>
+<p>You can shift the rate-of-change step off the noisy video and onto a smooth, noise-free test curve. Pick a smooth bell-shaped curve that touches zero cleanly at both ends of a short video stretch. Multiply both sides of your candidate rule by that smooth curve and sum across the stretch.</p>
+<p>Because the bell curve equals zero at both ends, the rate-of-change calculation moves entirely onto the known smooth curve. You never divide noisy frame differences by 0.01. Better yet, summing across many frames cancels positive and negative camera jitter toward zero.</p>
+<h3>Why zero out weak terms instead of keeping all candidate terms?</h3>
+<p>Keeping 30 candidate terms lets a rule bend to memorize random bumps in one video. On a new starting height, those fake terms blow up. Zeroing tiny weights leaves only the short true physical law.</p></section><section class="sec boundary"><h2>Where Smooth Bump Averaging Misses Sudden Step Breaks or Missing Terms</h2><p>Menu search fails if the true physical term is missing from your candidate list. Smooth averaging also blurs sudden shocks that happen faster than the averaging window. Finally, if a sensor has a steady one-sided bias rather than random zero-mean jitter, summing over a window will not cancel that bias.</p></section><section class="sec"><h2>Measured Rule Error Under Static: Neighbor Subtraction vs. Smooth Bump Curves</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>What Was Tested</th><th>Subtracting Neighboring Frames</th><th>Smooth Test-Curve Balance</th><th>Measured Result</th></tr></thead><tbody><tr><td><strong>Noisy Spring Recording (5% noise)</strong></td><td>Spring pull <strong>-44.267</strong> vs. true <strong>-4.0</strong> (<strong>1006.67%</strong> error)</td><td>Spring pull <strong>-4.0164</strong> vs. true <strong>-4.0</strong> (<strong>0.41%</strong> error)</td><td><strong>2,455×</strong> lower error</td></tr><tr><td><strong>Noisy Fluid Wave (10% noise)</strong></td><td>Relative law error <strong>0.837</strong> (picks wrong terms)</td><td>Relative law error <strong>0.0076</strong> (exact terms)</td><td><strong>110×</strong> lower error</td></tr></tbody></table></div></section><section class="sec"><h2>Five-Step Cause Chain: From Tiny Time Steps to Blown-Up Static</h2><ol class="s2s-olist"><li><em>Why did 5% camera jitter produce a 1,006.67% error in the spring pull?</em> Dividing twice by a tiny frame step magnified random position jitter by thousands of times.</li><li><em>Why did smooth test curves cut that error 2,455× down to 0.41%?</em> Moving the rate-of-change step onto a known smooth curve avoided dividing noisy differences completely.</li><li><em>Why did summing across each window clean the data further?</em> Positive and negative random jitter canceled out inside the sum while true spring motion added up.</li><li><em>Why must weak candidate terms still be pruned to zero?</em> Even small leftover noise creates fake nonzero weights that explode on unseen larger swings.</li><li><em>What bottom limit does this hit?</em> Hidden Information — noisy differentiation buries signal in static until smooth integration restores it.</li></ol></section><section class="sec boundary"><h2>Exact Disproof Test for Smooth-Curve Static Cancellation</h2><p>Add 5% random jitter to a known spring recording or 10% jitter to a fluid wave. Compare neighboring frame subtraction against smooth test-curve balancing. If frame subtraction recovers a closer spring constant than smooth balancing, this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Pinned Sources</h2><ul class="s2s-list"><li><strong>Transcript corpus:</strong> <code>raw-material/youtube/transcripts/data-driven-science-and-engineering/clean/</code>.</li><li><strong>Validated lecture briefs:</strong> <code>analysis/why-ladder/sindy.md</code>, <code>analysis/why-ladder/cs-022-parsimonious-models.md</code>, <code>analysis/why-ladder/ddse-002-anatomy-dynamical-system.md</code>.</li><li><strong>Verification scripts:</strong> <code>labs/lab04_sindy_governing_equations.py</code>, <code>scripts/disproof_lab/exp_01_weak_sindy_noise.py</code>.</li></ul>
+<blockquote class="s2s-quote"><strong>Paper names (optional reference):</strong> Finite Differences, Sparse Identification of Nonlinear Dynamics (SINDy), Weak-Form Integration by Parts (Weak SINDy), Sequential Thresholded Least Squares (STLSQ).</blockquote></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/wp-sindy-governing-equations.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="wp-sparsity-compressed-sensing.html">Next: Why Plain Distance Ignores Broken Sensor… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/whitepapers/sindy-governing-equations.md</code></p>
+  </article>
+</main>
+</body>
+</html>

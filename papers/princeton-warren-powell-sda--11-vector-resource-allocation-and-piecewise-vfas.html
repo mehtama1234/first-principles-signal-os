@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Flattening Value Curves Let Planners Allocate Expiring Blood Bags and Fleets Without Giant Tables — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/princeton-warren-powell-sda--11-vector-resource-allocation-and-piecewise-vfas.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Princeton Warren Powell Sda</span>
+    <p class="eyebrow">Waiting and Moving Data</p>
+    <h1>Why Flattening Value Curves Let Planners Allocate Expiring Blood Bags and <em>Fleets Without Giant Tables</em></h1>
+    <p class="lead">Suppose a regional blood network manages <strong>8 blood types</strong> across multiple hospitals, <strong>42 days of shelf life</strong>, and fresh versus frozen stock—with strict medical substitution rules (such as type O-negative serving as a universal donor while infants cannot accept substitutes). Or suppose a freight railroad like Norfolk Southern or an electric-vehicle fleet manages thousands of vehicles spread across dozens of cities and battery levels.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Delayed Feedback &amp; Backward Credit" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · DELAYED FEEDBACK &amp; BACKWARD CREDIT</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When rewards arrive many steps late, updating each step from the next step&#x27;s estimate keeps credit sharp.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Timeline steps -->
+  <line x1="88" y1="196" x2="788" y2="196" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="120" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="290" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="460" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="630" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="776" cy="196" r="16" fill="#9b4019" stroke="#211a16" stroke-width="1.8"/>
+  <text x="92" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 1</text>
+  <text x="262" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 2</text>
+  <text x="432" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 3</text>
+  <text x="602" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 4</text>
+  <text x="728" y="232" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Late Outcome</text>
+  <!-- Backward credit propagation arcs -->
+  <path d="M768 176 Q702 126 638 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M622 176 Q540 126 468 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M452 176 Q370 126 298 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M282 176 Q200 126 128 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="276" y="118" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">← Step-by-step value updates carry late credit backward</text>
+  <text x="88" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Waiting for the final score blurs which early choice helped; local step updates pass credit back cleanly</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why can a blood bank or freight railroad value thousands of stock combinations without checking every possible inventory list?</h2><p>Suppose a regional blood network manages <strong>8 blood types</strong> across multiple hospitals, <strong>42 days of shelf life</strong>, and fresh versus frozen stock—with strict medical substitution rules (such as type O-negative serving as a universal donor while infants cannot accept substitutes). Or suppose a freight railroad like Norfolk Southern or an electric-vehicle fleet manages thousands of vehicles spread across dozens of cities and battery levels.</p>
+<p>Every day, the planner must decide which units to use or move today and which to hold for tomorrow before blood expires or demand spikes. Building a lookup table over every possible combination of stock counts explodes beyond any computer&#x27;s memory. Yet physical stock follows a simple, powerful shape: each extra unit held in the same bucket helps less than the unit before it.</p></section><section class="sec boundary"><h2>Why flat tables, myopic dispatch, and neural value predictors break on multi-bucket stock</h2><p>The Princeton Blood Management and Week 11 lectures show why standard shortcuts fail on multi-attribute resource networks:</p>
+<ol class="s2s-olist"><li><strong>Combination tables explode exponentially:</strong> Counting units across dozens or thousands of type-location-age buckets makes flat state tables impossible to store or visit.</li><li><strong>Zero-future-value dispatch wastes critical stock:</strong> Minimizing only today&#x27;s shipping cost uses up universal O-negative blood or drains busy city hubs today, leaving tomorrow&#x27;s emergencies uncovered.</li><li><strong>Unstructured neural networks cannot sit inside hard flow solvers:</strong> A large fleet or blood bank must strictly obey flow conservation and medical substitution rules at every step. You cannot plug an arbitrary curved neural network cleanly into a fast straight-line dispatch solver, and raw noisy slope updates can break the natural decreasing-return shape.</li></ol></section><section class="sec"><h2>Why piecewise-sloped curves and stabilized cutting planes fix the waiting-or-moving limit</h2><p>The root limit is <strong>Waiting and Moving Data</strong>: every choice holds or moves physical units that age toward expiration or shift across a network, so the solver needs the exact future opportunity cost of each extra unit. Exploiting diminishing marginal returns solves this at industrial scale without AI chips:</p>
+<ol class="s2s-olist"><li><strong>Replace giant tables with one flattening curve per stock bucket:</strong> Approximate the future value of the post-decision stock list as a sum of simple piecewise-straight curves—one curve for each blood type, age, or city hub—where each extra unit adds a smaller slope than the previous unit.</li><li><strong>Plug those slopes straight into a fast straight-line solver:</strong> Because a flattening piecewise-straight curve is made of flat straight segments, it embeds directly inside the daily dispatch solver. The solver respects every hard flow-conservation and substitution rule in polynomial time, moving units from low-slope surplus buckets to high-slope scarce buckets until marginal values balance.</li><li><strong>Keep slopes ordered after every simulated update:</strong> Naive noisy dual-slope updates can accidentally make the 5th unit look worth more than the 4th. Simple projection rules (such as knob-free leveling or range-shrinking updates) restore strictly decreasing slopes after each simulated day.</li><li><strong>Add stabilized cutting planes when buckets interact tightly:</strong> When multiple resource buckets interact strongly across locations or substitution rules, forward-backward cutting planes approximate the joint future value from above, and adding a small penalty against jumping too far from the prior stock level tightens the bound sharply. On large multi-battery and fleet problems, separate flattening curves often settle even faster than joint cutting planes.</li></ol></section><section class="sec boundary"><h2>Where this stops working — and how to disprove it</h2><p>Separate per-bucket curves miss strong cross-bucket interactions when tight substitution or multi-location coupling dominates—requiring non-separable cutting planes instead. In addition, hard fixed setup charges (such as paying a flat fee to open a depot or start a generator) create jumps that break smooth straight-line marginal slopes.</p>
+<p><strong>How to disprove this explanation:</strong> Run a multi-period perishable blood-allocation or fleet-repositioning test comparing a myopic daily solver (zero future value) against the exact same daily solver equipped with learned flattening marginal slopes. If the flattening-slope solver fails to cut expirations, shortages, or total cost over the myopic baseline, the value-of-slopes claim is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Separable Piecewise-Linear Concave VFA (SPWL)</td><td>Approximating post-decision future value as a sum of diminishing-slope curves $\sum_a \bar{V}_{ta}(R_{ta}^x)$ embedded directly inside a Linear Program</td></tr><tr><td>CAVE / Leveling / SPAR</td><td>Slope-projection methods that keep marginal values decreasing ($v_{ta}(0) \ge v_{ta}(1) \ge \dots$) so the LP stays concave</td></tr><tr><td>Regularized SDDP &amp; Benders Cuts</td><td>Forward-backward cutting planes $\bar{V}_t(R_t^x) \le \theta_t + \langle \pi_t, R_t^x \rangle$ with Asamov–Powell regularization against wild resource jumps</td></tr><tr><td>Blood Management &amp; Freight Fleet Allocation</td><td>High-dimensional vector resource problems (8 ABO/Rh blood types, 42-day shelf life, Norfolk Southern rail, EV fleets)</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Survey Source:</strong> <code>princeton-warren-powell-sda-concepts-research/research/deep-surveys/11-vector-resource-allocation-and-piecewise-vfas.md</code> (<code>sha256: 728a236fa32faac7feccf24bc4c59d42350f883736282e79e59c8ee29572356d</code>, <code>selected_sections_read</code>)</li><li><strong>Primary Course Notes:</strong> <code>raw-material/auto-ingested/orf-411-lecture-notes-fall-2018-second-half.txt</code> (<code>sha256: ae49dcc0d08a79f77a19cc8e221b4b139e160125fd3d05a1598a2e6c83c4d902</code>, Pages 182–208) and <code>orf-544-week-11-approximate-dynamic-prograrmming-monotonicity-an.txt</code> (<code>sha256: 5f5601774b6572332fdd5cd0067a584f4da8c1e74e7dcd43e26222635e2f9fc2</code>, Pages 60–77, 174–185)</li><li><strong>Frontier Source:</strong> <code>raw-material/frontier-sources/rlso-20-chapter-architecture-and-convex-adp.md</code> (<code>sha256: 199b073eb66072e137a278a1ead41df0cb6f047e2c8feaada73751fff9130ae4</code>)</li><li><strong>Evidence Boundary:</strong> Separable concave curves do not prove exact non-separable optimality under tight cross-attribute substitution or fixed non-convex setup charges.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/princeton-warren-powell-sda--11-vector-resource-allocation-and-piecewise-vfas.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="princeton-warren-powell-sda--12-stepsizes-and-nonconvex-policy-tuning.html">Next: Why a Steadily Shrinking Learning Step… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/princeton-warren-powell-sda-concepts-research/11-vector-resource-allocation-and-piecewise-vfas.md</code></p>
+  </article>
+</main>
+</body>
+</html>

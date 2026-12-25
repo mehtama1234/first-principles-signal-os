@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Single Splitting Style Hits a Wall Before a Thousand Chips — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/jax-ml-scaling-book--parallel-training-dp-fsdp-tp-pp.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Jax Ml Scaling Book</span>
+    <p class="eyebrow">Waiting and Moving Data</p>
+    <h1>Every Single Splitting Style Hits a Wall Before <em>a Thousand Chips</em></h1>
+    <p class="lead">Scaling a 70-billion to 600-billion-weight model across thousands of chips cannot be done with any single splitting method. Each splitting style hits its own separate physical cliff—running out of chip memory, saturating local cables with per-layer messages, starving on small per-chip batches, or sitting idle during stage-chain startup and drain.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does every single way of splitting a huge model hit a hard wall well before a thousand chips unless you combine them across link speeds?</h2><p>Scaling a 70-billion to 600-billion-weight model across thousands of chips cannot be done with any single splitting method. Each splitting style hits its own separate physical cliff—running out of chip memory, saturating local cables with per-layer messages, starving on small per-chip batches, or sitting idle during stage-chain startup and drain.</p>
+<p>Picking the wrong combination routinely wastes 30 to 60 percent of cluster spending on exposed wire waits, memory crashes, or idle stage bubbles—especially when real training batches mix short documents with very long ones.</p></section><section class="sec"><h2>Pushing One Splitting Method Alone Exposes Its Hard Ceiling</h2><p>Each of the four core splitting methods breaks when pushed past its own physical limit:</p>
+<ul class="s2s-list"><li><strong>Copying the whole model onto every chip:</strong> Crashes out of memory above roughly 4 to 5 billion weights on an 80-gigabyte chip because training state takes around 16 bytes per weight.</li><li><strong>Splitting weights and update state across chips, fetching weights per layer:</strong> Eliminates the memory crash, but stays math-bound only while local training words per chip exceed the hardware&#x27;s wire-speed balance point. Spreading across too many chips shrinks local words per chip until every layer stalls waiting for weights to arrive.</li><li><strong>Splitting each layer&#x27;s width across chips:</strong> Cuts working-value memory, but forces a cross-chip merge inside every layer. Because per-layer message volume grows relative to shrinking local math, this stays math-bound only up to roughly 8 to 16 chips on fast local cables.</li><li><strong>Splitting layers into sequential stages:</strong> Sends only tiny intermediate handoffs across slow cross-server cables, but leaves chips idle for a bubble share of <code>(stages - 1) / (microbatches + stages - 1)</code> unless microbatches far outnumber stages or backward weight-and-input splits eliminate the gap.</li></ul></section><section class="sec"><h2>Combining Four Splitting Axes Across Wire Tiers Keeps Large Clusters Busy</h2><p>Keeping 70-billion to 600-billion-weight training runs near peak speed means aligning each splitting axis to the exact wire speed that can carry it:</p>
+<ol class="s2s-olist"><li><strong>Map per-layer width splitting strictly to fast local cables</strong> (typically 4 to 8 chips inside one server or local grid axis).</li><li><strong>Split remaining weights and update state across replica groups</strong>—using asynchronous hierarchical group scheduling so weight fetches and update scatters overlap with grid math—while keeping local words per chip above the wire-speed cliff.</li><li><strong>Place sequential layer stages across slower cross-server links</strong> with far more microbatches than stages to shrink idle startup and drain bubbles.</li><li><strong>Adapt sequence splitting dynamically for uneven document lengths.</strong> When ultra-long documents overflow single-chip working-value memory, splitting sequences around a ring—and dynamically adjusting group sizes per microbatch for skewed document lengths—delivers up to 1.47x higher average speed (and 2.24x on heavily unbalanced batches) over static plans.</li></ol>
+<p>This directly targets <strong>Waiting and Moving Data</strong>: it matches every communication pattern to its physical wire tier while keeping idle bubbles small.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>Once total batch size hits the statistical batch limit—where larger batches reduce learning progress per word—adding more data-parallel or weight-split replicas stops helping, and model or sequence splitting must take over. Dynamic sequence-splitting gains (1.47x to 2.24x) also collapse toward 1.0x when every training document has the same short length.</p>
+<p><strong>Disproof test:</strong> Measure per-step math time versus exposed communication and idle bubble time on a 64-chip cluster across three layouts: pure 64-way per-layer splitting, 8-way sequential staging with only 8 microbatches, and hybrid 8-way local per-layer splitting combined with 8-way cross-node weight splitting. If the hybrid layout fails to beat both the saturated 64-way per-layer split and the bubble-heavy 8-stage chain, then the multi-axis wire-limit explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Pure DP &amp; FSDP (ZeRO-3)</td><td>Full weight copies (OOM &gt;4–5B on 80 GB) versus sharded weights gathered per layer (<code>B / N_FSDP &gt; C / W_ici</code>)</td></tr><tr><td>Megatron Tensor Parallelism (TP)</td><td>Splitting MLP width and attention heads across ~8–16 fast local ICI/NVLink chips</td></tr><tr><td>Pipeline Parallelism (PP) &amp; Bubble Fraction</td><td>Splitting layers into $P$ stages with idle bubble $(P-1)/(M+P-1)$ over $M$ microbatches</td></tr><tr><td>AsyncHZP (<code>arXiv:2510.20111</code>)</td><td>Hierarchical ZeRO parallelism with multi-stream asynchronous resharding and compute overlap</td></tr><tr><td>Flexible Context Parallelism (<code>arXiv:2602.21788</code>)</td><td>Per-microbatch dynamic Ring-CP delivering 1.47x average (2.24x skewed) speedup over static Megatron-LM / DeepSpeed</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>research/deep-surveys/parallel-training-dp-fsdp-tp-pp.md</code></li><li><strong>Source SHA-256:</strong> <code>35f7c11ba7c0e7eae6d5b61f00ffdab3ac1e855dd46348a4cac297454a19c139</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li><li><strong>Verification Lab:</strong> <code>labs/lab05_4d_parallel_training.py</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/jax-ml-scaling-book--parallel-training-dp-fsdp-tp-pp.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="jax-ml-scaling-book--profiling-mfu-and-systems-diagnostics.html">Next: Raw Hardware Counters Reward Wasted… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/jax-ml-scaling-book-concepts-research/parallel-training-dp-fsdp-tp-pp.md</code></p>
+  </article>
+</main>
+</body>
+</html>

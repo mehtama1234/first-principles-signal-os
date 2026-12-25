@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Fifteen Different Decision Fields Actually Share Five Simple Building Blocks — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/princeton-warren-powell-sda--02-universal-modeling-framework-five-elements.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Princeton Warren Powell Sda</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>Why Fifteen Different Decision Fields Actually Share Five <em>Simple Building Blocks</em></h1>
+    <p class="lead">More than fifteen separate academic and engineering communities study ongoing decisions under uncertainty. Control engineers write small continuous adjustments, operations teams write giant multi-part schedules, and learning researchers write discrete action labels. Each group uses its own symbols and vocabulary, making it look like fifteen unrelated subjects.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Delayed Feedback &amp; Backward Credit" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · DELAYED FEEDBACK &amp; BACKWARD CREDIT</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When rewards arrive many steps late, updating each step from the next step&#x27;s estimate keeps credit sharp.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Timeline steps -->
+  <line x1="88" y1="196" x2="788" y2="196" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="120" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="290" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="460" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="630" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="776" cy="196" r="16" fill="#9b4019" stroke="#211a16" stroke-width="1.8"/>
+  <text x="92" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 1</text>
+  <text x="262" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 2</text>
+  <text x="432" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 3</text>
+  <text x="602" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 4</text>
+  <text x="728" y="232" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Late Outcome</text>
+  <!-- Backward credit propagation arcs -->
+  <path d="M768 176 Q702 126 638 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M622 176 Q540 126 468 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M452 176 Q370 126 298 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M282 176 Q200 126 128 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="276" y="118" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">← Step-by-step value updates carry late credit backward</text>
+  <text x="88" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Waiting for the final score blurs which early choice helped; local step updates pass credit back cleanly</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why do a battery manager, a delivery dispatcher, and a clinical researcher all solve the exact same five-part problem?</h2><p>More than fifteen separate academic and engineering communities study ongoing decisions under uncertainty. Control engineers write small continuous adjustments, operations teams write giant multi-part schedules, and learning researchers write discrete action labels. Each group uses its own symbols and vocabulary, making it look like fifteen unrelated subjects.</p>
+<p>In reality, every one of those problems is built from the exact same five elements: what you know right now, what you are allowed to do, what outside news arrives next, how that updates tomorrow&#x27;s starting point, and how you score the full run. Separating those five problem elements from the rule that picks actions lets teams compare completely different solution methods against the exact same physical limits.</p></section><section class="sec boundary"><h2>Why mixing the problem model with the solution rule breaks</h2><p>Production systems and research papers routinely blur two separate jobs: describing the real physical problem and picking an algorithm to solve it. That blur causes three concrete failures:</p>
+<ol class="s2s-olist"><li><strong>Hidden physical and informational limits:</strong> When teams jump straight into ad-hoc rules without writing down explicit allowed-action bounds or exact update equations, deployed rules emit physically impossible commands—such as overcharging a battery or dispatching a truck that is not there.</li><li><strong>Missing forecasts and uncertainty beliefs:</strong> A cloud server scaler or power-grid controller that tracks only physical load and current price—while omitting its current belief about whether a sudden spike is a brief burst or a lasting outage—over-reacts or under-reacts on every shift.</li><li><strong>Locked-in algorithms:</strong> Calling a problem by the name of one algorithm prevents teams from testing whether a simple rule, a rolling planner, or a learned value guide cuts cost further on the exact same operational contract.</li></ol></section><section class="sec"><h2>Why five universal elements and a three-part snapshot fix the boundary limit</h2><p>The root limit is a <strong>Hard Physical Boundary Law</strong>: every real sequential decision problem obeys strict physical conservation, feasibility bounds, and timing rules. Powell&#x27;s universal framework pins those boundaries cleanly into five elements, strictly separated from the decision rule:</p>
+<ol class="s2s-olist"><li><strong>Three-part current snapshot:</strong> Record everything needed right now—and <em>only</em> what is needed—split into three distinct pieces:</li></ol>
+<ul class="s2s-list"><li><em>Physical resources:</em> battery charge, truck locations, warehouse stock.</li><li><em>Other known facts:</em> current prices, weather readings, and active forecasts.</li><li><em>Beliefs about unknowns:</em> your current state of knowledge about hidden or uncertain quantities, such as average demand or failure rates.</li></ul>
+<ol class="s2s-olist"><li><strong>Allowed decision:</strong> What you control right now, strictly bounded inside the hard feasibility set allowed from the current snapshot.</li><li><strong>Outside news:</strong> New events that arrive for the first time between this step and the next—customer orders, spot prices, travel times, or lab results.</li><li><strong>Update rule:</strong> The exact equations turning today&#x27;s snapshot, decision, and outside news into tomorrow&#x27;s physical resources, facts, and updated beliefs.</li><li><strong>Long-run score:</strong> The total payoff or cost summed across the full timeline, optimized by searching over <em>decision rules</em> (functions mapping any snapshot to an allowed move) rather than a single static list of numbers.</li></ol>
+<p>Keeping physical limits, forecasts, and beliefs explicit inside one contract lets a team test threshold rules, rolling planners, or learned rules on the exact same system without breaking constraints.</p></section><section class="sec boundary"><h2>Where this stops working — and how to disprove it</h2><p>When a problem is purely one-shot and static with no state carrying forward across time, the update rule collapses and the five-element loop reduces to a single-period choice. Also, writing down all five elements guarantees a clean problem contract, yet it does not by itself tell you which of the four rule families will solve that contract fastest.</p>
+<p><strong>How to disprove this explanation:</strong> Produce an ongoing real-world decision problem under uncertainty that cannot be expressed using the five elements (three-part snapshot, allowed decision, outside news, update rule, and long-run score). Or demonstrate a production failure where all state components and feasibility bounds were explicitly enforced yet physically impossible actions still occurred.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Universal Modeling Framework (UMF)</td><td>The canonical five-element problem contract shared across 15+ decision communities, kept strictly separate from the solution policy</td></tr><tr><td>State Variable $S_t = (R_t, I_t, B_t)$</td><td>The minimal current snapshot factored into physical resources ($R_t$), other known information ($I_t$), and belief state ($B_t$)</td></tr><tr><td>Feasible Region $\mathcal{X}_t(S_t)$</td><td>The hard boundary constraints defining every allowed decision $x_t$ from the current snapshot</td></tr><tr><td>Transition Function $S^M(S_t, x_t, W_{t+1})$</td><td>Exact equations updating resources, facts, and beliefs from time $t$ to $t+1$</td></tr><tr><td>Policy $X^\pi(S_t \mid \theta)$</td><td>Any rule, planner, or learned function mapping the current snapshot into a feasible decision</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Survey Source:</strong> <code>princeton-warren-powell-sda-concepts-research/research/deep-surveys/02-universal-modeling-framework-five-elements.md</code> (<code>sha256: 36c5c76e7c803804581cafed212b4274d4e399842531ab7924f8eeb43075a2d3</code>, <code>complete_source_read</code>)</li><li><strong>Primary Course Notes:</strong> <code>raw-material/auto-ingested/orf-544-week-6-modeling-the-unified-framework-1.txt</code> (Pages 42–43, 62–66), <code>orf-411-lecture-notes-fall-2018-first-half.txt</code> (Pages 55–57, 71–72), <code>orf-411-2018-syllabus.txt</code> (Page 1)</li><li><strong>Frontier Note:</strong> <code>raw-material/frontier-sources/universal-modeling-framework-and-4-policy-classes.md</code></li><li><strong>Evidence Boundary:</strong> Unifying the five elements specifies the exact problem contract and constraints, but does not automatically select the best policy class.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/princeton-warren-powell-sda--02-universal-modeling-framework-five-elements.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="princeton-warren-powell-sda--03-twelve-uncertainty-classes-and-exogenous-info.html">Next: Why Past Records Mislead You When Your… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/princeton-warren-powell-sda-concepts-research/02-universal-modeling-framework-five-elements.md</code></p>
+  </article>
+</main>
+</body>
+</html>

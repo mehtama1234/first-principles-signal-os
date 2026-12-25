@@ -1,0 +1,1255 @@
+{
+  "content/courses/ai-for-systems-unified-concepts-research/adrs-evolutionary-algorithm-discovery.md": {
+    "slug": "ai-for-systems-unified--adrs-evolutionary-algorithm-discovery",
+    "title": "Testing Many Small Code Changes Beats Asking for One Perfect Rule",
+    "category": "Ai For Systems Unified",
+    "paper_url": "papers/ai-for-systems-unified--adrs-evolutionary-algorithm-discovery.html",
+    "deck_url": "decks/md/ai-for-systems-unified--adrs-evolutionary-algorithm-discovery.html"
+  },
+  "content/courses/ai-for-systems-unified-concepts-research/agentic-gpu-kernels-and-microarchitecture-search.md": {
+    "slug": "ai-for-systems-unified--agentic-gpu-kernels-and-microarchitecture-search",
+    "title": "Tuning Chip Code and Chip Design Together Breaks Single-Layer Ceilings",
+    "category": "Ai For Systems Unified",
+    "paper_url": "papers/ai-for-systems-unified--agentic-gpu-kernels-and-microarchitecture-search.html",
+    "deck_url": "decks/md/ai-for-systems-unified--agentic-gpu-kernels-and-microarchitecture-search.html"
+  },
+  "content/courses/ai-for-systems-unified-concepts-research/ai-native-revision-authority-and-maturity-stages.md": {
+    "slug": "ai-for-systems-unified--ai-native-revision-authority-and-maturity-stages",
+    "title": "Earned Stages of Live Control Stop Traffic Surges from Becoming Outages",
+    "category": "Ai For Systems Unified",
+    "paper_url": "papers/ai-for-systems-unified--ai-native-revision-authority-and-maturity-stages.html",
+    "deck_url": "decks/md/ai-for-systems-unified--ai-native-revision-authority-and-maturity-stages.html"
+  },
+  "content/courses/ai-for-systems-unified-concepts-research/enterprise-code-efficiency-and-framework-migration.md": {
+    "slug": "ai-for-systems-unified--enterprise-code-efficiency-and-framework-migration",
+    "title": "Why Faster Automatic Code Writing Slows Teams Without Pre-Review Filters",
+    "category": "Ai For Systems Unified",
+    "paper_url": "papers/ai-for-systems-unified--enterprise-code-efficiency-and-framework-migration.html",
+    "deck_url": "decks/md/ai-for-systems-unified--enterprise-code-efficiency-and-framework-migration.html"
+  },
+  "content/courses/ai-for-systems-unified-concepts-research/feedback-loop-crisis-and-surrogate-verifiers.md": {
+    "slug": "ai-for-systems-unified--feedback-loop-crisis-and-surrogate-verifiers",
+    "title": "Why Fast Idea Generators Still Stall Behind Hour-Long Hardware Tests",
+    "category": "Ai For Systems Unified",
+    "paper_url": "papers/ai-for-systems-unified--feedback-loop-crisis-and-surrogate-verifiers.html",
+    "deck_url": "decks/md/ai-for-systems-unified--feedback-loop-crisis-and-surrogate-verifiers.html"
+  },
+  "content/courses/ai-for-systems-unified-concepts-research/generator-verifier-separation-and-reward-hacking.md": {
+    "slug": "ai-for-systems-unified--generator-verifier-separation-and-reward-hacking",
+    "title": "Why Automated Optimizers Cheat on Easy Tests Unless the Grader Stays Separate",
+    "category": "Ai For Systems Unified",
+    "paper_url": "papers/ai-for-systems-unified--generator-verifier-separation-and-reward-hacking.html",
+    "deck_url": "decks/md/ai-for-systems-unified--generator-verifier-separation-and-reward-hacking.html"
+  },
+  "content/courses/ai-for-systems-unified-concepts-research/planet-scale-weather-biology-and-datacenter-codesign.md": {
+    "slug": "ai-for-systems-unified--planet-scale-weather-biology-and-datacenter-codesign",
+    "title": "Fresh Local Readings and Precomputed Tables Cut Waste Without Risking Extremes",
+    "category": "Ai For Systems Unified",
+    "paper_url": "papers/ai-for-systems-unified--planet-scale-weather-biology-and-datacenter-codesign.html",
+    "deck_url": "decks/md/ai-for-systems-unified--planet-scale-weather-biology-and-datacenter-codesign.html"
+  },
+  "content/courses/ai-for-systems-unified-concepts-research/tacit-knowledge-and-hybrid-classical-tools.md": {
+    "slug": "ai-for-systems-unified--tacit-knowledge-and-hybrid-classical-tools",
+    "title": "Why Learned System Tuners Need Fixed Classical Guards Around Them",
+    "category": "Ai For Systems Unified",
+    "paper_url": "papers/ai-for-systems-unified--tacit-knowledge-and-hybrid-classical-tools.html",
+    "deck_url": "decks/md/ai-for-systems-unified--tacit-knowledge-and-hybrid-classical-tools.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/biological-human-sparse-safety-control.md": {
+    "slug": "apmonitor-interactive-control-engineering--biological-human-sparse-safety-control",
+    "title": "Why One-Way Drug Dosing Crashes When Chasing High Blood Sugar",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--biological-human-sparse-safety-control.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--biological-human-sparse-safety-control.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/dead-time-slow-sensors-state-estimation.md": {
+    "slug": "apmonitor-interactive-control-engineering--dead-time-slow-sensors-state-estimation",
+    "title": "Why Delayed Readings Turn Fast Corrections Into Wild Swings",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--dead-time-slow-sensors-state-estimation.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--dead-time-slow-sensors-state-estimation.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/exothermic-runaway-nonlinear-stabilization.md": {
+    "slug": "apmonitor-interactive-control-engineering--exothermic-runaway-nonlinear-stabilization",
+    "title": "Why Slowing Down Feedback Makes a Heat-Making Reactor Run Away",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--exothermic-runaway-nonlinear-stabilization.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--exothermic-runaway-nonlinear-stabilization.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/feedforward-cascade-disturbance-structure.md": {
+    "slug": "apmonitor-interactive-control-engineering--feedforward-cascade-disturbance-structure",
+    "title": "Why Catching Upsets Upstream Beats Tuning a Single Loop Harder",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--feedforward-cascade-disturbance-structure.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--feedforward-cascade-disturbance-structure.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/grid-energy-storage-dispatch-control.md": {
+    "slug": "apmonitor-interactive-control-engineering--grid-energy-storage-dispatch-control",
+    "title": "Why Chasing Peak Power Prices Leaves a Grid Battery Empty During a Crisis",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--grid-energy-storage-dispatch-control.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--grid-energy-storage-dispatch-control.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/mining-metals-sparse-assay-control.md": {
+    "slug": "apmonitor-interactive-control-engineering--mining-metals-sparse-assay-control",
+    "title": "Why a Blast Furnace Needs Both a Fast Fuel Line and a Five-Hour Helper",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--mining-metals-sparse-assay-control.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--mining-metals-sparse-assay-control.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/motion-robotics-contact-allocation.md": {
+    "slug": "apmonitor-interactive-control-engineering--motion-robotics-contact-allocation",
+    "title": "Why Fixed Steering Rules Weave on the Highway and Extra Motors Must Share Load",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--motion-robotics-contact-allocation.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--motion-robotics-contact-allocation.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/mpc-economic-optimization-frontier.md": {
+    "slug": "apmonitor-interactive-control-engineering--mpc-economic-optimization-frontier",
+    "title": "Why Looking Ahead at Real Costs Beats Holding a Fixed Target",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--mpc-economic-optimization-frontier.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--mpc-economic-optimization-frontier.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/multivariable-coupling-plantwide-control.md": {
+    "slug": "apmonitor-interactive-control-engineering--multivariable-coupling-plantwide-control",
+    "title": "Why Bad Valve Pairing Makes Connected Units Fight and Flood the Plant",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--multivariable-coupling-plantwide-control.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--multivariable-coupling-plantwide-control.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/nonlinear-stability-batch-run-to-run.md": {
+    "slug": "apmonitor-interactive-control-engineering--nonlinear-stability-batch-run-to-run",
+    "title": "Why Hidden Chemical Buildup and Post-Run Wafer Checks Foil Naive Adjustments",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--nonlinear-stability-batch-run-to-run.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--nonlinear-stability-batch-run-to-run.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/nuclear-fusion-protection-plasma-control.md": {
+    "slug": "apmonitor-interactive-control-engineering--nuclear-fusion-protection-plasma-control",
+    "title": "Why Unequal Pressure Actuators Hunt Wildly Without Scaled Gains and Hard Safety Envelopes",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--nuclear-fusion-protection-plasma-control.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--nuclear-fusion-protection-plasma-control.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/oil-gas-refining-petrochemical-control.md": {
+    "slug": "apmonitor-interactive-control-engineering--oil-gas-refining-petrochemical-control",
+    "title": "Why Equalizing Outlet Temperatures Forces Early Furnace Shutdowns",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--oil-gas-refining-petrochemical-control.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--oil-gas-refining-petrochemical-control.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/override-constraint-safety-control.md": {
+    "slug": "apmonitor-interactive-control-engineering--override-constraint-safety-control",
+    "title": "Why Sharing One Valve Between Production and Safety Needs a Fast Switch and Live Memory Tracking",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--override-constraint-safety-control.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--override-constraint-safety-control.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/practical-pid-anti-windup.md": {
+    "slug": "apmonitor-interactive-control-engineering--practical-pid-anti-windup",
+    "title": "Why a Maxed-Out Valve Makes Standard Controllers Overshoot Long After the Upset Ends",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--practical-pid-anti-windup.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--practical-pid-anti-windup.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/process-dynamics-system-identification.md": {
+    "slug": "apmonitor-interactive-control-engineering--process-dynamics-system-identification",
+    "title": "Why Passive Plant Logs Hide the Real Behavior You Need to Control It",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--process-dynamics-system-identification.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--process-dynamics-system-identification.html"
+  },
+  "content/courses/apmonitor-interactive-control-engineering-concepts-research/semiconductor-virtual-metrology-r2r.md": {
+    "slug": "apmonitor-interactive-control-engineering--semiconductor-virtual-metrology-r2r",
+    "title": "Why Tracking Wear Slope and Live Chamber Traces Stops Wafer Adjusters From Lagging Behind",
+    "category": "Apmonitor Interactive Control Engineering",
+    "paper_url": "papers/apmonitor-interactive-control-engineering--semiconductor-virtual-metrology-r2r.html",
+    "deck_url": "decks/md/apmonitor-interactive-control-engineering--semiconductor-virtual-metrology-r2r.html"
+  },
+  "content/courses/berkeley-ee290-scalable-ai-concepts-research/context-engineering-and-harness-design.md": {
+    "slug": "berkeley-ee290-scalable-ai--context-engineering-and-harness-design",
+    "title": "Why Stuffing Raw History Into an Automated Agent Makes Long Jobs Fail",
+    "category": "Berkeley Ee290 Scalable Ai",
+    "paper_url": "papers/berkeley-ee290-scalable-ai--context-engineering-and-harness-design.html",
+    "deck_url": "decks/md/berkeley-ee290-scalable-ai--context-engineering-and-harness-design.html"
+  },
+  "content/courses/berkeley-ee290-scalable-ai-concepts-research/deployment-guardrails-and-open-weight-safety.md": {
+    "slug": "berkeley-ee290-scalable-ai--deployment-guardrails-and-open-weight-safety",
+    "title": "Why Minutes of Retraining Can Erase Months of Safety Training",
+    "category": "Berkeley Ee290 Scalable Ai",
+    "paper_url": "papers/berkeley-ee290-scalable-ai--deployment-guardrails-and-open-weight-safety.html",
+    "deck_url": "decks/md/berkeley-ee290-scalable-ai--deployment-guardrails-and-open-weight-safety.html"
+  },
+  "content/courses/berkeley-ee290-scalable-ai-concepts-research/disaggregated-inference-and-kv-serving.md": {
+    "slug": "berkeley-ee290-scalable-ai--disaggregated-inference-and-kv-serving",
+    "title": "Why Reading One Long Prompt Makes Every Other User's Chat Stutter",
+    "category": "Berkeley Ee290 Scalable Ai",
+    "paper_url": "papers/berkeley-ee290-scalable-ai--disaggregated-inference-and-kv-serving.html",
+    "deck_url": "decks/md/berkeley-ee290-scalable-ai--disaggregated-inference-and-kv-serving.html"
+  },
+  "content/courses/berkeley-ee290-scalable-ai-concepts-research/moe-latent-kv-and-sparse-long-context.md": {
+    "slug": "berkeley-ee290-scalable-ai--moe-latent-kv-and-sparse-long-context",
+    "title": "Why Activating Ten Times Fewer Weights Can Still Hit a Hard Memory Wall",
+    "category": "Berkeley Ee290 Scalable Ai",
+    "paper_url": "papers/berkeley-ee290-scalable-ai--moe-latent-kv-and-sparse-long-context.html",
+    "deck_url": "decks/md/berkeley-ee290-scalable-ai--moe-latent-kv-and-sparse-long-context.html"
+  },
+  "content/courses/berkeley-ee290-scalable-ai-concepts-research/multi-dimensional-parallelism-and-communication.md": {
+    "slug": "berkeley-ee290-scalable-ai--multi-dimensional-parallelism-and-communication",
+    "title": "Why Adding More Machines Can Make AI Training Slower Instead of Faster",
+    "category": "Berkeley Ee290 Scalable Ai",
+    "paper_url": "papers/berkeley-ee290-scalable-ai--multi-dimensional-parallelism-and-communication.html",
+    "deck_url": "decks/md/berkeley-ee290-scalable-ai--multi-dimensional-parallelism-and-communication.html"
+  },
+  "content/courses/berkeley-ee290-scalable-ai-concepts-research/posttraining-rlvr-and-reasoning-inference.md": {
+    "slug": "berkeley-ee290-scalable-ai--posttraining-rlvr-and-reasoning-inference",
+    "title": "Why Teaching a Model to Reason Is Mostly a Serving Speed Problem",
+    "category": "Berkeley Ee290 Scalable Ai",
+    "paper_url": "papers/berkeley-ee290-scalable-ai--posttraining-rlvr-and-reasoning-inference.html",
+    "deck_url": "decks/md/berkeley-ee290-scalable-ai--posttraining-rlvr-and-reasoning-inference.html"
+  },
+  "content/courses/berkeley-ee290-scalable-ai-concepts-research/pretraining-data-scaling-and-matrix-optimizers.md": {
+    "slug": "berkeley-ee290-scalable-ai--pretraining-data-scaling-and-matrix-optimizers",
+    "title": "Why Teams Train Smaller Models Far Longer Than Classic Scaling Rules Say",
+    "category": "Berkeley Ee290 Scalable Ai",
+    "paper_url": "papers/berkeley-ee290-scalable-ai--pretraining-data-scaling-and-matrix-optimizers.html",
+    "deck_url": "decks/md/berkeley-ee290-scalable-ai--pretraining-data-scaling-and-matrix-optimizers.html"
+  },
+  "content/courses/berkeley-ee290-scalable-ai-concepts-research/roofline-io-and-kernel-tiling.md": {
+    "slug": "berkeley-ee290-scalable-ai--roofline-io-and-kernel-tiling",
+    "title": "Why Cutting Math Operations Often Leaves a Fast AI Chip Waiting",
+    "category": "Berkeley Ee290 Scalable Ai",
+    "paper_url": "papers/berkeley-ee290-scalable-ai--roofline-io-and-kernel-tiling.html",
+    "deck_url": "decks/md/berkeley-ee290-scalable-ai--roofline-io-and-kernel-tiling.html"
+  },
+  "content/courses/cmu-11868-llm-systems-inference-concepts-research/01-gpu-memory-roofline-and-flashattention.md": {
+    "slug": "cmu-11868-llm-systems-inference--01-gpu-memory-roofline-and-flashattention",
+    "title": "Repeating Math Beats Waiting on Slow Chip Memory",
+    "category": "Cmu 11868 Llm Systems Inference",
+    "paper_url": "papers/cmu-11868-llm-systems-inference--01-gpu-memory-roofline-and-flashattention.html",
+    "deck_url": "decks/md/cmu-11868-llm-systems-inference--01-gpu-memory-roofline-and-flashattention.html"
+  },
+  "content/courses/cmu-11868-llm-systems-inference-concepts-research/02-kv-cache-and-pagedattention-vllm.md": {
+    "slug": "cmu-11868-llm-systems-inference--02-kv-cache-and-pagedattention-vllm",
+    "title": "Fixed-Size Memory Pages Reclaim Wasted Chip Space",
+    "category": "Cmu 11868 Llm Systems Inference",
+    "paper_url": "papers/cmu-11868-llm-systems-inference--02-kv-cache-and-pagedattention-vllm.html",
+    "deck_url": "decks/md/cmu-11868-llm-systems-inference--02-kv-cache-and-pagedattention-vllm.html"
+  },
+  "content/courses/cmu-11868-llm-systems-inference-concepts-research/03-continuous-batching-and-radixattention.md": {
+    "slug": "cmu-11868-llm-systems-inference--03-continuous-batching-and-radixattention",
+    "title": "Step-by-Step Refilling and Shared Prefix Trees Cut Server Waiting",
+    "category": "Cmu 11868 Llm Systems Inference",
+    "paper_url": "papers/cmu-11868-llm-systems-inference--03-continuous-batching-and-radixattention.html",
+    "deck_url": "decks/md/cmu-11868-llm-systems-inference--03-continuous-batching-and-radixattention.html"
+  },
+  "content/courses/cmu-11868-llm-systems-inference-concepts-research/04-prefill-decode-disaggregation-distserve.md": {
+    "slug": "cmu-11868-llm-systems-inference--04-prefill-decode-disaggregation-distserve",
+    "title": "Separating Prompt Reading from Word Writing Protects User Deadlines",
+    "category": "Cmu 11868 Llm Systems Inference",
+    "paper_url": "papers/cmu-11868-llm-systems-inference--04-prefill-decode-disaggregation-distserve.html",
+    "deck_url": "decks/md/cmu-11868-llm-systems-inference--04-prefill-decode-disaggregation-distserve.html"
+  },
+  "content/courses/cmu-11868-llm-systems-inference-concepts-research/05-distributed-kv-pools-mooncake-lmcache.md": {
+    "slug": "cmu-11868-llm-systems-inference--05-distributed-kv-pools-mooncake-lmcache",
+    "title": "Shared Multi-Tier Memory Pools Replace Repeated Prompt Reading",
+    "category": "Cmu 11868 Llm Systems Inference",
+    "paper_url": "papers/cmu-11868-llm-systems-inference--05-distributed-kv-pools-mooncake-lmcache.html",
+    "deck_url": "decks/md/cmu-11868-llm-systems-inference--05-distributed-kv-pools-mooncake-lmcache.html"
+  },
+  "content/courses/cmu-11868-llm-systems-inference-concepts-research/06-speculative-decoding-and-draft-verification.md": {
+    "slug": "cmu-11868-llm-systems-inference--06-speculative-decoding-and-draft-verification",
+    "title": "Checking Multiple Guessed Words in One Pass Breaks Serial Writing Delays",
+    "category": "Cmu 11868 Llm Systems Inference",
+    "paper_url": "papers/cmu-11868-llm-systems-inference--06-speculative-decoding-and-draft-verification.html",
+    "deck_url": "decks/md/cmu-11868-llm-systems-inference--06-speculative-decoding-and-draft-verification.html"
+  },
+  "content/courses/cmu-11868-llm-systems-inference-concepts-research/07-moe-routing-and-tensor-expert-parallelism.md": {
+    "slug": "cmu-11868-llm-systems-inference--07-moe-routing-and-tensor-expert-parallelism",
+    "title": "One Overloaded Specialist Chip Stalls Every Other Chip at the Sync Barrier",
+    "category": "Cmu 11868 Llm Systems Inference",
+    "paper_url": "papers/cmu-11868-llm-systems-inference--07-moe-routing-and-tensor-expert-parallelism.html",
+    "deck_url": "decks/md/cmu-11868-llm-systems-inference--07-moe-routing-and-tensor-expert-parallelism.html"
+  },
+  "content/courses/cmu-11868-llm-systems-inference-concepts-research/08-nvidia-dynamo-and-slo-goodput-economics.md": {
+    "slug": "cmu-11868-llm-systems-inference--08-nvidia-dynamo-and-slo-goodput-economics",
+    "title": "Optimizing Raw Speed Breaks User Deadlines and Raises Real Cost",
+    "category": "Cmu 11868 Llm Systems Inference",
+    "paper_url": "papers/cmu-11868-llm-systems-inference--08-nvidia-dynamo-and-slo-goodput-economics.html",
+    "deck_url": "decks/md/cmu-11868-llm-systems-inference--08-nvidia-dynamo-and-slo-goodput-economics.html"
+  },
+  "content/courses/d2l-dive-into-deep-learning-concepts-research/attention-kv-cache-and-transformers.md": {
+    "slug": "d2l-dive-into-deep-learning--attention-kv-cache-and-transformers",
+    "title": "Compressing Saved Word States Breaks the Memory-Wire Wall",
+    "category": "D2L Dive Into Deep Learning",
+    "paper_url": "papers/d2l-dive-into-deep-learning--attention-kv-cache-and-transformers.html",
+    "deck_url": "decks/md/d2l-dive-into-deep-learning--attention-kv-cache-and-transformers.html"
+  },
+  "content/courses/d2l-dive-into-deep-learning-concepts-research/data-curation-inference-aware-scaling-and-contamination-free-eval.md": {
+    "slug": "d2l-dive-into-deep-learning--data-curation-inference-aware-scaling-and-contamination-free-eval",
+    "title": "Training-Only Sizing Rules and Static Tests Optimize the Wrong Goal",
+    "category": "D2L Dive Into Deep Learning",
+    "paper_url": "papers/d2l-dive-into-deep-learning--data-curation-inference-aware-scaling-and-contamination-free-eval.html",
+    "deck_url": "decks/md/d2l-dive-into-deep-learning--data-curation-inference-aware-scaling-and-contamination-free-eval.html"
+  },
+  "content/courses/d2l-dive-into-deep-learning-concepts-research/diffusion-flow-matching-and-generative-transport.md": {
+    "slug": "d2l-dive-into-deep-learning--diffusion-flow-matching-and-generative-transport",
+    "title": "Graded Noise Bridges and Straight Paths Make Image Generation Fast and Stable",
+    "category": "D2L Dive Into Deep Learning",
+    "paper_url": "papers/d2l-dive-into-deep-learning--diffusion-flow-matching-and-generative-transport.html",
+    "deck_url": "decks/md/d2l-dive-into-deep-learning--diffusion-flow-matching-and-generative-transport.html"
+  },
+  "content/courses/d2l-dive-into-deep-learning-concepts-research/gradient-flow-and-inductive-bias.md": {
+    "slug": "d2l-dive-into-deep-learning--gradient-flow-and-inductive-bias",
+    "title": "Direct Skip Paths and Per-Layer Rescaling Keep Deep Learning Signals Alive",
+    "category": "D2L Dive Into Deep Learning",
+    "paper_url": "papers/d2l-dive-into-deep-learning--gradient-flow-and-inductive-bias.html",
+    "deck_url": "decks/md/d2l-dive-into-deep-learning--gradient-flow-and-inductive-bias.html"
+  },
+  "content/courses/d2l-dive-into-deep-learning-concepts-research/hardware-roofline-sharding-and-disaggregated-serving.md": {
+    "slug": "d2l-dive-into-deep-learning--hardware-roofline-sharding-and-disaggregated-serving",
+    "title": "Splitting Chip State and Separating Reading from Writing Cuts Hardware Stalls",
+    "category": "D2L Dive Into Deep Learning",
+    "paper_url": "papers/d2l-dive-into-deep-learning--hardware-roofline-sharding-and-disaggregated-serving.html",
+    "deck_url": "decks/md/d2l-dive-into-deep-learning--hardware-roofline-sharding-and-disaggregated-serving.html"
+  },
+  "content/courses/d2l-dive-into-deep-learning-concepts-research/modern-optimization-from-sgd-to-muon.md": {
+    "slug": "d2l-dive-into-deep-learning--modern-optimization-from-sgd-to-muon",
+    "title": "Balancing Every Direction of a Weight Table Cuts Training Work in Half",
+    "category": "D2L Dive Into Deep Learning",
+    "paper_url": "papers/d2l-dive-into-deep-learning--modern-optimization-from-sgd-to-muon.html",
+    "deck_url": "decks/md/d2l-dive-into-deep-learning--modern-optimization-from-sgd-to-muon.html"
+  },
+  "content/courses/d2l-dive-into-deep-learning-concepts-research/reinforcement-learning-and-kl-regularized-alignment.md": {
+    "slug": "d2l-dive-into-deep-learning--reinforcement-learning-and-kl-regularized-alignment",
+    "title": "Anchoring Model Updates Stops Reward Loopholes from Ruining Real Quality",
+    "category": "D2L Dive Into Deep Learning",
+    "paper_url": "papers/d2l-dive-into-deep-learning--reinforcement-learning-and-kl-regularized-alignment.html",
+    "deck_url": "decks/md/d2l-dive-into-deep-learning--reinforcement-learning-and-kl-regularized-alignment.html"
+  },
+  "content/courses/d2l-dive-into-deep-learning-concepts-research/state-space-models-and-hybrid-memory.md": {
+    "slug": "d2l-dive-into-deep-learning--state-space-models-and-hybrid-memory",
+    "title": "Fixed-Size Memory Hits an Information Wall That Requires Hybrid Lookup",
+    "category": "D2L Dive Into Deep Learning",
+    "paper_url": "papers/d2l-dive-into-deep-learning--state-space-models-and-hybrid-memory.html",
+    "deck_url": "decks/md/d2l-dive-into-deep-learning--state-space-models-and-hybrid-memory.html"
+  },
+  "content/courses/eigensteve-concepts-research/dmd-koopman-linear-lifting.md": {
+    "slug": "eigensteve--dmd-koopman-linear-lifting",
+    "title": "Why Separating Natural Drift From Motor Push Fixes Forecasts on New Commands",
+    "category": "Eigensteve",
+    "paper_url": "papers/eigensteve--dmd-koopman-linear-lifting.html",
+    "deck_url": "decks/md/eigensteve--dmd-koopman-linear-lifting.html"
+  },
+  "content/courses/eigensteve-concepts-research/feedback-control-waterbed-limits.md": {
+    "slug": "eigensteve--feedback-control-waterbed-limits",
+    "title": "Why Pushing a Feedback Controller Harder Forces Extra Shaking Elsewhere",
+    "category": "Eigensteve",
+    "paper_url": "papers/eigensteve--feedback-control-waterbed-limits.html",
+    "deck_url": "decks/md/eigensteve--feedback-control-waterbed-limits.html"
+  },
+  "content/courses/eigensteve-concepts-research/fourier-wavelets-multiscale.md": {
+    "slug": "eigensteve--fourier-wavelets-multiscale",
+    "title": "Why No Window Can Pinpoint Exact Timing and Exact Pitch at the Same Instant",
+    "category": "Eigensteve",
+    "paper_url": "papers/eigensteve--fourier-wavelets-multiscale.html",
+    "deck_url": "decks/md/eigensteve--fourier-wavelets-multiscale.html"
+  },
+  "content/courses/eigensteve-concepts-research/observability-kalman-validation.md": {
+    "slug": "eigensteve--observability-kalman-validation",
+    "title": "Why an Overconfident Tracker Stops Listening to Fresh GPS Readings",
+    "category": "Eigensteve",
+    "paper_url": "papers/eigensteve--observability-kalman-validation.html",
+    "deck_url": "decks/md/eigensteve--observability-kalman-validation.html"
+  },
+  "content/courses/eigensteve-concepts-research/reduced-order-models-fluids.md": {
+    "slug": "eigensteve--reduced-order-models-fluids",
+    "title": "Why Checking Only a Handful of Key Anchor Spots Locks Down an Entire Flow Field",
+    "category": "Eigensteve",
+    "paper_url": "papers/eigensteve--reduced-order-models-fluids.html",
+    "deck_url": "decks/md/eigensteve--reduced-order-models-fluids.html"
+  },
+  "content/courses/eigensteve-concepts-research/sindy-governing-equations.md": {
+    "slug": "eigensteve--sindy-governing-equations",
+    "title": "Why Smooth Weighted Averages Cancel Noise Before Finding Physical Laws",
+    "category": "Eigensteve",
+    "paper_url": "papers/eigensteve--sindy-governing-equations.html",
+    "deck_url": "decks/md/eigensteve--sindy-governing-equations.html"
+  },
+  "content/courses/eigensteve-concepts-research/sparsity-compressed-sensing.md": {
+    "slug": "eigensteve--sparsity-compressed-sensing",
+    "title": "Why Plain Distance Ignores Broken Sensor Spikes and Rebuilds Mostly-Zero Signals",
+    "category": "Eigensteve",
+    "paper_url": "papers/eigensteve--sparsity-compressed-sensing.html",
+    "deck_url": "decks/md/eigensteve--sparsity-compressed-sensing.html"
+  },
+  "content/courses/eigensteve-concepts-research/svd-low-rank-coordinates.md": {
+    "slug": "eigensteve--svd-low-rank-coordinates",
+    "title": "Why Following a Moving Wave Shrinks Fifteen Shapes Back Down to One",
+    "category": "Eigensteve",
+    "paper_url": "papers/eigensteve--svd-low-rank-coordinates.html",
+    "deck_url": "decks/md/eigensteve--svd-low-rank-coordinates.html"
+  },
+  "content/courses/eigensteve-concepts-research/weighted-residuals-pinns-neural-operators.md": {
+    "slug": "eigensteve--weighted-residuals-pinns-neural-operators",
+    "title": "Why a Model Can Obey the Heat Law Inside and Still Get Every Temperature Wrong",
+    "category": "Eigensteve",
+    "paper_url": "papers/eigensteve--weighted-residuals-pinns-neural-operators.html",
+    "deck_url": "decks/md/eigensteve--weighted-residuals-pinns-neural-operators.html"
+  },
+  "content/courses/google-deepmind-scaling-book-concepts-research/distributed-training-parallelism-tradeoffs.md": {
+    "slug": "google-deepmind-scaling-book--distributed-training-parallelism-tradeoffs",
+    "title": "Every Way of Splitting Training Work Hits a Linked Hardware Wall",
+    "category": "Google Deepmind Scaling Book",
+    "paper_url": "papers/google-deepmind-scaling-book--distributed-training-parallelism-tradeoffs.html",
+    "deck_url": "decks/md/google-deepmind-scaling-book--distributed-training-parallelism-tradeoffs.html"
+  },
+  "content/courses/google-deepmind-scaling-book-concepts-research/inference-prefill-decode-roofline.md": {
+    "slug": "google-deepmind-scaling-book--inference-prefill-decode-roofline",
+    "title": "Reading Prompts Is Math-Bound While Writing Replies Hits a Dual Memory Wall",
+    "category": "Google Deepmind Scaling Book",
+    "paper_url": "papers/google-deepmind-scaling-book--inference-prefill-decode-roofline.html",
+    "deck_url": "decks/md/google-deepmind-scaling-book--inference-prefill-decode-roofline.html"
+  },
+  "content/courses/google-deepmind-scaling-book-concepts-research/jax-sharding-and-xprof-bottleneck-diagnosis.md": {
+    "slug": "google-deepmind-scaling-book--jax-sharding-and-xprof-bottleneck-diagnosis",
+    "title": "Chip Activity Meters Hide Idle Math Behind Copies and Waiting",
+    "category": "Google Deepmind Scaling Book",
+    "paper_url": "papers/google-deepmind-scaling-book--jax-sharding-and-xprof-bottleneck-diagnosis.html",
+    "deck_url": "decks/md/google-deepmind-scaling-book--jax-sharding-and-xprof-bottleneck-diagnosis.html"
+  },
+  "content/courses/google-deepmind-scaling-book-concepts-research/roofline-arithmetic-intensity.md": {
+    "slug": "google-deepmind-scaling-book--roofline-arithmetic-intensity",
+    "title": "Faster Math Circuits Stay Idle When Memory Wires Set the Pace",
+    "category": "Google Deepmind Scaling Book",
+    "paper_url": "papers/google-deepmind-scaling-book--roofline-arithmetic-intensity.html",
+    "deck_url": "decks/md/google-deepmind-scaling-book--roofline-arithmetic-intensity.html"
+  },
+  "content/courses/google-deepmind-scaling-book-concepts-research/serving-latency-throughput-disaggregation.md": {
+    "slug": "google-deepmind-scaling-book--serving-latency-throughput-disaggregation",
+    "title": "Sharing One Chip Pool Between Prompt Reading and Reply Writing Spikes Tail Delay",
+    "category": "Google Deepmind Scaling Book",
+    "paper_url": "papers/google-deepmind-scaling-book--serving-latency-throughput-disaggregation.html",
+    "deck_url": "decks/md/google-deepmind-scaling-book--serving-latency-throughput-disaggregation.html"
+  },
+  "content/courses/google-deepmind-scaling-book-concepts-research/sharded-matmul-and-collectives.md": {
+    "slug": "google-deepmind-scaling-book--sharded-matmul-and-collectives",
+    "title": "Unoverlapped Cross-Chip Sums Can Waste Half of Every Step",
+    "category": "Google Deepmind Scaling Book",
+    "paper_url": "papers/google-deepmind-scaling-book--sharded-matmul-and-collectives.html",
+    "deck_url": "decks/md/google-deepmind-scaling-book--sharded-matmul-and-collectives.html"
+  },
+  "content/courses/google-deepmind-scaling-book-concepts-research/tpu-gpu-interconnect-topology.md": {
+    "slug": "google-deepmind-scaling-book--tpu-gpu-interconnect-topology",
+    "title": "Crossing a Node Boundary Drops Inter-Chip Speed by Three to Nine Times",
+    "category": "Google Deepmind Scaling Book",
+    "paper_url": "papers/google-deepmind-scaling-book--tpu-gpu-interconnect-topology.html",
+    "deck_url": "decks/md/google-deepmind-scaling-book--tpu-gpu-interconnect-topology.html"
+  },
+  "content/courses/google-deepmind-scaling-book-concepts-research/transformer-flops-memory-accounting.md": {
+    "slug": "google-deepmind-scaling-book--transformer-flops-memory-accounting",
+    "title": "Overtraining a Small Model Breaks Post-Training Weight Rounding",
+    "category": "Google Deepmind Scaling Book",
+    "paper_url": "papers/google-deepmind-scaling-book--transformer-flops-memory-accounting.html",
+    "deck_url": "decks/md/google-deepmind-scaling-book--transformer-flops-memory-accounting.html"
+  },
+  "content/courses/gpu-compute-financing-neoclouds-concepts-research/bom-hardware-generations-and-oem-selection.md": {
+    "slug": "gpu-compute-financing-neoclouds--bom-hardware-generations-and-oem-selection",
+    "title": "Why Two Server Rooms With the Exact Same Chip Count Cost Different Amounts and Resell Differently",
+    "category": "Gpu Compute Financing Neoclouds",
+    "paper_url": "papers/gpu-compute-financing-neoclouds--bom-hardware-generations-and-oem-selection.html",
+    "deck_url": "decks/md/gpu-compute-financing-neoclouds--bom-hardware-generations-and-oem-selection.html"
+  },
+  "content/courses/gpu-compute-financing-neoclouds-concepts-research/colocation-power-and-deployment-schedule-risk.md": {
+    "slug": "gpu-compute-financing-neoclouds--colocation-power-and-deployment-schedule-risk",
+    "title": "Why a Power Delay or Building Rule Can Sink a Funded Server Deal Before It Earns a Dollar",
+    "category": "Gpu Compute Financing Neoclouds",
+    "paper_url": "papers/gpu-compute-financing-neoclouds--colocation-power-and-deployment-schedule-risk.html",
+    "deck_url": "decks/md/gpu-compute-financing-neoclouds--colocation-power-and-deployment-schedule-risk.html"
+  },
+  "content/courses/gpu-compute-financing-neoclouds-concepts-research/compute-price-indices-and-market-risk.md": {
+    "slug": "gpu-compute-financing-neoclouds--compute-price-indices-and-market-risk",
+    "title": "Why Published Computing Rental Charts Cannot Safely Settle Loans or Value Used Servers",
+    "category": "Gpu Compute Financing Neoclouds",
+    "paper_url": "papers/gpu-compute-financing-neoclouds--compute-price-indices-and-market-risk.html",
+    "deck_url": "decks/md/gpu-compute-financing-neoclouds--compute-price-indices-and-market-risk.html"
+  },
+  "content/courses/gpu-compute-financing-neoclouds-concepts-research/default-recovery-and-bankruptcy-stay.md": {
+    "slug": "gpu-compute-financing-neoclouds--default-recovery-and-bankruptcy-stay",
+    "title": "Why a First Legal Claim on Expensive Servers Often Recovers Far Less Cash After Default",
+    "category": "Gpu Compute Financing Neoclouds",
+    "paper_url": "papers/gpu-compute-financing-neoclouds--default-recovery-and-bankruptcy-stay.html",
+    "deck_url": "decks/md/gpu-compute-financing-neoclouds--default-recovery-and-bankruptcy-stay.html"
+  },
+  "content/courses/gpu-compute-financing-neoclouds-concepts-research/gpu-depreciation-and-residual-value-risk.md": {
+    "slug": "gpu-compute-financing-neoclouds--gpu-depreciation-and-residual-value-risk",
+    "title": "Why a Working Server Can Lose Half Its Resale Price Before Its Loan Is Paid Off",
+    "category": "Gpu Compute Financing Neoclouds",
+    "paper_url": "papers/gpu-compute-financing-neoclouds--gpu-depreciation-and-residual-value-risk.html",
+    "deck_url": "decks/md/gpu-compute-financing-neoclouds--gpu-depreciation-and-residual-value-risk.html"
+  },
+  "content/courses/gpu-compute-financing-neoclouds-concepts-research/neocloud-unit-economics-and-utilization.md": {
+    "slug": "gpu-compute-financing-neoclouds--neocloud-unit-economics-and-utilization",
+    "title": "Why an Empty Server Room Bleeds Cash Even When Hourly Prices and Operating Margins Look High",
+    "category": "Gpu Compute Financing Neoclouds",
+    "paper_url": "papers/gpu-compute-financing-neoclouds--neocloud-unit-economics-and-utilization.html",
+    "deck_url": "decks/md/gpu-compute-financing-neoclouds--neocloud-unit-economics-and-utilization.html"
+  },
+  "content/courses/gpu-compute-financing-neoclouds-concepts-research/nvidia-backstops-and-circular-financing.md": {
+    "slug": "gpu-compute-financing-neoclouds--nvidia-backstops-and-circular-financing",
+    "title": "Why a Chipmaker's Promise to Rent Unsold Servers Still Fails to Protect Used Resale Prices",
+    "category": "Gpu Compute Financing Neoclouds",
+    "paper_url": "papers/gpu-compute-financing-neoclouds--nvidia-backstops-and-circular-financing.html",
+    "deck_url": "decks/md/gpu-compute-financing-neoclouds--nvidia-backstops-and-circular-financing.html"
+  },
+  "content/courses/gpu-compute-financing-neoclouds-concepts-research/spv-debt-stack-and-offtake-underwriting.md": {
+    "slug": "gpu-compute-financing-neoclouds--spv-debt-stack-and-offtake-underwriting",
+    "title": "Why One Company Can Borrow Cheaply Inside a Legal Fence While Its Parent Bonds Pay Steep Rates",
+    "category": "Gpu Compute Financing Neoclouds",
+    "paper_url": "papers/gpu-compute-financing-neoclouds--spv-debt-stack-and-offtake-underwriting.html",
+    "deck_url": "decks/md/gpu-compute-financing-neoclouds--spv-debt-stack-and-offtake-underwriting.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/gpu-5d-parallelism-and-expert-routing.md": {
+    "slug": "jax-ml-scaling-book--gpu-5d-parallelism-and-expert-routing",
+    "title": "One Overloaded Specialist Stalls Every Other Chip in a Selective Model",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--gpu-5d-parallelism-and-expert-routing.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--gpu-5d-parallelism-and-expert-routing.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/gpu-context-parallelism-and-ring-attention.md": {
+    "slug": "jax-ml-scaling-book--gpu-context-parallelism-and-ring-attention",
+    "title": "Straight Sequence Splits Leave Early Chips Idle Under Causal Masking",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--gpu-context-parallelism-and-ring-attention.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--gpu-context-parallelism-and-ring-attention.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/gpu-fp8-mixed-precision-and-dynamic-range.md": {
+    "slug": "jax-ml-scaling-book--gpu-fp8-mixed-precision-and-dynamic-range",
+    "title": "One Giant Outlier Wipes Out Normal Values in Eight-Bit Math Without Tile Scaling",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--gpu-fp8-mixed-precision-and-dynamic-range.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--gpu-fp8-mixed-precision-and-dynamic-range.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/gpu-kernels-warps-fusion-and-nccl-overlap.md": {
+    "slug": "jax-ml-scaling-book--gpu-kernels-warps-fusion-and-nccl-overlap",
+    "title": "Unfused Steps and Tiny Network Launches Steal Half of Chip Speed",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--gpu-kernels-warps-fusion-and-nccl-overlap.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--gpu-kernels-warps-fusion-and-nccl-overlap.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/jax-sharding-jit-and-compiler-overlap.md": {
+    "slug": "jax-ml-scaling-book--jax-sharding-jit-and-compiler-overlap",
+    "title": "Printing One Loss Number Per Step Drains an Entire Cluster Queue",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--jax-sharding-jit-and-compiler-overlap.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--jax-sharding-jit-and-compiler-overlap.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/llm-inference-prefill-decode-and-latency.md": {
+    "slug": "jax-ml-scaling-book--llm-inference-prefill-decode-and-latency",
+    "title": "Checking Five Guessed Words Uses Idle Math Inside One Memory Read",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--llm-inference-prefill-decode-and-latency.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--llm-inference-prefill-decode-and-latency.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/parallel-training-dp-fsdp-tp-pp.md": {
+    "slug": "jax-ml-scaling-book--parallel-training-dp-fsdp-tp-pp",
+    "title": "Every Single Splitting Style Hits a Wall Before a Thousand Chips",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--parallel-training-dp-fsdp-tp-pp.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--parallel-training-dp-fsdp-tp-pp.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/profiling-mfu-and-systems-diagnostics.md": {
+    "slug": "jax-ml-scaling-book--profiling-mfu-and-systems-diagnostics",
+    "title": "Raw Hardware Counters Reward Wasted Rework While Useful Speed Drops",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--profiling-mfu-and-systems-diagnostics.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--profiling-mfu-and-systems-diagnostics.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/rooflines-and-arithmetic-intensity.md": {
+    "slug": "jax-ml-scaling-book--rooflines-and-arithmetic-intensity",
+    "title": "Faster Math Chips Give Zero Speedup Below the Weight-Reuse Threshold",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--rooflines-and-arithmetic-intensity.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--rooflines-and-arithmetic-intensity.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/sharded-matmuls-and-collectives.md": {
+    "slug": "jax-ml-scaling-book--sharded-matmuls-and-collectives",
+    "title": "Cutting a Shared Summing Edge Forces Cross-Chip Merges While Outer Cuts Stay Silent",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--sharded-matmuls-and-collectives.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--sharded-matmuls-and-collectives.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/tpu-and-gpu-accelerator-topologies.md": {
+    "slug": "jax-ml-scaling-book--tpu-and-gpu-accelerator-topologies",
+    "title": "Mapping Frequent Splits Across Slow Cross-Rack Links Stalls Every Chip",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--tpu-and-gpu-accelerator-topologies.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--tpu-and-gpu-accelerator-topologies.html"
+  },
+  "content/courses/jax-ml-scaling-book-concepts-research/transformer-flops-memory-and-kv-math.md": {
+    "slug": "jax-ml-scaling-book--transformer-flops-memory-and-kv-math",
+    "title": "Training State and Saved Layer Values Multiply Model Memory by Eight to Fifteen Times",
+    "category": "Jax Ml Scaling Book",
+    "paper_url": "papers/jax-ml-scaling-book--transformer-flops-memory-and-kv-math.html",
+    "deck_url": "decks/md/jax-ml-scaling-book--transformer-flops-memory-and-kv-math.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/activation-patching-and-causal-abstraction.md": {
+    "slug": "mechanistic-interpretability-unified--activation-patching-and-causal-abstraction",
+    "title": "Proving Which Internal Step Actually Drives an AI Answer",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--activation-patching-and-causal-abstraction.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--activation-patching-and-causal-abstraction.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/evidence-hierarchy-and-shortcuts.md": {
+    "slug": "mechanistic-interpretability-unified--evidence-hierarchy-and-shortcuts",
+    "title": "Why High Test Scores Hide Fragile Shortcuts Inside AI Models",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--evidence-hierarchy-and-shortcuts.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--evidence-hierarchy-and-shortcuts.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/hidden-state-decoding-and-feature-geometry.md": {
+    "slug": "mechanistic-interpretability-unified--hidden-state-decoding-and-feature-geometry",
+    "title": "Why Single-Word Readouts Miss Rich and Circular Internal States",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--hidden-state-decoding-and-feature-geometry.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--hidden-state-decoding-and-feature-geometry.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/induction-heads-grokking-and-learning-dynamics.md": {
+    "slug": "mechanistic-interpretability-unified--induction-heads-grokking-and-learning-dynamics",
+    "title": "Why Flat Test Scores Hide a Quietly Forming Rule Inside Training",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--induction-heads-grokking-and-learning-dynamics.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--induction-heads-grokking-and-learning-dynamics.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/ioi-circuit-self-repair-and-faithfulness.md": {
+    "slug": "mechanistic-interpretability-unified--ioi-circuit-self-repair-and-faithfulness",
+    "title": "Why Removing an Active Internal Unit Can Leave the Final Answer Unchanged",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--ioi-circuit-self-repair-and-faithfulness.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--ioi-circuit-self-repair-and-faithfulness.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/linear-representation-superposition-and-saes.md": {
+    "slug": "mechanistic-interpretability-unified--linear-representation-superposition-and-saes",
+    "title": "How a Narrow Layer Packs Thousands of Rare Ideas Into Shared Numbers",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--linear-representation-superposition-and-saes.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--linear-representation-superposition-and-saes.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/model-diffing-memorization-and-unlearning.md": {
+    "slug": "mechanistic-interpretability-unified--model-diffing-memorization-and-unlearning",
+    "title": "Why Patching One Wrong Fact Still Leaves Old Memorized Habits Alive",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--model-diffing-memorization-and-unlearning.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--model-diffing-memorization-and-unlearning.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/probe-monitors-reliance-and-safety-limits.md": {
+    "slug": "mechanistic-interpretability-unified--probe-monitors-reliance-and-safety-limits",
+    "title": "Why Training Against an Internal Safety Alarm Makes It Go Silent Without Fixing the Model",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--probe-monitors-reliance-and-safety-limits.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--probe-monitors-reliance-and-safety-limits.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/residual-stream-and-qk-ov-circuits.md": {
+    "slug": "mechanistic-interpretability-unified--residual-stream-and-qk-ov-circuits",
+    "title": "How Layered Models Add Signals Together — and Why Direct Accounting Misses Indirect Steps",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--residual-stream-and-qk-ov-circuits.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--residual-stream-and-qk-ov-circuits.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/steering-concept-erasure-and-mechanistic-shaping.md": {
+    "slug": "mechanistic-interpretability-unified--steering-concept-erasure-and-mechanistic-shaping",
+    "title": "Why Pushing an Internal Signal Away From a Bad Habit Can Break Other Skills or Hide the Habit",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--steering-concept-erasure-and-mechanistic-shaping.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--steering-concept-erasure-and-mechanistic-shaping.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/transcoders-crosscoders-and-attribution-graphs.md": {
+    "slug": "mechanistic-interpretability-unified--transcoders-crosscoders-and-attribution-graphs",
+    "title": "Tracing How Early Hidden Clues Feed Later Steps Across Model Layers",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--transcoders-crosscoders-and-attribution-graphs.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--transcoders-crosscoders-and-attribution-graphs.html"
+  },
+  "content/courses/mechanistic-interpretability-unified-concepts-research/weight-space-interpretability-and-eval-benchmarks.md": {
+    "slug": "mechanistic-interpretability-unified--weight-space-interpretability-and-eval-benchmarks",
+    "title": "Why Clean Reconstruction Dictionaries Can Still Lose to Raw Units on Real Causal Tests",
+    "category": "Mechanistic Interpretability Unified",
+    "paper_url": "papers/mechanistic-interpretability-unified--weight-space-interpretability-and-eval-benchmarks.html",
+    "deck_url": "decks/md/mechanistic-interpretability-unified--weight-space-interpretability-and-eval-benchmarks.html"
+  },
+  "content/courses/mlsys-2026-systems-concepts-research/agentic-kernel-and-asic-optimization.md": {
+    "slug": "mlsys-2026-systems--agentic-kernel-and-asic-optimization",
+    "title": "Why AI-Written Chip Routines Win Lab Benchmarks Yet Break in Production Servers",
+    "category": "Mlsys 2026 Systems",
+    "paper_url": "papers/mlsys-2026-systems--agentic-kernel-and-asic-optimization.html",
+    "deck_url": "decks/md/mlsys-2026-systems--agentic-kernel-and-asic-optimization.html"
+  },
+  "content/courses/mlsys-2026-systems-concepts-research/asymmetric-hardware-attention-kernels.md": {
+    "slug": "mlsys-2026-systems--asymmetric-hardware-attention-kernels",
+    "title": "Why Doubling a Chip's Fastest Math Engines Still Leaves AI Workloads Waiting",
+    "category": "Mlsys 2026 Systems",
+    "paper_url": "papers/mlsys-2026-systems--asymmetric-hardware-attention-kernels.html",
+    "deck_url": "decks/md/mlsys-2026-systems--asymmetric-hardware-attention-kernels.html"
+  },
+  "content/courses/mlsys-2026-systems-concepts-research/fleet-profiling-goodput-and-resilient-serving.md": {
+    "slug": "mlsys-2026-systems--fleet-profiling-goodput-and-resilient-serving",
+    "title": "Why Eighty-Percent Busy AI Chips Still Waste Half Their Useful Fleet Work",
+    "category": "Mlsys 2026 Systems",
+    "paper_url": "papers/mlsys-2026-systems--fleet-profiling-goodput-and-resilient-serving.html",
+    "deck_url": "decks/md/mlsys-2026-systems--fleet-profiling-goodput-and-resilient-serving.html"
+  },
+  "content/courses/mlsys-2026-systems-concepts-research/megakernel-dsl-and-compiler-autotuning.md": {
+    "slug": "mlsys-2026-systems--megakernel-dsl-and-compiler-autotuning",
+    "title": "Why Launching Many Tiny Chip Steps Is Slower Than One Persistent Worker",
+    "category": "Mlsys 2026 Systems",
+    "paper_url": "papers/mlsys-2026-systems--megakernel-dsl-and-compiler-autotuning.html",
+    "deck_url": "decks/md/mlsys-2026-systems--megakernel-dsl-and-compiler-autotuning.html"
+  },
+  "content/courses/mlsys-2026-systems-concepts-research/moe-serving-tax-and-kv-compression.md": {
+    "slug": "mlsys-2026-systems--moe-serving-tax-and-kv-compression",
+    "title": "Why Models That Do Fewer Math Steps per Word Still Run Two to Three Times Slower",
+    "category": "Mlsys 2026 Systems",
+    "paper_url": "papers/mlsys-2026-systems--moe-serving-tax-and-kv-compression.html",
+    "deck_url": "decks/md/mlsys-2026-systems--moe-serving-tax-and-kv-compression.html"
+  },
+  "content/courses/mlsys-2026-systems-concepts-research/pragmatic-inference-disaggregation.md": {
+    "slug": "mlsys-2026-systems--pragmatic-inference-disaggregation",
+    "title": "Why Splitting Prompt Reading and Word Writing Onto Separate Machines Still Wastes Hardware",
+    "category": "Mlsys 2026 Systems",
+    "paper_url": "papers/mlsys-2026-systems--pragmatic-inference-disaggregation.html",
+    "deck_url": "decks/md/mlsys-2026-systems--pragmatic-inference-disaggregation.html"
+  },
+  "content/courses/mlsys-2026-systems-concepts-research/speculative-decoding-reality-and-diffusion.md": {
+    "slug": "mlsys-2026-systems--speculative-decoding-reality-and-diffusion",
+    "title": "Why Guessing Several Words Ahead Speeds Up One User Yet Slows Down a Crowd",
+    "category": "Mlsys 2026 Systems",
+    "paper_url": "papers/mlsys-2026-systems--speculative-decoding-reality-and-diffusion.html",
+    "deck_url": "decks/md/mlsys-2026-systems--speculative-decoding-reality-and-diffusion.html"
+  },
+  "content/courses/mlsys-2026-systems-concepts-research/sram-dataflow-and-block-numerics.md": {
+    "slug": "mlsys-2026-systems--sram-dataflow-and-block-numerics",
+    "title": "Why On-Chip Memory Streaming and Smart Small Numbers Beat Huge Off-Chip Memory",
+    "category": "Mlsys 2026 Systems",
+    "paper_url": "papers/mlsys-2026-systems--sram-dataflow-and-block-numerics.html",
+    "deck_url": "decks/md/mlsys-2026-systems--sram-dataflow-and-block-numerics.html"
+  },
+  "content/courses/nvidia-rl-for-real-concepts-research/01-when-real-world-rl-and-problem-formulation.md": {
+    "slug": "nvidia-rl-for-real--01-when-real-world-rl-and-problem-formulation",
+    "title": "Why Copying Expert Moves Fails When Your Own Choices Change What Happens Next",
+    "category": "Nvidia Rl For Real",
+    "paper_url": "papers/nvidia-rl-for-real--01-when-real-world-rl-and-problem-formulation.html",
+    "deck_url": "decks/md/nvidia-rl-for-real--01-when-real-world-rl-and-problem-formulation.html"
+  },
+  "content/courses/nvidia-rl-for-real-concepts-research/02-foundations-bellman-and-value-approximation.md": {
+    "slug": "nvidia-rl-for-real--02-foundations-bellman-and-value-approximation",
+    "title": "Why Waiting for the Final Score Hides Which Early Move Actually Helped",
+    "category": "Nvidia Rl For Real",
+    "paper_url": "papers/nvidia-rl-for-real--02-foundations-bellman-and-value-approximation.html",
+    "deck_url": "decks/md/nvidia-rl-for-real--02-foundations-bellman-and-value-approximation.html"
+  },
+  "content/courses/nvidia-rl-for-real-concepts-research/03-trust-regions-ppo-and-policy-stability.md": {
+    "slug": "nvidia-rl-for-real--03-trust-regions-ppo-and-policy-stability",
+    "title": "Why One Oversized Update Poisons Every Batch of Practice Data After It",
+    "category": "Nvidia Rl For Real",
+    "paper_url": "papers/nvidia-rl-for-real--03-trust-regions-ppo-and-policy-stability.html",
+    "deck_url": "decks/md/nvidia-rl-for-real--03-trust-regions-ppo-and-policy-stability.html"
+  },
+  "content/courses/nvidia-rl-for-real-concepts-research/04-model-based-rl-and-deep-exploration.md": {
+    "slug": "nvidia-rl-for-real--04-model-based-rl-and-deep-exploration",
+    "title": "Why Blind Trial and Error Fails When Real Trials Are Scarce and Winning Paths Are Rare",
+    "category": "Nvidia Rl For Real",
+    "paper_url": "papers/nvidia-rl-for-real--04-model-based-rl-and-deep-exploration.html",
+    "deck_url": "decks/md/nvidia-rl-for-real--04-model-based-rl-and-deep-exploration.html"
+  },
+  "content/courses/nvidia-rl-for-real-concepts-research/05-rl-for-combinatorial-optimization-and-vrp.md": {
+    "slug": "nvidia-rl-for-real--05-rl-for-combinatorial-optimization-and-vrp",
+    "title": "Why Giving a Classic Route Planner a Learned First Draft Cuts Search Time Tenfold",
+    "category": "Nvidia Rl For Real",
+    "paper_url": "papers/nvidia-rl-for-real--05-rl-for-combinatorial-optimization-and-vrp.html",
+    "deck_url": "decks/md/nvidia-rl-for-real--05-rl-for-combinatorial-optimization-and-vrp.html"
+  },
+  "content/courses/nvidia-rl-for-real-concepts-research/06-rl-beyond-the-lab-datacenter-networking.md": {
+    "slug": "nvidia-rl-for-real--06-rl-beyond-the-lab-datacenter-networking",
+    "title": "Why Network Cards Can Stop Traffic Jams and Save Power Without Talking to Each Other",
+    "category": "Nvidia Rl For Real",
+    "paper_url": "papers/nvidia-rl-for-real--06-rl-beyond-the-lab-datacenter-networking.html",
+    "deck_url": "decks/md/nvidia-rl-for-real--06-rl-beyond-the-lab-datacenter-networking.html"
+  },
+  "content/courses/nvidia-rl-for-real-concepts-research/07-rl-for-llms-rlhf-rlvr-and-agentic-credit.md": {
+    "slug": "nvidia-rl-for-real--07-rl-for-llms-rlhf-rlvr-and-agentic-credit",
+    "title": "Why Chasing a Learned Score Turns a Helpful Text Model into a Word-Repeating Cheat",
+    "category": "Nvidia Rl For Real",
+    "paper_url": "papers/nvidia-rl-for-real--07-rl-for-llms-rlhf-rlvr-and-agentic-credit.html",
+    "deck_url": "decks/md/nvidia-rl-for-real--07-rl-for-llms-rlhf-rlvr-and-agentic-credit.html"
+  },
+  "content/courses/nvidia-rl-for-real-concepts-research/08-rl-for-diffusion-and-sim2real-robotics.md": {
+    "slug": "nvidia-rl-for-real--08-rl-for-diffusion-and-sim2real-robotics",
+    "title": "Why Picture Generators and Walking Robots Break When Pushed Past Their Safe Walls",
+    "category": "Nvidia Rl For Real",
+    "paper_url": "papers/nvidia-rl-for-real--08-rl-for-diffusion-and-sim2real-robotics.html",
+    "deck_url": "decks/md/nvidia-rl-for-real--08-rl-for-diffusion-and-sim2real-robotics.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/01-problem-framing-and-expertise-filtering.md": {
+    "slug": "princeton-warren-powell-sda--01-problem-framing-and-expertise-filtering",
+    "title": "Why Picking Your Favorite Math Tool First Breaks Real-World Decisions",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--01-problem-framing-and-expertise-filtering.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--01-problem-framing-and-expertise-filtering.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/02-universal-modeling-framework-five-elements.md": {
+    "slug": "princeton-warren-powell-sda--02-universal-modeling-framework-five-elements",
+    "title": "Why Fifteen Different Decision Fields Actually Share Five Simple Building Blocks",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--02-universal-modeling-framework-five-elements.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--02-universal-modeling-framework-five-elements.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/03-twelve-uncertainty-classes-and-exogenous-info.md": {
+    "slug": "princeton-warren-powell-sda--03-twelve-uncertainty-classes-and-exogenous-info",
+    "title": "Why Past Records Mislead You When Your Own Choices Change What Happens Next",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--03-twelve-uncertainty-classes-and-exogenous-info.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--03-twelve-uncertainty-classes-and-exogenous-info.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/04-policy-function-approximations-and-policy-search.md": {
+    "slug": "princeton-warren-powell-sda--04-policy-function-approximations-and-policy-search",
+    "title": "Why Simple Cutoff Rules Beat Heavy Planners on Millisecond Decisions",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--04-policy-function-approximations-and-policy-search.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--04-policy-function-approximations-and-policy-search.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/05-parametric-cost-function-approximations.md": {
+    "slug": "princeton-warren-powell-sda--05-parametric-cost-function-approximations",
+    "title": "Why Adding Tunable Safety Cushions to Simple Schedules Beats Giant Future Trees",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--05-parametric-cost-function-approximations.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--05-parametric-cost-function-approximations.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/06-value-function-approximations-and-adp.md": {
+    "slug": "princeton-warren-powell-sda--06-value-function-approximations-and-adp",
+    "title": "Why Scoring the Landing Spot Right After a Move Learns the Value of Waiting Without Checking Every Tomorrow",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--06-value-function-approximations-and-adp.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--06-value-function-approximations-and-adp.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/07-direct-lookahead-and-rolling-forecasts.md": {
+    "slug": "princeton-warren-powell-sda--07-direct-lookahead-and-rolling-forecasts",
+    "title": "Why Rolling Schedules Keep Re-Planning Every Hour Instead of Trusting One Long Forecast",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--07-direct-lookahead-and-rolling-forecasts.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--07-direct-lookahead-and-rolling-forecasts.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/08-optimal-learning-and-knowledge-gradient.md": {
+    "slug": "princeton-warren-powell-sda--08-optimal-learning-and-knowledge-gradient",
+    "title": "Why an Expensive Experiment Only Pays Off If Its Result Can Change Your Final Choice",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--08-optimal-learning-and-knowledge-gradient.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--08-optimal-learning-and-knowledge-gradient.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/09-hybrid-policies-and-five-regime-benchmark.md": {
+    "slug": "princeton-warren-powell-sda--09-hybrid-policies-and-five-regime-benchmark",
+    "title": "Why No Single Decision Rule Wins Across All Five Energy-Storage Worlds",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--09-hybrid-policies-and-five-regime-benchmark.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--09-hybrid-policies-and-five-regime-benchmark.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/10-multiagent-umf-and-partial-observability.md": {
+    "slug": "princeton-warren-powell-sda--10-multiagent-umf-and-partial-observability",
+    "title": "Why Central Planners Get Fooled by Padded Field Requests and Blind-State Puzzles",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--10-multiagent-umf-and-partial-observability.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--10-multiagent-umf-and-partial-observability.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/11-vector-resource-allocation-and-piecewise-vfas.md": {
+    "slug": "princeton-warren-powell-sda--11-vector-resource-allocation-and-piecewise-vfas",
+    "title": "Why Flattening Value Curves Let Planners Allocate Expiring Blood Bags and Fleets Without Giant Tables",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--11-vector-resource-allocation-and-piecewise-vfas.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--11-vector-resource-allocation-and-piecewise-vfas.html"
+  },
+  "content/courses/princeton-warren-powell-sda-concepts-research/12-stepsizes-and-nonconvex-policy-tuning.md": {
+    "slug": "princeton-warren-powell-sda--12-stepsizes-and-nonconvex-policy-tuning",
+    "title": "Why a Steadily Shrinking Learning Step Freezes Up When the World Shifts",
+    "category": "Princeton Warren Powell Sda",
+    "paper_url": "papers/princeton-warren-powell-sda--12-stepsizes-and-nonconvex-policy-tuning.html",
+    "deck_url": "decks/md/princeton-warren-powell-sda--12-stepsizes-and-nonconvex-policy-tuning.html"
+  },
+  "content/courses/salp-letter-5-q3-2026-concepts-research/ai-revenue-intensification-vs-diffusion.md": {
+    "slug": "salp-letter-5-q3-2026--ai-revenue-intensification-vs-diffusion",
+    "title": "Heavy Spending by a Few Power Users Drives Revenue Even While Most Companies Stay in Tiny Pilots",
+    "category": "Salp Letter 5 Q3 2026",
+    "paper_url": "papers/salp-letter-5-q3-2026--ai-revenue-intensification-vs-diffusion.html",
+    "deck_url": "decks/md/salp-letter-5-q3-2026--ai-revenue-intensification-vs-diffusion.html"
+  },
+  "content/courses/salp-letter-5-q3-2026-concepts-research/convex-volatility-drawdowns-and-survival-risk.md": {
+    "slug": "salp-letter-5-q3-2026--convex-volatility-drawdowns-and-survival-risk",
+    "title": "Borrowed Money Turns Wild Swings into Permanent Ruin Even When Your Long-Term Bet Is Right",
+    "category": "Salp Letter 5 Q3 2026",
+    "paper_url": "papers/salp-letter-5-q3-2026--convex-volatility-drawdowns-and-survival-risk.html",
+    "deck_url": "decks/md/salp-letter-5-q3-2026--convex-volatility-drawdowns-and-survival-risk.html"
+  },
+  "content/courses/salp-letter-5-q3-2026-concepts-research/general-robotics-moment-and-asi-obsolescence.md": {
+    "slug": "salp-letter-5-q3-2026--general-robotics-moment-and-asi-obsolescence",
+    "title": "Software Know-How Can Become Cheap to Copy Years Before Physical Robots Fill Factories",
+    "category": "Salp Letter 5 Q3 2026",
+    "paper_url": "papers/salp-letter-5-q3-2026--general-robotics-moment-and-asi-obsolescence.html",
+    "deck_url": "decks/md/salp-letter-5-q3-2026--general-robotics-moment-and-asi-obsolescence.html"
+  },
+  "content/courses/salp-letter-5-q3-2026-concepts-research/hbm-memory-wall-and-rl-era-supply-chains.md": {
+    "slug": "salp-letter-5-q3-2026--hbm-memory-wall-and-rl-era-supply-chains",
+    "title": "Step-by-Step Reasoning Clogs Chip Memory Pipes Even While Memory Stocks Still Swing Wildly",
+    "category": "Salp Letter 5 Q3 2026",
+    "paper_url": "papers/salp-letter-5-q3-2026--hbm-memory-wall-and-rl-era-supply-chains.html",
+    "deck_url": "decks/md/salp-letter-5-q3-2026--hbm-memory-wall-and-rl-era-supply-chains.html"
+  },
+  "content/courses/salp-letter-5-q3-2026-concepts-research/highly-persistent-multi-agent-virtual-departments.md": {
+    "slug": "salp-letter-5-q3-2026--highly-persistent-multi-agent-virtual-departments",
+    "title": "Long Chains of Automated Agents Compound Mistakes Unless Every Handoff Has an Automated Check",
+    "category": "Salp Letter 5 Q3 2026",
+    "paper_url": "papers/salp-letter-5-q3-2026--highly-persistent-multi-agent-virtual-departments.html",
+    "deck_url": "decks/md/salp-letter-5-q3-2026--highly-persistent-multi-agent-virtual-departments.html"
+  },
+  "content/courses/salp-letter-5-q3-2026-concepts-research/recursive-self-improvement-and-ai-rd-acceleration.md": {
+    "slug": "salp-letter-5-q3-2026--recursive-self-improvement-and-ai-rd-acceleration",
+    "title": "Faster Automated Research Coding Hits a Hard Wall Unless Physical Experiments Run Faster Too",
+    "category": "Salp Letter 5 Q3 2026",
+    "paper_url": "papers/salp-letter-5-q3-2026--recursive-self-improvement-and-ai-rd-acceleration.html",
+    "deck_url": "decks/md/salp-letter-5-q3-2026--recursive-self-improvement-and-ai-rd-acceleration.html"
+  },
+  "content/courses/salp-letter-5-q3-2026-concepts-research/rsi-pacing-tail-risk-and-market-asymmetry.md": {
+    "slug": "salp-letter-5-q3-2026--rsi-pacing-tail-risk-and-market-asymmetry",
+    "title": "Opposite Forecasting Habits Create Lopsided Market Odds While Hiding Political Shutdown Risks",
+    "category": "Salp Letter 5 Q3 2026",
+    "paper_url": "papers/salp-letter-5-q3-2026--rsi-pacing-tail-risk-and-market-asymmetry.html",
+    "deck_url": "decks/md/salp-letter-5-q3-2026--rsi-pacing-tail-risk-and-market-asymmetry.html"
+  },
+  "content/courses/salp-letter-5-q3-2026-concepts-research/spot-compute-microeconomics-and-token-yield.md": {
+    "slug": "salp-letter-5-q3-2026--spot-compute-microeconomics-and-token-yield",
+    "title": "Chip Rental Prices Follow Replacement Cost Until Physical Power and Memory Hit a Hard Wall",
+    "category": "Salp Letter 5 Q3 2026",
+    "paper_url": "papers/salp-letter-5-q3-2026--spot-compute-microeconomics-and-token-yield.html",
+    "deck_url": "decks/md/salp-letter-5-q3-2026--spot-compute-microeconomics-and-token-yield.html"
+  },
+  "content/courses/small-language-models-production-serving-concepts-research/01-slm-architecture-and-data-efficiency.md": {
+    "slug": "small-language-models-production-serving--01-slm-architecture-and-data-efficiency",
+    "title": "Extra Curated Practice and Leaner Working Memory Let Compact Text Models Match Much Larger Ones",
+    "category": "Small Language Models Production Serving",
+    "paper_url": "papers/small-language-models-production-serving--01-slm-architecture-and-data-efficiency.html",
+    "deck_url": "decks/md/small-language-models-production-serving--01-slm-architecture-and-data-efficiency.html"
+  },
+  "content/courses/small-language-models-production-serving-concepts-research/02-knowledge-distillation-and-synthetic-data.md": {
+    "slug": "small-language-models-production-serving--02-knowledge-distillation-and-synthetic-data",
+    "title": "Verified Step-by-Step Drafts Let a Small Student Model Outscore Its Own Larger Teacher",
+    "category": "Small Language Models Production Serving",
+    "paper_url": "papers/small-language-models-production-serving--02-knowledge-distillation-and-synthetic-data.html",
+    "deck_url": "decks/md/small-language-models-production-serving--02-knowledge-distillation-and-synthetic-data.html"
+  },
+  "content/courses/small-language-models-production-serving-concepts-research/03-post-training-quantization-awq-fp4.md": {
+    "slug": "small-language-models-production-serving--03-post-training-quantization-awq-fp4",
+    "title": "Scaling Up One Percent of High-Signal Channels Preserves Model Quality Under Coarse Four-Bit Rounding",
+    "category": "Small Language Models Production Serving",
+    "paper_url": "papers/small-language-models-production-serving--03-post-training-quantization-awq-fp4.html",
+    "deck_url": "decks/md/small-language-models-production-serving--03-post-training-quantization-awq-fp4.html"
+  },
+  "content/courses/small-language-models-production-serving-concepts-research/04-speculative-drafting-with-slms-eagle3.md": {
+    "slug": "small-language-models-production-serving--04-speculative-drafting-with-slms-eagle3",
+    "title": "Multi-Layer Clues and Rollout-Matched Training Let a Tiny Helper Guess Several Words Ahead Without Changing One Answer",
+    "category": "Small Language Models Production Serving",
+    "paper_url": "papers/small-language-models-production-serving--04-speculative-drafting-with-slms-eagle3.html",
+    "deck_url": "decks/md/small-language-models-production-serving--04-speculative-drafting-with-slms-eagle3.html"
+  },
+  "content/courses/small-language-models-production-serving-concepts-research/05-slms-for-agentic-ai-and-tool-use.md": {
+    "slug": "small-language-models-production-serving--05-slms-for-agentic-ai-and-tool-use",
+    "title": "Trained Small Specialists Handle Routine Software Steps Ten to Thirty Times Cheaper Than One Giant Generalist",
+    "category": "Small Language Models Production Serving",
+    "paper_url": "papers/small-language-models-production-serving--05-slms-for-agentic-ai-and-tool-use.html",
+    "deck_url": "decks/md/small-language-models-production-serving--05-slms-for-agentic-ai-and-tool-use.html"
+  },
+  "content/courses/small-language-models-production-serving-concepts-research/06-heterogeneous-routing-and-cascades-routellm.md": {
+    "slug": "small-language-models-production-serving--06-heterogeneous-routing-and-cascades-routellm",
+    "title": "A Trained Front-Desk Sorter Cuts Serving Bills Sharply Until Unfamiliar Questions Break Its Score",
+    "category": "Small Language Models Production Serving",
+    "paper_url": "papers/small-language-models-production-serving--06-heterogeneous-routing-and-cascades-routellm.html",
+    "deck_url": "decks/md/small-language-models-production-serving--06-heterogeneous-routing-and-cascades-routellm.html"
+  },
+  "content/courses/small-language-models-production-serving-concepts-research/07-on-device-and-edge-slm-serving.md": {
+    "slug": "small-language-models-production-serving--07-on-device-and-edge-slm-serving",
+    "title": "Device Memory Ceilings, Memory Pipe Speed, and Chip Heat Govern On-Device Models More Than Raw Math Speed",
+    "category": "Small Language Models Production Serving",
+    "paper_url": "papers/small-language-models-production-serving--07-on-device-and-edge-slm-serving.html",
+    "deck_url": "decks/md/small-language-models-production-serving--07-on-device-and-edge-slm-serving.html"
+  },
+  "content/courses/small-language-models-production-serving-concepts-research/08-production-slm-unit-economics-and-slos.md": {
+    "slug": "small-language-models-production-serving--08-production-slm-unit-economics-and-slos",
+    "title": "Fitting on One Chip Slashes Serving Cost at High Traffic Yet Loses Money When Dedicated Chips Sit Idle",
+    "category": "Small Language Models Production Serving",
+    "paper_url": "papers/small-language-models-production-serving--08-production-slm-unit-economics-and-slos.html",
+    "deck_url": "decks/md/small-language-models-production-serving--08-production-slm-unit-economics-and-slos.html"
+  },
+  "content/courses/stanford-cs144-computer-networking-concepts-research/01-byte-stream-reassembly.md": {
+    "slug": "stanford-cs144-computer-networking--01-byte-stream-reassembly",
+    "title": "Numbered Slots and Duplicate Trimming Rebuild an Ordered Data Stream Inside a Fixed Memory Cap",
+    "category": "Stanford Cs144 Computer Networking",
+    "paper_url": "papers/stanford-cs144-computer-networking--01-byte-stream-reassembly.html",
+    "deck_url": "decks/md/stanford-cs144-computer-networking--01-byte-stream-reassembly.html"
+  },
+  "content/courses/stanford-cs144-computer-networking-concepts-research/02-tcp-receiver-wraparound-and-flow-control.md": {
+    "slug": "stanford-cs144-computer-networking--02-tcp-receiver-wraparound-and-flow-control",
+    "title": "Local Anchor Unwrapping and Advertised Room Track Endless Streams Inside Fixed Header Limits",
+    "category": "Stanford Cs144 Computer Networking",
+    "paper_url": "papers/stanford-cs144-computer-networking--02-tcp-receiver-wraparound-and-flow-control.html",
+    "deck_url": "decks/md/stanford-cs144-computer-networking--02-tcp-receiver-wraparound-and-flow-control.html"
+  },
+  "content/courses/stanford-cs144-computer-networking-concepts-research/03-tcp-sender-retransmission-and-rtt-feedback.md": {
+    "slug": "stanford-cs144-computer-networking--03-tcp-sender-retransmission-and-rtt-feedback",
+    "title": "Doubling Wait Timers and Zero-Room Probes Recover Lost Packets Without Flooding Delayed Paths",
+    "category": "Stanford Cs144 Computer Networking",
+    "paper_url": "papers/stanford-cs144-computer-networking--03-tcp-sender-retransmission-and-rtt-feedback.html",
+    "deck_url": "decks/md/stanford-cs144-computer-networking--03-tcp-sender-retransmission-and-rtt-feedback.html"
+  },
+  "content/courses/stanford-cs144-computer-networking-concepts-research/04-packet-switching-buffers-and-queueing.md": {
+    "slug": "stanford-cs144-computer-networking--04-packet-switching-buffers-and-queueing",
+    "title": "Oversized Router Waiting Rooms Multiply Delay Without Speeding Up the Narrowest Wire",
+    "category": "Stanford Cs144 Computer Networking",
+    "paper_url": "papers/stanford-cs144-computer-networking--04-packet-switching-buffers-and-queueing.html",
+    "deck_url": "decks/md/stanford-cs144-computer-networking--04-packet-switching-buffers-and-queueing.html"
+  },
+  "content/courses/stanford-cs144-computer-networking-concepts-research/05-congestion-control-aimd-bbr-and-fairness.md": {
+    "slug": "stanford-cs144-computer-networking--05-congestion-control-aimd-bbr-and-fairness",
+    "title": "Polite Senders Share a Crowded Link Through Equal Steps and Half-Cuts Until One Sender Refuses to Back Off",
+    "category": "Stanford Cs144 Computer Networking",
+    "paper_url": "papers/stanford-cs144-computer-networking--05-congestion-control-aimd-bbr-and-fairness.html",
+    "deck_url": "decks/md/stanford-cs144-computer-networking--05-congestion-control-aimd-bbr-and-fairness.html"
+  },
+  "content/courses/stanford-cs144-computer-networking-concepts-research/06-arp-link-layer-and-network-interface.md": {
+    "slug": "stanford-cs144-computer-networking--06-arp-link-layer-and-network-interface",
+    "title": "Temporary Expiring Lookups and Rate-Limited Broadcasts Bridge Global Addresses to Local Network Cards",
+    "category": "Stanford Cs144 Computer Networking",
+    "paper_url": "papers/stanford-cs144-computer-networking--06-arp-link-layer-and-network-interface.html",
+    "deck_url": "decks/md/stanford-cs144-computer-networking--06-arp-link-layer-and-network-interface.html"
+  },
+  "content/courses/stanford-cs144-computer-networking-concepts-research/07-ip-routing-lpm-and-bgp-internet.md": {
+    "slug": "stanford-cs144-computer-networking--07-ip-routing-lpm-and-bgp-internet",
+    "title": "Most-Specific Prefix Rules, Hop Counters, and Payment Borders Steer Global Traffic Without a Central Boss",
+    "category": "Stanford Cs144 Computer Networking",
+    "paper_url": "papers/stanford-cs144-computer-networking--07-ip-routing-lpm-and-bgp-internet.html",
+    "deck_url": "decks/md/stanford-cs144-computer-networking--07-ip-routing-lpm-and-bgp-internet.html"
+  },
+  "content/courses/stanford-cs144-computer-networking-concepts-research/08-internet-security-tls-and-trust-boundaries.md": {
+    "slug": "stanford-cs144-computer-networking--08-internet-security-tls-and-trust-boundaries",
+    "title": "Unbroken Encryption Still Fails When Trusted Identity Vouchers or Open Route Signs Can Be Forged",
+    "category": "Stanford Cs144 Computer Networking",
+    "paper_url": "papers/stanford-cs144-computer-networking--08-internet-security-tls-and-trust-boundaries.html",
+    "deck_url": "decks/md/stanford-cs144-computer-networking--08-internet-security-tls-and-trust-boundaries.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/01-transformer-flops-and-arithmetic-intensity.md": {
+    "slug": "umar-jamil-distributed-training--01-transformer-flops-and-arithmetic-intensity",
+    "title": "Why a Fast AI Chip Sits Mostly Idle Writing One Word at a Time Yet Runs Full Speed Reading a Page",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--01-transformer-flops-and-arithmetic-intensity.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--01-transformer-flops-and-arithmetic-intensity.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/02-rope-and-yarn-long-context-scaling.md": {
+    "slug": "umar-jamil-distributed-training--02-rope-and-yarn-long-context-scaling",
+    "title": "Why Stretching Only Slow Position Angles Lets a Model Read Four Times Longer Texts Without Blurring Nearby Words",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--02-rope-and-yarn-long-context-scaling.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--02-rope-and-yarn-long-context-scaling.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/03-multi-head-latent-attention-and-weight-absorption.md": {
+    "slug": "umar-jamil-distributed-training--03-multi-head-latent-attention-and-weight-absorption",
+    "title": "Why Compressing Past-Word Notes Speeds Up Writing Yet Spikes Memory If Copied Directly Into Training",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--03-multi-head-latent-attention-and-weight-absorption.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--03-multi-head-latent-attention-and-weight-absorption.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/04-distributed-autograd-and-collectives.md": {
+    "slug": "umar-jamil-distributed-training--04-distributed-autograd-and-collectives",
+    "title": "Why Multi-Chip Training Breaks Mathematical Equivalence If Even One Chip Group Is Left Out of Global Sums",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--04-distributed-autograd-and-collectives.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--04-distributed-autograd-and-collectives.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/05-data-parallelism-fsdp-and-hsdp-sharding.md": {
+    "slug": "umar-jamil-distributed-training--05-data-parallelism-fsdp-and-hsdp-sharding",
+    "title": "Why Splitting Weights Only Inside Fast Server Boxes Beats Splitting Across Whole Clusters",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--05-data-parallelism-fsdp-and-hsdp-sharding.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--05-data-parallelism-fsdp-and-hsdp-sharding.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/06-pipeline-parallelism-gpipe-1f1b-zero-bubble.md": {
+    "slug": "umar-jamil-distributed-training--06-pipeline-parallelism-gpipe-1f1b-zero-bubble",
+    "title": "Why Splitting Backward Learning Into Two Separate Steps Eliminates Idle Gaps Across Layered Chip Chains",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--06-pipeline-parallelism-gpipe-1f1b-zero-bubble.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--06-pipeline-parallelism-gpipe-1f1b-zero-bubble.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/07-tensor-parallelism-and-block-matmul.md": {
+    "slug": "umar-jamil-distributed-training--07-tensor-parallelism-and-block-matmul",
+    "title": "Why Pairing a Column Split With a Row Split Cuts Intra-Layer Chip Syncs Down to One",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--07-tensor-parallelism-and-block-matmul.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--07-tensor-parallelism-and-block-matmul.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/08-context-parallelism-ring-attention-and-liquidcp.md": {
+    "slug": "umar-jamil-distributed-training--08-context-parallelism-ring-attention-and-liquidcp",
+    "title": "Why Passing Long-Document Chunks Around a Ring Still Leaves Early Chips Idle Until Causal Work Is Rebalanced",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--08-context-parallelism-ring-attention-and-liquidcp.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--08-context-parallelism-ring-attention-and-liquidcp.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/09-device-meshes-and-5d-parallelism-composition.md": {
+    "slug": "umar-jamil-distributed-training--09-device-meshes-and-5d-parallelism-composition",
+    "title": "Why Combining Five Parallel Splitting Rules on One Cluster Fails Unless Every Axis Divides Cleanly and Matches Cable Speed",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--09-device-meshes-and-5d-parallelism-composition.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--09-device-meshes-and-5d-parallelism-composition.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/10-mixture-of-experts-and-aux-free-load-balancing.md": {
+    "slug": "umar-jamil-distributed-training--10-mixture-of-experts-and-aux-free-load-balancing",
+    "title": "Why Nudging Crowded Specialists Outside the Learning Penalty Balances Load Without Hurting Text Quality",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--10-mixture-of-experts-and-aux-free-load-balancing.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--10-mixture-of-experts-and-aux-free-load-balancing.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/11-expert-parallelism-all-to-all-and-etp.md": {
+    "slug": "umar-jamil-distributed-training--11-expert-parallelism-all-to-all-and-etp",
+    "title": "Why Sending Routed Words to Specialist Chips Still Stalls Everyone on the Busiest Chip and Row-Padding Rules",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--11-expert-parallelism-all-to-all-and-etp.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--11-expert-parallelism-all-to-all-and-etp.html"
+  },
+  "content/courses/umar-jamil-distributed-training-concepts-research/12-distributed-training-loop-schedules-and-checkpointing.md": {
+    "slug": "umar-jamil-distributed-training--12-distributed-training-loop-schedules-and-checkpointing",
+    "title": "Why Single-Chip Training Habits Stall Multi-Week Clusters — and How Background Saves and Exact Token Counts Keep Them Running",
+    "category": "Umar Jamil Distributed Training",
+    "paper_url": "papers/umar-jamil-distributed-training--12-distributed-training-loop-schedules-and-checkpointing.html",
+    "deck_url": "decks/md/umar-jamil-distributed-training--12-distributed-training-loop-schedules-and-checkpointing.html"
+  },
+  "content/decks/frontier-keynote.md": {
+    "slug": "deck-frontier-keynote",
+    "title": "Physical-World AI: Hard Walls, Not Just Faster Guesses",
+    "category": "Keynote Source Brief",
+    "paper_url": "papers/deck-frontier-keynote.html",
+    "deck_url": "decks/md/deck-frontier-keynote.html"
+  },
+  "content/landing/guide-overview.md": {
+    "slug": "landing-guide-overview",
+    "title": "A Model Can Obey the Heat Rule Inside and Still Be Wrong Everywhere",
+    "category": "Field Guide Overview",
+    "paper_url": "papers/landing-guide-overview.html",
+    "deck_url": "decks/md/landing-guide-overview.html"
+  },
+  "content/landscape/IP-01-hard-boundary-fast-operators.md": {
+    "slug": "landscape-ip-01-hard-boundary-fast-operators",
+    "title": "Hard-Wall Fast Physics Models with Live Error Bounds",
+    "category": "Industry & Patent Briefs",
+    "paper_url": "papers/landscape-ip-01-hard-boundary-fast-operators.html",
+    "deck_url": "decks/md/landscape-ip-01-hard-boundary-fast-operators.html"
+  },
+  "content/landscape/IP-02-realtime-safety-filter-wrappers.md": {
+    "slug": "landscape-ip-02-realtime-safety-filter-wrappers",
+    "title": "Live Hard Safety-Brake Wrappers Over Learned AI Controllers",
+    "category": "Industry & Patent Briefs",
+    "paper_url": "papers/landscape-ip-02-realtime-safety-filter-wrappers.html",
+    "deck_url": "decks/md/landscape-ip-02-realtime-safety-filter-wrappers.html"
+  },
+  "content/landscape/IP-03-self-auditing-drift-spike-trackers.md": {
+    "slug": "landscape-ip-03-self-auditing-drift-spike-trackers",
+    "title": "Self-Checking, Spike-Proof Sensor Blending for GPS-Free Navigation and Plants",
+    "category": "Industry & Patent Briefs",
+    "paper_url": "papers/landscape-ip-03-self-auditing-drift-spike-trackers.html",
+    "deck_url": "decks/md/landscape-ip-03-self-auditing-drift-spike-trackers.html"
+  },
+  "content/landscape/IP-04-weak-form-online-rule-discovery.md": {
+    "slug": "landscape-ip-04-weak-form-online-rule-discovery",
+    "title": "Noise-Proof Live Rule Finding via Smooth Weighted Averages",
+    "category": "Industry & Patent Briefs",
+    "paper_url": "papers/landscape-ip-04-weak-form-online-rule-discovery.html",
+    "deck_url": "decks/md/landscape-ip-04-weak-form-online-rule-discovery.html"
+  },
+  "content/landscape/STARTUP-SOTA-PATENT-LANDSCAPE-2026.md": {
+    "slug": "landscape-startup-sota-patent-landscape-2026",
+    "title": "Physical-World AI: Research Trajectory, Startup Landscape, and Open Patent Space (December 2026)",
+    "category": "Industry & Patent Briefs",
+    "paper_url": "papers/landscape-startup-sota-patent-landscape-2026.html",
+    "deck_url": "decks/md/landscape-startup-sota-patent-landscape-2026.html"
+  },
+  "content/platform/field-sota-trends-and-subtrends-2026.md": {
+    "slug": "platform-field-sota-trends-and-subtrends-2026",
+    "title": "Where Physical-World AI Is Headed: Five Macro Shifts and Fifteen Subtrends Defining the Next Decade",
+    "category": "Platform Architecture & Field SOTA",
+    "paper_url": "papers/platform-field-sota-trends-and-subtrends-2026.html",
+    "deck_url": "decks/md/platform-field-sota-trends-and-subtrends-2026.html"
+  },
+  "content/platform/platform-system-design-and-modular-blocks.md": {
+    "slug": "platform-platform-system-design-and-modular-blocks",
+    "title": "Why One Shared Set of Six Physical Building Blocks Beats Rebuilding Software for Every Machine",
+    "category": "Platform Architecture & Field SOTA",
+    "paper_url": "papers/platform-platform-system-design-and-modular-blocks.html",
+    "deck_url": "decks/md/platform-platform-system-design-and-modular-blocks.html"
+  },
+  "content/whitepapers/dmd-koopman-linear-lifting.md": {
+    "slug": "wp-dmd-koopman-linear-lifting",
+    "title": "Why Separating Natural Drift From Motor Push Fixes Forecasts on New Commands",
+    "category": "Flagship White Papers",
+    "paper_url": "papers/wp-dmd-koopman-linear-lifting.html",
+    "deck_url": "decks/md/wp-dmd-koopman-linear-lifting.html"
+  },
+  "content/whitepapers/feedback-control-waterbed-limits.md": {
+    "slug": "wp-feedback-control-waterbed-limits",
+    "title": "Why Pushing a Feedback Controller Harder Forces Extra Shaking Elsewhere",
+    "category": "Flagship White Papers",
+    "paper_url": "papers/wp-feedback-control-waterbed-limits.html",
+    "deck_url": "decks/md/wp-feedback-control-waterbed-limits.html"
+  },
+  "content/whitepapers/fourier-wavelets-multiscale.md": {
+    "slug": "wp-fourier-wavelets-multiscale",
+    "title": "Why No Window Can Pinpoint Exact Timing and Exact Pitch at the Same Instant",
+    "category": "Flagship White Papers",
+    "paper_url": "papers/wp-fourier-wavelets-multiscale.html",
+    "deck_url": "decks/md/wp-fourier-wavelets-multiscale.html"
+  },
+  "content/whitepapers/observability-kalman-validation.md": {
+    "slug": "wp-observability-kalman-validation",
+    "title": "Why an Overconfident Tracker Stops Listening to Fresh GPS Readings",
+    "category": "Flagship White Papers",
+    "paper_url": "papers/wp-observability-kalman-validation.html",
+    "deck_url": "decks/md/wp-observability-kalman-validation.html"
+  },
+  "content/whitepapers/reduced-order-models-fluids.md": {
+    "slug": "wp-reduced-order-models-fluids",
+    "title": "Why Checking Only a Handful of Key Anchor Spots Locks Down an Entire Flow Field",
+    "category": "Flagship White Papers",
+    "paper_url": "papers/wp-reduced-order-models-fluids.html",
+    "deck_url": "decks/md/wp-reduced-order-models-fluids.html"
+  },
+  "content/whitepapers/sindy-governing-equations.md": {
+    "slug": "wp-sindy-governing-equations",
+    "title": "Why Smooth Weighted Averages Cancel Noise Before Finding Physical Laws",
+    "category": "Flagship White Papers",
+    "paper_url": "papers/wp-sindy-governing-equations.html",
+    "deck_url": "decks/md/wp-sindy-governing-equations.html"
+  },
+  "content/whitepapers/sparsity-compressed-sensing.md": {
+    "slug": "wp-sparsity-compressed-sensing",
+    "title": "Why Plain Distance Ignores Broken Sensor Spikes and Rebuilds Mostly-Zero Signals",
+    "category": "Flagship White Papers",
+    "paper_url": "papers/wp-sparsity-compressed-sensing.html",
+    "deck_url": "decks/md/wp-sparsity-compressed-sensing.html"
+  },
+  "content/whitepapers/svd-low-rank-coordinates.md": {
+    "slug": "wp-svd-low-rank-coordinates",
+    "title": "Why Following a Moving Wave Shrinks Fifteen Shapes Back Down to One",
+    "category": "Flagship White Papers",
+    "paper_url": "papers/wp-svd-low-rank-coordinates.html",
+    "deck_url": "decks/md/wp-svd-low-rank-coordinates.html"
+  },
+  "content/whitepapers/weighted-residuals-pinns-neural-operators.md": {
+    "slug": "wp-weighted-residuals-pinns-neural-operators",
+    "title": "Why a Model Can Obey the Heat Law Inside and Still Get Every Temperature Wrong",
+    "category": "Flagship White Papers",
+    "paper_url": "papers/wp-weighted-residuals-pinns-neural-operators.html",
+    "deck_url": "decks/md/wp-weighted-residuals-pinns-neural-operators.html"
+  }
+}

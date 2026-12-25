@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Activating Ten Times Fewer Weights Can Still Hit a Hard Memory Wall — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/berkeley-ee290-scalable-ai--moe-latent-kv-and-sparse-long-context.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Berkeley Ee290 Scalable Ai</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>Why Activating Ten Times Fewer Weights Can Still Hit a <em>Hard Memory Wall</em></h1>
+    <p class="lead">Large text models run into two physical walls as they grow smarter and read longer documents. In a standard dense model, every single word-piece runs through every single weight, so doubling stored knowledge doubles the math required per word. At the same time, remembering long documents of <strong>128,000 to 256,000 word-pieces</strong> stores a huge block of past notes for every active user.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why can a model that uses only a tiny slice of its weights per word still run out of chip memory?</h2><p>Large text models run into two physical walls as they grow smarter and read longer documents. In a standard dense model, every single word-piece runs through every single weight, so doubling stored knowledge doubles the math required per word. At the same time, remembering long documents of <strong>128,000 to 256,000 word-pieces</strong> stores a huge block of past notes for every active user.</p>
+<p>Splitting a model into specialist sub-parts cuts the math per word sharply, yet it does not shrink the chip memory needed to hold the model. Every idle specialist still occupies fast chip memory, and full raw notes from long conversations quickly fill whatever memory remains.</p></section><section class="sec"><h2>Why Dense Scaling and Uncompressed History Hit Hard Memory Ceilings</h2><p>Two hard physical limits collide inside fast chip memory:</p>
+<ul class="s2s-list"><li><strong>Weight-to-math lockstep:</strong> In a dense model, knowledge capacity and per-word math are tied together. Growing the model to hold more facts makes every single word proportionally slower and more expensive to compute.</li><li><strong>Unbounded conversation memory:</strong> Standard cross-word lookup saves full raw notes for every word-piece across every layer and lookup head. Across <strong>128,000 to 256,000 word-pieces</strong> and many simultaneous users, those saved notes overflow fast chip memory, forcing the server to cut batch size down until chips sit mostly idle.</li></ul>
+<p>Teams often misread a <strong>30-billion-weight</strong> split-specialist model that activates only <strong>~3 billion weights</strong> per word as having a 3-billion-weight hosting bill. In reality, all <strong>30 billion</strong> weights must stay loaded in fast chip memory at once, and if one specialist receives far more traffic than others, that overloaded chip stalls the whole cluster.</p></section><section class="sec"><h2>Why Split Specialists, Compressed Notes, and Hybrid Fixed-Memory Layers Fix the Root Limit</h2><p>Newer architectures relax the core limit—<strong>Hard Physical Boundary Law</strong> (<code>boundary_constraint</code>)—by decoupling stored knowledge from per-word math and shrinking saved conversation memory:</p>
+<ul class="s2s-list"><li><strong>Split specialists with bias-based balancing:</strong> A router sends each word-piece to only a small top subset of specialist sub-networks, scaling total knowledge without scaling per-word math. Adjusting small per-specialist bias terms balances traffic evenly across chips without adding a competing penalty that hurts language quality.</li><li><strong>Compressed saved notes:</strong> Instead of saving full per-head raw notes for every past word, the model compresses each word&#x27;s notes into a single compact hidden summary list of numbers and expands it mathematically inside the weight multiply during live answering. This cuts per-request saved memory by an order of magnitude. Combining split specialists, compressed notes, and low-precision math trained on <strong>14.8 trillion word-pieces</strong> in <strong>2.664 million chip-hours</strong> (<strong>180,000 chip-hours per trillion</strong>).</li><li><strong>Hybrid fixed-memory layers:</strong> Replacing most full-history layers with fixed-size running-state layers while keeping only a few full cross-word lookup layers stops memory from growing in lockstep with document length. A <strong>30-billion-total / ~3-billion-active</strong> hybrid model serves <strong>256,000-word-piece</strong> workflows at up to <strong>9x more work per second</strong> than heavier dense baselines at matched responsiveness.</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Answer-changing condition:</strong> Split-specialist models only pay off when batch concurrency is high enough to spread weight-loading costs across many users, or when compressed notes allow much larger batches to fit in fast chip memory. Meanwhile, fixed-size running states compress long history into constant memory at the cost of exact word-for-word recall across arbitrary spans unless paired with periodic full cross-word lookup layers.</p>
+<p><strong>How to disprove this explanation:</strong> Serve a single user at batch size 1 on a memory-constrained chip where all <strong>30 billion</strong> (or more) specialist weights must still fit in fast chip memory or spill to slower host memory. If the split-specialist model delivers major speedups over a dense model of equal memory footprint under skewed steering, then this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Sparse Mixture-of-Experts (MoE)</td><td>Routing each token to top-$k$ specialist sub-networks while keeping all $E$ experts resident in GPU HBM</td></tr><tr><td>Auxiliary-Loss-Free Load Balancing</td><td>Adjusting per-expert router bias terms to prevent straggler GPUs without distorting language-modeling loss (DeepSeek-V3)</td></tr><tr><td>Multi-Head Latent Attention (MLA)</td><td>Compressing per-token Keys and Values into a low-rank latent vector to shrink KV-cache memory by an order of magnitude</td></tr><tr><td>Hybrid Mamba-Transformer</td><td>Combining constant-memory state-space recurrence layers with sparse full-attention layers (NVIDIA Nemotron 3 Nano 30B-A3B)</td></tr><tr><td>KV-Cache Capacity Wall</td><td>Linear $O(L)$ growth of stored Key/Value states across long contexts (128K–256K) that overflows VRAM and collapses batch size</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>research/deep-surveys/moe-latent-kv-and-sparse-long-context.md</code></li><li><strong>Source SHA-256:</strong> <code>2feb0cfb74be0ad74915f0196c230aa7de717a45da82c1dba14fb66e583df97e</code></li><li><strong>Citations:</strong> UC Berkeley EE 290/194 Fall 2026 (<code>raw-material/auto-ingested/lecture4.txt</code>, <code>lecture6.txt</code>), DeepSeek-V3 Technical Report (<code>arXiv:2412.19437</code>, <code>raw-material/frontier-sources/02-deepseek-v3-mla-moe-fp8.md</code>), NVIDIA Nemotron 3 Nano (<code>raw-material/frontier-sources/05-nemotron-nemo-rl-posttraining.md</code>).</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/berkeley-ee290-scalable-ai--moe-latent-kv-and-sparse-long-context.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="berkeley-ee290-scalable-ai--multi-dimensional-parallelism-and-communication.html">Next: Why Adding More Machines Can Make AI… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/berkeley-ee290-scalable-ai-concepts-research/moe-latent-kv-and-sparse-long-context.md</code></p>
+  </article>
+</main>
+</body>
+</html>

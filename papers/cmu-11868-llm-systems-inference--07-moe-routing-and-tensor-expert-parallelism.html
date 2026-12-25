@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Overloaded Specialist Chip Stalls Every Other Chip at the Sync Barrier — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/cmu-11868-llm-systems-inference--07-moe-routing-and-tensor-expert-parallelism.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Cmu 11868 Llm Systems Inference</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>One Overloaded Specialist Chip Stalls Every Other Chip at <em>the Sync Barrier</em></h1>
+    <p class="lead">Giant language models cannot fit inside one AI chip&#x27;s memory, and running every weight for every single word makes math costs grow linearly with total model size. Selective specialist models solve that problem by replacing each giant dense layer with hundreds of tiny specialist sub-networks and a small router that activates only a handful of specialists per word (for example, 8 routed specialists out of 256 plus 1 shared specialist in a 670-billion-weight model).</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Can One Crowded Specialist Chip Stall an Entire Cluster?</h2><p>Giant language models cannot fit inside one AI chip&#x27;s memory, and running every weight for every single word makes math costs grow linearly with total model size. Selective specialist models solve that problem by replacing each giant dense layer with hundreds of tiny specialist sub-networks and a small router that activates only a handful of specialists per word (for example, 8 routed specialists out of 256 plus 1 shared specialist in a 670-billion-weight model).</p>
+<p>Yet splitting those specialists across dozens of chips hits a hard wall: every chip must send words to the chips holding their chosen specialists and wait at a synchronized barrier until every specialist finishes and sends answers back. If the router crowds too many words onto one popular specialist—or if communication crosses slow server-to-server links—every other chip sits completely idle waiting on that single straggler.</p></section><section class="sec"><h2>Why Crossing Server Boundaries and Unbalanced Dispatch Erase Selective Savings</h2><p>Splitting a giant model across chips runs straight into physical hardware boundaries:</p>
+<ol class="s2s-olist"><li><strong>Tight links inside a server versus slow links across servers:</strong> Splitting shared grid multiplications across chips requires constant cross-chip summing. That works over ultra-fast links inside a single server node, but crossing server-to-server cables makes communication slower than the math itself. Splitting layers sequentially across servers instead leaves idle assembly-line bubbles unless enough micro-batches stay in flight (at least 4× the stage count, with alternating forward-backward schedules cutting peak in-flight memory in half, from 8 down to 4 micro-batches).</li><li><strong>All-to-all traffic grows with chip count:</strong> Placing different specialists on different chips requires two full cross-chip shuffles at every specialist layer—sending words out to their chosen specialist chips and returning outputs to the original chips. Flat all-to-all shuffle time grows linearly with the number of chips.</li><li><strong>Uneven dispatch creates stragglers:</strong> Without balance penalties during training, the router learns to send a disproportionate share of words to a few popular specialists. Because the return shuffle is a synchronized barrier, one hot specialist receiving 3× the average word load forces every other chip in the cluster to sit idle for 3× as long.</li></ol></section><section class="sec"><h2>Why Topology-Aware Splitting, Group Caps, and Balance Penalties Contain the Wall</h2><p>Modern selective-specialist serving designs directly attack this <strong>Hard Physical Boundary Law</strong> on four fronts:</p>
+<ol class="s2s-olist"><li><strong>Keep heavy grid splits inside one server:</strong> Shared word-comparison layers are split only across chips inside the same fast-linked server, while specialist sub-networks are spread across separate chips. Shared layers also save memory—an 8×7-billion specialist model totals <strong>47 billion weights</strong> rather than 56 billion because word-comparison and word-lookup tables are shared.</li><li><strong>Combine shared and fine-grained specialists with group caps:</strong> Running every word through 1 always-on shared specialist captures common knowledge while 8 of 256 small routed specialists capture specific skills. Constraining each word&#x27;s chosen specialists to at most <strong>4 out of 8 device groups</strong> bounds how many cross-server links each word can touch.</li><li><strong>Fuse dispatch and use hierarchical shuffles:</strong> Fusing the router into a single chip routine with a compact word-to-specialist table cuts dispatch overhead by <strong>more than 6×</strong>, while replacing flat cross-chip shuffles with two-level hierarchical shuffles stops communication time from growing linearly with chip count.</li><li><strong>Enforce balance at both specialist and device levels:</strong> Training adds both a per-specialist balance penalty and a per-device-group balance penalty to prevent uneven dispatch, paired during live serving with specialized cross-chip communication libraries and live load balancers that replicate or relocate hot specialists.</li></ol></section><section class="sec boundary"><h2>Where Selective Specialist Splitting Stops Working — and How to Disprove It</h2><p>Specialist splitting only delivers net speedups when <strong>words spread evenly across chips</strong> and <strong>cross-server hops stay bounded</strong>:</p>
+<ul class="s2s-list"><li><strong>Hard capacity caps drop words:</strong> To stop a crowded specialist from stalling the cluster, operators sometimes set a strict cap on how many words one specialist can accept per step. Any overflow word skips the specialist completely, trading steady timing for degraded answer quality.</li><li><strong>Small datasets and huge memory footprints:</strong> Selective specialist models can overfit on small training datasets, and every single specialist (all 256) must still sit loaded in chip memory across the cluster even though only 8 activate for any given word.</li></ul>
+<p><strong>How to disprove this explanation:</strong> Force perfectly uniform word assignment across all specialist chips (zero max-to-mean skew) and keep all cross-chip shuffles inside a single fast-linked server node. If straggler waits and cross-chip shuffle delays still dominate selective math time under uniform load inside one server, the uneven-assignment and topology-boundary explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Technical Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Sparse Mixture-of-Experts (MoE)</strong></td><td>Replacing dense feed-forward layers with many smaller expert networks and a learned router that activates only top-$k$ per token.</td></tr><tr><td><strong>Tensor Parallelism (TP) &amp; Pipeline Parallelism (PP)</strong></td><td>Splitting matrix multiplies inside a single fast-linked <code>g</code>-GPU server (TP) versus splitting layers across servers with GPipe / 1F1B micro-batching (PP).</td></tr><tr><td><strong>Expert Parallelism (EP) &amp; All-to-All Dispatch/Combine</strong></td><td>Sharding distinct experts across GPUs and running two synchronous collectives per layer to send tokens to experts and return outputs.</td></tr><tr><td><strong>DeepSeek-V3 MoE Layout</strong></td><td>670B params, 61 layers (3 dense), 1 shared + 256 routed experts (8 active), limited to 4 of 8 expert groups to bound cross-node fan-out.</td></tr><tr><td><strong>Expert-Level &amp; Device-Level Balance Loss / DeepEP / EPLB</strong></td><td>Training balance losses preventing routing collapse, paired with runtime EP communication and load-balancing libraries.</td></tr><tr><td><strong>Capacity Factor &amp; Token Dropping</strong></td><td>Hard per-expert token cap bounding straggler wait time at the cost of skipping overflow tokens via residual bypass.</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Pinned Sources:</strong></li><li><code>cmu-11868-llm-systems-inference-concepts-research/raw-material/auto-ingested/llmsys-17-moe-3aa3125f9ccdd4bb7109ef077fbe9260.txt</code> (SHA-256: <code>36006d410323c0d3a5c7575a005cb1d966e161bf2488b4c440c0a39da590e051eb</code>)</li><li><code>cmu-11868-llm-systems-inference-concepts-research/raw-material/auto-ingested/llmsys-16-model-parallel-83b41612547620ee0e172caa1ee448ed.txt</code> (SHA-256: <code>c56144f6a08d8c22b93aa0adf506c2ea42860b7cfd1543569d8e9e1576547f3a</code>)</li><li><strong>Verification Lab:</strong> <code>cmu-11868-llm-systems-inference-concepts-research/labs/lab07_moe_routing_expert_parallelism.py</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/cmu-11868-llm-systems-inference--07-moe-routing-and-tensor-expert-parallelism.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="cmu-11868-llm-systems-inference--08-nvidia-dynamo-and-slo-goodput-economics.html">Next: Optimizing Raw Speed Breaks User… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/cmu-11868-llm-systems-inference-concepts-research/07-moe-routing-and-tensor-expert-parallelism.md</code></p>
+  </article>
+</main>
+</body>
+</html>

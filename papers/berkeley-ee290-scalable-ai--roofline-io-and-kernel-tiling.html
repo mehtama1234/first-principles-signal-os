@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Cutting Math Operations Often Leaves a Fast AI Chip Waiting — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/berkeley-ee290-scalable-ai--roofline-io-and-kernel-tiling.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Berkeley Ee290 Scalable Ai</span>
+    <p class="eyebrow">Waiting and Moving Data</p>
+    <h1>Why Cutting Math Operations Often Leaves a Fast <em>AI Chip Waiting</em></h1>
+    <p class="lead">Every AI chip faces two separate physical ceilings: how fast its math circuits multiply numbers, and how fast bytes travel from large off-chip memory into tiny fast on-chip memory. Modern chips do math far faster than they can move bytes across that memory path.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why can a fast AI chip sit mostly idle even when you shrink the total math work?</h2><p>Every AI chip faces two separate physical ceilings: how fast its math circuits multiply numbers, and how fast bytes travel from large off-chip memory into tiny fast on-chip memory. Modern chips do math far faster than they can move bytes across that memory path.</p>
+<p>Because of that mismatch, shrinking total math steps often saves zero wall-clock time. If a program writes huge temporary tables out to off-chip memory and reads them right back, the math circuits spend most of their time waiting on data trips. Real production stacks routinely use only <strong>20% to 35%</strong> of peak chip math speed for exactly this reason.</p></section><section class="sec"><h2>Why Unfused Temporary Tables and Uneven Padding Stall Fast Chips</h2><p>Speed depends on how many math steps a program completes for every byte it moves from off-chip memory. Below a hardware crossover point, the chip is strictly memory-bound and math circuits sit idle waiting for data.</p>
+<p>Two common patterns trap modern AI models below that crossover point:</p>
+<ul class="s2s-list"><li><strong>Giant temporary cross-word lookup tables:</strong> Standard cross-word lookup computes a full grid of pairwise scores across every word-piece, writes that grid to off-chip memory, normalizes it, and reads it right back. At a sequence length of <strong>32,768 word-pieces</strong>, a single score table generates <strong>2 GiB</strong> of off-chip memory traffic per lookup head—turning a modest math step into a severe traffic jam.</li><li><strong>Unaligned specialist groups and stored intermediates:</strong> In split-specialist layers, saving intermediate values explodes memory traffic, while sending uneven counts of word-pieces to each specialist forces hardware number-grid units to pad partial blocks with empty zeros, burning math cycles on blank filler.</li></ul>
+<p>Cutting math operations without reducing off-chip trips leaves run time unchanged—and can even slow a program down if scattered lookups break clean memory reads.</p></section><section class="sec"><h2>Why On-Chip Block Tiling, Transfer Overlap, and Clean Rounding Fix the Root Limit</h2><p>Memory-aware chip programs directly solve the core limit—<strong>Waiting and Moving Data</strong> (<code>waiting_or_movement</code>)—by keeping temporary results inside fast on-chip memory and eliminating empty block filler:</p>
+<ul class="s2s-list"><li><strong>On-chip block tiling with running normalization:</strong> Instead of writing full score tables to off-chip memory, the program loads small blocks into fast on-chip memory, tracks running row maximums and sums locally, and produces the exact same mathematical output without ever storing the huge table off chip. On the backward pass, it recomputes cheap blocks on chip rather than reloading gigabytes from off-chip memory.</li><li><strong>Overlapping memory transfers with clean block rounding:</strong> For split-specialist layers, newer chip programs overlap off-chip memory loads with live math and trim saved backward values. They also snap uneven word-piece groups to exact hardware block boundaries to cut zero-padding waste.</li></ul>
+<p>On Hopper chips, this memory-aware design cut live layer-signal memory by <strong>45%</strong> and delivered <strong>1.86x higher math speed</strong> on a 7-billion-weight model. It reached <strong>213 billion word-pieces per day on 64 chips</strong>, nearly matching an earlier program&#x27;s <strong>225 billion per day on 96 chips</strong>. On Blackwell chips, it achieved <strong>25% faster forward</strong> and <strong>15% faster backward</strong> passes. Snapping uneven groups to clean blocks added an extra <strong>1.16x speedup</strong> under high sparsity.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Answer-changing condition:</strong> Once a program already reuses each loaded byte enough times to sit well above the chip&#x27;s math-to-memory crossover point—such as a very large dense number-grid multiply (<strong>4096 by 4096</strong> or larger)—math circuits are already saturated. Further memory-traffic cuts or recomputation then add overhead without shortening run time.</p>
+<p><strong>How to disprove this explanation:</strong> Run on-chip block tiling and transfer overlap on a workload already far past the math-to-memory crossover point, or on a chip whose off-chip memory matches on-chip memory speed. If tiling still yields large wall-clock speedups under those conditions, then off-chip memory movement is not the governing limit.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Roofline Ridge Point ($I^* = \pi / \beta$)</td><td>The exact ratio of math operations per byte where a GPU shifts from memory-bandwidth-bound to compute-bound</td></tr><tr><td>FlashAttention (SRAM Tiling + Online Softmax)</td><td>Computing exact attention in small on-chip SRAM blocks without writing $O(L^2)$ score matrices to HBM</td></tr><tr><td>SonicMoE (IO Overlap + Tile-Aware Token Rounding)</td><td>Overlapping HBM transfers with compute and snapping MoE token counts to Grouped GEMM tile sizes (ICLR 2026 / <code>arXiv:2512.14080</code>)</td></tr><tr><td>Model FLOPs Utilization (MFU)</td><td>Share of peak GPU math throughput actually achieved in production (often 20–35% due to memory stalls)</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>research/deep-surveys/roofline-io-and-kernel-tiling.md</code></li><li><strong>Source SHA-256:</strong> <code>af0f642261fac65dff4c4e8f79f27ffa0cd85e2525a9a0c73afd28215dabf0fe</code></li><li><strong>Citations:</strong> UC Berkeley EE 290/194 Fall 2026 (<code>raw-material/auto-ingested/lecture2.txt</code>, <code>lecture3.txt</code>, <code>lecture6.txt</code>), Guo, Mishra, Cheng, Stoica, Tri Dao (ICLR 2026 / <code>arXiv:2512.14080</code>, <code>raw-material/frontier-sources/01-sonicmoe-io-tile-roofline.md</code>).</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/berkeley-ee290-scalable-ai--roofline-io-and-kernel-tiling.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="cmu-11868-llm-systems-inference--01-gpu-memory-roofline-and-flashattention.html">Next: Repeating Math Beats Waiting on Slow… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/berkeley-ee290-scalable-ai-concepts-research/roofline-io-and-kernel-tiling.md</code></p>
+  </article>
+</main>
+</body>
+</html>

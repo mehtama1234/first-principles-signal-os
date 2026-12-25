@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Checking Only a Handful of Key Anchor Spots Locks Down an Entire Flow Field — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/eigensteve--reduced-order-models-fluids.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Eigensteve</span>
+    <p class="eyebrow">Waiting &amp; Movement</p>
+    <h1>Why Checking Only a Handful of Key Anchor Spots Locks Down an <em>Entire Flow Field</em></h1>
+    <p class="lead">A detailed airflow simulation divides space into 400,000 tiny cells. It recalculates temperature and speed in every cell thousands of times per second.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Full-Grid Work vs. Eight Chosen Anchor Spots" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · FULL-GRID WORK VS. EIGHT CHOSEN ANCHOR SPOTS</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When a smooth field repeats a few core shapes, checking only key anchor spots rebuilds the entire grid.</text>
+  
+  <rect x="24" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">8 CHOSEN ANCHOR SPOTS ON A FULL FLOW GRID</text>
+  <circle cx="76" cy="132" r="2.6" fill="#8f7d69"/><circle cx="76" cy="174" r="2.6" fill="#8f7d69"/><circle cx="76" cy="216" r="2.6" fill="#8f7d69"/><circle cx="76" cy="258" r="2.6" fill="#8f7d69"/><circle cx="106" cy="132" r="2.6" fill="#8f7d69"/><circle cx="106" cy="174" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="106" cy="216" r="2.6" fill="#8f7d69"/><circle cx="106" cy="258" r="2.6" fill="#8f7d69"/><circle cx="136" cy="132" r="2.6" fill="#8f7d69"/><circle cx="136" cy="174" r="2.6" fill="#8f7d69"/><circle cx="136" cy="216" r="2.6" fill="#8f7d69"/><circle cx="136" cy="258" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="166" cy="132" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="166" cy="174" r="2.6" fill="#8f7d69"/><circle cx="166" cy="216" r="2.6" fill="#8f7d69"/><circle cx="166" cy="258" r="2.6" fill="#8f7d69"/><circle cx="196" cy="132" r="2.6" fill="#8f7d69"/><circle cx="196" cy="174" r="2.6" fill="#8f7d69"/><circle cx="196" cy="216" r="2.6" fill="#8f7d69"/><circle cx="196" cy="258" r="2.6" fill="#8f7d69"/><circle cx="226" cy="132" r="2.6" fill="#8f7d69"/><circle cx="226" cy="174" r="2.6" fill="#8f7d69"/><circle cx="226" cy="216" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="226" cy="258" r="2.6" fill="#8f7d69"/><circle cx="256" cy="132" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="256" cy="174" r="2.6" fill="#8f7d69"/><circle cx="256" cy="216" r="2.6" fill="#8f7d69"/><circle cx="256" cy="258" r="2.6" fill="#8f7d69"/><circle cx="286" cy="132" r="2.6" fill="#8f7d69"/><circle cx="286" cy="174" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="286" cy="216" r="2.6" fill="#8f7d69"/><circle cx="286" cy="258" r="2.6" fill="#8f7d69"/><circle cx="316" cy="132" r="2.6" fill="#8f7d69"/><circle cx="316" cy="174" r="2.6" fill="#8f7d69"/><circle cx="316" cy="216" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="316" cy="258" r="2.6" fill="#8f7d69"/><circle cx="346" cy="132" r="2.6" fill="#8f7d69"/><circle cx="346" cy="174" r="2.6" fill="#8f7d69"/><circle cx="346" cy="216" r="2.6" fill="#8f7d69"/><circle cx="346" cy="258" r="6" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/><circle cx="376" cy="132" r="2.6" fill="#8f7d69"/><circle cx="376" cy="174" r="2.6" fill="#8f7d69"/><circle cx="376" cy="216" r="2.6" fill="#8f7d69"/><circle cx="376" cy="258" r="2.6" fill="#8f7d69"/>
+  <text x="48" y="302" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Rust dots = 8 anchor spots · Grey dots = skipped cells</text>
+
+  <rect x="460" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="476" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">RECONSTRUCTED SMOOTH FIELD WITHOUT FULL-GRID WORK</text>
+  <path d="M490 250 C550 130 620 130 660 198 C700 264 760 256 826 146" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <circle cx="536" cy="176" r="5" fill="#9b4019"/>
+  <circle cx="604" cy="148" r="5" fill="#9b4019"/>
+  <circle cx="672" cy="214" r="5" fill="#9b4019"/>
+  <circle cx="748" cy="236" r="5" fill="#9b4019"/>
+  <circle cx="804" cy="174" r="5" fill="#9b4019"/>
+  <text x="490" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Smooth repeating shapes lock the whole curve from key spots</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Shrinking Variables Still Leaves You Waiting on Every Grid Cell</h2><p>A detailed airflow simulation divides space into 400,000 tiny cells. It recalculates temperature and speed in every cell thousands of times per second.</p>
+<p>An engineer compresses the airflow into 15 repeating shapes and stores only 15 blending weights. Yet when they hit Run, the 15-number model runs almost as slowly as the 400,000-cell original.</p>
+<p>This raises two practical questions:</p>
+<ol class="s2s-olist"><li>Why does shrinking 400,000 numbers to 15 still force 400,000-cell work at every step?</li><li>How can checking only 8 anchor spots rebuild a full 200-cell curved field accurately?</li></ol></section><section class="sec"><h2>How Checking Eight Chosen Anchor Spots Eliminates Full-Grid Work on Smooth Flows</h2><h3>Why do curved physics rules force a tiny model back onto the full grid?</h3>
+<p>For simple straight-line steps, you can pre-calculate how 15 shapes interact once ahead of time. That leaves a tiny 15 × 15 table that runs in microseconds.</p>
+<p>Curved rules such as temperature cubed or chemical burning do not split that way. Cubing a sum differs completely from adding individual cubes. Every step therefore gets stuck rebuilding all 400,000 cells, running the curved formula on every cell, and compressing the result back to 15 numbers. Memory shrank, yet the 400,000-cell traffic jam stayed.</p>
+<h3>How do 8 chosen anchor spots eliminate full-grid work?</h3>
+<p>The output map of the curved burning formula also lives inside a small set of repeating shapes. If 8 shapes span that output map, you do not need all 200 cells to solve for 8 weights.</p>
+<p>You only evaluate the curved rule at 8 anchor spots chosen where the remaining shapes disagree most. From those 8 values alone, a tiny 8-number solve rebuilds the entire field. Online work drops from every grid cell down to just those 8 spots.</p></section><section class="sec"><h2>Where Eight Anchor Spots Miss Sudden Shocks or Moving Fronts</h2><p>Fixed anchor spots assume new flows stay inside the repeating shapes seen during offline training. If a shock wave moves to a brand-new location or a flame ignites in an unseen zone, those 8 fixed spots miss it and accuracy drops.</p></section><section class="sec"><h2>Measured Flow Accuracy: Full-Grid Evaluation vs. Eight Anchor Spots</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>What Was Tested</th><th>Full-Grid Baseline</th><th>8-Anchor Shortcut</th><th>Measured Result</th></tr></thead><tbody><tr><td><strong>Curved Physics Cost (200 grid cells)</strong></td><td>Evaluates curved rule at all <strong>200</strong> cells</td><td>Evaluates curved rule at only <strong>8</strong> anchor spots</td><td><strong>25.0×</strong> less work, <strong>0.6273%</strong> held-out error</td></tr><tr><td><strong>Hyper-Reduction Speedup Check</strong></td><td>Rebuilds full grid at every step</td><td>Evaluates only greedy anchor spots</td><td>Large speedup while preserving field shape</td></tr></tbody></table></div></section><section class="sec"><h2>Five-Step Cause Chain: From Curved Flow Rules Back to Eight Key Spots</h2><ol class="s2s-olist"><li><em>Why did shrinking 400,000 cells to 15 weights fail to speed up curved physics?</em> Curved terms cannot be pre-multiplied on the 15 shapes, forcing full-grid rebuilds at every step.</li><li><em>Why can 8 anchor spots stand in for all 200 cells?</em> The curved output map itself blends only a few repeating spatial shapes.</li><li><em>Why pick anchor spots where remaining shapes disagree most?</em> Choosing maximally distinct spots prevents near-duplicate readings and keeps the 8-number solve stable.</li><li><em>Why did held-out error stay at 0.6273% while work dropped 25.0×?</em> Eight shapes captured nearly all field variation while cutting formula evaluations from 200 down to 8.</li><li><em>What bottom limit does this hit?</em> Waiting &amp; Movement — skipping redundant grid cells breaks the full-grid computing choke point.</li></ol></section><section class="sec boundary"><h2>Exact Disproof Test for Chosen Anchor-Spot Flow Reconstruction</h2><p>Evaluate a curved field across 200 grid cells using all 200 cells versus 8 greedy anchor spots. If 8 anchor spots fail to rebuild held-out fields within 2% error, or fail to cut evaluations by 25×, this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Pinned Sources</h2><ul class="s2s-list"><li><strong>Transcript corpus:</strong> <code>raw-material/youtube-extended/transcripts/reduced-order-models-chapters-11-12/clean/</code> (15 lectures) and <code>raw-material/youtube/transcripts/machine-learning-for-fluid-dynamics/clean/</code> (13 lectures).</li><li><strong>Validated lecture briefs:</strong> <code>analysis/why-ladder/rom-005-pod-for-pdes.md</code>, <code>analysis/why-ladder/rom-006-optimal-pod-expansion.md</code>, <code>analysis/why-ladder/rom-008-pod-with-symmetries.md</code>, <code>analysis/why-ladder/rom-010-ml-roms.md</code>, <code>analysis/why-ladder/rom-011-roms-with-deim.md</code>, <code>analysis/why-ladder/rom-012-pod-and-deim.md</code>.</li><li><strong>Verification scripts:</strong> <code>labs/lab06_reduced_order_models_fluids.py</code>, <code>scripts/disproof_lab/exp_08_deim_hyper_reduction.py</code>.</li></ul>
+<blockquote class="s2s-quote"><strong>Paper names (optional reference):</strong> Proper Orthogonal Decomposition Reduced-Order Model (POD-ROM), Discrete Empirical Interpolation Method (DEIM), Hyper-Reduction, Gappy POD.</blockquote></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/eigensteve--reduced-order-models-fluids.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="eigensteve--sindy-governing-equations.html">Next: Why Smooth Weighted Averages Cancel… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/eigensteve-concepts-research/reduced-order-models-fluids.md</code></p>
+  </article>
+</main>
+</body>
+</html>
