@@ -354,6 +354,6 @@ def get_course_detail(
         "survey_count": len(surveys),
         "lab_count": len(labs),
         "surveys": surveys,
-        "packets": packets[:60],
+        "packets": packets,
         "labs": labs,
     }
