@@ -6,7 +6,7 @@
 
 ---
 
-## Why Subtracting Noisy Neighbors Turns 5% Shaking Into a 1,006% Error
+## Why Dividing Tiny Random Static by a Tiny Time Step Destroys the Real Physical Rule
 
 Suppose you film a swinging weight on a spring and want software to uncover its exact physical rule. The naive plan subtracts neighboring positions to estimate speed, then subtracts neighboring speeds to estimate acceleration.
 

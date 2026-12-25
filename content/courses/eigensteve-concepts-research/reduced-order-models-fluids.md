@@ -1,4 +1,4 @@
-# Why Checking Eight Smart Anchor Spots Cuts Giant Flow Simulation Work by 25 Times
+# Why Checking Only a Handful of Key Anchor Spots Locks Down an Entire Flow Field
 
 - **Fundamental Limit:** Waiting & Movement (`waiting_or_movement`)
 - **Verification Scripts:** `labs/lab06_reduced_order_models_fluids.py`, `scripts/disproof_lab/exp_08_deim_hyper_reduction.py`

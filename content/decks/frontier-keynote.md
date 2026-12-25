@@ -133,9 +133,9 @@ Plain everyday words anyone can follow. No advanced math assumed. Every market f
 ---
 
 ## Slide 12
-- **Kicker:** TEST RESULTS
-- **Title:** Fixing the Exact Failure Mode Cuts Error by *14× to 2,455×*
-- **Subhead:** Why does targeting the root physical limit beat brute-force tuning in every repeatable two-second test below?
+- **Kicker:** MEASURED BREAK TESTS
+- **Title:** Fixing the Root Physical Limit Beats *Brute-Force Tuning* Every Time
+- **Subhead:** Why does removing the exact cause of noise, drift, or wall error outperform throwing more data at the problem?
 - **Visual:** `verified_proofs`
 - **CalloutDark:** **Why This Holds Up Under Scrutiny:** Every claim is backed by an open break-test that shows the naive method failing and proves the exact fix.
 - **Notes:** Every bar comes from a fixed-seed test anyone can re-run in two seconds with no special hardware.

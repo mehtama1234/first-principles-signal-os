@@ -176,14 +176,14 @@ SVG_COVER_ART = """
   <text x="46" y="180" font-size="12" font-family="'Inter Tight', sans-serif" font-weight="500" fill="#211a16">Hard-Wall Verified System</text>
   <text x="46" y="198" font-size="11" font-family="'JetBrains Mono', monospace" fill="#54493f">Milliseconds · 0 wall crossings</text>
 
-  <!-- Bottom verified-metrics strip (real physical findings, no internal codes) -->
+  <!-- Bottom conceptual mechanism strip -->
   <rect x="28" y="274" width="414" height="38" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
   <line x1="166" y1="274" x2="166" y2="312" stroke="#211a16" stroke-width="1"/>
   <line x1="304" y1="274" x2="304" y2="312" stroke="#211a16" stroke-width="1"/>
   <g font-family="'JetBrains Mono', monospace">
-    <text x="36" y="288" font-size="9.5" fill="#54493f">WEAK WALLS</text><text x="36" y="303" font-size="11" font-weight="500" fill="#9b4019">58.2% heat err</text>
-    <text x="174" y="288" font-size="9.5" fill="#54493f">LOCKED WALLS</text><text x="174" y="303" font-size="11" font-weight="500" fill="#211a16">0.07% (877×)</text>
-    <text x="312" y="288" font-size="9.5" fill="#54493f">BRAKE LAYER</text><text x="312" y="303" font-size="11" font-weight="500" fill="#211a16">0 wall breaches</text>
+    <text x="36" y="288" font-size="9.5" fill="#54493f">LOCAL RULE ONLY</text><text x="36" y="303" font-size="10.5" font-weight="500" fill="#9b4019">Misses whole shift</text>
+    <text x="174" y="288" font-size="9.5" fill="#54493f">WALLS PINNED</text><text x="174" y="303" font-size="10.5" font-weight="500" fill="#211a16">Curve locks true</text>
+    <text x="312" y="288" font-size="9.5" fill="#54493f">SAFETY BRAKE</text><text x="312" y="303" font-size="10.5" font-weight="500" fill="#211a16">Trims before wall</text>
   </g>
 </svg>
 """

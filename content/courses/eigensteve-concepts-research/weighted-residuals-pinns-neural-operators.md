@@ -1,4 +1,4 @@
-# Why a Near-Zero Interior Physics Score Can Still Hide a 58% Real Temperature Error
+# Why a Model Can Obey the Heat Law Inside and Still Get Every Temperature Wrong
 
 - **Primary Source:** Romulo M. Silva & Alvaro L. G. A. Coutinho, *Physics-Based Machine Learning: Lecture Notes* (`arXiv:2612.17513v1`, submitted 10 Dec 2026; verified metadata mirror: `https://dimensionlab.org/papers/2612.17513`).
 - **Fundamental Limit:** Hard Boundary Law (`boundary_constraint`) & Missing Data Coverage (`sample_support`)
@@ -8,7 +8,7 @@
 
 ---
 
-## Why a Tiny Interior Score (0.000589) Can Still Hide a 58.18% Real Error
+## Why Local Neighbor Bends Cannot See a Whole-Bar Shift Until the Ends Are Pinned
 
 Consider a straight metal bar with both ends clamped to ice blocks at zero degrees and a heater warming the middle. At every interior spot, heat obeys one local rule: if a spot is hotter than its left and right neighbors, heat flows out; if colder, heat flows in. That local rule checks only how sharply temperature bends.
 

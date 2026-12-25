@@ -407,6 +407,38 @@ export function LibraryView({
             {filteredCourses.map((c) => {
               const active =
                 (isFlagship && c.repo === 'eigensteve-concepts-research') || selectedRepo === c.repo;
+              const COURSE_HOOKS: Record<string, string> = {
+                'eigensteve-concepts-research': 'Why moving waves, noisy sensors, and tipping machines break naive math',
+                'apmonitor-interactive-control-engineering-concepts-research': 'Why dead time, valve limits, and coupled loops make plants oscillate',
+                'jax-ml-scaling-book-concepts-research': 'Why fast AI chips sit idle waiting on memory wires and links',
+                'google-deepmind-scaling-book-concepts-research': 'Why moving bytes across chips costs more time than doing sums',
+                'mechanistic-interpretability-unified-concepts-research': 'Why one neuron packs dozens of concepts — and how to untangle them',
+                'princeton-warren-powell-sda-concepts-research': 'Why every decision under uncertainty reduces to four policy families',
+                'stanford-cs144-computer-networking-concepts-research': 'Why independent senders share one crowded wire without a central boss',
+                'umar-jamil-distributed-training-concepts-research': 'Why splitting giant models across chips trades memory for link delay',
+                'cmu-11868-llm-systems-inference-concepts-research': 'Why reading a prompt and writing words clash on the same chip',
+                'd2l-dive-into-deep-learning-concepts-research': 'Why gradient flow, memory ceilings, and alignment shape modern models',
+                'nvidia-rl-for-real-concepts-research': 'Why simulated robot policies break on real friction and contact forces',
+                'ai-for-systems-unified-concepts-research': 'Why automated code search needs strict verifiers to avoid gaming scores',
+                'berkeley-ee290-scalable-ai-concepts-research': 'Why memory tiling, sparse routing, and guardrails govern live AI',
+                'gpu-compute-financing-neoclouds-concepts-research': 'Why power hookups, depreciation, and contract lock-in drive chip finance',
+                'mlsys-2026-systems-concepts-research': 'Why kernel fusion and memory layout beat raw peak chip speed',
+                'salp-letter-5-q3-2026-concepts-research': 'Why memory walls and compute bottlenecks shape AI market economics',
+                'small-language-models-production-serving-concepts-research': 'Why routing easy tasks to small models cuts cost without losing quality',
+              };
+              const DOMAIN_HOOKS: Record<string, string> = {
+                'AI Systems & Scaling': 'Why memory wires and communication links set real AI speed',
+                'Control & Dynamical Systems': 'Why feedback, delay, and physical boundaries govern real machines',
+                'Robotics & Physical AI': 'Why contact forces and real-world friction break naive motion plans',
+                'Reinforcement Learning & Agents': 'Why delayed rewards and hidden states make sequential choices hard',
+                'Deep Learning & Generative Models': 'Why representation shape decides what a model can learn cleanly',
+                'Physics, Geometry & Information': 'Why symmetry and conservation laws narrow what is physically possible',
+                'Safety & Statistical Reasoning': 'Why rare edge cases and proxy scores fool average-case checks',
+                'Game Theory & Incentives': 'Why rational players can lock into worse outcomes without shared rules',
+                'Markets & Capital Allocation': 'Why physical supply bottlenecks drive real-world capital returns',
+                'Research & First Principles': 'Why starting from root physical limits beats trial-and-error tuning',
+              };
+              const hook = COURSE_HOOKS[c.repo] || DOMAIN_HOOKS[c.domain] || 'Plain-language breakdown of root physical and data limits';
               return (
                 <button
                   key={c.repo}
@@ -415,16 +447,15 @@ export function LibraryView({
                   className="sos-card"
                   style={{
                     textAlign: 'left',
-                    padding: '0.55rem 0.7rem',
+                    padding: '0.62rem 0.78rem',
                     cursor: 'pointer',
                     borderColor: active ? 'var(--sos-accent)' : undefined,
                     background: active ? 'var(--sos-accent-soft)' : 'var(--sos-subtle)',
                   }}
                 >
                   <div style={{ fontWeight: 700, fontSize: '0.84rem', lineHeight: 1.25 }}>{c.title}</div>
-                  <div className="sos-muted" style={{ fontSize: '0.73rem', marginTop: '0.15rem' }}>{c.domain}</div>
-                  <div className="sos-mono sos-muted" style={{ fontSize: '0.71rem', marginTop: '0.3rem' }}>
-                    {c.mml_count} Guides · {c.survey_count} Writeups · {c.lab_count} Tests
+                  <div className="sos-muted" style={{ fontSize: '0.73rem', marginTop: '0.2rem', lineHeight: 1.35 }}>
+                    {hook}
                   </div>
                 </button>
               );

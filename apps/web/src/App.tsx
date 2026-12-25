@@ -246,17 +246,17 @@ export function App() {
         figure={
           <div style={{ background: '#fbf8f2', border: '1.5px solid #211a16', borderRadius: 6, padding: '14px 16px', maxWidth: 380, boxShadow: '4px 4px 0 rgba(15,11,9,0.22)' }}>
             <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.7rem', letterSpacing: '0.07em', color: '#54493f', textTransform: 'uppercase', marginBottom: 6 }}>
-              THE HIDDEN WALL TRAP
+              WHY LOCAL RULES MISS A WHOLE-BAR SHIFT
             </div>
-            <svg viewBox="0 0 340 112" role="img" aria-label="Tiny inside score hiding 58 percent real heat error until walls are locked" style={{ width: '100%', height: 'auto', display: 'block' }}>
+            <svg viewBox="0 0 340 112" role="img" aria-label="A local heat rule can look perfect inside while the whole curve floats off the pinned walls" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <rect x="0" y="0" width="340" height="112" rx="4" fill="#f4ede1" stroke="#dccfba" strokeWidth="1" />
               <line x1="20" y1="92" x2="320" y2="92" stroke="#8f7d69" strokeWidth="1" />
               <line x1="20" y1="14" x2="20" y2="92" stroke="#9b4019" strokeWidth="1.8" strokeDasharray="4 3" />
               <line x1="320" y1="14" x2="320" y2="92" stroke="#9b4019" strokeWidth="1.8" strokeDasharray="4 3" />
               <path d="M 20 92 Q 170 36 320 92" fill="none" stroke="#211a16" strokeWidth="2.4" />
               <path d="M 20 62 Q 170 16 320 62" fill="none" stroke="#9b4019" strokeWidth="2" strokeDasharray="6 4" />
-              <text x="28" y="20" fontSize="10" fontFamily="'JetBrains Mono', monospace" fill="#9b4019">Weak walls: 58.2% real heat error</text>
-              <text x="28" y="106" fontSize="10" fontFamily="'JetBrains Mono', monospace" fill="#211a16">Locked walls: 0.07% error (877× cleaner)</text>
+              <text x="28" y="20" fontSize="10" fontFamily="'JetBrains Mono', monospace" fill="#9b4019">Same inside bend, wrong everywhere</text>
+              <text x="28" y="106" fontSize="10" fontFamily="'JetBrains Mono', monospace" fill="#211a16">Pin both ends to lock the true curve</text>
             </svg>
           </div>
         }
@@ -270,21 +270,21 @@ export function App() {
               className="sos-nav-btn"
               onClick={() => { setSelectedSlug('weighted-residuals-pinns-neural-operators'); setTab('library'); }}
             >
-              Why weak walls hide 58% error →
+              Why local rules miss whole-bar shifts →
             </button>
             <button
               type="button"
               className="sos-nav-btn"
               onClick={() => { setSelectedSlug('sindy-governing-equations'); setTab('library'); }}
             >
-              Why 5% static explodes rules →
+              Why subtracting noisy readings fails →
             </button>
             <button
               type="button"
               className="sos-nav-btn"
               onClick={() => setTab('lab')}
             >
-              Try breaking the physics →
+              Drag the live physics sandboxes →
             </button>
           </div>
           <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>

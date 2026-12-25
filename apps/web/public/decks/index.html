@@ -57,13 +57,13 @@
     
         <section class="slide active" data-idx="0">
           <div class="kicker">WHY REAL-WORLD MODELS WORK — AND WHERE THEY BREAK</div>
-          <h1>A Tiny Inside Score Can Still Hide a <em>58% Real-World Error</em></h1>
-          <p class="lead">Every slide below opens with a concrete physical puzzle, explains directly why the usual shortcut fails, shows the measured fix in plain words, and states the exact condition that breaks it.</p>
+          <h1>A Model Can Obey the Rule Inside — <em>and Still Be Wrong Everywhere</em></h1>
+          <p class="lead">Every slide below opens with a surprising physical puzzle, explains directly why the usual shortcut fails, shows the real mechanism that fixes it, and states the exact condition where even the fix breaks.</p>
           <div class="kpi-grid">
-            <div class="kpi"><strong class="guide-num">58% → 0.07%</strong><span>Heat error when physical walls are locked (877× cleaner)</span></div>
-            <div class="kpi"><strong class="guide-num">1,006% → 0.41%</strong><span>Rule error under 5% static using smooth averages (2,455×)</span></div>
-            <div class="kpi"><strong class="guide-num">75% → 0.50%</strong><span>Fit error under 10% broken spikes using plain distance</span></div>
-            <div class="kpi"><strong class="guide-num">200 → 8 spots</strong><span>Smart anchor points matching a full grid (25× less work)</span></div>
+            <div class="kpi"><strong>Local ≠ Global</strong><span>Adding 50° to an entire bar leaves every neighbor bend unchanged until the walls are pinned.</span></div>
+            <div class="kpi"><strong>Smooth &gt; Subtract</strong><span>Dividing random static by a tiny time step blows up noise; smooth bump averages cancel it first.</span></div>
+            <div class="kpi"><strong>Plain &gt; Squared</strong><span>One broken reading ten times off pulls a hundred times harder under squared error; plain distance ignores it.</span></div>
+            <div class="kpi"><strong>Key Spots &gt; Full Grid</strong><span>Smooth physical fields repeat core shapes, so checking a few anchor spots locks down the whole field.</span></div>
           </div>
           <div class="foot-note">Use ← / → arrow keys or click Next · Print / Save PDF anytime · <a href="../index.html">Open Interactive Guide ↗</a></div>
         </section>
@@ -229,7 +229,7 @@
         </section>
         <section class="slide" data-idx="5">
           <div class="kicker">WAITING &amp; MOVING DATA</div>
-          <h2>Why Checking Eight Smart Anchor Spots Cuts Giant Flow Simulation Work by 25 Times</h2>
+          <h2>Why Checking Only a Handful of Key Anchor Spots Locks Down an Entire Flow Field</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
@@ -273,7 +273,7 @@
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">Why Subtracting Noisy Neighbors Turns 5% Shaking Into a 1,006% Error</div>
+                <div class="label">Why Dividing Tiny Random Static by a Tiny Time Step Destroys the Real Physical Rule</div>
                 <p>Suppose you film a swinging weight on a spring and want software to uncover its exact physical rule. The naive plan subtracts neighboring positions to estimate speed, then subtracts neighboring speeds to estimate acceleration. With even 5% camera jitter, that naive plan breaks completely. This raises two sharp questions:</p>
               </div>
               <div class="card">
@@ -389,11 +389,11 @@
         </section>
         <section class="slide" data-idx="9">
           <div class="kicker">HARD PHYSICAL BOUNDARY LAW</div>
-          <h2>Why a Near-Zero Interior Physics Score Can Still Hide a 58% Real Temperature Error</h2>
+          <h2>Why a Model Can Obey the Heat Law Inside and Still Get Every Temperature Wrong</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">Why a Tiny Interior Score (0.000589) Can Still Hide a 58.18% Real Error</div>
+                <div class="label">Why Local Neighbor Bends Cannot See a Whole-Bar Shift Until the Ends Are Pinned</div>
                 <p>Consider a straight metal bar with both ends clamped to ice blocks at zero degrees and a heater warming the middle. At every interior spot, heat obeys one local rule: if a spot is hotter than its left and right neighbors, heat flows out; if colder, heat flows in. That local rule checks only how sharply temperature bends. When engineers train a neural network to obey that local bend rule, two puzzles appear:</p>
               </div>
               <div class="card">

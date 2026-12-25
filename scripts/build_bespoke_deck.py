@@ -101,13 +101,13 @@ def main() -> None:
         f"""
         <section class="slide active" data-idx="0">
           <div class="kicker">WHY REAL-WORLD MODELS WORK — AND WHERE THEY BREAK</div>
-          <h1>A Tiny Inside Score Can Still Hide a <em>58% Real-World Error</em></h1>
-          <p class="lead">Every slide below opens with a concrete physical puzzle, explains directly why the usual shortcut fails, shows the measured fix in plain words, and states the exact condition that breaks it.</p>
+          <h1>A Model Can Obey the Rule Inside — <em>and Still Be Wrong Everywhere</em></h1>
+          <p class="lead">Every slide below opens with a surprising physical puzzle, explains directly why the usual shortcut fails, shows the real mechanism that fixes it, and states the exact condition where even the fix breaks.</p>
           <div class="kpi-grid">
-            <div class="kpi"><strong class="guide-num">58% → 0.07%</strong><span>Heat error when physical walls are locked (877× cleaner)</span></div>
-            <div class="kpi"><strong class="guide-num">1,006% → 0.41%</strong><span>Rule error under 5% static using smooth averages (2,455×)</span></div>
-            <div class="kpi"><strong class="guide-num">75% → 0.50%</strong><span>Fit error under 10% broken spikes using plain distance</span></div>
-            <div class="kpi"><strong class="guide-num">200 → 8 spots</strong><span>Smart anchor points matching a full grid (25× less work)</span></div>
+            <div class="kpi"><strong>Local ≠ Global</strong><span>Adding 50° to an entire bar leaves every neighbor bend unchanged until the walls are pinned.</span></div>
+            <div class="kpi"><strong>Smooth &gt; Subtract</strong><span>Dividing random static by a tiny time step blows up noise; smooth bump averages cancel it first.</span></div>
+            <div class="kpi"><strong>Plain &gt; Squared</strong><span>One broken reading ten times off pulls a hundred times harder under squared error; plain distance ignores it.</span></div>
+            <div class="kpi"><strong>Key Spots &gt; Full Grid</strong><span>Smooth physical fields repeat core shapes, so checking a few anchor spots locks down the whole field.</span></div>
           </div>
           <div class="foot-note">Use ← / → arrow keys or click Next · Print / Save PDF anytime · <a href="../index.html">Open Interactive Guide ↗</a></div>
         </section>"""
