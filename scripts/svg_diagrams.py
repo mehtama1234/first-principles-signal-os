@@ -571,6 +571,151 @@ def svg_frontier_six_laws_matrix(caption: str = "") -> str:
     )
 
 
+def svg_platform_five_layer_architecture(caption: str = "") -> str:
+    layers = [
+        ("LAYER 5 · FIVE SHARED PRODUCT SURFACES & HUMAN SIGN-OFF", "Field Map · Problem Advisor · Live Demos · White Papers & Decks · Human Review Gate", "#3a2e26", "#211a16", "#fbf8f2", "#e3b98f"),
+        ("LAYER 4 · LIVE BREAK-TEST SANDBOX", "Repeatable Python checks & interactive browser sliders that show the exact failure live", "#fbf8f2", "#211a16", "#211a16", "#54493f"),
+        ("LAYER 3 · SIX REUSABLE MODULAR BUILDING BLOCKS", "Moving-Frame · Smooth-Window · Plain-Distance · Hard-Wall · Safety Brake · Doubt Audit", "rgba(155,64,25,0.12)", "#9b4019", "#9b4019", "#211a16"),
+        ("LAYER 2 · CANONICAL PLAIN-LANGUAGE MARKDOWN CORPUS", "Standalone conceptual headings · Deep Why? puzzles · Explicit break conditions · Zero jargon", "#fbf8f2", "#211a16", "#211a16", "#54493f"),
+        ("LAYER 1 · PINNED EVIDENCE VAULT", "Exact primary source files · Permanent fingerprint hashes · Honest reading scope", "#ece4d5", "#211a16", "#211a16", "#54493f"),
+    ]
+    rows = []
+    for idx, (head, sub, bg, stroke, hcol, scol) in enumerate(layers):
+        y = 74 + idx * 52
+        rows.append(
+            f'<rect x="36" y="{y}" width="808" height="42" rx="6" fill="{bg}" stroke="{stroke}" stroke-width="1.5"/>'
+            f'<text x="54" y="{y+17}" font-family="\'JetBrains Mono\',monospace" font-size="10.5" font-weight="500" fill="{hcol}" letter-spacing="0.06em">{_esc(head)}</text>'
+            f'<text x="54" y="{y+33}" font-family="\'Inter Tight\',sans-serif" font-size="12.5" fill="{scol}">{_esc(sub)}</text>'
+        )
+        if idx < len(layers) - 1:
+            ay = y + 42
+            rows.append(f'<line x1="440" y1="{ay}" x2="440" y2="{ay+10}" stroke="#9b4019" stroke-width="1.8"/>')
+    body = f"""
+  <rect x="24" y="66" width="832" height="268" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  {''.join(rows)}
+"""
+    return _frame(
+        "Platform System Design · Five-Layer Architecture From Evidence to Safe Hardware",
+        caption or "One canonical Markdown core and six reusable physical building blocks power every white paper, deck, and live sandbox.",
+        body,
+    )
+
+
+def svg_modular_building_blocks_bus(caption: str = "") -> str:
+    blocks = [
+        ("Moving", "Frame", "Center waves"),
+        ("Smooth", "Window", "Cancel static"),
+        ("Plain", "Distance", "Ignore spikes"),
+        ("Hard-Wall", "Wrapper", "Pin edges"),
+        ("Safety", "Brake", "Trim push"),
+        ("Doubt", "Audit", "Keep GPS lock"),
+    ]
+    b_svg = []
+    for i, (t1, t2, s) in enumerate(blocks):
+        x = 148 + i * 96
+        is_focus = i in (3, 4)
+        fill = "#3a2e26" if is_focus else "#fbf8f2"
+        stroke = "#9b4019" if is_focus else "#211a16"
+        tc = "#e3b98f" if is_focus else "#211a16"
+        sc = "#fbf8f2" if is_focus else "#54493f"
+        b_svg.append(
+            f'<rect x="{x}" y="124" width="88" height="128" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+            f'<text x="{x+10}" y="152" font-family="\'JetBrains Mono\',monospace" font-size="10.5" font-weight="500" fill="{tc}">{_esc(t1)}</text>'
+            f'<text x="{x+10}" y="167" font-family="\'JetBrains Mono\',monospace" font-size="10.5" font-weight="500" fill="{tc}">{_esc(t2)}</text>'
+            f'<text x="{x+10}" y="196" font-family="\'Inter Tight\',sans-serif" font-size="11.5" fill="{sc}">{_esc(s)}</text>'
+            f'<circle cx="{x+44}" cy="234" r="4" fill="#9b4019"/>'
+        )
+        if i < len(blocks) - 1:
+            b_svg.append(f'<line x1="{x+88}" y1="188" x2="{x+96}" y2="188" stroke="#9b4019" stroke-width="2"/>')
+    body = f"""
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Left input box -->
+  <rect x="38" y="138" width="96" height="102" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="48" y="168" font-family="'JetBrains Mono',monospace" font-size="10" fill="#54493f">RAW STREAM</text>
+  <text x="48" y="188" font-family="'Inter Tight',sans-serif" font-size="12" fill="#211a16">Cooling · Grid</text>
+  <text x="48" y="206" font-family="'Inter Tight',sans-serif" font-size="12" fill="#211a16">Drone · Chip</text>
+  <line x1="134" y1="188" x2="148" y2="188" stroke="#9b4019" stroke-width="2"/>
+  {''.join(b_svg)}
+  <line x1="716" y1="188" x2="734" y2="188" stroke="#9b4019" stroke-width="2"/>
+  <!-- Right output box -->
+  <rect x="734" y="138" width="108" height="102" rx="6" fill="#9b4019" stroke="#211a16" stroke-width="1.5"/>
+  <text x="744" y="168" font-family="'JetBrains Mono',monospace" font-size="10" fill="#e3b98f">SAFE OUTPUT</text>
+  <text x="744" y="190" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#fbf8f2">Wall-locked</text>
+  <text x="744" y="208" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#fbf8f2">command</text>
+  <text x="148" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Swap any learned model underneath without losing physical wall locks, spike defense, or live doubt checks</text>
+"""
+    return _frame(
+        "Reusable Modular Building Blocks · Composable Physical Safety Bus",
+        caption or "Six independent building blocks snap around any learned model so teams never rebuild physical safety from scratch.",
+        body,
+    )
+
+
+def svg_field_sota_trajectory_chart(caption: str = "") -> str:
+    body = """
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="76" y1="274" x2="824" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="76" y1="102" x2="76" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="76" y1="158" x2="824" y2="158" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="76" y1="216" x2="824" y2="216" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- Soft-score curve plateauing -->
+  <path d="M90 258 C220 228 360 198 520 194 C640 192 730 194 810 196" fill="none" stroke="#8f7d69" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- Hard physical guarantee curve rising steeply -->
+  <path d="M90 264 C230 252 380 218 520 156 C640 122 730 116 810 112" fill="none" stroke="#9b4019" stroke-width="3"/>
+  <!-- Milestone dots -->
+  <circle cx="190" cy="252" r="5" fill="#211a16"/>
+  <circle cx="410" cy="200" r="5.5" fill="#9b4019"/>
+  <circle cx="620" cy="130" r="6" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <circle cx="790" cy="113" r="6" fill="#3a2e26" stroke="#9b4019" stroke-width="2"/>
+  <text x="150" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">2020 · Soft scores</text>
+  <text x="352" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">2023 · Fast maps</text>
+  <text x="556" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">2026 · Hard walls</text>
+  <text x="720" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">2028 · Verified fleet</text>
+  <text x="480" y="182" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Soft-score shortcuts plateau on real hardware</text>
+  <text x="410" y="98" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Hard walls + safety brakes + memory-aware chips</text>
+"""
+    return _frame(
+        "State of the Field · 2020–2028 Trajectory Into Physical-World AI",
+        caption or "Soft training scores plateau on real hardware; the next wave wins with hard walls, fast maps, and live self-checks.",
+        body,
+    )
+
+
+def svg_trends_subtrends_map(caption: str = "") -> str:
+    cols = [
+        ("1. Hard Walls", ["Built-in edge rules", "Live error bounds", "Millisecond brakes"]),
+        ("2. Fast Maps", ["One-pass physics", "8 anchor spots", "Moving-wave frames"]),
+        ("3. Clean Sensing", ["Smooth bump wear", "Plain-distance fit", "Live doubt alarm"]),
+        ("4. Chip Memory", ["On-chip block reuse", "Split read / write", "Small verified AI"]),
+        ("5. Honest Proof", ["Causal path swaps", "Live break tests", "Human sign-off"]),
+    ]
+    parts = []
+    for i, (head, subs) in enumerate(cols):
+        x = 34 + i * 164
+        parts.append(
+            f'<rect x="{x}" y="80" width="154" height="36" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/>'
+            f'<text x="{x+10}" y="103" font-family="\'JetBrains Mono\',monospace" font-size="11" font-weight="500" fill="#e3b98f">{_esc(head)}</text>'
+        )
+        for j, sub in enumerate(subs):
+            y = 128 + j * 62
+            is_hi = i == 0 and j == 0
+            bg = "rgba(155,64,25,0.12)" if is_hi else "#fbf8f2"
+            st = "#9b4019" if is_hi else "#211a16"
+            parts.append(
+                f'<rect x="{x}" y="{y}" width="154" height="50" rx="6" fill="{bg}" stroke="{st}" stroke-width="1.3"/>'
+                f'<text x="{x+10}" y="{y+30}" font-family="\'Inter Tight\',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">{_esc(sub)}</text>'
+            )
+    body = f"""
+  <rect x="24" y="68" width="832" height="262" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  {''.join(parts)}
+"""
+    return _frame(
+        "Conference Landscape · Five Macro Trends and Fifteen Concrete Subtrends",
+        caption or "Every major movement in real-world AI maps cleanly onto five macro trends and fifteen verifiable subtrends.",
+        body,
+    )
+
+
 DIAGRAM_REGISTRY = {
     "heat_bar_boundary": svg_heat_bar_boundary,
     "moving_wave_frame": svg_moving_wave_frame,
@@ -588,12 +733,20 @@ DIAGRAM_REGISTRY = {
     "circuit_intervention": svg_circuit_intervention,
     "market_incentive_equilibrium": svg_market_incentive_equilibrium,
     "frontier_six_laws_matrix": svg_frontier_six_laws_matrix,
+    "platform_five_layer_architecture": svg_platform_five_layer_architecture,
+    "modular_building_blocks_bus": svg_modular_building_blocks_bus,
+    "field_sota_trajectory_chart": svg_field_sota_trajectory_chart,
+    "trends_subtrends_map": svg_trends_subtrends_map,
 }
 
 
 def pick_diagram_key(rel_path: str, title: str, text: str) -> str:
     """Deterministically match each canonical .md file to its best explanatory SVG diagram."""
     s = f"{rel_path} {title}".lower()
+    if "platform-system-design" in s or "modular-blocks" in s:
+        return "platform_five_layer_architecture"
+    if "field-sota-trends" in s or "subtrends" in s:
+        return "field_sota_trajectory_chart"
     if "weighted-residuals" in s or "pinn" in s or "ip-01" in s or "boundary" in s or "heat" in s:
         return "heat_bar_boundary"
     if "svd" in s or "moving wave" in s or "low-rank" in s or "coordinate" in s:

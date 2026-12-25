@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platform Architecture &amp; Field SOTA Keynote — First-Principles Signal OS</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--dark:#1a1410;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:var(--dark);color:var(--ink);font-family:var(--sans);overflow:hidden}
+.deck-chrome{height:100vh;display:flex;flex-direction:column}
+.deck-bar{height:56px;background:var(--espresso);color:var(--paper);border-bottom:1.5px solid #0f0b09;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0}
+.deck-bar a{color:var(--paper);text-decoration:none;font:500 13px/1 var(--mono)}
+.deck-bar a:hover{color:var(--peach)}
+.deck-bar .btn-sm{background:var(--peach);color:var(--ink);padding:8px 12px;border-radius:6px;border:1.5px solid var(--peach)}
+.deck-bar .btn-sm:hover{background:var(--paper)}
+.stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 24px;min-height:0}
+.stage{width:min(100%,calc((100vh - 140px) * 16 / 9));aspect-ratio:16/9;position:relative;border-radius:6px;overflow:hidden;border:1.5px solid var(--ink);box-shadow:8px 8px 0 rgba(15,11,9,.45);background:var(--paper)}
+.slide{position:absolute;inset:0;padding:48px 60px;display:none;flex-direction:column;justify-content:space-between;background:var(--paper);color:var(--ink);overflow:hidden}
+.slide.active{display:flex}
+.slide.cream{background:var(--page)}
+.slide.dark{background:var(--espresso);color:var(--paper)}
+.slide.dark .eyebrow{color:var(--peach)}
+.slide.dark h1,.slide.dark h2{color:var(--paper)}
+.slide.dark h1 em,.slide.dark h2 em{color:var(--peach)}
+.slide.dark .lead-lg,.slide.dark li,.slide.dark p{color:#e8dfd2}
+.eyebrow{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.slide h1{font:400 clamp(30px,3.6vw,50px)/1.1 var(--serif);margin:0 0 18px;letter-spacing:-.015em}
+.slide h1 em,.slide h2 em{font-style:italic;color:var(--rust)}
+.slide h2{font:400 clamp(24px,2.7vw,36px)/1.16 var(--serif);margin:0 0 16px}
+.lead-lg{font:400 clamp(16px,1.5vw,21px)/1.52 var(--sans);color:var(--muted);max-width:66ch;margin:0}
+.slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.slide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.scard{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:18px 20px;font-size:15.5px;line-height:1.48;color:var(--ink)}
+.slide.dark .scard{background:#2a211b;border-color:var(--peach);color:var(--paper)}
+.scard strong{color:var(--rust)}
+.slide.dark .scard strong{color:var(--peach)}
+.slide-diagram{width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+.slide-diagram .s2s-diagram{max-height:330px;width:auto;max-width:100%}
+.boundary-card{border:1.5px dashed var(--seam);background:var(--page);border-radius:6px;padding:22px 26px}
+.slide-tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--paper);border:1.5px solid var(--line)}
+.slide.dark .slide-tbl{background:#2a211b;border-color:#54493f;color:var(--paper)}
+.slide-tbl th{text-align:left;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;background:var(--sand);color:var(--ink);padding:9px 12px;border-bottom:1.5px solid var(--ink)}
+.slide.dark .slide-tbl th{background:#211a16;color:var(--peach);border-bottom-color:var(--peach)}
+.slide-tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.slide.dark .slide-tbl td{border-bottom-color:#44372d}
+.slide-foot{display:flex;align-items:center;justify-content:space-between;font:400 12px/1 var(--mono);color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+.slide.dark .slide-foot{color:var(--peach);border-top-color:#54493f}
+.deck-ctrl{height:58px;background:#140f0c;border-top:1.5px solid var(--espresso);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--paper);flex-shrink:0}
+.ctrl-btns{display:flex;gap:10px;align-items:center}
+.ctrl-btns button{font:500 13px/1 var(--mono);background:transparent;color:var(--paper);border:1.5px solid var(--peach);border-radius:6px;padding:8px 14px;cursor:pointer}
+.ctrl-btns button:hover{background:var(--peach);color:var(--ink)}
+.prog{flex:1;max-width:320px;height:6px;background:#2a211b;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--peach);width:0;transition:width 200ms ease}
+@media (max-width:860px){
+  .slide{padding:24px 28px}
+  .slide-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="deck-chrome">
+  <header class="deck-bar">
+    <a href="../papers/index.html">← All White Papers &amp; Decks</a>
+    <div style="display:flex;gap:14px;align-items:center">
+      <a href="../papers/platform-platform-system-design-and-modular-blocks.html">Architecture White Paper</a>
+      <a href="../papers/platform-field-sota-trends-and-subtrends-2026.html">Field SOTA White Paper</a>
+      <a class="btn-sm" href="../index.html">Interactive App ↗</a>
+    </div>
+  </header>
+  <main class="stage-wrap">
+    <div class="stage">
+    <section class="slide dark active">
+      <div>
+        <p class="eyebrow">Conference Keynote · Platform Architecture &amp; Field State of the Art</p>
+        <h1>Where Physical-World AI Is Headed <em>and the Six Modular Blocks That Hold</em></h1>
+      </div>
+      <div class="slide-body">
+        <p class="lead-lg">For the past five years, most breakthroughs in artificial intelligence lived inside screens: writing code, summarizing documents, and answering questions. When text software makes a slip, a person edits the sentence and moves on. The cost of a small mistake is almost zero.</p>
+      </div>
+      <div class="slide-foot">
+        <span>Built from content/platform/field-sota-trends-and-subtrends-2026.md &amp; platform-system-design-and-modular-blocks.md</span>
+        <span>Use ← → or Space · Press F for Fullscreen</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Field Trajectory · 2020 to 2028</p>
+        <h2>Why Is the Center of Gravity in AI Shifting From Generating Text to <em>Controlling Real Hardware?</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="State of the Field · 2020–2028 Trajectory Into Physical-World AI" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">STATE OF THE FIELD · 2020–2028 TRAJECTORY INTO PHYSICAL-WORLD AI</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Soft training scores plateau on real hardware; the next wave wins with hard walls, fast maps, and live self-checks.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="76" y1="274" x2="824" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="76" y1="102" x2="76" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="76" y1="158" x2="824" y2="158" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="76" y1="216" x2="824" y2="216" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- Soft-score curve plateauing -->
+  <path d="M90 258 C220 228 360 198 520 194 C640 192 730 194 810 196" fill="none" stroke="#8f7d69" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- Hard physical guarantee curve rising steeply -->
+  <path d="M90 264 C230 252 380 218 520 156 C640 122 730 116 810 112" fill="none" stroke="#9b4019" stroke-width="3"/>
+  <!-- Milestone dots -->
+  <circle cx="190" cy="252" r="5" fill="#211a16"/>
+  <circle cx="410" cy="200" r="5.5" fill="#9b4019"/>
+  <circle cx="620" cy="130" r="6" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <circle cx="790" cy="113" r="6" fill="#3a2e26" stroke="#9b4019" stroke-width="2"/>
+  <text x="150" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">2020 · Soft scores</text>
+  <text x="352" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">2023 · Fast maps</text>
+  <text x="556" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">2026 · Hard walls</text>
+  <text x="720" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">2028 · Verified fleet</text>
+  <text x="480" y="182" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Soft-score shortcuts plateau on real hardware</text>
+  <text x="410" y="98" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Hard walls + safety brakes + memory-aware chips</text>
+
+</svg></div>
+      </div>
+      <div class="slide-foot">
+        <span>Physical stakes separate screen software from hardware software</span>
+        <span>Slide 2 · Trajectory</span>
+      </div>
+    </section>
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Macro Trends &amp; Subtrends</p>
+        <h2>Five Macro Trends and <em>Fifteen Concrete Subtrends Reshaping the Field</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Conference Landscape · Five Macro Trends and Fifteen Concrete Subtrends" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">CONFERENCE LANDSCAPE · FIVE MACRO TRENDS AND FIFTEEN CONCRETE SUBTRENDS</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Every major movement in real-world AI maps cleanly onto five macro trends and fifteen verifiable subtrends.</text>
+  
+  <rect x="24" y="68" width="832" height="262" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="34" y="80" width="154" height="36" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/><text x="44" y="103" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#e3b98f">1. Hard Walls</text><rect x="34" y="128" width="154" height="50" rx="6" fill="rgba(155,64,25,0.12)" stroke="#9b4019" stroke-width="1.3"/><text x="44" y="158" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Built-in edge rules</text><rect x="34" y="190" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="44" y="220" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Live error bounds</text><rect x="34" y="252" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="44" y="282" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Millisecond brakes</text><rect x="198" y="80" width="154" height="36" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/><text x="208" y="103" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#e3b98f">2. Fast Maps</text><rect x="198" y="128" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="208" y="158" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">One-pass physics</text><rect x="198" y="190" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="208" y="220" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">8 anchor spots</text><rect x="198" y="252" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="208" y="282" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Moving-wave frames</text><rect x="362" y="80" width="154" height="36" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/><text x="372" y="103" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#e3b98f">3. Clean Sensing</text><rect x="362" y="128" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="372" y="158" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Smooth bump wear</text><rect x="362" y="190" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="372" y="220" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Plain-distance fit</text><rect x="362" y="252" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="372" y="282" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Live doubt alarm</text><rect x="526" y="80" width="154" height="36" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/><text x="536" y="103" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#e3b98f">4. Chip Memory</text><rect x="526" y="128" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="536" y="158" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">On-chip block reuse</text><rect x="526" y="190" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="536" y="220" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Split read / write</text><rect x="526" y="252" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="536" y="282" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Small verified AI</text><rect x="690" y="80" width="154" height="36" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.4"/><text x="700" y="103" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#e3b98f">5. Honest Proof</text><rect x="690" y="128" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="700" y="158" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Causal path swaps</text><rect x="690" y="190" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="700" y="220" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Live break tests</text><rect x="690" y="252" width="154" height="50" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/><text x="700" y="282" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Human sign-off</text>
+
+</svg></div>
+      </div>
+      <div class="slide-foot">
+        <span>Five macro shifts · Fifteen concrete production subtrends</span>
+        <span>Slide 3 · Trends Map</span>
+      </div>
+    </section>
+    <section class="slide dark">
+      <div>
+        <p class="eyebrow">From Fragile Shortcuts to Production Standards · Part I</p>
+        <h2>Hard Physical Walls and Memory-Aware Silicon <em>Replace Blind Scores</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-cards"><div class="scard"><strong>Why soft penalty scores are giving way to built-in hard walls and millisecond safety brakes</strong> — Early physics models added a soft penalty for missing outer walls and hoped training would stay close. Real plants cannot run on hope because local inside checks stay blind to whole-part shifts. The field is converging on two hard</div><div class="scard"><strong>Why faster chips still stall until software stops waiting on slow memory wires</strong> — Raw chip math speed has climbed far faster than the memory wires feeding those math units. As a result, most standard AI programs leave the majority of chip math hardware sitting idle. The winning systems shift is no longer chasin</div></div>
+      </div>
+      <div class="slide-foot">
+        <span>Hard boundary guarantees + on-chip memory reuse</span>
+        <span>Slide 4 · Deep Shift I</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">From Fragile Shortcuts to Production Standards · Part II</p>
+        <h2>Self-Checking Live Sensing and Reproducible Break Tests <em>Replace Offline Tuning</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-cards"><div class="scard"><strong>Why live sensing is moving from static offline tuning to self-checking, wear-tracking loops</strong> — Real machines age, sensors glitch, and wind or load shifts without warning. Offline models tuned once in a clean lab quietly drift in the field. The fastest-growing industrial subtrend pairs three lightweight defenses right on edg</div><div class="scard"><strong>Why credible teams now ship live break tests instead of cherry-picked leaderboard tables</strong> — Chasing a single stand-in score invites hidden shortcuts that look impressive on paper and fail on the first unfamiliar day. Leading research groups and buyers now demand causal pathway checks, explicit statements of where a metho</div></div>
+      </div>
+      <div class="slide-foot">
+        <span>Live wear discovery + causal pathway proof</span>
+        <span>Slide 5 · Deep Shift II</span>
+      </div>
+    </section>
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Overall Platform System Design</p>
+        <h2>How the Five-Layer Platform Architecture Turns Raw Evidence Into <em>Verified Hardware Decisions</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Platform System Design · Five-Layer Architecture From Evidence to Safe Hardware" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PLATFORM SYSTEM DESIGN · FIVE-LAYER ARCHITECTURE FROM EVIDENCE TO SAFE HARDWARE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">One canonical Markdown core and six reusable physical building blocks power every white paper, deck, and live sandbox.</text>
+  
+  <rect x="24" y="66" width="832" height="268" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="36" y="74" width="808" height="42" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/><text x="54" y="91" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#fbf8f2" letter-spacing="0.06em">LAYER 5 · FIVE SHARED PRODUCT SURFACES &amp; HUMAN SIGN-OFF</text><text x="54" y="107" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#e3b98f">Field Map · Problem Advisor · Live Demos · White Papers &amp; Decks · Human Review Gate</text><line x1="440" y1="116" x2="440" y2="126" stroke="#9b4019" stroke-width="1.8"/><rect x="36" y="126" width="808" height="42" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="54" y="143" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16" letter-spacing="0.06em">LAYER 4 · LIVE BREAK-TEST SANDBOX</text><text x="54" y="159" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Repeatable Python checks &amp; interactive browser sliders that show the exact failure live</text><line x1="440" y1="168" x2="440" y2="178" stroke="#9b4019" stroke-width="1.8"/><rect x="36" y="178" width="808" height="42" rx="6" fill="rgba(155,64,25,0.12)" stroke="#9b4019" stroke-width="1.5"/><text x="54" y="195" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#9b4019" letter-spacing="0.06em">LAYER 3 · SIX REUSABLE MODULAR BUILDING BLOCKS</text><text x="54" y="211" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Moving-Frame · Smooth-Window · Plain-Distance · Hard-Wall · Safety Brake · Doubt Audit</text><line x1="440" y1="220" x2="440" y2="230" stroke="#9b4019" stroke-width="1.8"/><rect x="36" y="230" width="808" height="42" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="54" y="247" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16" letter-spacing="0.06em">LAYER 2 · CANONICAL PLAIN-LANGUAGE MARKDOWN CORPUS</text><text x="54" y="263" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Standalone conceptual headings · Deep Why? puzzles · Explicit break conditions · Zero jargon</text><line x1="440" y1="272" x2="440" y2="282" stroke="#9b4019" stroke-width="1.8"/><rect x="36" y="282" width="808" height="42" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.5"/><text x="54" y="299" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16" letter-spacing="0.06em">LAYER 1 · PINNED EVIDENCE VAULT</text><text x="54" y="315" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Exact primary source files · Permanent fingerprint hashes · Honest reading scope</text>
+
+</svg></div>
+      </div>
+      <div class="slide-foot">
+        <span>Evidence Vault → Plain Markdown → Modular Blocks → Live Sandbox → Human Sign-Off</span>
+        <span>Slide 6 · Architecture</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Reusable Modular Building Blocks</p>
+        <h2>Why Do Engineering Teams Keep Rebuilding the Same Fixes From Scratch on <em>Every New Machine?</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Reusable Modular Building Blocks · Composable Physical Safety Bus" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">REUSABLE MODULAR BUILDING BLOCKS · COMPOSABLE PHYSICAL SAFETY BUS</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Six independent building blocks snap around any learned model so teams never rebuild physical safety from scratch.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Left input box -->
+  <rect x="38" y="138" width="96" height="102" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="48" y="168" font-family="'JetBrains Mono',monospace" font-size="10" fill="#54493f">RAW STREAM</text>
+  <text x="48" y="188" font-family="'Inter Tight',sans-serif" font-size="12" fill="#211a16">Cooling · Grid</text>
+  <text x="48" y="206" font-family="'Inter Tight',sans-serif" font-size="12" fill="#211a16">Drone · Chip</text>
+  <line x1="134" y1="188" x2="148" y2="188" stroke="#9b4019" stroke-width="2"/>
+  <rect x="148" y="124" width="88" height="128" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="158" y="152" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16">Moving</text><text x="158" y="167" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16">Frame</text><text x="158" y="196" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">Center waves</text><circle cx="192" cy="234" r="4" fill="#9b4019"/><line x1="236" y1="188" x2="244" y2="188" stroke="#9b4019" stroke-width="2"/><rect x="244" y="124" width="88" height="128" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="254" y="152" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16">Smooth</text><text x="254" y="167" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16">Window</text><text x="254" y="196" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">Cancel static</text><circle cx="288" cy="234" r="4" fill="#9b4019"/><line x1="332" y1="188" x2="340" y2="188" stroke="#9b4019" stroke-width="2"/><rect x="340" y="124" width="88" height="128" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="350" y="152" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16">Plain</text><text x="350" y="167" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16">Distance</text><text x="350" y="196" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">Ignore spikes</text><circle cx="384" cy="234" r="4" fill="#9b4019"/><line x1="428" y1="188" x2="436" y2="188" stroke="#9b4019" stroke-width="2"/><rect x="436" y="124" width="88" height="128" rx="6" fill="#3a2e26" stroke="#9b4019" stroke-width="1.5"/><text x="446" y="152" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#e3b98f">Hard-Wall</text><text x="446" y="167" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#e3b98f">Wrapper</text><text x="446" y="196" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#fbf8f2">Pin edges</text><circle cx="480" cy="234" r="4" fill="#9b4019"/><line x1="524" y1="188" x2="532" y2="188" stroke="#9b4019" stroke-width="2"/><rect x="532" y="124" width="88" height="128" rx="6" fill="#3a2e26" stroke="#9b4019" stroke-width="1.5"/><text x="542" y="152" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#e3b98f">Safety</text><text x="542" y="167" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#e3b98f">Brake</text><text x="542" y="196" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#fbf8f2">Trim push</text><circle cx="576" cy="234" r="4" fill="#9b4019"/><line x1="620" y1="188" x2="628" y2="188" stroke="#9b4019" stroke-width="2"/><rect x="628" y="124" width="88" height="128" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/><text x="638" y="152" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16">Doubt</text><text x="638" y="167" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#211a16">Audit</text><text x="638" y="196" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">Keep GPS lock</text><circle cx="672" cy="234" r="4" fill="#9b4019"/>
+  <line x1="716" y1="188" x2="734" y2="188" stroke="#9b4019" stroke-width="2"/>
+  <!-- Right output box -->
+  <rect x="734" y="138" width="108" height="102" rx="6" fill="#9b4019" stroke="#211a16" stroke-width="1.5"/>
+  <text x="744" y="168" font-family="'JetBrains Mono',monospace" font-size="10" fill="#e3b98f">SAFE OUTPUT</text>
+  <text x="744" y="190" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#fbf8f2">Wall-locked</text>
+  <text x="744" y="208" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#fbf8f2">command</text>
+  <text x="148" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Swap any learned model underneath without losing physical wall locks, spike defense, or live doubt checks</text>
+
+</svg></div>
+      </div>
+      <div class="slide-foot">
+        <span>Six plug-together modules protect cooling, drones, grids, and AI chips</span>
+        <span>Slide 7 · Modular Bus</span>
+      </div>
+    </section>
+    <section class="slide dark">
+      <div>
+        <p class="eyebrow">Composable Module Interface</p>
+        <h2>Six Reusable Modular Building Blocks That Snap Together Across <em>Any Physical System</em></h2>
+      </div>
+      <div class="slide-body">
+        <table class="slide-tbl"><thead><tr><th>Reusable Building Block</th><th>Physical Limit It Solves</th><th>What Goes In → What Comes Out</th><th>Where Teams Reuse It</th></tr></thead><tbody><tr><td><strong>Moving-Frame Coordinate Adapter</strong></td><td>Missing or split shape information</td><td>Fixed-grid snapshots → centered single-shape coordinates</td><td>Fluid flows, shock waves, radar &amp; medical imaging</td></tr><tr><td><strong>Smooth-Window Static Filter</strong></td><td>Tiny time steps magnifying sensor jitter</td><td>Noisy live sensor stream → clean averaged rate-of-change rules</td><td>Turbine wear, battery aging, factory vibration</td></tr><tr><td><strong>Plain-Distance Spike Guard</strong></td><td>Squared error obeying rare broken readings</td><td>Corrupted sensor array → honest line &amp; mostly-zero signal recovery</td><td>GPS-free navigation, plant gauges, finance feeds</td></tr><tr><td><strong>Hard-Wall Boundary Wrapper</strong></td><td>Local inside rules missing whole-part shifts</td><td>Unpinned model guess → exact edge-locked physical field</td><td>Heat transfer, airflow design, chip thermal maps</td></tr><tr><td><strong>Millisecond Safety Brake</strong></td><td>Speed-shaking tradeoff crossing hard walls</td><td>Proposed AI motor push → minimally trimmed safe command</td><td>Server-hall cooling, drones, robots, power grids</td></tr><tr><td><strong>Live Doubt Self-Check</strong></td><td>Zero motion doubt ignoring fresh sensors</td><td>Forecast + live fix → calibrated blend + drift alarm</td><td>Autonomous vehicles, aircraft, chemical reactors</td></tr></tbody></table>
+      </div>
+      <div class="slide-foot">
+        <span>Clean input-output boundaries per physical limit</span>
+        <span>Slide 8 · Block Specs</span>
+      </div>
+    </section>
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Platform Engineering Discipline</p>
+        <h2>Why Separating Core Physical Blocks From Product Surfaces Prevents Drift and <em>Lock-In</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-cards"><div class="scard"><strong>One source of truth across every format:</strong> Landing pages, editorial white papers, 16:9 conference slide decks, and the interactive web app all compile from the exact same handcrafted Markdown files. Fixing one…</div><div class="scard"><strong>Zero-server portability:</strong> The full library, white papers, slide decks, and browser sandboxes export into a clean static bundle that runs anywhere — laptops, conference rooms, or air-gapped factory floors — with…</div><div class="scard"><strong>Swap the learned model without losing safety:</strong> Because the hard-wall wrapper, millisecond safety brake, and live doubt self-check sit around the learned guess as independent modular blocks, teams can swap in a…</div></div>
+      </div>
+      <div class="slide-foot">
+        <span>One canonical Markdown source → white papers, decks, landing pages &amp; interactive app</span>
+        <span>Slide 9 · Decoupling</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Honest Field Boundaries</p>
+        <h2>Where Current Field Hype Outruns Reality — <em>and How to Tell the Difference</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="boundary-card">
+          <p style='margin:0 0 12px;font-size:16.5px;line-height:1.5'><strong>General video models are not yet safe physical controllers:</strong> Predicting plausible video frames averages over uncertainty and hides single-step force spikes. Without an explicit separation between natural drift and…</p><p style='margin:0 0 12px;font-size:16.5px;line-height:1.5'><strong>Fast reusable maps still fail far outside their training shapes:</strong> A one-pass physics map speeds up known design families dramatically, but when a brand-new geometry or shock wave appears outside its training set,…</p><p style='margin:0 0 12px;font-size:16.5px;line-height:1.5'><strong>Small models cannot invent unmeasured facts:</strong> Compressing models onto edge chips cuts wait time and power, yet no chip optimization can recover a physical state that no sensor measures.</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Separating real physical guarantees from conference hype</span>
+        <span>Slide 10 · Field Limits</span>
+      </div>
+    </section>
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Architecture Disproof Test</p>
+        <h2>Where Modular Building Blocks Stop Working — <em>and How to Disprove This Architecture</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="boundary-card">
+          <p style='margin:0 0 12px;font-size:16.5px;line-height:1.5'><strong>Tight timing budgets across chained blocks:</strong> Stacking a spike filter, a wall wrapper, and a safety brake adds real milliseconds. If the physical machine tips faster than the combined loop time, modular handoffs…</p><p style='margin:0 0 12px;font-size:16.5px;line-height:1.5'><strong>Hidden coupling across shared hardware:</strong> If two blocks secretly pull power from the same motor or heat the same chip zone, tuning each block alone can still trigger combined overload unless their shared budget is…</p><p style='margin:0 0 12px;font-size:16.5px;line-height:1.5'><strong>Unmeasured physical blind spots:</strong> No stack of modular software blocks can protect a temperature, crack, or tilt that no sensor can physically observe.</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Timing budgets · shared hardware coupling · unmeasured blind spots</span>
+        <span>Slide 11 · Disproof Test</span>
+      </div>
+    </section>
+    <section class="slide dark">
+      <div>
+        <p class="eyebrow">Formal Engineering Names &amp; Full White Papers</p>
+        <h2>Read the Full White Papers <em>or Drag the Live Break Tests</em></h2>
+      </div>
+      <div class="slide-body">
+        <table class="slide-tbl"><thead><tr><th>Plain Trend or Subtrend Above</th><th>Formal Research &amp; Industry Terminology</th></tr></thead><tbody><tr><td><strong>Built-in physical wall layers</strong></td><td>Hard-Constraint Projection / Exact Boundary Encoding in PINNs &amp; Neural Operators</td></tr><tr><td><strong>Millisecond safety brakes</strong></td><td>Control Barrier Function Quadratic Programs (CBF-QP) &amp; Hamilton-Jacobi Reachability</td></tr><tr><td><strong>One-pass physics maps &amp; anchor spots</strong></td><td>DeepONet, Fourier Neural Operators (FNO), PINO, &amp; DEIM Hyper-Reduction</td></tr><tr><td><strong>Smooth bump live wear discovery</strong></td><td>Weak-Form SINDy (Integration by Parts) &amp; Online System Identification</td></tr><tr><td><strong>Plain-distance spike guards &amp; self-checking trackers</strong></td><td>L1 Robust Regression, Compressed Sensing, Calibrated-Q Kalman + NEES Diagnostics</td></tr><tr><td><strong>On-chip block reuse &amp; read/write splitting</strong></td><td>IO-Aware Tiling (FlashAttention-2/3), Prefill-Decode Disaggregation, &amp; Speculative Decoding</td></tr></tbody></table>
+      </div>
+      <div class="slide-foot">
+        <span><a href="../papers/platform-platform-system-design-and-modular-blocks.html" style="color:#e3b98f">Platform Architecture Paper ↗</a> · <a href="../papers/platform-field-sota-trends-and-subtrends-2026.html" style="color:#e3b98f">Field SOTA &amp; Trends Paper ↗</a></span>
+        <span>Slide 12 · References</span>
+      </div>
+    </section></div>
+  </main>
+  <footer class="deck-ctrl">
+    <div class="ctrl-btns">
+      <button id="prevBtn" type="button">← Prev</button>
+      <button id="nextBtn" type="button">Next →</button>
+      <button id="fsBtn" type="button">Fullscreen</button>
+    </div>
+    <div class="prog"><div class="prog-fill" id="progFill"></div></div>
+    <span id="slideCounter" style="font:500 13px/1 var(--mono)">1 / 12</span>
+  </footer>
+</div>
+<script>
+(function(){
+  var slides = Array.from(document.querySelectorAll('.slide'));
+  var cur = 0;
+  var counter = document.getElementById('slideCounter');
+  var fill = document.getElementById('progFill');
+  function show(idx){
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach(function(s, i){ s.classList.toggle('active', i === cur); });
+    if(counter) counter.textContent = (cur + 1) + ' / ' + slides.length;
+    if(fill) fill.style.width = (((cur + 1) / slides.length) * 100) + '%';
+  }
+  document.getElementById('prevBtn').addEventListener('click', function(){ show(cur - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ show(cur + 1); });
+  document.getElementById('fsBtn').addEventListener('click', function(){
+    if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(function(){}); }
+    else { document.exitFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); show(cur + 1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); show(cur - 1); }
+    else if(e.key === 'Home'){ show(0); }
+    else if(e.key === 'End'){ show(slides.length - 1); }
+    else if(e.key === 'f' || e.key === 'F'){
+      if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(function(){}); }
+      else { document.exitFullscreen().catch(function(){}); }
+    }
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

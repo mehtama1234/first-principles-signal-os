@@ -295,6 +295,9 @@ export function App() {
             >
               All White Papers &amp; Decks ↗
             </a>
+            <a href="./decks/platform-field-keynote.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
+              Platform &amp; Field Trends Keynote ↗
+            </a>
             <a href="./decks/frontier-keynote.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               Industry Keynote ↗
             </a>

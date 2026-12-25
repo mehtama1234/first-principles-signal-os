@@ -1175,6 +1175,20 @@
     "paper_url": "papers/landscape-startup-sota-patent-landscape-2026.html",
     "deck_url": "decks/md/landscape-startup-sota-patent-landscape-2026.html"
   },
+  "content/platform/field-sota-trends-and-subtrends-2026.md": {
+    "slug": "platform-field-sota-trends-and-subtrends-2026",
+    "title": "Where Physical-World AI Is Headed: Five Macro Shifts and Fifteen Subtrends Defining the Next Decade",
+    "category": "Platform Architecture & Field SOTA",
+    "paper_url": "papers/platform-field-sota-trends-and-subtrends-2026.html",
+    "deck_url": "decks/md/platform-field-sota-trends-and-subtrends-2026.html"
+  },
+  "content/platform/platform-system-design-and-modular-blocks.md": {
+    "slug": "platform-platform-system-design-and-modular-blocks",
+    "title": "Why One Shared Set of Six Physical Building Blocks Beats Rebuilding Software for Every Machine",
+    "category": "Platform Architecture & Field SOTA",
+    "paper_url": "papers/platform-platform-system-design-and-modular-blocks.html",
+    "deck_url": "decks/md/platform-platform-system-design-and-modular-blocks.html"
+  },
   "content/whitepapers/dmd-koopman-linear-lifting.md": {
     "slug": "wp-dmd-koopman-linear-lifting",
     "title": "Why Separating Natural Drift From Motor Push Fixes Forecasts on New Commands",

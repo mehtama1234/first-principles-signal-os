@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where Physical-World AI Is Headed: Five Macro Shifts and Fifteen Subtrends Defining the Next Decade — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/platform-field-sota-trends-and-subtrends-2026.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Platform Architecture &amp; Field SOTA</span>
+    <p class="eyebrow">Hard Physical Boundary Law , Waiting and Moving Data , &amp; Incentive or Stand-In Gap</p>
+    <h1>Where Physical-World AI Is Headed: Five Macro Shifts and <em>Fifteen Subtrends Defining the Next Decade</em></h1>
+    <p class="lead">For the past five years, most breakthroughs in artificial intelligence lived inside screens: writing code, summarizing documents, and answering questions. When text software makes a slip, a person edits the sentence and moves on. The cost of a small mistake is almost zero.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="State of the Field · 2020–2028 Trajectory Into Physical-World AI" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">STATE OF THE FIELD · 2020–2028 TRAJECTORY INTO PHYSICAL-WORLD AI</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Soft training scores plateau on real hardware; the next wave wins with hard walls, fast maps, and live self-checks.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="76" y1="274" x2="824" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="76" y1="102" x2="76" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="76" y1="158" x2="824" y2="158" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="76" y1="216" x2="824" y2="216" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- Soft-score curve plateauing -->
+  <path d="M90 258 C220 228 360 198 520 194 C640 192 730 194 810 196" fill="none" stroke="#8f7d69" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- Hard physical guarantee curve rising steeply -->
+  <path d="M90 264 C230 252 380 218 520 156 C640 122 730 116 810 112" fill="none" stroke="#9b4019" stroke-width="3"/>
+  <!-- Milestone dots -->
+  <circle cx="190" cy="252" r="5" fill="#211a16"/>
+  <circle cx="410" cy="200" r="5.5" fill="#9b4019"/>
+  <circle cx="620" cy="130" r="6" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <circle cx="790" cy="113" r="6" fill="#3a2e26" stroke="#9b4019" stroke-width="2"/>
+  <text x="150" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">2020 · Soft scores</text>
+  <text x="352" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">2023 · Fast maps</text>
+  <text x="556" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">2026 · Hard walls</text>
+  <text x="720" y="294" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">2028 · Verified fleet</text>
+  <text x="480" y="182" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Soft-score shortcuts plateau on real hardware</text>
+  <text x="410" y="98" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Hard walls + safety brakes + memory-aware chips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Is the Center of Gravity in AI Shifting From Generating Text to Controlling Real Hardware?</h2><p>For the past five years, most breakthroughs in artificial intelligence lived inside screens: writing code, summarizing documents, and answering questions. When text software makes a slip, a person edits the sentence and moves on. The cost of a small mistake is almost zero.</p>
+<p>Now the exact same wave of learned models is moving into power grids, server-hall cooling loops, factories, aircraft, drug labs, and custom AI chips. In the physical world, a tiny mistake does not produce an awkward sentence — it trips a breaker, overheats a rack, or snaps a robot arm. That single change in stakes is reorganizing the entire research and startup landscape around five clear macro trends.</p></section><section class="sec"><h2>Five Macro Trends and Fifteen Concrete Subtrends Reshaping the Field</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Macro Trend (Where the Field Is Moving)</th><th>Concrete Subtrends Driving Adoption Right Now</th><th>The Root Physical Limit Being Attacked</th></tr></thead><tbody><tr><td><strong>1. From Soft Training Scores to Hard Physical Guarantees</strong></td><td>Built-in physical wall layers · Millisecond safety brakes wrapping learned controllers · Live error bounds attached to every fast forecast</td><td>Hard Boundary Law (<code>boundary_constraint</code>)</td></tr><tr><td><strong>2. From Slow Full-Grid Math to Reusable One-Pass Maps</strong></td><td>One-pass physics maps that skip retraining · Choosing a handful of smart anchor spots instead of checking every cell · Riding with moving waves instead of fixed grids</td><td>Waiting and Moving Data (<code>waiting_or_movement</code>)</td></tr><tr><td><strong>3. From Clean-Lab Assumptions to Noise-Proof &amp; Spike-Proof Sensing</strong></td><td>Smooth bump averaging for live wear discovery · Plain-distance recovery that shrugs off broken spikes · Self-checking trackers that never stop listening to fresh fixes</td><td>Missing Information &amp; Broken Readings (<code>information</code>, <code>sample_support</code>)</td></tr><tr><td><strong>4. From Raw Chip Speed to Memory-Aware &amp; Specialist Serving</strong></td><td>Repeating math inside fast on-chip memory instead of slow main-memory trips · Splitting reading prompts from writing words onto separate chips · Pairing small specialist models with fast verification checks</td><td>Waiting and Moving Data (<code>waiting_or_movement</code>)</td></tr><tr><td><strong>5. From Unaudited Black Boxes to Causal Checks &amp; Human Sign-Off</strong></td><td>Swapping internal pathways to prove real cause instead of coincidence · Interactive browser break tests paired with every claim · Mandatory human sign-off before any claim enters production</td><td>Stand-In Score Gap (<code>incentive_or_proxy_gap</code>)</td></tr></tbody></table></div></section><section class="sec"><h2>How Each Trend Moves From Today&#x27;s Fragile Shortcut to Tomorrow&#x27;s Production Standard</h2><h3>Why soft penalty scores are giving way to built-in hard walls and millisecond safety brakes</h3>
+<p>Early physics models added a soft penalty for missing outer walls and hoped training would stay close. Real plants cannot run on hope because local inside checks stay blind to whole-part shifts. The field is converging on two hard layers: baking physical wall rules directly into the model&#x27;s shape, and wrapping any learned controller in a fast millisecond safety brake that trims unsafe motor commands before any physical wall is crossed.</p>
+<h3>Why faster chips still stall until software stops waiting on slow memory wires</h3>
+<p>Raw chip math speed has climbed far faster than the memory wires feeding those math units. As a result, most standard AI programs leave the majority of chip math hardware sitting idle. The winning systems shift is no longer chasing bigger single models — it is keeping small blocks inside tiny on-chip memory, separating heavy prompt reading from single-word writing, and using compact specialist models verified by fast checks.</p>
+<h3>Why live sensing is moving from static offline tuning to self-checking, wear-tracking loops</h3>
+<p>Real machines age, sensors glitch, and wind or load shifts without warning. Offline models tuned once in a clean lab quietly drift in the field. The fastest-growing industrial subtrend pairs three lightweight defenses right on edge hardware: plain-distance spike guards that ignore broken gauges, smooth bump averages that cancel sensor jitter while tracking physical wear live, and self-checking trackers that raise an alarm the instant real readings outrun forecast doubt.</p>
+<h3>Why credible teams now ship live break tests instead of cherry-picked leaderboard tables</h3>
+<p>Chasing a single stand-in score invites hidden shortcuts that look impressive on paper and fail on the first unfamiliar day. Leading research groups and buyers now demand causal pathway checks, explicit statements of where a method stops working, and repeatable break tests anyone can run themselves.</p></section><section class="sec"><h2>Where Current Field Hype Outruns Reality — and How to Tell the Difference</h2><p>Not every trend in physical-world AI is ready for unattended deployment. Three clear boundaries separate real engineering progress from conference hype:</p>
+<ul class="s2s-list"><li><strong>General video models are not yet safe physical controllers:</strong> Predicting plausible video frames averages over uncertainty and hides single-step force spikes. Without an explicit separation between natural drift and motor push — plus a hard safety brake — video-trained brains fail on new weights or contact impacts.</li><li><strong>Fast reusable maps still fail far outside their training shapes:</strong> A one-pass physics map speeds up known design families dramatically, but when a brand-new geometry or shock wave appears outside its training set, it needs a live physical balance check to flag when to fall back to a full solver.</li><li><strong>Small models cannot invent unmeasured facts:</strong> Compressing models onto edge chips cuts wait time and power, yet no chip optimization can recover a physical state that no sensor measures.</li></ul>
+<p><strong>Exact disproof test:</strong> Take any vendor claiming general physical-world reliability and test it under three realistic stresses: weaken its wall constraints, inject 10% broken sensor spikes, and shift one unseen physical load (such as heavier weight or sudden wind). If the system catches the drift, trims unsafe commands before the wall, and flags its own uncertainty honestly, it belongs to the new physical-guarantee tier; if it silently outputs confident wrong numbers, it is still a fragile stand-in score.</p></section><section class="sec ref"><h2>Formal Names &amp; Pinned Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Plain Trend or Subtrend Above</th><th>Formal Research &amp; Industry Terminology</th></tr></thead><tbody><tr><td><strong>Built-in physical wall layers</strong></td><td>Hard-Constraint Projection / Exact Boundary Encoding in PINNs &amp; Neural Operators</td></tr><tr><td><strong>Millisecond safety brakes</strong></td><td>Control Barrier Function Quadratic Programs (CBF-QP) &amp; Hamilton-Jacobi Reachability</td></tr><tr><td><strong>One-pass physics maps &amp; anchor spots</strong></td><td>DeepONet, Fourier Neural Operators (FNO), PINO, &amp; DEIM Hyper-Reduction</td></tr><tr><td><strong>Smooth bump live wear discovery</strong></td><td>Weak-Form SINDy (Integration by Parts) &amp; Online System Identification</td></tr><tr><td><strong>Plain-distance spike guards &amp; self-checking trackers</strong></td><td>L1 Robust Regression, Compressed Sensing, Calibrated-Q Kalman + NEES Diagnostics</td></tr><tr><td><strong>On-chip block reuse &amp; read/write splitting</strong></td><td>IO-Aware Tiling (FlashAttention-2/3), Prefill-Decode Disaggregation, &amp; Speculative Decoding</td></tr><tr><td><strong>Causal pathway checks</strong></td><td>Mechanistic Interpretability, Activation Patching, &amp; Causal Abstraction</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Canonical Landscape &amp; Survey Sources:</strong> <code>content/landscape/STARTUP-SOTA-PATENT-LANDSCAPE-2026.md</code>, <code>content/whitepapers/<em>.md</code>, <code>content/courses/cmu-11868-llm-systems-inference-concepts-research/</em>.md</code>, <code>content/courses/mechanistic-interpretability-unified-concepts-research/*.md</code></li><li><strong>Public Verification Anchors:</strong> Silva &amp; Coutinho (<code>arXiv:2612.17513</code>), PatSnap Fluid-AI Patent Dataset (Sep 2026), Stanford/CMU/MIT/Berkeley/Princeton course surveys in <code>content/courses/</code>.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/platform-field-sota-trends-and-subtrends-2026.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="platform-platform-system-design-and-modular-blocks.html">Next: Why One Shared Set of Six Physical… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/platform/field-sota-trends-and-subtrends-2026.md</code></p>
+  </article>
+</main>
+</body>
+</html>

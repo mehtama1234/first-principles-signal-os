@@ -61,6 +61,8 @@ def emphasize_title(title: str) -> str:
 
 def slug_for_rel(rel: Path) -> str:
     parts = list(rel.with_suffix("").parts)
+    if parts[0] == "platform":
+        return f"platform-{parts[-1]}"
     if parts[0] == "whitepapers":
         return f"wp-{parts[-1]}"
     if parts[0] == "landscape":
@@ -77,6 +79,8 @@ def slug_for_rel(rel: Path) -> str:
 
 def category_for_rel(rel: Path) -> tuple[str, str]:
     parts = rel.parts
+    if parts[0] == "platform":
+        return ("platform", "Platform Architecture & Field SOTA")
     if parts[0] == "whitepapers":
         return ("flagship", "Flagship White Papers")
     if parts[0] == "landscape":
@@ -601,8 +605,8 @@ def build_deck_html(doc: dict, rel: Path, slug: str, cat_label: str, diagram_svg
 
 
 def build_index_html(items: list[dict]) -> str:
-    # Group by category, flagship & landscape first
-    order = ["flagship", "landscape", "landing", "decks"]
+    # Group by category, platform & flagship first
+    order = ["platform", "flagship", "landscape", "landing", "decks"]
     cats: dict[str, list[dict]] = {}
     for it in items:
         cats.setdefault(it["cat_id"], []).append(it)
