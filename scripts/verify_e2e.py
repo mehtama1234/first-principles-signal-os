@@ -125,12 +125,33 @@ def main() -> None:
     assert not course_cliche_hits, f"Clichés found in course surveys: {course_cliche_hits[:10]}"
     assert not course_num_hdr_hits, f"Numbered ## headings found in course surveys: {course_num_hdr_hits[:10]}"
 
+    # 7. Canonical Markdown corpus audit (`content/`): 0 jargon before Formal Names, 0 clichés, 100% why-questions
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_markdown_corpus import audit_markdown  # noqa: E402
+
+    content_mds = sorted((ROOT / "content").rglob("*.md"))
+    assert len(content_mds) >= 170, f"Expected >=170 canonical .md files in content/, got {len(content_mds)}"
+    md_jargon_hits: list[str] = []
+    md_cliche_hits: list[str] = []
+    md_missing_why: list[str] = []
+    for mp in content_mds:
+        j, c, w = audit_markdown(mp.read_text(encoding="utf-8"))
+        if j:
+            md_jargon_hits.append(f"{mp.relative_to(ROOT)}: {j[:4]}")
+        if c:
+            md_cliche_hits.append(f"{mp.relative_to(ROOT)}: {c[:4]}")
+        if not w:
+            md_missing_why.append(str(mp.relative_to(ROOT)))
+    assert not md_jargon_hits, f"Unanchored jargon before Formal Names in content/: {md_jargon_hits[:8]}"
+    assert not md_cliche_hits, f"Clichés found in content/: {md_cliche_hits[:8]}"
+    assert not md_missing_why, f"Missing deep Why? question in content/: {md_missing_why[:8]}"
+
     print(
         f"E2E PASS: {courses['total_courses']} courses ({courses['total_mml']} MML, "
         f"{courses['total_surveys']} surveys, {courses['total_labs']} labs), "
+        f"{len(content_mds)} canonical .md files (0 jargon, 0 clichés, 100% Why? questions), "
         f"{len(js_chunks)} code-split JS chunks, entry={max_entry:,} bytes, "
-        f"guide + 16-slide Keynote bundled, 0 clichés across {len(scan_files)} UI files + {courses['total_surveys']} course surveys, "
-        f"0 numbered course headings, 0 private path leaks"
+        f"guide + 16-slide Keynote bundled, 0 numbered headings, 0 private path leaks"
     )
 
 

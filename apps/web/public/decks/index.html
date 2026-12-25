@@ -69,20 +69,20 @@
         </section>
         <section class="slide" data-idx="1">
           <div class="kicker">MISSING &amp; MIXED INFORMATION</div>
-          <h2>Turning Curved Motion into Straight Steps — and Separating Natural Drift from External Pushing</h2>
+          <h2>Why Separating Natural Drift From Motor Push Fixes Forecasts on New Commands</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">Mixing Motor Push Into Natural Motion Breaks Forecasts on New Commands</div>
-                <p>Straight-line (proportional) systems are easy to forecast and steer: if doubling today&#x27;s numbers doubles tomorrow&#x27;s numbers, you can predict hundreds of steps ahead with simple arithmetic. Real machines—heaters, fluids, swinging arms—rarely move in straight proportions. Worse, in real operation you are usually pushing the machine with motors, valves, or heaters while you record it.</p>
+                <div class="label">Why Mixing Motor Push Into Natural Motion Breaks Forecasts on New Commands</div>
+                <p>Straight-line systems are easy to forecast hundreds of steps ahead. Yet real machines rarely move in straight proportions. Worse, motors, valves, or heaters usually push the machine while you record it. This raises two practical questions:</p>
               </div>
               <div class="card">
-                <div class="label">Separating Natural Drift From Motor Push Makes Brand-New Commands Predictable</div>
-                <p>The instant you turn the heater off or turn it up to a new setting, that forecast collapses because natural room cooling and heater pushing were blended into one mixed number. The direct fix: Always fit two separate effects at the same time: next state = (natural drift × current state) + (push effect × control knob). Once both parts are estimated separately, you can accurately predict what happens under brand-new knob settings you never tested before.</p>
+                <div class="label">Why It Works</div>
+                <p>Suppose a heater runs while you log room temperature every minute. A predictor that ignores the heater knob blames the warming on the room itself. It learns the false rule that an empty room heats itself up automatically. The instant you turn the heater off or pick a new setting, that forecast collapses. Natural cooling and heater push were blended into one wrong decay number. Fitting both effects separately fixes the mix-up: next state equals natural drift times current state plus push effect times control knob.</p>
               </div>
               <div class="card warn">
-                <div class="label">Forecasts Break When Hidden Forces Push the Machine Without Being Recorded</div>
-                <p>Most real nonlinear systems do not have a tiny, neat list of extra quantities that stays perfectly closed forever; picking the wrong extra features causes long-range forecasts to drift. Also, if the control knob always copies the state automatically with no independent test nudges, you cannot separate natural drift from knob pushing.</p>
+                <div class="label">Tracing the Cause Step by Step</div>
+                <p>1. Why did the mixed predictor estimate natural drift as 0.8031 instead of 0.85? Without seeing the control input, it folded the external push into the natural decay rate. 2. Why did that mixed predictor hit 1.6163 error on a brand-new control input? A new command breaks the old correlation between state and push, exposing the wrong drift number. 3. Why did separating drift and push drop error to 9.43 × 10⁻¹⁶? Estimating natural drift and push gain simultaneously recovers the exact true dynamics for any future command. 4. Why did adding one squared feature remove curved step error completely? The squared feature closes the straight-line update loop, eliminating approximation drift. 5. What bottom limit does this hit? Hidden Information — unrecorded inputs or missing coordinates disguise simple dynamics as unpredictable error.</p>
               </div>
             </div>
             <div class="col">
@@ -102,27 +102,27 @@
     </div>
               <div class="card">
                 <div class="label">What Would Prove This Wrong</div>
-                <p>Train a mixed predictor and a separated drift-plus-push predictor on forced data, then test both on a brand-new control input (lab05). If ignoring the control knob matches the separated predictor on new inputs, this explanation is wrong.</p>
+                <p></p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="2">
           <div class="kicker">FEEDBACK &amp; DELAY</div>
-          <h2>Why Pushing a Feedback Controller Harder Makes It Shake — Hard Conservation Laws in Control</h2>
+          <h2>Why Pushing a Feedback Controller Harder Forces Extra Shaking Elsewhere</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">Quieting Slow Shaking Always Pushes Extra Shaking Into Another Speed</div>
-                <p>Suppose you are tuning the autopilot of a drone. Slow wind gusts push the drone off course, so you turn up the autopilot&#x27;s correction strength to fight those slow gusts harder. At first, slow drifting disappears. Then, suddenly, mid-speed vibrations from the drone&#x27;s own gyro sensors blow up violently and the whole drone starts shaking.</p>
+                <div class="label">Why Quieting Slow Shaking Always Pushes Extra Shaking Into Another Speed</div>
+                <p>Suppose you tune a drone autopilot to fight slow wind gusts. You turn up the correction strength, and slow drifting vanishes. Suddenly, mid-speed vibrations from the drone&#x27;s own gyro sensors blow up violently. This raises two sharp questions:</p>
               </div>
               <div class="card">
-                <div class="label">Naturally Tipping Machines Pay a Hard Unavoidable Extra Shaking Tax</div>
-                <p>So at every vibration speed, two fractions are locked together by simple arithmetic: (Fraction of Wind That Leaks Through) + (Fraction of Sensor Static That Leaks Through) = 1.00 If you tune the autopilot to block 100% of wind at a given speed (0.00 wind leaks through), then 1.00 (100%) of sensor static at that speed must pass straight into the motors!</p>
+                <div class="label">Why It Works</div>
+                <p>A feedback controller reads one combined number: real position plus sensor static. It cannot tell whether a sudden wiggle came from a wind gust or from noisy electronics. At every vibration speed, two fractions lock together by exact arithmetic: wind fraction leaking through plus sensor static fraction leaking through equals 1.00. Blocking 100% of wind at one speed forces 100% of sensor static at that same speed straight into the motors. Real autopilots work only because wind gusts are slow while sensor static is fast.</p>
               </div>
               <div class="card warn">
-                <div class="label">If Actuators Hit Max Force or Sensors Lag Too Long, Even the Brake Cannot Save It</div>
-                <p>No clever controller tuning can break the S + T = 1 rule or the mandatory error bulge—only faster motors, shorter sensor delays, or measuring the wind before it hits the craft can widen the budget. Safety gates break if the motors are not strong enough to brake before the wall, or if the position sensor itself is wrong.</p>
+                <div class="label">Tracing the Cause Step by Step</div>
+                <p>1. Why do wind leakage and sensor static leakage always add to 1.00? Both disturbances enter the same feedback reading, so shrinking one fraction automatically raises the other. 2. Why did pushing slow errors down create a 2.286 peak bulge at higher speeds? Finite motor and sensor response time conserves total log-sensitivity area across all speeds. 3. Why did a naturally tipping craft jump the error bulge from 0.013 to 3.0811? Fighting inherent instability adds a fixed extra sensitivity penalty equal to pi times the tipping rate. 4. Why did the safety gate hold wall margin at 5.11 × 10⁻⁶ or better? Checking the distance margin before every motor command clips unsafe pushes before impact. 5. What bottom limit does this hit? Feedback Delay — finite reaction speed creates unbreakable tradeoffs across frequencies.</p>
               </div>
             </div>
             <div class="col">
@@ -142,27 +142,27 @@
     </div>
               <div class="card">
                 <div class="label">What Would Prove This Wrong</div>
-                <p>Measure Wind Fraction + Static Fraction across speeds and compare the total error bulge of a stable craft vs. a tipping craft (lab07). If S + T ≠ 1 or the tipping craft avoids the extra bulge without saturating motors, this explanation is wrong.</p>
+                <p></p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="3">
           <div class="kicker">HARD PHYSICAL BOUNDARY LAW</div>
-          <h2>Why You Cannot Pinpoint Exact Timing and Exact Pitch at the Same Instant</h2>
+          <h2>Why No Window Can Pinpoint Exact Timing and Exact Pitch at the Same Instant</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">Sharp Time Cuts Splatter False Tones Across Every Frequency</div>
-                <p>Suppose a microphone records a spinning motor for ten seconds. A slow, steady hum runs the whole time. At second 4.20, a tiny metal crack makes a sharp, high-pitched click that lasts one thousandth of a second. If you measure all the pitches across the whole ten-second recording, you get the exact pitch of the slow hum—but you have no idea when the click happened. If you cut out a tiny one-millisecond slice around second 4.20 to catch the click, the pitch of the slow hum blurs out completely.</p>
+                <div class="label">Why Sharp Time Cuts Splatter False Tones Across Every Frequency</div>
+                <p>A microphone records a spinning motor for ten seconds. A slow, steady hum runs the whole time. At second 4.20, a tiny crack makes a sharp, high-pitched click lasting one millisecond. Measuring pitches across all ten seconds pins down the hum&#x27;s exact pitch, yet loses when the click happened. Slicing one millisecond around second 4.20 catches the click, yet blurs the hum completely.</p>
               </div>
               <div class="card">
-                <div class="label">Smooth Fade-In Windows Hit the Hard Sharpness Floor</div>
-                <p>If you look through a tiny window that is only 0.01 seconds wide, a slow wave cannot even finish one full cycle inside that window. Dozens of slightly different slow pitches look almost identical over 0.01 seconds, so the computer cannot tell them apart. That creates a hard mathematical floor: Time Blur × Pitch Blur is always at least 0.500.</p>
+                <div class="label">Why It Works</div>
+                <p>To measure a pure pitch, the computer multiplies the recording by a steady repeating wave and sums every instant into one number. Because every instant blends into one sum, a click at second 4.20 gives the same total as a click at second 8.90. The sum itself erases timing. Pitch counts how many full cycles happen in one second. Inside a tiny 0.01-second window, a slow wave cannot finish even one cycle. Many nearby slow pitches look identical over 0.01 seconds, so no tool can separate them.</p>
               </div>
               <div class="card warn">
-                <div class="label">No Window Can Pinpoint Exact Time and Exact Tone at the Same Instant</div>
-                <p>Smooth repeating waves struggle near sudden cliffs or sharp jumps—creating small ringing overshoots right next to the jump that never fully disappear. And adaptive windows can reshape the time-vs-pitch box, never beat the 0.500 floor.</p>
+                <div class="label">Tracing the Cause Step by Step</div>
+                <p>1. Why did whole-recording pitch sums lose the click&#x27;s timestamp? Adding every instant into one total removes all information about when each burst occurred. 2. Why did narrowing the time window 4.00× widen pitch blur by exact 4.00×? Shorter slices contain fewer wave cycles, making neighboring pitches harder to tell apart. 3. Why did the blur product stay pinned at 0.5000? A smooth bell window already sits at the hard mathematical floor of time-versus-pitch sharpness. 4. Why did a sharp square cut jump the blur product 13.7× to 6.882? Abrupt cliff edges contain fake high-frequency energy that splatters across neighboring pitches. 5. What bottom limit does this hit? Hard Boundary Law — time sharpness and pitch sharpness trade off against an unbreakable 0.500 floor.</p>
               </div>
             </div>
             <div class="col">
@@ -182,27 +182,27 @@
     </div>
               <div class="card">
                 <div class="label">What Would Prove This Wrong</div>
-                <p>Narrow a smooth window by 4× in lab02 and measure both time blur and pitch blur. If their product ever drops below 0.500, or if a sharp square cut matches a smooth bell window (exp_09), this explanation is wrong.</p>
+                <p></p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="4">
           <div class="kicker">PROXY SCORE VS. REAL GOAL</div>
-          <h2>Why an Overconfident Tracker Stops Listening to GPS — State Estimation and Honest Validation</h2>
+          <h2>Why an Overconfident Tracker Stops Listening to Fresh GPS Readings</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">An Overconfident Math Tracker Stops Listening to Fresh GPS Fixes</div>
-                <p>Suppose a navigation tracker estimates a vehicle&#x27;s location by blending two clues every second: 1. Its own physics guess of where the vehicle should have moved since last second. 2. A fresh reading from a slightly noisy GPS receiver. In a classic real-world failure, the tracker reports 1-meter certainty while the actual vehicle has drifted 50 meters off course—even though the GPS receiver is working fine!</p>
+                <div class="label">Why Telling a Tracker Your Physics Rule Is Exact Makes It Ignore Live Sensors</div>
+                <p>A navigation tracker estimates a vehicle&#x27;s position by blending two clues every second. First, it predicts motion using its physics rule. Second, it reads a fresh, slightly noisy GPS fix. In a classic failure, the tracker reports 1-meter confidence while the real vehicle drifts 50 meters off course, even though GPS works fine. This raises two practical questions:</p>
               </div>
               <div class="card">
-                <div class="label">Admitting Small Unmodeled Wind Keeps the Tracker Listening to Live Sensors</div>
-                <p>Trust in Fresh GPS = (My Model Uncertainty) / (My Model Uncertainty + GPS Static) Now suppose you tell the tracker that your physics equations have zero unknown pushes (no unmodeled wind, bumps, or tire slip). Every second that passes, the tracker combines another reading and shrinks its internal &quot;Model Uncertainty&quot; closer and closer to zero.</p>
+                <div class="label">Why It Works</div>
+                <p>Every second, the tracker weights fresh GPS against its own physics guess using one simple ratio: model uncertainty divided by model uncertainty plus GPS static. If you tell the tracker that your physics rule has zero unknown pushes, every new reading shrinks its internal model uncertainty toward zero. Once model uncertainty hits zero, GPS weight drops to zero too. From then on, the tracker ignores live GPS completely and proudly reports tiny false error bars while wind pushes the vehicle off course.</p>
               </div>
               <div class="card warn">
-                <div class="label">No Tracker Can Recover a Direction That None of the Sensors Can See</div>
-                <p>Setting the unknown-push allowance too large makes the tracker trust noisy GPS too much, letting sensor jitter shake the estimate. Standard linear trackers also lose accuracy when motion is strongly curved or when GPS glitches produce giant outliers (which require outlier-resistant L1 filtering).</p>
+                <div class="label">Tracing the Cause Step by Step</div>
+                <p>1. Why did the zero-allowance tracker drift to 4.39 position error? Its internal uncertainty collapsed to zero, causing it to ignore fresh GPS updates. 2. Why did its error-bar honesty score explode to 409,372.9? The tracker kept shrinking its claimed error bars while actual drift grew larger every step. 3. Why did admitting realistic unknown pushes cut position error 14× to 0.314? Nonzero push allowance kept GPS weight positive so live fixes corrected wind drift every step. 4. Why did the honesty score land at 1.78 near the ideal value of 2.0? Realistic uncertainty kept reported error bars matched to actual tracking errors. 5. What bottom limit does this hit? Proxy vs. True Goal Gap — internal confidence scores lie whenever unmodeled reality is assumed away.</p>
               </div>
             </div>
             <div class="col">
@@ -222,27 +222,27 @@
     </div>
               <div class="card">
                 <div class="label">What Would Prove This Wrong</div>
-                <p>Run a tracker with zero unknown-push allowance (Q = 0) versus realistic allowance (Q &gt; 0) on a vehicle pushed by small unmodeled wind (lab08, exp_11). If Q = 0 tracks closer and keeps honest error bars (score ~ 1–2), this explanation is wrong.</p>
+                <p></p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="5">
           <div class="kicker">WAITING &amp; MOVING DATA</div>
-          <h2>Making Giant Physics Simulations Fast — Why Shrinking Variables Still Leaves You Waiting on Every Cell</h2>
+          <h2>Why Checking Eight Smart Anchor Spots Cuts Giant Flow Simulation Work by 25 Times</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">Checking Every Grid Spot Makes Fast Flow Models Almost as Slow as Full Grids</div>
-                <p>A detailed jet-engine or airflow simulation divides the space into 400,000 tiny grid cells and recalculates temperature and speed in every single cell thousands of times per second. Testing one wing change can take hours. An engineer notices that the entire airflow can be rebuilt accurately by blending just 15 repeating flow shapes. So they shrink the simulator&#x27;s memory from 400,000 numbers down to just 15 blending weights. Yet when they hit &quot;Run,&quot; the 15-number simulator is still almost as slow as the 400,000-cell original!</p>
+                <div class="label">Why Shrinking Variables Still Leaves You Waiting on Every Grid Cell</div>
+                <p>A detailed airflow simulation divides space into 400,000 tiny cells. It recalculates temperature and speed in every cell thousands of times per second. An engineer compresses the airflow into 15 repeating shapes and stores only 15 blending weights. Yet when they hit Run, the 15-number model runs almost as slowly as the 400,000-cell original.</p>
               </div>
               <div class="card">
-                <div class="label">Checking Only Eight Smart Anchor Spots Rebuilds the Whole Curved Flow</div>
-                <p>Curved formulas—like temperature cubed (T × T × T) or chemical burning rates—do not work that way: cubing the sum of two numbers is completely different from adding their cubes. So at every single millisecond, the &quot;compressed&quot; simulator gets stuck doing three slow steps: 1. Rebuild all 400,000 grid cells from the 15 blending weights. 2. Run the curved burning formula at all 400,000 cells. 3. Compress all 400,000 results back down into 15 numbers.</p>
+                <div class="label">Why It Works</div>
+                <p>For simple straight-line steps, you can pre-calculate how 15 shapes interact once ahead of time. That leaves a tiny 15 × 15 table that runs in microseconds. Curved rules such as temperature cubed or chemical burning do not split that way. Cubing a sum differs completely from adding individual cubes. Every step therefore gets stuck rebuilding all 400,000 cells, running the curved formula on every cell, and compressing the result back to 15 numbers. Memory shrank, yet the 400,000-cell traffic jam stayed.</p>
               </div>
               <div class="card warn">
-                <div class="label">Fixed Anchor Spots Miss New Shocks That Form Outside Past Training Flows</div>
-                <p>The 8-anchor shortcut assumes the burning or pressure map stays inside the repeating shapes seen during offline training. If a shock wave moves to a brand-new spot or a flame ignites somewhere never seen before, those 8 fixed spots miss it and the fast model loses accuracy.</p>
+                <div class="label">Tracing the Cause Step by Step</div>
+                <p>1. Why did shrinking 400,000 cells to 15 weights fail to speed up curved physics? Curved terms cannot be pre-multiplied on the 15 shapes, forcing full-grid rebuilds at every step. 2. Why can 8 anchor spots stand in for all 200 cells? The curved output map itself blends only a few repeating spatial shapes. 3. Why pick anchor spots where remaining shapes disagree most? Choosing maximally distinct spots prevents near-duplicate readings and keeps the 8-number solve stable. 4. Why did held-out error stay at 0.6273% while work dropped 25.0×? Eight shapes captured nearly all field variation while cutting formula evaluations from 200 down to 8. 5. What bottom limit does this hit? Waiting &amp; Movement — skipping redundant grid cells breaks the full-grid compute bottleneck.</p>
               </div>
             </div>
             <div class="col">
@@ -262,27 +262,27 @@
     </div>
               <div class="card">
                 <div class="label">What Would Prove This Wrong</div>
-                <p>Evaluate a curved field across 200 grid cells using all 200 cells vs. 8 greedy anchor cells (lab06). If 8 anchor cells fail to rebuild held-out fields within 2% error or fail to cut work proportionally, this explanation is wrong.</p>
+                <p></p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="6">
           <div class="kicker">MISSING &amp; MIXED INFORMATION</div>
-          <h2>Finding Physical Laws from Noisy Recordings — Why Subtracting Neighboring Readings Explodes Static</h2>
+          <h2>Why Smooth Weighted Averages Cancel Noise Before Finding Physical Laws</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">Subtracting Noisy Neighbors Turns 5% Shaking Into a 1,006% Error</div>
-                <p>Suppose you film a swinging weight on a spring with a real camera and want software to discover the exact physical rule that moves it—using only a few simple, readable terms. The natural first attempt is: 1. Read the weight&#x27;s position at every video frame. 2. Estimate speed by subtracting neighboring positions and dividing by the tiny time gap between frames. 3. Estimate acceleration by subtracting neighboring speeds and dividing by that tiny time gap again. 4. Check which simple terms (position, speed, position squared, etc.) match the acceleration.</p>
+                <div class="label">Why Subtracting Noisy Neighbors Turns 5% Shaking Into a 1,006% Error</div>
+                <p>Suppose you film a swinging weight on a spring and want software to uncover its exact physical rule. The naive plan subtracts neighboring positions to estimate speed, then subtracts neighboring speeds to estimate acceleration. With even 5% camera jitter, that naive plan breaks completely. This raises two sharp questions:</p>
               </div>
               <div class="card">
-                <div class="label">Smooth Weighted Averages Cancel Shaking Before Finding the Rule</div>
-                <p>Now the acceleration numbers you are trying to explain are almost 100% blown-up camera static. When the software searches for a physical law to match that static, it either drops the real spring law or invents fake terms to chase the jitter. 1. Pick a smooth, known bell-shaped test curve that starts at zero and ends at zero over a short stretch of video. 2. Multiply both sides of your candidate physical rule by that smooth bell curve and sum across the whole stretch. 3. Because the bell curve touches zero cleanly at both ends, the rate-of-change step moves completely off the jittery video readings and onto the exact, noise-free bell curve!</p>
+                <div class="label">Why It Works</div>
+                <p>Suppose each frame has 0.05 camera jitter and the camera shoots every 0.01 seconds. Subtracting two neighboring noisy frames and dividing by 0.01 multiplies that jitter by 100. Subtracting again to get acceleration multiplies that same jitter by 10,000. Now the acceleration numbers are almost pure blown-up static. Searching for a physical law to match that static either drops the true spring pull or invents fake terms.</p>
               </div>
               <div class="card warn">
-                <div class="label">Smooth Averages Blur Sudden Shocks Faster Than the Averaging Window</div>
-                <p>Searching a menu of candidate terms only works if the true physical terms are actually on the menu. If an important hidden variable is never filmed, or if the camera has a steady one-sided bias (always reading +2 too high) instead of random zero-mean jitter, summing over a window will not cancel that steady bias.</p>
+                <div class="label">Tracing the Cause Step by Step</div>
+                <p>1. Why did 5% camera jitter produce a 1,006.67% error in the spring pull? Dividing twice by a tiny frame step magnified random position jitter by thousands of times. 2. Why did smooth test curves cut that error 2,455× down to 0.41%? Moving the rate-of-change step onto a known smooth curve avoided dividing noisy differences completely. 3. Why did summing across each window clean the data further? Positive and negative random jitter canceled out inside the sum while true spring motion added up. 4. Why must weak candidate terms still be pruned to zero? Even small leftover noise creates fake nonzero weights that explode on unseen larger swings. 5. What bottom limit does this hit? Hidden Information — noisy differentiation buries signal in static until smooth integration restores it.</p>
               </div>
             </div>
             <div class="col">
@@ -302,27 +302,27 @@
     </div>
               <div class="card">
                 <div class="label">What Would Prove This Wrong</div>
-                <p>Add 5% random jitter to a known spring recording (lab04) or 10% jitter to a fluid wave (exp_01). If subtracting neighboring frames recovers cleaner numbers than smooth test-curve balancing, this explanation is wrong.</p>
+                <p></p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="7">
           <div class="kicker">FEW MEASUREMENTS &amp; OUTLIERS</div>
-          <h2>Rebuilding Full Signals from Few Sensors — and Why Squaring Errors Breaks on Glitches</h2>
+          <h2>Why Plain Distance Ignores Broken Sensor Spikes and Recovers Sparse Signals</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">A Few Broken Sensor Spikes Pull Squared-Error Lines Way Off Track</div>
-                <p>Real sensors cost money, take time to scan, and occasionally spit out wildly broken numbers. An MRI scanner takes time for every slice; ocean buoys cover only a few spots across thousands of miles; factory gauges glitch. That creates three everyday engineering questions:</p>
+                <div class="label">Why a Few Broken Sensor Spikes Pull Squared-Error Lines Way Off Track</div>
+                <p>Real sensors cost money, take time to scan, and occasionally spit out broken spikes. Ocean buoys cover only a few spots, and factory gauges glitch. This creates three practical engineering questions:</p>
               </div>
               <div class="card">
-                <div class="label">Counting Plain Distance Removes the Outsized Pull of Broken Spikes</div>
-                <p>Look at what squaring does: - Nine clean points each miss by 0.1. Squared, each costs 0.01. Together all nine cost 0.09. - One glitched point misses by 10. Squared, that single point costs 100—over a thousand times more than all nine clean points combined! To shrink that single huge square, the computer yanks the line away from all nine clean points.</p>
+                <div class="label">Why It Works</div>
+                <p>Standard line fitting squares every point&#x27;s miss distance. Nine clean points missing by 0.1 each cost 0.01 squared, totaling 0.09. One glitched point missing by 10 costs 100 squared. That single spike outweighs all nine clean points by over 1,000×, yanking the line off track. Adding plain, unsquared miss distances fixes this directly. Each unit of miss gets the exact same pull, so the clean majority easily outvotes the broken spike.</p>
               </div>
               <div class="card warn">
-                <div class="label">Plain Distance Fails When Too Many Readings Break Together in One Direction</div>
-                <p>Sparse rebuilding fails if the true signal is dense (nearly all 128 waves are active at once), or if sensors line up with blind spots of the waves. Tailored sensor spots fail if a brand-new fault appears in a shape that never existed in the past scans used to choose the sensor spots.</p>
+                <div class="label">Tracing the Cause Step by Step</div>
+                <p>1. Why did 10% broken readings drag the squared-error slope off by 75.02%? Squaring magnifies big errors far faster than small ones, letting a few spikes overpower clean readings. 2. Why did plain absolute distance cut slope error 150× down to 0.50%? Every point pulls with equal weight per unit distance, so the 90% clean points anchor the true slope. 3. Why did plain absolute strength rebuild 128 points from 32 with 1.75 × 10⁻¹⁵ error? Sharp corners in absolute-value sums force unused waves to exact zero instead of spreading blurry slop. 4. Why did tailored sensor placement drop error amplification from 2.97 × 10¹¹ to 1.47? Placing each sensor where known shapes disagree most eliminates near-duplicate rows and blind spots. 5. What bottom limit does this hit? Missing Data Coverage — sparse structure and smart placement let few readings stand in for a full grid.</p>
               </div>
             </div>
             <div class="col">
@@ -342,27 +342,27 @@
     </div>
               <div class="card">
                 <div class="label">What Would Prove This Wrong</div>
-                <p>Corrupt 10% of readings in a line fit (lab03) or keep only 32 of 128 points of a sparse wave (exp_07). If squared error beats plain absolute error under 10% glitches, or squared strength rebuilds the 32/128 signal cleanly, this explanation is wrong.</p>
+                <p></p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="8">
           <div class="kicker">MISSING &amp; MIXED INFORMATION</div>
-          <h2>Compressing Giant Tables of Numbers Without Copying Static — and Why Moving Shapes Break Fixed Grids</h2>
+          <h2>Why Following a Moving Wave Shrinks Fifteen Shapes Back Down to One</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">A Fixed Camera Splits One Moving Wave Into Dozens of Shapes</div>
-                <p>Suppose a thermal camera has 10,000 pixels and takes 100 pictures of a machine warming up. That gives you a giant table of one million numbers: one row for each pixel, and one column for each picture. Almost all one million numbers are redundant. Usually, only a few basic heat shapes appear over and over—just brighter in some pictures and dimmer in others—covered by a thin layer of random camera static.</p>
+                <div class="label">Why a Fixed Camera Splits One Moving Wave Into Dozens of Shapes</div>
+                <p>A thermal camera with 10,000 pixels records 100 frames of a warming machine. That produces one million raw numbers. Most of those numbers repeat a few core heat patterns covered in camera static. Trying to compress that million-number table immediately raises two sharp questions:</p>
               </div>
               <div class="card">
-                <div class="label">Following the Wave Cuts the Shape Count Back to One</div>
-                <p>Each individual piece of static is tiny, so it looks harmless by itself. The problem is that there are hundreds of them. When you add up hundreds of tiny static pieces, their combined total is huge. If you tell the computer &quot;keep adding patterns until you explain 90% of the whole table,&quot; the computer is forced to pull in dozens of pure-static patterns just to cross the 90% mark. Why a noise-floor cutoff works instead: Pure random static always creates a flat, predictable ceiling whose height depends only on two numbers you already have: the middle (median) strength in the table and the table&#x27;s height-to-width shape. Put one clean cutoff right above that ceiling and drop everything underneath.</p>
+                <div class="label">Why It Works</div>
+                <p>Splitting a table into ordered shapes puts real machine motion at the top. Random static spreads evenly across every remaining shape. Each static piece is small on its own. Together, hundreds of tiny static pieces add up to a large total. A fixed 90% rule forces the computer to pull in dozens of pure-static shapes just to cross 90%. Pure random static always sits beneath a predictable flat ceiling set by the middle shape strength and the table&#x27;s height-to-width ratio. Cutting right above that ceiling keeps the real shapes and drops the static.</p>
               </div>
               <div class="card warn">
-                <div class="label">When Two Waves Travel at Different Speeds, One Camera Cannot Follow Both</div>
-                <p>The noise-floor cutoff assumes random, independent static and a small number of real shapes. Shifting each picture breaks when two waves move at different speeds or cross each other in the same picture, because one shift cannot hold both waves still at once.</p>
+                <div class="label">Tracing the Cause Step by Step</div>
+                <p>1. Why did the 90% rule keep 57 shapes when only 5 were real? Hundreds of tiny static shapes sum to a large share of total table energy, forcing the 90% rule to include 52 noise shapes. 2. Why did the noise-floor cutoff cut error 3.1× (1.1388 down to 0.3632)? Dropping every shape below the random static ceiling removed 52 noise shapes while preserving all 5 true shapes. 3. Why did one sliding pulse capture only 20.11% energy in the top fixed-grid shape? Moving across different pixel addresses destroys pixel-to-pixel overlap between frames. 4. Why did shifting each frame jump 1-shape capture from 20.11% to 100.00%? Aligning the pulse center makes every frame share the exact same spatial profile. 5. What bottom limit does this hit? Hidden Information — simple structure stays hidden until you cut above the noise floor and align moving frames.</p>
               </div>
             </div>
             <div class="col">
@@ -382,27 +382,27 @@
     </div>
               <div class="card">
                 <div class="label">What Would Prove This Wrong</div>
-                <p>Add random static to a known 5-shape table and compare a 90% rule against the noise-floor cutoff (exp_04), or slide one pulse across a fixed grid (lab01). If the 90% rule beats the noise-floor cutoff or a fixed grid captures a sliding pulse in 1 shape, this explanation is wrong.</p>
+                <p></p>
               </div>
             </div>
           </div>
         </section>
         <section class="slide" data-idx="9">
           <div class="kicker">HARD PHYSICAL BOUNDARY LAW</div>
-          <h2>One Simple Idea Behind Physics Neural Networks and Reusable Physics Maps (`arXiv:2612.17513`)</h2>
+          <h2>Why a Near-Zero Interior Physics Score Can Still Hide a 58% Real Temperature Error</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">A Tiny Inside Score (0.00059) Can Still Hide a 58% Real Heat Error</div>
-                <p>Imagine a straight metal bar with both ends clamped to ice blocks (0°C) and a heater warming the middle. At every spot inside the bar, heat follows one simple local rule: if a spot is hotter than the average of its left and right neighbors, heat flows out of it; if it is colder, heat flows in. When the heater balances that outflow, the temperature curve stops changing. Notice that this local rule only checks how sharply the temperature bends compared to its immediate neighbors.</p>
+                <div class="label">Why a Tiny Interior Score (0.000589) Can Still Hide a 58.18% Real Error</div>
+                <p>Consider a straight metal bar with both ends clamped to ice blocks at zero degrees and a heater warming the middle. At every interior spot, heat obeys one local rule: if a spot is hotter than its left and right neighbors, heat flows out; if colder, heat flows in. That local rule checks only how sharply temperature bends. When engineers train a neural network to obey that local bend rule, two puzzles appear:</p>
               </div>
               <div class="card">
-                <div class="label">Weak Wall Weights Let the Entire Temperature Curve Float Off the True Values</div>
-                <p>Changing only how you weight the mismatch gives four classical solvers: That is why a physics neural network fails whenever the two clamped ends are given too little penalty weight during training: the inside local rule alone cannot see a whole-bar shift or tilt.</p>
+                <div class="label">Why It Works</div>
+                <p>You cannot check infinitely many points along the metal bar one by one. Every solver plugs a candidate temperature curve into the local physical rule, measures where it fails to balance, and forces chosen weighted averages of that mismatch to zero. Changing only how you weight that mismatch yields four classical methods: cell-by-cell heat balance, isolated spot checking, smooth averaged balance, and squared local mismatch. Physics neural networks belong to the squared local mismatch family.</p>
               </div>
               <div class="card warn">
-                <div class="label">Enforcing Walls Fails When the Measured Wall Readings Themselves Are Wrong</div>
-                <p>Squared local-mismatch training breaks whenever the boundary walls carry too little penalty weight or when sharp jumps make local bends ill-defined. Purely example-trained reusable maps break on brand-new heater patterns far outside their training examples unless checked by the physical law.</p>
+                <div class="label">Tracing the Cause Step by Step</div>
+                <p>1. Why did a 0.000589 interior mismatch allow a 58.18% temperature error? Local bend rules cannot see a constant shift or straight tilt across the whole bar. 2. Why did raising the end-clamp weight cut real error 877× down to 0.0663%? Pinning both ends removes the free shift and tilt, forcing the unique true temperature curve. 3. Why did squaring the local bend jump the pull ratio from 64.0× to 4,096.0×? Squaring a second-difference operator squares its spread between fast wiggles and slow curves. 4. Why does 64.0× higher stiffness stall training on broad errors? Updates spend almost all their effort chasing tiny fast wiggles while slow boundary errors barely budge. 5. What bottom limit does this hit? Hard Boundary Law — local interior laws leave global solutions undetermined until boundary constraints are strictly enforced.</p>
               </div>
             </div>
             <div class="col">
@@ -422,7 +422,7 @@
     </div>
               <div class="card">
                 <div class="label">What Would Prove This Wrong</div>
-                <p>Run labs/lab09_weighted_residuals_pinn_residual_gap.py. If squaring the local bend kept the same 64× pull ratio as averaged balance, or if a 0.000589 inside mismatch under weak wall weight still forced small real temperature error, this explanation is wrong.</p>
+                <p></p>
               </div>
             </div>
           </div>

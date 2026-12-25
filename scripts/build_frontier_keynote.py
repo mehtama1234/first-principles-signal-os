@@ -15,10 +15,38 @@ zero analogies, zero unanchored jargon (all formal terms isolated to Slide 16 Gl
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_PATH = ROOT / "apps" / "web" / "public" / "decks" / "frontier-keynote.html"
+SOURCE_MD = ROOT / "content" / "decks" / "frontier-keynote.md"
+
+
+def _md_inline(text: str) -> str:
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    return text
+
+
+def _load_slides_from_md() -> dict[int, dict[str, str]]:
+    """Parse canonical content/decks/frontier-keynote.md so the deck pulls directly from Markdown."""
+    if not SOURCE_MD.is_file():
+        return {}
+    raw = SOURCE_MD.read_text(encoding="utf-8")
+    parsed: dict[int, dict[str, str]] = {}
+    for m in re.finditer(r"^## Slide (\d+)\s*\n(.*?)(?=\n^## Slide |\Z)", raw, re.M | re.S):
+        idx = int(m.group(1))
+        block = m.group(2)
+        entry: dict[str, str] = {}
+        for field, key in (("Kicker", "kicker"), ("Title", "title"), ("Subhead", "subhead"), ("Notes", "notes")):
+            fm = re.search(rf"^- \*\*{field}:\*\*\s*(.+)$", block, re.M)
+            if fm:
+                val = fm.group(1).strip()
+                entry[key] = _md_inline(val) if key in ("title", "subhead") else val
+        parsed[idx] = entry
+    return parsed
 
 # ── Handcrafted 2.5D Isometric Mini-Station Icons (30° 3-face house style) ──
 ICON_ENERGY = """<svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
@@ -951,8 +979,11 @@ def build_html() -> str:
         },
     ]
 
+    md_slides = _load_slides_from_md()
     slides_html = []
     for idx, s in enumerate(slides, start=1):
+        if idx in md_slides:
+            s = {**s, **md_slides[idx]}
         active = " active" if idx == 1 else ""
         plain_title = s["title"].replace("<em>", "").replace("</em>", "")
         slides_html.append(

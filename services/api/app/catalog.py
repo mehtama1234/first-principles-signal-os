@@ -112,6 +112,8 @@ def _safe_load_json(path: Path) -> dict[str, Any] | None:
 def _normalize_packet(raw: dict[str, Any], path: Path, repo_name: str) -> dict[str, Any]:
     wl = raw.get("why_ladder") or {}
     mml = raw.get("mml") or {}
+    boundary = raw.get("boundary") or {}
+    evidence = raw.get("evidence") or {}
     review_status = str(raw.get("review_status") or "draft_awaiting_meaning_review")
     claims_allowed = bool(raw.get("claims_allowed")) if review_status == "verified" else False
     limit = str(wl.get("fundamental_limit") or raw.get("fundamental_limit") or "information")
@@ -122,9 +124,9 @@ def _normalize_packet(raw: dict[str, Any], path: Path, repo_name: str) -> dict[s
         "fundamental_limit": limit,
         "review_status": review_status,
         "claims_allowed": claims_allowed,
-        "source": str(raw.get("source") or ""),
-        "sha256": str(raw.get("sha256") or ""),
-        "inspection_scope": str(raw.get("inspection_scope") or "selected_sections_read"),
+        "source": str(raw.get("source") or evidence.get("source") or ""),
+        "sha256": str(raw.get("sha256") or evidence.get("sha256") or ""),
+        "inspection_scope": str(raw.get("inspection_scope") or evidence.get("inspection_scope") or "selected_sections_read"),
         "why_ladder": {
             "what_changed": str(wl.get("what_changed") or ""),
             "why_it_helps": str(wl.get("why_it_helps") or ""),
@@ -134,13 +136,21 @@ def _normalize_packet(raw: dict[str, Any], path: Path, repo_name: str) -> dict[s
             "disproof_test": str(wl.get("disproof_test") or ""),
         },
         "mml": {
-            "question_and_purpose": str(mml.get("question_and_purpose") or ""),
-            "everyday_words": list(mml.get("everyday_words") or []),
-            "layer_1_plain_answer": str(mml.get("layer_1_plain_answer") or ""),
-            "answer_changing_condition": str(mml.get("answer_changing_condition") or ""),
-            "familiar_situation": str(mml.get("familiar_situation") or ""),
-            "what_analogy_does_not_preserve": str(mml.get("what_analogy_does_not_preserve") or ""),
+            "question_and_purpose": str(mml.get("question_and_purpose") or raw.get("question_and_purpose") or ""),
+            "everyday_words": list(mml.get("everyday_words") or raw.get("everyday_words") or []),
+            "layer_1_plain_answer": str(mml.get("layer_1_plain_answer") or raw.get("layer_1_plain_answer") or ""),
+            "answer_changing_condition": str(
+                mml.get("answer_changing_condition")
+                or raw.get("answer_changing_condition")
+                or (boundary.get("answer_changing_condition") if isinstance(boundary, dict) else "")
+                or ""
+            ),
+            "familiar_situation": str(mml.get("familiar_situation") or raw.get("familiar_situation") or ""),
+            "what_analogy_does_not_preserve": str(
+                mml.get("what_analogy_does_not_preserve") or raw.get("what_analogy_does_not_preserve") or ""
+            ),
         },
+        "precise_terms": list(raw.get("precise_terms") or mml.get("precise_terms") or []),
     }
 
 
@@ -260,7 +270,14 @@ def _polish_course_markdown(md: str) -> str:
     return _polish_text(out)
 
 
-def get_course_detail(repo_name: str, workspace_root: Path | None = None) -> dict[str, Any] | None:
+CONTENT_COURSES_DIR = Path(__file__).resolve().parents[3] / "content" / "courses"
+
+
+def get_course_detail(
+    repo_name: str,
+    workspace_root: Path | None = None,
+    use_canonical_md: bool = True,
+) -> dict[str, Any] | None:
     if not re.match(r"^[a-zA-Z0-9._-]+$", repo_name) or repo_name in SKIP_REPOS:
         return None
     root = (workspace_root or WORKSPACE_ROOT).resolve()
@@ -298,7 +315,11 @@ def get_course_detail(repo_name: str, workspace_root: Path | None = None) -> dic
     surveys: list[dict[str, Any]] = []
     for sf in survey_files:
         slug = sf.stem
-        md = _polish_course_markdown(sf.read_text(encoding="utf-8", errors="ignore"))
+        canonical_md_path = CONTENT_COURSES_DIR / repo_name / f"{slug}.md"
+        if use_canonical_md and canonical_md_path.is_file():
+            md = canonical_md_path.read_text(encoding="utf-8", errors="ignore")
+        else:
+            md = _polish_course_markdown(sf.read_text(encoding="utf-8", errors="ignore"))
         first_h1 = next((line.lstrip("# ").strip() for line in md.splitlines() if line.startswith("# ")), slug.replace("-", " ").title())
         matched_pkt = packet_by_slug.get(slug)
         matched_lab = next((lf for lf in lab_files if slug.replace("-", "_") in lf.stem or lf.stem.endswith(slug.replace("-", "_"))), None)
