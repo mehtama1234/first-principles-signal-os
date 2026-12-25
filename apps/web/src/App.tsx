@@ -283,8 +283,15 @@ export function App() {
             <span className="sos-pill sos-pill-verified">{health?.verified_claims ?? 0} human-approved</span>
           </div>
           <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <a
+              href="./decks/frontier-keynote.html"
+              className="sos-nav-btn"
+              style={{ textDecoration: 'none', background: 'var(--sos-accent)', color: '#fff', borderColor: 'var(--sos-accent)', fontWeight: 600 }}
+            >
+              Frontier &amp; Startup Keynote ↗
+            </a>
             <a href="./decks/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
-              Executive Deck ↗
+              9-Pillar Deck ↗
             </a>
             <a href="./guide/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               Overview ↗

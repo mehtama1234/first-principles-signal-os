@@ -65,14 +65,18 @@ def main() -> None:
     assert (dist / "guide" / "index.html").is_file(), "Missing guide/index.html landing page in dist"
     assert (dist / "guide" / "evidence.html").is_file(), "Missing guide/evidence.html in dist"
     assert (dist / "decks" / "index.html").is_file(), "Missing bespoke Executive Deck dist/decks/index.html"
+    assert (dist / "decks" / "frontier-keynote.html").is_file(), "Missing Frontier & Startup Keynote dist/decks/frontier-keynote.html"
     js_chunks = list((dist / "assets").glob("*.js"))
     assert len(js_chunks) >= 6, f"Expected code-split chunks (>=6), got {len(js_chunks)}"
     max_entry = max((p.stat().st_size for p in js_chunks if p.name.startswith("index-")), default=0)
     assert max_entry < 500_000, f"Entry JS chunk too large: {max_entry} bytes"
 
-    # 4. Plain-language & zero-cliché gate across all React views and guide landing data
+    # 4. Plain-language & zero-cliché gate across all React views, guide landing data, and Frontier Keynote
     pat = re.compile("|".join(BANNED_CLICHES), re.I)
-    scan_files = list((ROOT / "apps" / "web" / "src").rglob("*.tsx")) + [pub / "guide" / "data.js"]
+    scan_files = list((ROOT / "apps" / "web" / "src").rglob("*.tsx")) + [
+        pub / "guide" / "data.js",
+        pub / "decks" / "frontier-keynote.html",
+    ]
     violations: list[str] = []
     for f in scan_files:
         if not f.is_file():
@@ -84,7 +88,12 @@ def main() -> None:
 
     # 5. Privacy regression gate: ensure no local machine home paths leak into public artifacts
     machine_path_re = re.compile(r"(?:/home/|/Users/)")
-    privacy_targets = [pub / "static-bundle.json", pub / "decks" / "index.html", *course_files]
+    privacy_targets = [
+        pub / "static-bundle.json",
+        pub / "decks" / "index.html",
+        pub / "decks" / "frontier-keynote.html",
+        *course_files,
+    ]
     privacy_hits: list[str] = []
     for f in privacy_targets:
         if f.is_file() and machine_path_re.search(f.read_text(encoding="utf-8", errors="ignore")):
@@ -95,7 +104,7 @@ def main() -> None:
         f"E2E PASS: {courses['total_courses']} courses ({courses['total_mml']} MML, "
         f"{courses['total_surveys']} surveys, {courses['total_labs']} labs), "
         f"{len(js_chunks)} code-split JS chunks, entry={max_entry:,} bytes, "
-        f"guide landing pages bundled, 0 clichés across {len(scan_files)} UI files, 0 private path leaks"
+        f"guide + 16-slide Frontier Keynote bundled, 0 clichés across {len(scan_files)} files, 0 private path leaks"
     )
 
 
