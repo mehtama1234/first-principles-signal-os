@@ -16,7 +16,7 @@ Plain everyday words anyone can follow. No advanced math assumed. Every market f
 - **KPI:** `$803B–$828B` | 2026 Top-5 AI Build Budget
 - **KPI:** `17 Leaders` | $61B Robot-Brain Value
 - **KPI:** `+1,400%` | Physics-AI Patent Surge
-- **KPI:** `15 / 15 Pass` | Reproducible Break Tests
+- **KPI:** `58% → 0.07%` | Error Drop When Walls Lock
 
 ---
 

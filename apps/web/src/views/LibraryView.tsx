@@ -366,10 +366,10 @@ export function LibraryView({
           <div className="sos-row" style={{ justifyContent: 'space-between', marginBottom: '0.55rem' }}>
             <div>
               <h3 style={{ margin: 0 }}>
-                Course &amp; Research Library ({courses.total_courses} Courses · {courses.total_mml} Guides · {courses.total_surveys} Writeups · {courses.total_labs} Tests)
+                Explore Courses &amp; First-Principles Research Guides
               </h3>
               <p className="sos-muted" style={{ margin: '0.15rem 0 0', fontSize: '0.84rem' }}>
-                Switch between the Flagship Eigensteve Observatory or dive into any of your {courses.total_courses} course &amp; research repositories side-by-side.
+                Pick any subject — from Steve Brunton's control and physics lectures to AI chip scaling, networking, and robotics — to read plain-language explanations and break tests.
               </p>
             </div>
             <div className="sos-row">

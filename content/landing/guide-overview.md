@@ -1,46 +1,47 @@
-# First-Principles Signal OS: Every Claim Checked, Nothing Published Without a Person
+# Why Smart Software Breaks on Real Hardware — and the Six Physical Laws That Fix It
 
-> **Core Limit:** Wrong Score vs. Real Goal (`incentive_or_proxy_gap`) & Missing or Mixed Information (`information`)  
-> **Scope:** Canonical plain-language source for the 6-page overview site (`apps/web/public/guide/`). Every count below matches the live `static-bundle.json` and `content/` corpus.
-
----
-
-## Why Does Unchecked AI Writing Fail When Real Hardware or Decisions Depend on It?
-
-Most software summaries sound smooth even when they invent numbers, hide boundary errors, or repeat marketing slogans. When an engineer, founder, or plant manager relies on an unchecked claim to cool servers, route aircraft, or tune a factory line, a small silent slip breaks real equipment.
-
-First-Principles Signal OS flips that default:
-- **Every guide starts from a real physical or data failure** written in plain everyday words anyone without technical background can follow.
-- **Every number is tested by a repeatable two-second check** (`176` reproducible labs across `42` courses and `9` core white papers).
-- **No claim is marked verified until a human signs off** (`0` of `183` ideas are marked human-approved by default, enforced by a hard database rule).
+> **Core Limit:** Hard Physical Boundary Law (`boundary_constraint`) & Missing or Mixed Information (`information`)  
+> **Scope:** Canonical plain-language brief for the architectural overview site (`apps/web/public/guide/`).
 
 ---
 
-## Why Six Clear Steps and One Strict Safety Rule Keep Claims Honest
+## Why Can a Tiny Inside Score Still Hide a 58% Real-World Error?
 
-1. **Collect primary notes:** Pulls verified source paths and file fingerprints across `42` course and research collections (`480` plain guides and `161` handcrafted course writeups).
-2. **Store with a hard lock:** Keeps every idea in a structured record whose own rule refuses to mark any claim approved unless a person explicitly accepts it.
-3. **Match your problem to a root limit:** Finds the core physical or data limit behind a question, pulls the top `4` matching tested ideas, and names the hard tradeoff you cannot avoid.
-4. **Run a live break test:** Runs hash-checked Python checks with a `10`-second cap and lets you sweep parameters right up to the breaking point.
-5. **Human sign-off gate (the single focus):** Only a human Accept verdict flips a claim from draft to verified. Nothing in the software can bypass it.
-6. **Publish one clean bundle:** Exports all `177` handcrafted Markdown files, `42` courses, `9` white papers, and both slide decks (`16`-slide industry keynote and `10`-slide technical deck) into static pages anyone can read offline or online.
+Software that predicts words can make a mistake and be fixed with one edit. Software that controls cooling loops, aircraft, power grids, or factory robots cannot. A `1%` mistake breaks real hardware.
+
+The surprise is *how* smart software fails in the physical world. It rarely looks broken on its own training chart:
+- **A tiny inside score (`0.00059`) can still hide a `58.18%` real heat error** when physical walls are weighted weakly — locking the walls cuts that error **`877×`** down to `0.066%`.
+- **Just `5%` sensor static blows up naive rule finding by `1,006.7%`** when you subtract noisy neighbors — averaging against smooth bump curves cuts error **`2,455×`** down to `0.41%`.
+- **Only `10%` broken sensor spikes drag a squared-error fit `75.02%` off course** — scoring by plain distance holds error at `0.50%` (**`150×`** cleaner).
+- **An overconfident tracker stops listening to fresh GPS fixes**, drifting **`4.39`** until a live self-check restores lock at **`0.314`** (**`14×`** tighter).
 
 ---
 
-## Where Does This System Stop Working — and How Could You Disprove It?
+## Why Six Physical Laws Decide Whether Real-World AI Holds or Fails
 
-- **When the safeguard fails:** A human sign-off gate only protects quality if reviewers actually inspect the break test and primary source instead of rubber-stamping drafts. If an external course collection is not mounted locally, live reseeding cannot re-read raw files and must rely on the exported static bundle.
-- **Exact break test:** Run `make check` (`9/9` API tests, `verify_e2e.py`, and `audit_markdown_corpus.py`). If the database allows any claim to be marked approved while still in draft, or if any handcrafted Markdown file contains unanchored jargon or clichés before `## Formal Names`, the test fails immediately.
+1. **Follow the Moving Wave:** A fixed camera splits one clean moving pulse into dozens of blurry frames (`20.11%` capture); shifting coordinates to ride with the pulse captures `100%` in one shape.
+2. **Smooth Over Static:** Subtracting adjacent noisy readings multiplies random static; moving the rate check onto smooth bump curves cancels static out (`2,455×` cleaner).
+3. **Ignore Broken Spikes:** Squaring gaps hands control to a handful of broken sensors; plain distance stays locked on the true line (`150×` cleaner).
+4. **Lock the Physical Walls:** Local inside rules cannot see a whole-part shift or tilt; enforcing physical edge walls eliminates silent drift (`877×` cleaner).
+5. **Brake Before the Limit:** Every feedback loop on a tipping system pays a mandatory shaking tradeoff (`3.081` extra bulge); a millisecond safety brake trims unsafe commands before any wall is crossed (`0` breaches).
+6. **Audit Tracker Doubt:** Never let a tracker assume its own math is perfect; keep a live self-check that forces it to keep listening to fresh real-world fixes (`14×` tighter lock).
+
+---
+
+## Where Do These Fixes Stop Working — and How Could You Disprove Them?
+
+- **When the answer flips:** Every fix above has a hard physical edge. Locking walls fails if the wall sensor itself is broken; smooth averaging fails on sudden step-breaks faster than the window; plain distance fails if more than half of all sensors lie in the same direction; a safety brake fails if motor braking strength runs out before the wall.
+- **Exact break test:** Every single claim above is paired with a live interactive slider or reproducible Python check so you can drag the wall weight, sensor spikes, or safety brake yourself and watch the exact failure appear in real time.
 
 ---
 
 ## Formal Names & Verified Sources
 
-| Plain Phrase Used Above | Formal Engineering or Repository Term |
+| Plain Law Above | Formal Engineering Name |
 | :--- | :--- |
-| **Hard database lock** | SQLite `CHECK (claims_allowed = 0 OR review_status = 'verified')` constraint (`services/api/app/db.py:66`) |
-| **Plain guides** | Validated 5-Rung Why-Ladder + 3-Layer Mental-Model-Lab (MML) packets (`480` across `42` courses) |
-| **Live break test** | Sandboxed deterministic Python benchmark runner (`services/api/app/sandbox.py`, `10 s` cap) |
-| **Static web bundle** | Pre-exported `apps/web/public/static-bundle.json` + `42` lazy `courses/*.json` files |
-
-- **Verified Live Counts (Dec 2026):** `42` courses · `480` plain guides · `161` handcrafted course writeups · `9` flagship white papers · `5` landscape & IP briefs · `1` canonical 16-slide keynote `.md` · `1` landing overview `.md` (`177` total handcrafted `.md` files) · `176` labs · `183` tested ideas · `0` human-approved claims.
+| **Follow the Moving Wave** | Co-Moving Frame Alignment + Singular Value Decomposition (SVD) |
+| **Smooth Over Static** | Weak-Form SINDy (Integration by Parts) & Gabor Uncertainty Floor |
+| **Ignore Broken Spikes** | L1 Absolute-Distance Regression & Compressed Sensing |
+| **Lock the Physical Walls** | Hard-Boundary Projection + DEIM Sparse Anchor Selection |
+| **Brake Before the Limit** | Bode Waterbed Law + Control Barrier Function Quadratic Program (CBF-QP) |
+| **Audit Tracker Doubt** | Calibrated-Q Kalman Filter + Normalized Estimation Error Squared (NEES) |

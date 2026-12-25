@@ -176,16 +176,14 @@ SVG_COVER_ART = """
   <text x="46" y="180" font-size="12" font-family="'Inter Tight', sans-serif" font-weight="500" fill="#211a16">Hard-Wall Verified System</text>
   <text x="46" y="198" font-size="11" font-family="'JetBrains Mono', monospace" fill="#54493f">Milliseconds · 0 wall crossings</text>
 
-  <!-- Drafting-sheet title block (exact guide-kit style) -->
+  <!-- Bottom verified-metrics strip (real physical findings, no internal codes) -->
   <rect x="28" y="274" width="414" height="38" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
-  <line x1="176" y1="274" x2="176" y2="312" stroke="#211a16" stroke-width="1"/>
-  <line x1="256" y1="274" x2="256" y2="312" stroke="#211a16" stroke-width="1"/>
-  <line x1="342" y1="274" x2="342" y2="312" stroke="#211a16" stroke-width="1"/>
+  <line x1="166" y1="274" x2="166" y2="312" stroke="#211a16" stroke-width="1"/>
+  <line x1="304" y1="274" x2="304" y2="312" stroke="#211a16" stroke-width="1"/>
   <g font-family="'JetBrains Mono', monospace">
-    <text x="36" y="288" font-size="9.5" fill="#54493f">DWG</text><text x="36" y="303" font-size="11" font-weight="500" fill="#211a16">FP-KEY-2026</text>
-    <text x="184" y="288" font-size="9.5" fill="#54493f">REV</text><text x="184" y="303" font-size="11" font-weight="500" fill="#211a16">B</text>
-    <text x="264" y="288" font-size="9.5" fill="#54493f">TESTS</text><text x="264" y="303" font-size="11" font-weight="500" fill="#211a16">15 / 15</text>
-    <text x="350" y="288" font-size="9.5" fill="#54493f">DATE</text><text x="350" y="303" font-size="11" font-weight="500" fill="#211a16">DEC 2026</text>
+    <text x="36" y="288" font-size="9.5" fill="#54493f">WEAK WALLS</text><text x="36" y="303" font-size="11" font-weight="500" fill="#9b4019">58.2% heat err</text>
+    <text x="174" y="288" font-size="9.5" fill="#54493f">LOCKED WALLS</text><text x="174" y="303" font-size="11" font-weight="500" fill="#211a16">0.07% (877×)</text>
+    <text x="312" y="288" font-size="9.5" fill="#54493f">BRAKE LAYER</text><text x="312" y="303" font-size="11" font-weight="500" fill="#211a16">0 wall breaches</text>
   </g>
 </svg>
 """
@@ -643,7 +641,7 @@ def build_html() -> str:
                   <div class="kpi"><div class="kpi-val guide-num">$803B–$828B</div><div class="kpi-lbl">2026 Top-5 AI Build Budget</div></div>
                   <div class="kpi"><div class="kpi-val guide-num">17 Leaders</div><div class="kpi-lbl">$61B Robot-Brain Value</div></div>
                   <div class="kpi"><div class="kpi-val guide-num">+1,400%</div><div class="kpi-lbl">Physics-AI Patent Surge</div></div>
-                  <div class="kpi"><div class="kpi-val guide-num">15 / 15 Pass</div><div class="kpi-lbl">Reproducible Break Tests</div></div>
+                  <div class="kpi"><div class="kpi-val guide-num">58% → 0.07%</div><div class="kpi-lbl">Error Drop When Walls Lock</div></div>
                 </div>
                 <div class="cover-links">
                   <a class="btn-solid" href="../index.html">Open Interactive Guide →</a>
@@ -997,8 +995,8 @@ def build_html() -> str:
               <div class="slide-body">{s['body']}</div>
               <aside class="presenter-note" hidden><strong>Presenter Note:</strong> {s['notes']}</aside>
               <footer class="slide-foot">
-                <span>DWG FP-KEY-{idx:02d} · INDUSTRY &amp; RESEARCH DECK (DEC 2026)</span>
-                <span class="guide-num">SLIDE {idx:02d} / {len(slides):02d}</span>
+                <span>PHYSICAL-WORLD AI · FIRST-PRINCIPLES BRIEF (DEC 2026)</span>
+                <span class="guide-num">{idx} / {len(slides)}</span>
               </footer>
             </section>
             """

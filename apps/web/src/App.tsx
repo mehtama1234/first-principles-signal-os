@@ -1,12 +1,9 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import '@house/design-kit/fonts.css';
 import {
-  BandFigure,
   BoundaryNote,
   Button,
   OpeningBand,
-  StatusTag,
-  UnitSquares,
 } from '@house/design-kit';
 import { PanelBoundary } from '@house/design-kit/editor';
 import { api, AdvisorResponse, CourseCatalog, ExperimentItem, FrontierLandscapeData, LibraryPillar, SignalAtom } from './api';
@@ -239,59 +236,67 @@ export function App() {
   return (
     <div>
       <OpeningBand
-        kicker="First-Principles Signal OS · Plain-Language Guide to Physics, Control & AI"
+        kicker="First-Principles Guide to Physics, Control & Real-World AI"
         title={
           <>
-            Deep Principles in <em>Plain Everyday Words</em>
+            Why Smart Software Breaks on <em>Real Hardware</em>
           </>
         }
-        dek={`No advanced math required. Read ${pillars.length || 9} plain-language white papers and interactive slide decks, explore ${courses?.total_courses ?? 41} course guides, test ideas in live Python checks, and see why real engineering methods work—and exactly where they break.`}
+        dek="A 1% mistake in text is a typo. In a cooling loop, aircraft, or factory robot, it breaks physical gear. Explore the six physical and data laws behind every failure — in plain everyday words, with live break-tests you can drag yourself."
         figure={
-          <BandFigure
-            value={String(health?.signals ?? 183)}
-            picture={
-              <UnitSquares
-                onDark
-                size="band"
-                title="183 grounded ideas across courses and research"
-                unit={['idea', 'ideas']}
-                groups={[
-                  { label: 'Course Guides', count: radar?.arena_counts?.course ?? 148 },
-                  {
-                    label: 'Research & Industry',
-                    count:
-                      (radar?.arena_counts?.academia ?? 17) +
-                      (radar?.arena_counts?.industrial_lab ?? 10) +
-                      (radar?.arena_counts?.industry ?? 8),
-                  },
-                ]}
-                legend={false}
-              />
-            }
-          />
+          <div style={{ background: '#fbf8f2', border: '1.5px solid #211a16', borderRadius: 6, padding: '14px 16px', maxWidth: 380, boxShadow: '4px 4px 0 rgba(15,11,9,0.22)' }}>
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.7rem', letterSpacing: '0.07em', color: '#54493f', textTransform: 'uppercase', marginBottom: 6 }}>
+              THE HIDDEN WALL TRAP
+            </div>
+            <svg viewBox="0 0 340 112" role="img" aria-label="Tiny inside score hiding 58 percent real heat error until walls are locked" style={{ width: '100%', height: 'auto', display: 'block' }}>
+              <rect x="0" y="0" width="340" height="112" rx="4" fill="#f4ede1" stroke="#dccfba" strokeWidth="1" />
+              <line x1="20" y1="92" x2="320" y2="92" stroke="#8f7d69" strokeWidth="1" />
+              <line x1="20" y1="14" x2="20" y2="92" stroke="#9b4019" strokeWidth="1.8" strokeDasharray="4 3" />
+              <line x1="320" y1="14" x2="320" y2="92" stroke="#9b4019" strokeWidth="1.8" strokeDasharray="4 3" />
+              <path d="M 20 92 Q 170 36 320 92" fill="none" stroke="#211a16" strokeWidth="2.4" />
+              <path d="M 20 62 Q 170 16 320 62" fill="none" stroke="#9b4019" strokeWidth="2" strokeDasharray="6 4" />
+              <text x="28" y="20" fontSize="10" fontFamily="'JetBrains Mono', monospace" fill="#9b4019">Weak walls: 58.2% real heat error</text>
+              <text x="28" y="106" fontSize="10" fontFamily="'JetBrains Mono', monospace" fill="#211a16">Locked walls: 0.07% error (877× cleaner)</text>
+            </svg>
+          </div>
         }
       />
 
       <div className="sos-shell">
         <div className="sos-topbar">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
-            <StatusTag kind="reading" />
-            <span className="sos-pill sos-pill-accent">{pillars.length} plain white papers</span>
-            <span className="sos-pill sos-pill-accent">{courses?.total_courses ?? 41} course guides</span>
-            <span className="sos-pill sos-pill-accent">{health?.signals ?? 183} tested ideas</span>
-            <span className="sos-pill sos-pill-accent">{health?.experiments ?? 14} live lab tests</span>
-            <span className="sos-pill sos-pill-verified">{health?.verified_claims ?? 0} human-approved</span>
+            <button
+              type="button"
+              className="sos-nav-btn"
+              onClick={() => { setSelectedSlug('weighted-residuals-pinns-neural-operators'); setTab('library'); }}
+            >
+              Why weak walls hide 58% error →
+            </button>
+            <button
+              type="button"
+              className="sos-nav-btn"
+              onClick={() => { setSelectedSlug('sindy-governing-equations'); setTab('library'); }}
+            >
+              Why 5% static explodes rules →
+            </button>
+            <button
+              type="button"
+              className="sos-nav-btn"
+              onClick={() => setTab('lab')}
+            >
+              Try breaking the physics →
+            </button>
           </div>
           <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <a
               href="./decks/frontier-keynote.html"
               className="sos-nav-btn"
-              style={{ textDecoration: 'none', background: 'var(--sos-accent)', color: '#fff', borderColor: 'var(--sos-accent)', fontWeight: 600 }}
+              style={{ textDecoration: 'none', background: '#9b4019', color: '#fbf8f2', borderColor: '#9b4019', fontWeight: 500 }}
             >
               Industry &amp; Research Deck ↗
             </a>
             <a href="./decks/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
-              9-Pillar Deck ↗
+              Core Principles Deck ↗
             </a>
             <a href="./guide/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               Overview ↗
