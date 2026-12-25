@@ -42,28 +42,29 @@ def _strip_md(text: str) -> str:
     return " ".join(text.split())
 
 
-def _extract_sections(md: str) -> tuple[str, str, str, str, str]:
-    """Pull clean title, What Is Happening, Why This Works, and Where This Breaks from each white paper."""
-    title = next((l.lstrip("# ").strip() for l in md.splitlines() if l.startswith("# ")), "White Paper")
+def _extract_sections(md: str) -> tuple[str, str, str, str, str, str, str, str]:
+    """Pull title plus the bespoke standalone headings and bodies of sections 1, 2, and 5."""
+    title = next((l.lstrip("# ").strip() for l in md.splitlines() if l.startswith("# ")), "Guide")
     title = re.sub(r"^White Paper \d+:\s*", "", title)
 
-    def _sec(heading: str) -> str:
-        m = re.search(rf"## (?:[0-9]+\.\s*)?{re.escape(heading)}[^\n]*\n(.*?)(?=\n## |\Z)", md, re.S)
-        return m.group(1).strip() if m else ""
+    matches = list(re.finditer(r"^## ([^\n]+)\n(.*?)(?=\n## |\Z)", md, re.M | re.S))
+    secs = [(m.group(1).strip(), m.group(2).strip()) for m in matches]
 
-    s1_paras = [p.strip() for p in _sec("What Is Happening").split("\n\n") if p.strip() and not p.strip().startswith(("1.", "2.", "3."))]
+    h1, b1 = secs[0] if len(secs) > 0 else ("The Problem", "")
+    h2, b2 = secs[1] if len(secs) > 1 else ("Why the Fix Works", "")
+    h5, b5 = secs[4] if len(secs) > 4 else ("Where This Stops Working", "")
+
+    s1_paras = [p.strip() for p in b1.split("\n\n") if p.strip() and not p.strip().startswith(("1.", "2.", "3."))]
     problem = _strip_md(" ".join(s1_paras[:2]))
 
-    s2 = _sec("Why This Works")
-    s2_blocks = [b.strip() for b in s2.split("\n\n") if b.strip() and not b.strip().startswith(("#", "|", "- "))]
+    s2_blocks = [b.strip() for b in b2.split("\n\n") if b.strip() and not b.strip().startswith(("#", "|", "- "))]
     mechanism = _strip_md(" ".join(s2_blocks[:2]))
 
-    s5 = _sec("Where This Breaks")
-    m_brk = re.search(r"\*\*Where it breaks:\*\*\s*(.+)", s5)
-    m_dis = re.search(r"\*\*Disproof test:\*\*\s*(.+)", s5)
-    boundary = _strip_md(m_brk.group(1)) if m_brk else ""
+    m_brk = re.search(r"\*\*Where it breaks:\*\*\s*(.+)", b5)
+    m_dis = re.search(r"\*\*Disproof test:\*\*\s*(.+)", b5)
+    boundary = _strip_md(m_brk.group(1)) if m_brk else _strip_md(b5.split("\n\n")[0])
     disproof = _strip_md(m_dis.group(1)) if m_dis else ""
-    return title, problem, mechanism, boundary, disproof
+    return title, h1, problem, h2, mechanism, h5, boundary, disproof
 
 
 def _bar_svg(slug: str) -> str:
@@ -100,11 +101,11 @@ def main() -> None:
         f"""
         <section class="slide active" data-idx="0">
           <div class="kicker">NINE CORE IDEAS IN PLAIN WORDS</div>
-          <h1>Why Real-World Models Work — and Where They Break</h1>
-          <p class="lead">Every slide starts with a concrete physical problem, explains directly why naive methods fail, shows measured results from reproducible tests, and names the exact boundary where the fix stops working.</p>
+          <h1>Why Real-World Models Work — and Exactly Where They Break</h1>
+          <p class="lead">Every slide names the concrete physical failure in its own heading, explains directly why the fix works, shows measured results from repeatable tests, and states the exact condition that breaks it.</p>
           <div class="kpi-grid">
             <div class="kpi"><strong>{len(pillars)}</strong><span>Plain-Word Guides</span></div>
-            <div class="kpi"><strong>9 / 9</strong><span>Reproducible Tests Passed</span></div>
+            <div class="kpi"><strong>9 / 9</strong><span>Repeatable Tests Passed</span></div>
             <div class="kpi"><strong>6</strong><span>Hard Physical &amp; Data Limits</span></div>
             <div class="kpi"><strong>0</strong><span>Unreviewed Claims Published</span></div>
           </div>
@@ -113,7 +114,7 @@ def main() -> None:
     ]
 
     for idx, p in enumerate(pillars, start=1):
-        title, problem, mechanism, boundary, disproof = _extract_sections(p.get("survey_markdown", ""))
+        title, h1, problem, h2, mechanism, h5, boundary, disproof = _extract_sections(p.get("survey_markdown", ""))
         plain_lim = PLAIN_LIMITS.get(p["fundamental_limit"], p["fundamental_limit"])
         slides_html.append(
             f"""
@@ -123,15 +124,15 @@ def main() -> None:
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">What Is Happening</div>
+                <div class="label">{html.escape(h1)}</div>
                 <p>{html.escape(problem)}</p>
               </div>
               <div class="card">
-                <div class="label">Why This Works</div>
+                <div class="label">{html.escape(h2)}</div>
                 <p>{html.escape(mechanism)}</p>
               </div>
               <div class="card warn">
-                <div class="label">Where This Breaks</div>
+                <div class="label">{html.escape(h5)}</div>
                 <p>{html.escape(boundary)}</p>
               </div>
             </div>

@@ -494,7 +494,8 @@ def build_html() -> str:
         # SLIDE 1: COVER
         {
             "kicker": "PHYSICAL-WORLD AI · DECEMBER 2026",
-            "title": "Where Physical-World AI Is Headed: Research, Startups & Open Patent Space",
+            "title": "Physical-World AI Needs Hard Walls, Not Just Faster Guesses",
+            "subhead": "A 1% mistake in text is a typo; in a server hall, aircraft, or factory, it breaks real hardware.",
             "notes": "Open by framing the shift from word-predicting AI to machine-controlling AI. Every number on this deck is pinned to a verified December 2026 source or a live reproducible test.",
             "body": f"""
             <div class="cover-grid">
@@ -519,7 +520,8 @@ def build_html() -> str:
         # SLIDE 2: THE REAL PROBLEM
         {
             "kicker": "THE PROBLEM",
-            "title": "Why Software Built for Words Fails on Real Machines",
+            "title": "Word Software Can Retry for Free — Physical Machines Cannot",
+            "subhead": "Old simulators take hours while unchecked AI drifts past heat, weight, and power limits.",
             "notes": "Focus on failure cost. Buyers ship a 99%-accurate word tool immediately, but a 99%-accurate cooling or flight controller still breaks expensive hardware.",
             "body": f"""
             {SVG_TEXT_VS_PHYSICAL}
@@ -531,7 +533,8 @@ def build_html() -> str:
         # SLIDE 3: WHERE RESEARCH IS HEADED
         {
             "kicker": "RESEARCH ARC · 2018 TO 2028",
-            "title": "How Physical-World AI Evolved — and What Wins Real Factories",
+            "title": "Ten Years of Physics AI Led to One Gap: Speed With Guaranteed Walls",
+            "subhead": "Learned maps now run 1,000× to 1,000,000× faster, yet still need hard limits built inside.",
             "notes": "Walk left to right: Full Grid Math was accurate but slow; Pure Pattern AI was fast but broke physical laws; Soft-Penalty AI hid 58% wall errors; Shape Maps gave 1,000x speed; Hard-Wall Models build safety inside.",
             "body": f"""
             {SVG_SOTA_TRAJECTORY}
@@ -545,7 +548,8 @@ def build_html() -> str:
         # SLIDE 4: SIX REASONS REAL-WORLD AI FAILS
         {
             "kicker": "SIX FAILURE MODES",
-            "title": "Six Reasons Physical-World AI Stalls in the Real World",
+            "title": "Six Physical and Data Laws Break Unchecked AI in Real Plants",
+            "subhead": "Noise, weak walls, broken spikes, shaking tradeoffs, slow grids, and blind trackers each fail in a measured way.",
             "notes": "Each card pairs a simple visual of the failure with the exact error measured in our reproducible tests.",
             "body": f"""
             <div class="six-grid">
@@ -561,7 +565,8 @@ def build_html() -> str:
         # SLIDE 5: 2x2 STRATEGIC QUADRANT
         {
             "kicker": "MARKET POSITION",
-            "title": "Fast Enough to Act, Safe Enough to Trust",
+            "title": "Buyers Pay for Fast Decisions That Cannot Silently Cross a Limit",
+            "subhead": "Old tools sit in the safe-but-slow corner; most new AI sits in the fast-but-unproven corner.",
             "notes": "Old vendors sit top-left (safe, slow). Most new AI startups sit bottom-right or middle-right (fast, uncertified). Top-right is the wide-open commercial wedge.",
             "body": f"""
             {SVG_QUADRANT}
@@ -573,7 +578,8 @@ def build_html() -> str:
         # SLIDE 6: SIX MARKETS
         {
             "kicker": "STARTUP LANDSCAPE",
-            "title": "Six Physical-World Markets Solving Real Hardware Limits Today",
+            "title": "Six Physical Industries Are Racing to Replace Slow Guesswork",
+            "subhead": "Cooling, GPS-free flight, part design, robotics, storm alerts, and new materials all face the same math wall.",
             "notes": "Give a crisp 30-second overview of all six markets before walking through each pair with verified data charts.",
             "body": f"""
             <div class="six-grid">
@@ -589,7 +595,8 @@ def build_html() -> str:
         # SLIDE 7: ENERGY & SENSING
         {
             "kicker": "ENERGY & SENSING",
-            "title": "Cooling Power, Jammed Skies, and Inspection Robots",
+            "title": "Cooling Lag Costs Server Output, While GPS Jamming Hits 1,500+ Flights Daily",
+            "subhead": "Early-power cooling reacts in under 10 seconds, and magnetic maps keep aircraft flying without satellites.",
             "notes": "Point to the two verified bar charts: Phaidra cut liquid-cooling delay from minutes to under 10 seconds, while GPS jamming hit 1,500+ flights every day.",
             "body": f"""
             <div class="two-col">
@@ -623,7 +630,8 @@ def build_html() -> str:
         # SLIDE 8: SIMULATION & ROBOTICS
         {
             "kicker": "SIMULATION & ROBOTICS",
-            "title": "Instant Engineering Tests and $61B Robot Brains",
+            "title": "Fast Design Models and $61B Robot Brains Still Lack Hard Safety Brakes",
+            "subhead": "Speed alone is not enough when a weak wall hides 58% heat error or a new weight triggers a collision.",
             "notes": "Highlight both the speed and the missing safety layer: fast simulators still need hard wall checks, and $61B of robot-brain startups still need hard contact brakes.",
             "body": f"""
             <div class="two-col">
@@ -657,7 +665,8 @@ def build_html() -> str:
         # SLIDE 9: WEATHER & MATERIALS
         {
             "kicker": "WEATHER & MATERIALS",
-            "title": "Extreme Storm Forecasting and Computer-Designed Materials",
+            "title": "Software Predictions Only Matter When Tied to Real Satellites and Wet Labs",
+            "subhead": "Weather firms steer their own sensors, and materials firms build foundries to prove software ideas in real labs.",
             "notes": "Software predictions alone are never enough: winners pair fast physics models with real satellites, weather balloons, and automated wet labs.",
             "body": f"""
             <div class="two-col">
@@ -691,7 +700,8 @@ def build_html() -> str:
         # SLIDE 10: PATENT TRENDS
         {
             "kicker": "PATENT TRENDS",
-            "title": "Physics-AI Patents Surged +1,400% — Yet Nobody Owns the Field",
+            "title": "Physics-AI Patents Grew +1,400% Since 2021, Yet Two-Thirds Sit With Small Filers",
+            "subhead": "No single company owns the field yet, and Western industrial leaders are only starting to file.",
             "notes": "Walk through all three verified PatSnap charts (Sep 2026): 1 to 15 to 36 filings, top-5 hold only 21%, and 59 of 81 are routed through China — leaving US/EU space wide open.",
             "body": f"""
             {SVG_PATENT_CHARTS}
@@ -703,7 +713,8 @@ def build_html() -> str:
         # SLIDE 11: OPEN PATENT SPACE
         {
             "kicker": "OPEN PATENT SPACE",
-            "title": "Where Patent Filings Are Crowded vs. Wide Open",
+            "title": "Offline Training Is Crowded — Hard Walls and Live Self-Checks Are Wide Open",
+            "subhead": "Four unclaimed patent areas sit where live speed meets guaranteed physical limits.",
             "notes": "Skip generic offline soft-penalty models (rust boxes). File in the dark espresso boxes: hard safety walls, live self-audits, and noise-proof edge rule finding.",
             "body": f"""
             {SVG_PATENT_HEATMAP}
@@ -715,7 +726,8 @@ def build_html() -> str:
         # SLIDE 12: TEST RESULTS
         {
             "kicker": "TEST RESULTS",
-            "title": "What Actually Works When You Test It",
+            "title": "Fixing the Exact Failure Mode Cuts Error by 14× to 2,455×",
+            "subhead": "Every bar below comes from a repeatable test anyone can run in two seconds.",
             "notes": "Every bar comes from a fixed-seed test anyone can re-run in two seconds with no special hardware.",
             "body": f"""
             {SVG_VERIFIED_PROOFS}
@@ -727,7 +739,8 @@ def build_html() -> str:
         # SLIDE 13: ARCHITECTURE
         {
             "kicker": "HOW IT FITS TOGETHER",
-            "title": "Three Layers That Keep Real Machines Fast and Safe",
+            "title": "Hard Walls at the Bottom, Self-Checking Sensors in the Middle, Human Sign-Off on Top",
+            "subhead": "Combining all three layers prevents silent failures without slowing down live decisions.",
             "notes": "Old vendors sell slow safety; new startups sell fast uncertified guesses. Combining all three layers creates a durable moat.",
             "body": f"""
             {SVG_ARCHITECTURE_STACK}
@@ -741,7 +754,8 @@ def build_html() -> str:
         # SLIDE 14: ROLLOUT
         {
             "kicker": "COMMERCIAL ROLLOUT",
-            "title": "Start With a Safety Layer, Then Expand",
+            "title": "Land in 30 Days as a Safety Layer — Never Ask a Plant to Rip Out Working Gear",
+            "subhead": "Protect existing cooling, robot, or design tools first, then expand as field evidence grows.",
             "notes": "Never ask a plant leader to rip out working gear on day one. Land fast as a protective wrapper, then expand.",
             "body": f"""
             {SVG_GTM_ROADMAP}
@@ -753,7 +767,8 @@ def build_html() -> str:
         # SLIDE 15: BUYERS
         {
             "kicker": "WHO NEEDS THIS TODAY",
-            "title": "Four Urgent Buyer Groups Ready to Deploy Now",
+            "title": "Four Buyer Groups Have Urgent Daily Losses We Can Measure Today",
+            "subhead": "Server halls, aerospace teams, aviation operators, and factory lines each map to a tested fix.",
             "notes": "Tie each buyer's budget directly to an urgent operational pain and a measured benchmark.",
             "body": f"""
             <table class="buyer-table">
@@ -792,7 +807,8 @@ def build_html() -> str:
         # SLIDE 16: GLOSSARY & SOURCES
         {
             "kicker": "GLOSSARY & SOURCES",
-            "title": "Formal Engineering Names & Source Ledger",
+            "title": "Plain Words Matched to Formal Engineering Names and December 2026 Sources",
+            "subhead": "Every technical term and public figure in this deck is pinned to its original source below.",
             "notes": "All formal engineering terms and patent codes live here so non-technical listeners and specialists both get complete precision.",
             "body": """
             <div class="two-col compact">
@@ -834,6 +850,7 @@ def build_html() -> str:
               <header class="slide-head">
                 <div class="kicker">{s['kicker']}</div>
                 <h2>{s['title']}</h2>
+                <p class="subhead">{s.get('subhead', '')}</p>
               </header>
               <div class="slide-body">{s['body']}</div>
               <aside class="presenter-note" hidden><strong>Presenter Note:</strong> {s['notes']}</aside>
@@ -939,6 +956,7 @@ def build_html() -> str:
       letter-spacing: -0.015em;
       color: var(--espresso);
     }}
+    .slide-head .subhead {{ margin: 0.35rem 0 0; font-size: 0.98rem; line-height: 1.45; color: var(--roast); max-width: 78ch; }}
     .slide-body {{
       flex: 1;
       display: flex;
