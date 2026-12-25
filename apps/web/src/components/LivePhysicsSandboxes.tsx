@@ -8,13 +8,13 @@ import React, { useMemo, useState } from 'react';
  *  C. Hard Safety-Wall Brake (Lab 07)
  */
 
-const CREAM = '#F6F1E7';
-const ESPRESSO = '#1E1510';
-const ROAST = '#4A3728';
-const CARAMEL = '#8A6A4E';
-const RUST = '#A84223';
-const RUST_WASH = '#F3E2DA';
-const TOASTED = '#EDE4D5';
+const CREAM = '#f4ede1';
+const ESPRESSO = '#211a16';
+const ROAST = '#54493f';
+const CARAMEL = '#8f7d69';
+const RUST = '#9b4019';
+const RUST_WASH = 'rgba(155,64,25,0.12)';
+const TOASTED = '#ece4d5';
 
 function WallErrorSandbox() {
   const [slider, setSlider] = useState(0);
@@ -269,7 +269,7 @@ function SafetyBrakeSandbox() {
           onClick={() => setBrakeOn((v) => !v)}
           style={{
             background: brakeOn ? ESPRESSO : RUST,
-            color: '#FCF9F3',
+            color: '#fbf8f2',
             borderColor: brakeOn ? ESPRESSO : RUST,
             fontWeight: 700,
           }}

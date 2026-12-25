@@ -138,8 +138,8 @@ export function PillarMeasuredChart({ slug }: { slug: string }) {
   const wBase = Math.max(6, Math.round((spec.baselineVal / maxV) * 340));
   const wFix = Math.max(6, Math.round((spec.fixVal / maxV) * 340));
 
-  const baseColor = spec.higherIsBetter ? '#8A6A4E' : '#A84223';
-  const fixColor = '#1E1510';
+  const baseColor = spec.higherIsBetter ? '#8f7d69' : '#9b4019';
+  const fixColor = '#211a16';
 
   return (
     <div className="sos-card" style={{ background: 'var(--sos-subtle)', padding: '0.9rem 1rem' }}>
@@ -148,7 +148,7 @@ export function PillarMeasuredChart({ slug }: { slug: string }) {
           <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{spec.headline}</div>
           <div className="sos-muted" style={{ fontSize: '0.8rem', marginTop: '0.1rem' }}>{spec.subtitle.replace(/^Lab \d+ · /, '')}</div>
         </div>
-        <span className="sos-pill" style={{ background: '#EDE4D5', color: '#1E1510', fontWeight: 700 }}>{spec.gainBadge}</span>
+        <span className="sos-pill" style={{ background: '#ece4d5', color: '#211a16', fontWeight: 700 }}>{spec.gainBadge}</span>
       </div>
 
       <svg

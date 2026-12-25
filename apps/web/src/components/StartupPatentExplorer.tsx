@@ -182,33 +182,33 @@ export function StartupPatentExplorer({ onJumpToLab }: { onJumpToLab?: () => voi
 
       <div className="sos-grid-2" style={{ gap: '0.85rem' }}>
         {visibleVerticals.map((v) => (
-          <div key={v.id} className="sos-card" style={{ background: '#F6F1E7', borderColor: '#D8CBB8', padding: '0.9rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div key={v.id} className="sos-card" style={{ background: '#f4ede1', borderColor: '#dccfba', borderRadius: 6, padding: '0.9rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
             <div className="sos-row" style={{ justifyContent: 'space-between' }}>
-              <strong style={{ fontSize: '0.95rem', color: '#1E1510' }}>{v.name}</strong>
+              <strong style={{ fontSize: '0.95rem', color: '#211a16' }}>{v.name}</strong>
               <button
                 type="button"
                 className="sos-pill"
-                style={{ border: 'none', cursor: 'pointer', background: '#1E1510', color: '#FCF9F3', fontWeight: 700 }}
+                style={{ border: '1px solid #211a16', borderRadius: 6, cursor: 'pointer', background: '#3a2e26', color: '#fbf8f2', fontWeight: 500 }}
                 onClick={() => setSelectedIp(v.ipId)}
               >
                 {IP_DOSSIERS[v.ipId]?.shortLabel}
               </button>
             </div>
-            <div style={{ fontSize: '0.84rem', color: '#4A3728' }}><strong>Active Companies:</strong> {v.leaders}</div>
-            <div style={{ fontSize: '0.81rem', color: '#8A6A4E' }}><strong>Recent Milestones:</strong> {v.verifiedSignal}</div>
-            <div style={{ fontSize: '0.84rem', color: '#4A3728' }}><strong>Where Tools Stall:</strong> {v.limit}</div>
-            <div style={{ fontSize: '0.84rem', color: '#1E1510', background: '#EDE4D5', borderLeft: '3px solid #A84223', padding: '0.5rem 0.65rem', borderRadius: 7 }}>
+            <div style={{ fontSize: '0.84rem', color: '#54493f' }}><strong style={{ color: '#211a16' }}>Active Companies:</strong> {v.leaders}</div>
+            <div style={{ fontSize: '0.81rem', color: '#54493f' }}><strong style={{ color: '#211a16' }}>Recent Milestones:</strong> {v.verifiedSignal}</div>
+            <div style={{ fontSize: '0.84rem', color: '#54493f' }}><strong style={{ color: '#211a16' }}>Where Tools Stall:</strong> {v.limit}</div>
+            <div style={{ fontSize: '0.84rem', color: '#211a16', background: '#ece4d5', borderLeft: '3px solid #9b4019', padding: '0.5rem 0.65rem', borderRadius: 4 }}>
               <strong>Missing Piece:</strong> {v.whiteSpace}
             </div>
           </div>
         ))}
       </div>
 
-      <div className="sos-card" style={{ background: '#F6F1E7', borderColor: '#D8CBB8', padding: '1rem' }}>
+      <div className="sos-card" style={{ background: '#f4ede1', borderColor: '#dccfba', borderRadius: 6, padding: '1rem' }}>
         <div className="sos-row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
           <div>
             <div className="sos-kicker">OPEN PATENT SPACE</div>
-            <h4 style={{ margin: '0.15rem 0 0', color: '#1E1510' }}>Four Wide-Open Patent Areas (Click to Inspect)</h4>
+            <h4 style={{ margin: '0.15rem 0 0', color: '#211a16' }}>Four Wide-Open Patent Areas (Click to Inspect)</h4>
           </div>
           <div className="sos-row" style={{ gap: '0.4rem', flexWrap: 'wrap' }}>
             {Object.values(IP_DOSSIERS).map((item) => (
@@ -225,15 +225,15 @@ export function StartupPatentExplorer({ onJumpToLab }: { onJumpToLab?: () => voi
           </div>
         </div>
 
-        <div className="sos-card" style={{ background: '#FCF9F3', borderColor: '#D8CBB8', padding: '0.95rem 1.05rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+        <div className="sos-card" style={{ background: '#fbf8f2', borderColor: '#dccfba', borderRadius: 6, padding: '0.95rem 1.05rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
           <div className="sos-row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
-            <strong style={{ fontSize: '1rem', color: '#1E1510' }}>{ip.title}</strong>
-            <span className="sos-pill" style={{ background: '#EDE4D5', color: '#4A3728', fontWeight: 700 }}>{ip.cpc}</span>
+            <strong style={{ fontSize: '1rem', color: '#211a16' }}>{ip.title}</strong>
+            <span className="sos-pill" style={{ background: '#ece4d5', color: '#54493f', border: '1px solid #dccfba', borderRadius: 4, fontWeight: 500 }}>{ip.cpc}</span>
           </div>
-          <div style={{ fontSize: '0.86rem', color: '#4A3728' }}><strong>Filing Density:</strong> {ip.density}</div>
-          <div style={{ fontSize: '0.86rem', color: '#4A3728' }}><strong>Existing Filings Reviewed:</strong> {ip.priorArt}</div>
-          <div style={{ fontSize: '0.86rem', color: '#4A3728' }}><strong>What Can Be Patented:</strong> {ip.mechanism}</div>
-          <div style={{ fontSize: '0.86rem', color: '#A84223', fontWeight: 700 }}>
+          <div style={{ fontSize: '0.86rem', color: '#54493f' }}><strong style={{ color: '#211a16' }}>Filing Density:</strong> {ip.density}</div>
+          <div style={{ fontSize: '0.86rem', color: '#54493f' }}><strong style={{ color: '#211a16' }}>Existing Filings Reviewed:</strong> {ip.priorArt}</div>
+          <div style={{ fontSize: '0.86rem', color: '#54493f' }}><strong style={{ color: '#211a16' }}>What Can Be Patented:</strong> {ip.mechanism}</div>
+          <div style={{ fontSize: '0.86rem', color: '#9b4019', fontWeight: 500 }}>
             Measured Test Result: {ip.proof}
           </div>
         </div>

@@ -75,20 +75,20 @@ def _bar_svg(slug: str) -> str:
     mx = max(b_val, f_val, 0.001)
     wb = max(8, round((b_val / mx) * 330))
     wf = max(8, round((f_val / mx) * 330))
-    b_col = "#8A6A4E" if higher_better else "#A84223"
-    f_col = "#1E1510"
+    b_col = "#8f7d69" if higher_better else "#9b4019"
+    f_col = "#211a16"
     return f"""
     <div class="chart-box">
       <div class="chart-head"><span>Measured Comparison</span><span class="badge ok">{html.escape(badge)}</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#1E1510" font-weight="600">{html.escape(b_lbl)}</text>
-        <rect x="0" y="27" width="330" height="16" rx="4" fill="#EDE4D5"/>
-        <rect x="0" y="27" width="{wb}" height="16" rx="4" fill="{b_col}"/>
-        <text x="342" y="39" font-size="13" fill="{b_col}" font-family="monospace" font-weight="700">{html.escape(b_disp)}</text>
-        <text x="0" y="68" font-size="12" fill="#1E1510" font-weight="600">{html.escape(f_lbl)}</text>
-        <rect x="0" y="75" width="330" height="16" rx="4" fill="#EDE4D5"/>
-        <rect x="0" y="75" width="{wf}" height="16" rx="4" fill="{f_col}"/>
-        <text x="342" y="87" font-size="13" fill="{f_col}" font-family="monospace" font-weight="700">{html.escape(f_disp)}</text>
+        <text x="0" y="20" font-size="12" fill="#211a16" font-weight="500">{html.escape(b_lbl)}</text>
+        <rect x="0" y="27" width="330" height="16" rx="2" fill="#ece4d5"/>
+        <rect x="0" y="27" width="{wb}" height="16" rx="2" fill="{b_col}"/>
+        <text x="342" y="39" font-size="13" fill="{b_col}" font-family="'JetBrains Mono', monospace" font-weight="500">{html.escape(b_disp)}</text>
+        <text x="0" y="68" font-size="12" fill="#211a16" font-weight="500">{html.escape(f_lbl)}</text>
+        <rect x="0" y="75" width="330" height="16" rx="2" fill="#ece4d5"/>
+        <rect x="0" y="75" width="{wf}" height="16" rx="2" fill="{f_col}"/>
+        <text x="342" y="87" font-size="13" fill="{f_col}" font-family="'JetBrains Mono', monospace" font-weight="500">{html.escape(f_disp)}</text>
       </svg>
     </div>"""
 
@@ -101,13 +101,13 @@ def main() -> None:
         f"""
         <section class="slide active" data-idx="0">
           <div class="kicker">NINE CORE IDEAS IN PLAIN WORDS</div>
-          <h1>Why Real-World Models Work — and Exactly Where They Break</h1>
+          <h1>Why Real-World Models Work — and <em>Exactly Where They Break</em></h1>
           <p class="lead">Every slide names the concrete physical failure in its own heading, explains directly why the fix works, shows measured results from repeatable tests, and states the exact condition that breaks it.</p>
           <div class="kpi-grid">
-            <div class="kpi"><strong>{len(pillars)}</strong><span>Plain-Word Guides</span></div>
-            <div class="kpi"><strong>9 / 9</strong><span>Repeatable Tests Passed</span></div>
-            <div class="kpi"><strong>6</strong><span>Hard Physical &amp; Data Limits</span></div>
-            <div class="kpi"><strong>0</strong><span>Unreviewed Claims Published</span></div>
+            <div class="kpi"><strong class="guide-num">{len(pillars)}</strong><span>Plain-Word Guides</span></div>
+            <div class="kpi"><strong class="guide-num">9 / 9</strong><span>Repeatable Tests Passed</span></div>
+            <div class="kpi"><strong class="guide-num">6</strong><span>Hard Physical &amp; Data Limits</span></div>
+            <div class="kpi"><strong class="guide-num">0</strong><span>Unreviewed Claims Published</span></div>
           </div>
           <div class="foot-note">Use ← / → arrow keys or click Next · Print / Save PDF anytime · <a href="../index.html">Open Full Guide ↗</a></div>
         </section>"""
@@ -148,55 +148,65 @@ def main() -> None:
         )
 
     doc = f"""<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nine Core Physical &amp; Data Principles — Plain-Word Deck</title>
+<link rel="stylesheet" href="../guide/kit/guide-tokens.css">
 <style>
-  :root {{ --paper:#F6F1E7; --surface:#FCF9F3; --toasted:#EDE4D5; --ink:#1E1510; --muted:#6B5340; --accent:#A84223; --border:#D8CBB8; }}
+  @font-face {{ font-family:'Fraunces'; src:url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }}
+  @font-face {{ font-family:'Fraunces'; src:url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400; font-style:italic; font-display:swap; }}
+  @font-face {{ font-family:'Inter Tight'; src:url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-display:swap; }}
+  @font-face {{ font-family:'Inter Tight'; src:url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-display:swap; }}
+  @font-face {{ font-family:'JetBrains Mono'; src:url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-display:swap; }}
+  @font-face {{ font-family:'JetBrains Mono'; src:url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-display:swap; }}
   * {{ box-sizing:border-box; }}
-  body {{ margin:0; font-family: Georgia, 'Times New Roman', serif; background:var(--paper); color:var(--ink); }}
-  .topbar {{ display:flex; justify-content:space-between; align-items:center; padding:12px 24px; border-bottom:1px solid var(--border); background:var(--surface); font-family: system-ui, sans-serif; font-size:14px; }}
-  .topbar a {{ color:var(--accent); text-decoration:none; font-weight:600; }}
+  body {{ margin:0; font-family:var(--guide-sans, 'Inter Tight', system-ui, sans-serif); background:var(--guide-espresso, #3a2e26); color:var(--guide-ink, #211a16); min-height:100vh; }}
+  .topbar {{ display:flex; justify-content:space-between; align-items:center; padding:12px 24px; border-bottom:1px solid #54493f; background:#2e241e; color:#fbf8f2; font-size:14px; }}
+  .topbar a {{ color:#e3b98f; text-decoration:underline; text-underline-offset:3px; font-weight:500; }}
   .deck {{ max-width:1080px; margin:24px auto; padding:0 20px; }}
-  .slide {{ display:none; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:34px 38px; min-height:560px; box-shadow:0 10px 30px rgba(30,21,16,0.06); }}
+  .slide {{ display:none; background:var(--guide-paper, #fbf8f2); border:1.5px solid var(--guide-ink, #211a16); border-radius:6px; padding:34px 38px; min-height:560px; box-shadow:6px 6px 0 rgba(15,11,9,0.35); }}
   .slide.active {{ display:block; }}
-  .kicker {{ font-family:monospace; font-size:12px; letter-spacing:0.06em; color:var(--accent); font-weight:700; margin-bottom:10px; }}
-  h1 {{ font-size:36px; line-height:1.15; margin:0 0 16px; }}
-  h2 {{ font-size:24px; line-height:1.24; margin:0 0 16px; }}
-  .lead {{ font-size:18.5px; line-height:1.58; color:var(--muted); max-width:70ch; }}
+  .kicker {{ font-family:var(--guide-mono, 'JetBrains Mono', monospace); font-size:12px; letter-spacing:0.08em; color:var(--guide-muted, #54493f); font-weight:500; margin-bottom:10px; }}
+  h1 {{ font-family:var(--guide-serif, 'Fraunces', Georgia, serif); font-weight:400; font-size:38px; line-height:1.12; margin:0 0 16px; }}
+  h1 em, h2 em {{ font-style:italic; color:var(--guide-rust, #9b4019); }}
+  h2 {{ font-family:var(--guide-serif, 'Fraunces', Georgia, serif); font-weight:400; font-size:26px; line-height:1.2; margin:0 0 16px; }}
+  .lead {{ font-size:18px; line-height:1.55; color:var(--guide-muted, #54493f); max-width:70ch; }}
   .kpi-grid {{ display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin:28px 0; }}
-  .kpi {{ background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:18px; }}
-  .kpi strong {{ display:block; font-size:32px; color:var(--ink); font-family:system-ui, sans-serif; }}
-  .kpi span {{ font-size:13px; color:var(--muted); font-family:system-ui, sans-serif; }}
+  .kpi {{ background:var(--guide-page, #f4ede1); border:1px solid var(--guide-line, #dccfba); border-radius:6px; padding:18px; }}
+  .kpi strong {{ display:block; font-size:32px; color:var(--guide-ink, #211a16); font-family:var(--guide-serif, 'Fraunces', Georgia, serif); font-weight:400; }}
+  .kpi span {{ font-size:12px; color:var(--guide-muted, #54493f); font-family:var(--guide-mono, 'JetBrains Mono', monospace); }}
   .two-col {{ display:grid; grid-template-columns:1.15fr 1fr; gap:18px; }}
   .col {{ display:flex; flex-direction:column; gap:12px; }}
-  .card {{ background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }}
-  .card.warn {{ border-left:4px solid var(--accent); }}
-  .label {{ font-family:system-ui, sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:6px; }}
-  .card p {{ margin:0; font-size:14.2px; line-height:1.52; font-family:system-ui, sans-serif; }}
-  .chart-box {{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }}
-  .chart-head {{ display:flex; justify-content:space-between; align-items:center; font-family:system-ui, sans-serif; font-size:13px; font-weight:700; margin-bottom:8px; }}
-  .badge.ok {{ background:var(--toasted); color:var(--ink); padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; }}
-  .controls {{ display:flex; justify-content:space-between; align-items:center; max-width:1080px; margin:14px auto 36px; padding:0 20px; font-family:system-ui, sans-serif; }}
-  button {{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px 16px; font-weight:600; cursor:pointer; font-size:14px; color:var(--ink); }}
-  button.primary {{ background:var(--ink); color:var(--surface); border-color:var(--ink); }}
-  .foot-note {{ margin-top:24px; font-family:system-ui, sans-serif; font-size:13px; color:var(--muted); }}
+  .card {{ background:var(--guide-page, #f4ede1); border:1px solid var(--guide-line, #dccfba); border-radius:6px; padding:14px 16px; }}
+  .card.warn {{ border-left:3px solid var(--guide-rust, #9b4019); background:var(--guide-paper, #fbf8f2); }}
+  .label {{ font-family:var(--guide-mono, 'JetBrains Mono', monospace); font-size:11.5px; font-weight:500; text-transform:uppercase; letter-spacing:0.06em; color:var(--guide-muted, #54493f); margin-bottom:6px; }}
+  .card p {{ margin:0; font-size:14.2px; line-height:1.52; color:var(--guide-ink, #211a16); }}
+  .chart-box {{ background:var(--guide-page, #f4ede1); border:1px solid var(--guide-line, #dccfba); border-radius:6px; padding:14px 16px; }}
+  .chart-head {{ display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:500; margin-bottom:8px; }}
+  .badge.ok {{ background:var(--guide-sand, #ece4d5); color:var(--guide-ink, #211a16); border:1px solid var(--guide-line, #dccfba); padding:3px 9px; border-radius:4px; font-family:var(--guide-mono, 'JetBrains Mono', monospace); font-size:11.5px; font-weight:500; }}
+  .controls {{ display:flex; justify-content:space-between; align-items:center; max-width:1080px; margin:14px auto 36px; padding:0 20px; color:#fbf8f2; font-family:var(--guide-mono, 'JetBrains Mono', monospace); font-size:13px; }}
+  button {{ background:transparent; border:1.5px solid #8f7d69; border-radius:6px; padding:8px 16px; font-weight:500; cursor:pointer; font-size:13px; font-family:var(--guide-mono, 'JetBrains Mono', monospace); color:#fbf8f2; }}
+  button:hover {{ border-color:#e3b98f; color:#e3b98f; }}
+  button.primary {{ background:#fbf8f2; color:#211a16; border-color:#fbf8f2; }}
+  button.primary:hover {{ background:#ece4d5; color:#211a16; }}
+  .foot-note {{ margin-top:24px; font-size:13px; color:var(--guide-muted, #54493f); }}
+  .foot-note a {{ color:var(--guide-ink, #211a16); }}
   @media (max-width:820px) {{ .two-col, .kpi-grid {{ grid-template-columns:1fr; }} }}
-  @media print {{ .topbar, .controls {{ display:none; }} .slide {{ display:block !important; page-break-after:always; box-shadow:none; margin-bottom:24px; }} }}
+  @media print {{ body {{ background:#fbf8f2; }} .topbar, .controls {{ display:none; }} .slide {{ display:block !important; page-break-after:always; box-shadow:none; margin-bottom:24px; }} }}
 </style>
 </head>
 <body>
   <div class="topbar">
-    <strong>Nine Core Physical &amp; Data Principles</strong>
+    <strong style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.06em">NINE CORE PHYSICAL &amp; DATA PRINCIPLES</strong>
     <div><a href="../index.html">← Back to Guide</a> · <a href="./frontier-keynote.html">Industry &amp; Research Deck ↗</a> · <a href="../guide/evidence.html">Source Proof ↗</a></div>
   </div>
   <main class="deck">
     {"".join(slides_html)}
   </main>
   <div class="controls">
-    <span id="counter">Slide 1 of {len(slides_html)}</span>
+    <span id="counter" class="guide-num">Slide 1 of {len(slides_html)}</span>
     <div>
       <button onclick="step(-1)">← Previous</button>
       <button class="primary" onclick="step(1)">Next →</button>
