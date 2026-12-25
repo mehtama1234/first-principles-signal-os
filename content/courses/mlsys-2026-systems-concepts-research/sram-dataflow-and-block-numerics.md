@@ -11,24 +11,24 @@ Keeping active weights directly in ultra-fast on-chip memory—or shrinking ever
 ## Why Off-Chip Memory Starvation, Format Conversions, and Naive Block Scales Break Down
 
 Standard word-by-word serving hits two compounding data-movement walls:
-1. **Off-chip memory starvation:** Popular accelerator chips can extract as little as `21%` of their available off-chip memory bandwidth during word-by-word generation because of host scheduling overhead, global synchronization barriers, and weak compute-transfer overlap.
-2. **Format-conversion traffic and outlier distortion:** Shrinking weights and intermediate numbers to `8`-bit or microscaled `4`-bit formats cuts bytes moved by `2` to `4` times. Yet conventional `8`-bit split-expert pipelines repeatedly convert numbers back and forth to `16`-bit formats, burning bandwidth and erasing theoretical speedups. Naively skipping those conversions triggers double-rounding drift. Meanwhile, standard block floating-point formats set each small group's shared scale strictly from its single largest value—so one extreme outlier blows up the scale and crushes every normal number in the block to zero.
+1. **Off-chip memory starvation:** Popular accelerator chips can extract as little as `21%` of their available off-chip memory transfer capacity during word-by-word generation because of host scheduling overhead, global synchronization barriers, and weak compute-transfer overlap.
+2. **Format-conversion traffic and outlier distortion:** Shrinking weights and intermediate numbers to `8`-bit or microscaled `4`-bit formats cuts bytes moved by `2` to `4` times. Yet conventional `8`-bit split-expert setups repeatedly convert numbers back and forth to `16`-bit formats, burning memory transfer capacity and erasing theoretical speedups. Naively skipping those conversions triggers double-rounding drift. Meanwhile, standard block floating-point formats set each small group's shared scale strictly from its single largest value—so one extreme outlier blows up the scale and crushes every normal number in the block to zero.
 
 ## Why On-Chip Dataflow Streaming, Searched Block Scales, and Casting-Free 8-Bit Flow Fix the Wall
 
-This bottleneck is a pure **Waiting and Moving Data** limit: off-chip memory-bandwidth starvation and redundant number-format conversions set per-word latency and energy.
+This slowdown is a pure **Waiting and Moving Data** limit: off-chip memory-speed starvation and redundant number-format conversions set per-word wait time and energy.
 
 Four hardware-and-numerics advances cut that movement directly:
-1. **Multi-chip on-chip memory pipelines:** Pin model weights entirely inside ultra-fast on-chip memory spread across a compiler-scheduled multi-chip pipeline, serving hundreds of billions of words daily with deterministic sub-millisecond spacing between words and zero off-chip weight loads.
-2. **Spatial dataflow streaming:** Stream weights and intermediate values straight between on-chip math stations and tiered memory without host-mediated step launches or global barriers, bypassing the `21%` effective bandwidth ceiling.
-3. **Searched block scales:** Instead of setting a `4`-bit block's shared scale from its single maximum value, search candidate scales directly to trade slight clipping of one extreme outlier against much finer precision for all remaining numbers. On `Blackwell` (`B200`), hardware microscaled `4`-bit formats fit a `70`-billion-weight model in roughly `35` gigabytes of weights plus `50` gigabytes of `128`-thousand-word saved memory on a single `192`-gigabyte chip at roughly `2x` the `8`-bit throughput of an `H100`.
+1. **Multi-chip on-chip memory chains:** Pin model weights entirely inside ultra-fast on-chip memory spread across a pre-scheduled multi-chip assembly line, serving hundreds of billions of words daily with fixed, repeatable sub-millisecond spacing between words and zero off-chip weight loads.
+2. **Spatial dataflow streaming:** Stream weights and intermediate values straight between on-chip math stations and tiered memory without host-mediated step launches or global barriers, bypassing the `21%` effective memory-transfer ceiling.
+3. **Searched block scales:** Instead of setting a `4`-bit block's shared scale from its single maximum value, search candidate scales directly to trade slight clipping of one extreme outlier against much finer precision for all remaining numbers. On `Blackwell` (`B200`), hardware microscaled `4`-bit formats fit a `70`-billion-weight model in roughly `35` gigabytes of weights plus `50` gigabytes of `128`-thousand-word saved memory on a single `192`-gigabyte chip at roughly `2x` the `8`-bit output speed of an `H100`.
 4. **Casting-free 8-bit numerical flow:** Redesign the numerical flow across split-expert stages so numbers stay in `8`-bit throughout without redundant `16`-bit round-trip conversions and without accumulating double-rounding drift.
 
 ## Where On-Chip Streaming and 4-Bit Formats Stop Working — and How to Disprove Them
 
-Pure on-chip memory pipelines excel at ultra-low-latency interactive generation, yet hit strict chip-count and dollar-per-gigabyte ceilings for trillion-weight models and huge concurrent saved-memory pools. On standard accelerator chips, microscaled `4`-bit formats work smoothly for calibration-friendly chat serving, yet delicate domain fine-tunes can lose quality and still require quality-gated `8`-bit fallback.
+Pure on-chip memory chains excel at ultra-fast interactive generation, yet hit strict chip-count and dollar-per-gigabyte ceilings for trillion-weight models and huge concurrent saved-memory pools. On standard accelerator chips, microscaled `4`-bit formats work smoothly for calibration-friendly chat serving, yet delicate domain fine-tunes can lose quality and still require quality-gated `8`-bit fallback.
 
-**Disproof test:** Run word-by-word generation at batches large enough to saturate chip math engines while off-chip memory bandwidth stays well below saturation. If on-chip streaming pipelines and casting-free `8`-bit formats still cut per-word latency under purely math-bound load, the memory-movement explanation is disproven.
+**Disproof test:** Run word-by-word generation at batches large enough to saturate chip math engines while off-chip memory transfer speed stays well below saturation. If on-chip streaming chains and casting-free `8`-bit formats still cut per-word wait time under purely math-bound load, the memory-movement explanation is disproven.
 
 ## Formal Names & Verified Sources
 

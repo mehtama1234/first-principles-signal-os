@@ -28,6 +28,10 @@ AUDIT_JARGON = [
     "non-minimum-phase", "right-half-plane", "weak-form", "l1", "l2", "finite-difference",
     "state-space", "observability", "controllability", "pde", "ode", "fft", "stft", "cbf",
     "flops", "ttft", "tpot", "hbm", "slo", "slos", "goodput", "sharding", "prefill", "decode",
+    "bottleneck", "matrix", "sparse", "parameter", "bandwidth", "attention", "throughput",
+    "routing", "proxy", "linear", "benchmark", "vector", "pipeline", "nonlinear",
+    "deterministic", "policy", "coupled", "latency", "buffer", "activation", "frequency",
+    "gradient", "runtime", "compiler", "alignment",
 ]
 
 AUDIT_CLICHES = [

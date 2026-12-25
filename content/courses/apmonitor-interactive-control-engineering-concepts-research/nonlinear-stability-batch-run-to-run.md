@@ -25,7 +25,7 @@ Safe batch and wafer control treats missing live measurements directly:
 
 ## Where This Stops Working — and How to Disprove It
 
-A single blended update lags behind a steady linear ramp in chamber drift, requiring a two-step trend-tracking blend. In high-mix semiconductor fabs where different product recipes share one chamber, mixing unrelated product threads into one shared update state causes the controller to over-correct healthy runs. And if metrology arrives several wafers late, the update must account for wafers already processed in the queue.
+A single blended update lags behind a steady straight-line ramp in chamber drift, requiring a two-step trend-tracking blend. In high-mix semiconductor fabs where different product recipes share one chamber, mixing unrelated product threads into one shared update state causes the controller to over-correct healthy runs. And if metrology arrives several wafers late, the update must account for wafers already processed in the queue.
 
 **Disproof test:** Run a wafer-to-wafer simulation with slow chamber drift plus random measurement scatter. If correcting 100% of each single wafer's error (weight 1.0) produces lower final output variation than a blended weight between 0.2 and 0.4, then this explanation fails.
 

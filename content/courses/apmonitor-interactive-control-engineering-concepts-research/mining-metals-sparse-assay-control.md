@@ -8,7 +8,7 @@ An iron blast furnace has two very different ways to add heat. Pulverized coal i
 
 Meanwhile, hearth temperature is dipped only once per cast, and incoming ore hardness, moisture, or iron grade shifts from hour to hour. If a controller relies only on fast coal injection to hold temperature steady, a sustained shift in ore grade drives the coal line straight to its 0% or 100% physical stop. Once coal hits that stop, the furnace has zero fast defense left while waiting 5 hours for top-charged coke to descend.
 
-## Why Sparse Readings and Shifting Ore Break Single-Loop Tuning
+## Why Rare Readings and Shifting Ore Break Single-Loop Tuning
 
 Mining and metals plants hit the **Few Measurements and Broken Readings** limit from three directions at once:
 
@@ -18,7 +18,7 @@ Mining and metals plants hit the **Few Measurements and Broken Readings** limit 
 
 ## Why Mid-Ranging Coordination and Balance-Anchored Fusion Fix the Limit
 
-Two coordinated changes keep heavy mineral and metals plants inside safe bounds despite sparse casts and multi-hour lags:
+Two coordinated changes keep heavy mineral and metals plants inside safe bounds despite rare casts and multi-hour lags:
 
 - **Keep the fast actuator centered with a slow helper loop:** Fast pulverized coal injection handles short-term hearth temperature swings right away. At the same time, a slow helper loop watches the coal valve position and gently adjusts top-charged coke to steer the coal valve back toward the middle of its range. That preserves room both up and down for the next sudden ore shift without waiting 5 hours for coke to act.
 - **Anchor continuous sensors to physics balances and speed-scaled delays:** Rather than trusting stale empirical curves, estimators track mass and energy balances updated every time a rare cast dip or lab assay arrives, while scaling conveyor travel delays inversely with live belt speed.

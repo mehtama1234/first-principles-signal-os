@@ -6,7 +6,7 @@
 
 ---
 
-## Why Sharp Time Cuts Splatter False Tones Across Every Frequency
+## Why Sharp Time Cuts Splatter False Tones Across Every Pitch
 
 A microphone records a spinning motor for ten seconds. A slow, steady hum runs the whole time. At second 4.20, a tiny crack makes a sharp, high-pitched click lasting one millisecond.
 
@@ -57,7 +57,7 @@ Smooth repeating waves ring near sudden cliffs or sharp jumps. Small overshoots 
 1. *Why did whole-recording pitch sums lose the click's timestamp?* Adding every instant into one total removes all information about when each burst occurred.
 2. *Why did narrowing the time window 4.00× widen pitch blur by exact 4.00×?* Shorter slices contain fewer wave cycles, making neighboring pitches harder to tell apart.
 3. *Why did the blur product stay pinned at 0.5000?* A smooth bell window already sits at the hard mathematical floor of time-versus-pitch sharpness.
-4. *Why did a sharp square cut jump the blur product 13.7× to 6.882?* Abrupt cliff edges contain fake high-frequency energy that splatters across neighboring pitches.
+4. *Why did a sharp square cut jump the blur product 13.7× to 6.882?* Abrupt cliff edges contain fake fast-wiggle energy that splatters across neighboring pitches.
 5. *What bottom limit does this hit?* Hard Boundary Law — time sharpness and pitch sharpness trade off against an unbreakable 0.500 floor.
 
 ---

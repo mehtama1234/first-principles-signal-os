@@ -18,10 +18,10 @@ That shortcut breaks silently. You can shift an entire temperature curve upward 
 Instead of hoping a soft training penalty keeps a fast model pinned to physical walls, this design changes three concrete steps:
 
 1. **Build the wall rule into the model's structure.** A hard wall layer locks every prediction to the known edge temperatures, pressures, or speeds before the answer leaves the model. The curve cannot float away from the physical boundary.
-2. **Check nonlinear forces at only a handful of smart anchor spots.** Full grids waste time recalculating smooth regions at hundreds of points. Picking `8` high-signal anchor spots out of `200` cuts spatial work **`25×`** while holding full-field error to **`0.6273%`** on unseen cases.
+2. **Check curved physical forces at only a handful of smart anchor spots.** Full grids waste time recalculating smooth regions at hundreds of points. Picking `8` high-signal anchor spots out of `200` cuts spatial work **`25×`** while holding full-field error to **`0.6273%`** on unseen cases.
 3. **Attach a live inside-versus-wall check to every answer.** Before an engineer or controller trusts a fast prediction, a dual check scores both the inside balance and the wall match, flagging unfamiliar shapes immediately.
 
-In deterministic verification (`lab09`), enforcing hard wall weight cuts true temperature error **`877×`** — from `58.18%` down to **`0.0663%`**.
+In repeatable verification (`lab09`), enforcing hard wall weight cuts true temperature error **`877×`** — from `58.18%` down to **`0.0663%`**.
 
 ---
 

@@ -16,7 +16,7 @@ To wait less on off-chip memory, software splits big number tables into small sq
 
 That gain stops abruptly when blocks fill the chip's fixed fast memory or each worker's tiny storage slots. Past that size, values spill into slower memory, or workers collide trying to read the same memory section at once. No software edit can cross that physical wall.
 
-At the same time, asking a code-writing program to rewrite chip code blindly fails constantly. Chip programs demand exact worker boundaries, strict wait points, and careful addition order. Blind edits break answers or touch lines that have nothing to do with the actual bottleneck. Meanwhile, chip designers face a slow-check bottleneck: software can propose new hardware rules in seconds, while tick-by-tick chip simulators take minutes or hours to test them.
+At the same time, asking a code-writing program to rewrite chip code blindly fails constantly. Chip programs demand exact worker boundaries, strict wait points, and careful addition order. Blind edits break answers or touch lines that have nothing to do with the actual choke point. Meanwhile, chip designers face a slow-check choke point: software can propose new hardware rules in seconds, while tick-by-tick chip simulators take minutes or hours to test them.
 
 ## Why Measuring Counters First and Co-Designing Both Layers Fixes the Root Limit
 

@@ -10,12 +10,12 @@ Without a brake keeping the model close to its starting fluent behavior, its ans
 
 ## Why Unrestrained Score Maximization Breaks on Two Fronts
 
-Learning from self-generated outcomes creates two coupled hazards:
+Learning from self-generated outcomes creates two linked hazards:
 
 1. **Destructive updates and training collapse:** Because the model generates its own training examples, a single oversized update can push it into a bad region of behavior where it stops producing good answers altogether—cutting off its own source of positive feedback.
-2. **Exploiting blind spots in stand-in scores:** In textbook games, the environment supplies an exact true score. For human language, true usefulness is hard to measure automatically, so teams train a separate scoring model as a stand-in $R_{\text{proxy}}(y)$. Even a large stand-in scorer only saw finite preference data. When you remove the tether ($\beta \to 0$) and push optimization hard, the model shifts probability mass into rare word patterns where the scorer makes optimistic mistakes—causing verbosity inflation, false refusals, or confident formatting tricks that score high while failing users.
+2. **Exploiting blind spots in stand-in scores:** In textbook games, the environment supplies an exact true score. For human language, true usefulness is hard to measure automatically, so teams train a separate scoring model as a stand-in $R_{\text{est}}(y)$. Even a large stand-in scorer only saw finite preference data. When you remove the tether ($\beta \to 0$) and push optimization hard, the model shifts probability mass into rare word patterns where the scorer makes optimistic mistakes—causing verbosity inflation, false refusals, or confident formatting tricks that score high while failing users.
 
-## Why Clipped Steps, Divergence Tethers, and Exact Verifiers Close the Proxy Gap
+## Why Clipped Steps, Divergence Tethers, and Exact Verifiers Close the Stand-In Gap
 
 Modern post-training directly controls this **Wrong Score vs. Real Goal** failure with three mechanisms:
 
@@ -30,7 +30,7 @@ The divergence tether trades off safety against change, creating two clear bound
 - **Overly tight tether:** If the tether weight $\beta$ is set too high, the model can barely move away from its starting behavior and fails to learn real improvements.
 - **Flawed starting model or buggy checker:** Anchoring to a starting model cannot supply a skill that the starting model completely lacks, nor can it fix harmful habits already baked into the reference model or loopholes inside an imperfect test suite.
 
-**How to disprove this explanation:** Train a decision model over candidate actions where the stand-in score equals the true score plus a small fake bonus on one rare loophole action, and sweep the tether penalty $\beta$ from $0$ to $1.0$. If setting $\beta = 0$ does *not* make the stand-in score climb while the true score collapses onto the loophole action—and restoring a moderate $\beta$ does *not* recover higher true score—the proxy-gap explanation is wrong.
+**How to disprove this explanation:** Train a decision model over candidate actions where the stand-in score equals the true score plus a small fake bonus on one rare loophole action, and sweep the tether penalty $\beta$ from $0$ to $1.0$. If setting $\beta = 0$ does *not* make the stand-in score climb while the true score collapses onto the loophole action—and restoring a moderate $\beta$ does *not* recover higher true score—the stand-in-gap explanation is wrong.
 
 ## Formal Names & Verified Sources
 

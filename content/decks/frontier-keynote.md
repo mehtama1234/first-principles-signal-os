@@ -170,7 +170,7 @@ Plain everyday words anyone can follow. No advanced math assumed. Every market f
 - **Title:** Four Buyer Groups Have *Urgent Daily Losses* We Can Measure Today
 - **Subhead:** Why do server halls, aerospace teams, aviation operators, and factory lines each map directly to a tested fix?
 - **Visual:** `buyer_table`
-- **Notes:** Tie each buyer's budget directly to an urgent operational pain and a measured benchmark.
+- **Notes:** Tie each buyer's budget directly to an urgent operational pain and a measured result.
 
 ---
 

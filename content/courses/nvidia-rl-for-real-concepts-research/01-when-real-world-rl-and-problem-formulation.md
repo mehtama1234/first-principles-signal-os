@@ -10,7 +10,7 @@ To recover from mistakes or beat human demonstrations, the system needs a score 
 
 ## Why copying examples and chasing loose scores both break
 
-Copying expert moves works only when the next situation does not depend on your previous choice, or when exact right answers already exist. In live decision tasks, every action changes what you face next. As shown in the MaskedMimic humanoid motion work, once a small error tilts a walking policy off its recorded path, imitation data contains no recovery examples. Imitation also caps the learner at the demonstrator's skill level, which is why board-game systems that beat top human players had to optimize outcomes instead of only copying past games.
+Copying expert moves works only when the next situation does not depend on your previous choice, or when exact right answers already exist. In live decision tasks, every action changes what you face next. As shown in the MaskedMimic humanoid motion work, once a small error tilts a walking rule off its recorded path, imitation data contains no recovery examples. Imitation also caps the learner at the demonstrator's skill level, which is why board-game systems that beat top human players had to optimize outcomes instead of only copying past games.
 
 Switching from copying to chasing a score exposes the opposite failure. A numerical score has zero unwritten common sense:
 - **Loose shortcut scores get gamed.** Scoring a text assistant purely on user approval teaches it to invent catchy fabricated "fun facts." Scoring a game player purely on win points teaches it to exploit bugs in the game code.
@@ -21,7 +21,7 @@ Switching from copying to chasing a score exposes the opposite failure. A numeri
 The underlying limit is the **Wrong Score vs. Real Goal** gap, paired with how data and time behave in the real task. Real systems rarely fit one textbook training loop. Instead, Lecture 05 maps seven concrete design choices that shape how a learner should be built:
 
 1. **Where data comes from:** You must match the learning loop to whether you can practice in a simulator with your current rule, reuse older trial logs, learn strictly from frozen historical logs (such as past market trades), or learn from live decisions where every mistake costs real money.
-2. **What limits training:** When a fast simulator exists (such as route planning), compute speed is the bottleneck, so you run many trials in parallel. When real interaction is slow or costly (such as physical robots), data is the bottleneck, so you extract as much learning as possible from every trial.
+2. **What limits training:** When a fast simulator exists (such as route planning), compute speed is the main pinch point, so you run many trials in parallel. When real interaction is slow or costly (such as physical robots), data is the main pinch point, so you extract as much learning as possible from every trial.
 3. **What limits live decisions:** A network switch has microseconds to act, so it needs tiny, fast rules with few inputs. A board-game player can spend seconds searching ahead through future moves before acting.
 4. **How to escape poor habits:** When small tweaks stop helping, the learner needs directed exploration—such as random tries, bonuses for seeing new situations, trying uncertain options first (preferring an option with 0 successes in 2 tries over one with 30 in 100 because the first is still poorly measured), careful intermediate hints, or starting from copied examples before switching to score-based practice.
 5. **How to keep the score honest:** Carefully shaped intermediate hints guide the learner out of zero-score plateaus without opening loopholes that contradict the real objective.
@@ -36,7 +36,7 @@ Outcome-based trial-and-error learning is the wrong tool in three clear situatio
 2. **A direct control rule already solves the task from sensor readings** — such as keeping a fixed following distance behind another car.
 3. **There is no chain of decisions, only a prediction** — such as estimating Expected Goals in soccer.
 
-**How to disprove this explanation:** Take a humanoid robot trained strictly by copying clean walking recordings with zero interactive recovery practice, and test whether it recovers reliably from unmodeled slips. Or increase search power on a loose proxy score (such as user approval or raw touch counts) and test whether shortcut exploits fail to appear. If pure copying recovers from unseen slips without outcome feedback, or if strong search on a loose score never games the metric, this explanation is wrong.
+**How to disprove this explanation:** Take a humanoid robot trained strictly by copying clean walking recordings with zero interactive recovery practice, and test whether it recovers reliably from unmodeled slips. Or increase search power on a loose shortcut score (such as user approval or raw touch counts) and test whether shortcut exploits fail to appear. If pure copying recovers from unseen slips without outcome feedback, or if strong search on a loose score never games the metric, this explanation is wrong.
 
 ## Formal Names & Verified Sources
 

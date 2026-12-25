@@ -9,7 +9,7 @@
 
 Learned controllers — including cooling agents for huge server halls and general robot brains — are trained to improve average scores over past recordings. Averages hide single-step disasters. One unfamiliar power surge or unexpected box weight can cause a learned model to output a command that crosses a hard heat, voltage, or collision wall.
 
-Even worse, feedback control on any naturally tipping machine obeys a hard physical tradeoff (`lab07`): pushing down slow shaking in one frequency band forces a mandatory extra bulge at higher speeds (**`3.081`** mandatory bulge on a tipping system vs. **`0.013`** on a self-settling one). You cannot tune that tradeoff away by adding more training data.
+Even worse, feedback control on any naturally tipping machine obeys a hard physical tradeoff (`lab07`): pushing down slow shaking in one speed range forces a mandatory extra bulge at higher speeds (**`3.081`** mandatory bulge on a tipping system vs. **`0.013`** on a self-settling one). You cannot tune that tradeoff away by adding more training data.
 
 ---
 
@@ -19,9 +19,9 @@ Instead of asking a plant manager to replace an existing learned controller, thi
 
 1. **Separate natural machine drift from motor push.** Before checking safety, the wrapper tracks how the machine moves on its own separately from how a new command pushes it (`lab05`: cuts prediction error on unseen commands from `1.616` down to **`9.43e-16`**).
 2. **Apply the smallest braking trim needed at every step.** In under a millisecond, the wrapper checks whether the AI's proposed command will stay inside the safe region. Safe commands pass straight through untouched. Commands that would cross a hard wall receive the smallest possible braking adjustment that guarantees the machine stays on the safe side at every step.
-3. **Log every brake intervention as training evidence.** Each time the wrapper trims a reckless command, it records the exact safety margin so teams can retrain the AI policy offline without ever tripping a breaker or damaging hardware.
+3. **Log every brake intervention as training evidence.** Each time the wrapper trims a reckless command, it records the exact safety margin so teams can retrain the AI controller offline without ever tripping a breaker or damaging hardware.
 
-In deterministic verification (`lab07`), when a reckless controller pushes toward `2.0` past a hard wall at `1.0`, the unprotected machine breaches to `1.999` (margin `-0.999`). With the safety-brake wrapper active, it brakes smoothly to `1.0000` with **zero breaches across 400 steps** (minimum margin `+5.11e-06`).
+In repeatable verification (`lab07`), when a reckless controller pushes toward `2.0` past a hard wall at `1.0`, the unprotected machine breaches to `1.999` (margin `-0.999`). With the safety-brake wrapper active, it brakes smoothly to `1.0000` with **zero breaches across 400 steps** (minimum margin `+5.11e-06`).
 
 ---
 

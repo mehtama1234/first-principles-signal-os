@@ -6,7 +6,7 @@
 
 When modern automated agents solve hard problems, they spend most of their time thinking one word at a time and reading huge piles of saved conversation history across hundreds of parallel branches. For every single word they write, the chip must haul its entire set of stored weights and saved history out of memory and into the math units.
 
-The math units sit mostly idle waiting for bytes to arrive. The real bottleneck is no longer raw calculation speed—it is the width of the memory pipes and the size of the memory stacks sitting right next to the processor.
+The math units sit mostly idle waiting for bytes to arrive. The real choke point is no longer raw calculation speed—it is the width of the memory pipes and the size of the memory stacks sitting right next to the processor.
 
 Yet even when a memory supplier sits at the center of a multi-year physical shortage, its stock price can still rise 16-fold and then plunge by two-thirds. Physical factory scarcity and short-term stock market swings follow two completely different clocks.
 
@@ -15,11 +15,11 @@ Yet even when a memory supplier sits at the center of a multi-year physical shor
 Two shortcuts fail here—one in hardware design and one in investing:
 
 - **Buying faster math cores for step-by-step reasoning:** Early bulk training multiplies giant blocks of numbers together, keeping math cores busy. Step-by-step reasoning and multi-branch agent work do very little math per byte moved. Doubling the chip's raw math speed while leaving memory pipe width unchanged delivers almost no extra words per second.
-- **Treating physical scarcity as protection against stock crashes:** Stacking 12 to 16 ultra-thin memory slices vertically with thousands of microscopic vertical wires takes roughly 3 times the silicon wafer area of ordinary memory per gigabyte and faces tight factory yields and specialized packaging bottlenecks. Supply cannot expand overnight. Still, whenever big buyers pause orders for a quarter, inventory swings hit the supply chain and stock investors abruptly reprice memory makers from scarce leaders down to boom-and-bust commodity suppliers.
+- **Treating physical scarcity as protection against stock crashes:** Stacking 12 to 16 ultra-thin memory slices vertically with thousands of microscopic vertical wires takes roughly 3 times the silicon wafer area of ordinary memory per gigabyte and faces tight factory yields and specialized packaging logjams. Supply cannot expand overnight. Still, whenever big buyers pause orders for a quarter, inventory swings hit the supply chain and stock investors abruptly reprice memory makers from scarce leaders down to boom-and-bust commodity suppliers.
 
 ## Why Widening Stacked Memory Pipes and Separating Silicon Physics from Market Multiples Fixes the Root Limit
 
-This hardware bottleneck bottoms out in **waiting and moving data**: moving weights and saved context across the memory link limits every generated word.
+This hardware choke point bottoms out in **waiting and moving data**: moving weights and saved context across the memory link limits every generated word.
 
 Addressing the real physical limit directly explains the industry shift:
 

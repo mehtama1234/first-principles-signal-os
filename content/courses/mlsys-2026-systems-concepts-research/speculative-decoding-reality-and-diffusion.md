@@ -11,22 +11,22 @@ For one user, that trick works because the chip spends almost all its time loadi
 ## Why Single-User Benchmarks, Serial Drafters, and Growing Reasoning Memory Break Down
 
 Speculative word guessing hits three concrete limits in live serving:
-1. **The batch-size compute crossover:** At batch size `1`, checking `k + 1` words takes nearly the same wall-clock time as checking `1` word because memory bandwidth sets the pace. At large production batch sizes (roughly `32` to `128` concurrent requests), the chip becomes limited by math throughput. Checking `k + 1` words then scales run time linearly, and every rejected guess wastes real math cycles—turning speedups negative compared to plain one-word generation.
+1. **The batch-size compute crossover:** At batch size `1`, checking `k + 1` words takes nearly the same wall-clock time as checking `1` word because memory transfer speed sets the pace. At large production batch sizes (roughly `32` to `128` concurrent requests), the chip becomes limited by math speed. Checking `k + 1` words then scales run time linearly, and every rejected guess wastes real math cycles—turning speedups negative compared to plain one-word generation.
 2. **Sequential drafting delay:** Traditional small draft models still generate their `k` candidate words one by one in a serial loop, capping how fast guesses can be proposed.
-3. **Poor alignment and heavy reasoning memory:** If the drafter disagrees with the big model often, early mismatches throw away the rest of the guessed chain. On long step-by-step reasoning tasks, reading huge saved-memory tables bottlenecks even the checking step.
+3. **Poor agreement and heavy reasoning memory:** If the drafter disagrees with the big model often, early mismatches throw away the rest of the guessed chain. On long step-by-step reasoning tasks, reading huge saved-memory tables bottlenecks even the checking step.
 
-## Why Batch-Aware Bounds, Parallel Diffusion Drafting, and Sparse Self-Drafting Fix the Loop
+## Why Batch-Aware Bounds, Parallel Diffusion Drafting, and Selective Self-Drafting Fix the Loop
 
-This problem sits squarely on a **Feedback and Delay** limit: word-by-word sequential dependence stalls single-user latency, yet trying to leap ahead past the chip's math ceiling turns speculative checks into wasted work.
+This problem sits squarely on a **Feedback and Delay** limit: word-by-word sequential dependence stalls single-user response time, yet trying to leap ahead past the chip's math ceiling turns speculative checks into wasted work.
 
 Three systems advances match speculation to real hardware regimes:
 1. **Production batch-size speedup bounds:** Systematic evaluation inside production serving engines across lookup, draft-model, and built-in multi-word prediction heads derives exact theoretical speedup ceilings from acceptance length, draft cost, and batch-dependent verification cost—telling routers when to shrink or disable draft length `k` as traffic crowds the chip.
-2. **Parallel diffusion drafting with alignment:** Replacing serial draft models with parallel diffusion drafters generates multiple candidate words simultaneously, while alignment training raises agreement with the target model so fewer guesses are rejected. Unifying parallel drafting and exact causal checking inside one architecture raises chip utilization without altering exact output quality.
-3. **Sparse self-drafting for long reasoning:** Instead of running a separate draft model, the target model drafts its own next words cheaply by reading only a small sparse slice of its saved memory notes, then verifies losslessly against the full saved memory in parallel. At moderate concurrency where math headroom remains, built-in multi-word prediction heads on `DeepSeek-V3` achieve up to `+60%` output throughput (roughly `1.8x` words per second).
+2. **Parallel diffusion drafting with close agreement:** Replacing serial draft models with parallel diffusion drafters generates multiple candidate words simultaneously, while matching training raises agreement with the target model so fewer guesses are rejected. Unifying parallel drafting and exact causal checking inside one architecture raises chip utilization without altering exact output quality.
+3. **Selective self-drafting for long reasoning:** Instead of running a separate draft model, the target model drafts its own next words cheaply by reading only a small hand-picked slice of its saved memory notes, then verifies losslessly against the full saved memory in parallel. At moderate concurrency where math headroom remains, built-in multi-word prediction heads on `DeepSeek-V3` achieve up to `+60%` output rate (roughly `1.8x` words per second).
 
 ## Where Speculative Guessing Stops Working — and How to Disprove the Crossover Claim
 
-Whenever continuous batching saturates a chip's math engines—or when high-uncertainty tasks cause low guess acceptance rates—speculative word guessing lowers total throughput and worsens tail latency. Production routers must therefore dynamically shrink or turn off guessing as active batch size approaches the chip's math ceiling.
+Whenever continuous batching saturates a chip's math engines—or when high-uncertainty tasks cause low guess acceptance rates—speculative word guessing lowers total output rate and worsens worst-case wait times. Production routers must therefore dynamically shrink or turn off guessing as active batch size approaches the chip's math ceiling.
 
 **Disproof test:** Measure target-model verification time and total words per second as concurrent batch size scales from `1` to `128` under fixed acceptance rates. If verification cost stays flat across batch size `128` and speculative guessing keeps its full batch-`1` speedup factor in crowded traffic, the compute-crossover explanation is disproven.
 

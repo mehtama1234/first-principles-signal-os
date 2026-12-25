@@ -21,7 +21,7 @@ Semiconductor fabs hit the **Missing or Mixed Information** limit across every s
 
 Modern fab control removes ramp lag and bridges measurement queues through three coordinated upgrades:
 
-- **Track both current offset and per-wafer wear slope:** Adding a second smoothed memory that tracks the *rate of drift per wafer* allows the controller to step ahead of steady chamber wear, driving linear ramp lag to zero while keeping random measurement noise bounded.
+- **Track both current offset and per-wafer wear slope:** Adding a second smoothed memory that tracks the *rate of drift per wafer* allows the controller to step ahead of steady chamber wear, driving steady ramp lag to zero while keeping random measurement noise bounded.
 - **Isolate memory by exact product context:** Partitioning drift states by tool, chamber, recipe, and product stops unrelated wafer runs from corrupting each other.
 - **Bridge queue delays with confidence-gated live estimates:** Predicting wafer thickness from live chamber traces—power, gas flow, and light emission—fills the 5-to-20-wafer wait, provided a strict confidence gate only trusts those live estimates when chamber traces stay inside their calibrated range.
 
@@ -29,7 +29,7 @@ Modern fab control removes ramp lag and bridges measurement queues through three
 
 After a preventive chamber wet-clean, chamber behavior jumps in a sharp step rather than a smooth ramp. Right after cleaning, a live trace-based estimator loses validity immediately and must be gated off until fresh physical wafer measurements arrive, and the slope memory must be reset or clamped so it does not overshoot.
 
-**Disproof test:** Run a wafer-to-wafer etch or polishing simulation with steady linear per-wafer wear plus random measurement scatter. If a single-average adjuster achieves the same zero steady-state bias as a two-state slope-tracking adjuster—without inflating wafer-to-wafer noise variation—then this explanation fails.
+**Disproof test:** Run a wafer-to-wafer etch or polishing simulation with steady straight-line per-wafer wear plus random measurement scatter. If a single-average adjuster achieves the same zero steady-state bias as a two-state slope-tracking adjuster—without inflating wafer-to-wafer noise variation—then this explanation fails.
 
 ## Formal Names & Verified Sources
 

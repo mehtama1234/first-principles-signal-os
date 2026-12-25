@@ -18,18 +18,18 @@ Three mathematical realities cause unguided code writing to stall:
 
 ## Why Profiling, Static Maps, Playbooks, and Automatic Filters Fix the Root Limit
 
-Two production-grade architectures break the bottleneck by keeping the code writer strictly separate from independent measurement and checking tools:
+Two production-grade setups break the choke point by keeping the code writer strictly separate from independent measurement and checking tools:
 
 - **Fleet-wide measurement before drafting:** Continuous measurement across live servers ranks functions by how many processor cores they actually consume. The code writer targets only the busiest functions. Every draft is compiled, tested for identical behavior, and timed before any human sees it. Broken or zero-gain drafts are thrown away automatically.
 - **Exact structure maps plus written guides for migrations:** Instead of letting an AI guess how files connect from raw text, ordinary code-analysis tools extract exact links between functions and every place an old library is called. Checked written guides specify how each old pattern maps to the new library, keeping edits narrow and repeatable.
 
-This removes wasted waiting at the core limit: **Waiting and Moving Data** (`waiting_or_movement`). Human reviewers stop waiting on and reading broken drafts, and machines stop testing edits to code that rarely runs. In reported library migrations using this split pipeline, **87%** of generated test-suite updates were accepted with no human edits, and migrated machine-learning programs ran **6.4x to 8x faster** than the old versions.
+This removes wasted waiting at the core limit: **Waiting and Moving Data** (`waiting_or_movement`). Human reviewers stop waiting on and reading broken drafts, and machines stop testing edits to code that rarely runs. In reported library migrations using this split assembly chain, **87%** of generated test-suite updates were accepted with no human edits, and migrated machine-learning programs ran **6.4x to 8x faster** than the old versions.
 
 ## Where This Stops Working — and How to Disprove It
 
 **Answer-changing condition:** Pre-review filters fail whenever existing tests cover only part of the code, allowing quiet logic bugs to slip through. They also fail when small timed tests use inputs unlike real fleet traffic, making a change look faster in testing while burning more cores in production, or when old libraries rely on hidden side effects missing from written guides.
 
-**How to disprove this explanation:** Give two teams the same number of human reviewer hours: one running an unguided single code writer with no pre-review build, test, or timing filter, and one running the measured and filtered pipeline. Track total processor cores saved across the fleet and the share of commits accepted unchanged. If the unguided writer matches or beats the filtered pipeline, then pre-review filters and static guides are unnecessary.
+**How to disprove this explanation:** Give two teams the same number of human reviewer hours: one running an unguided single code writer with no pre-review build, test, or timing filter, and one running the measured and filtered assembly chain. Track total processor cores saved across the fleet and the share of commits accepted unchanged. If the unguided writer matches or beats the filtered assembly chain, then pre-review filters and static guides are unnecessary.
 
 ## Formal Names & Verified Sources
 

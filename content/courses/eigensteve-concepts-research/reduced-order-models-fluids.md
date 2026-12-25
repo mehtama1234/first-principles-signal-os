@@ -56,7 +56,7 @@ Fixed anchor spots assume new flows stay inside the repeating shapes seen during
 2. *Why can 8 anchor spots stand in for all 200 cells?* The curved output map itself blends only a few repeating spatial shapes.
 3. *Why pick anchor spots where remaining shapes disagree most?* Choosing maximally distinct spots prevents near-duplicate readings and keeps the 8-number solve stable.
 4. *Why did held-out error stay at 0.6273% while work dropped 25.0×?* Eight shapes captured nearly all field variation while cutting formula evaluations from 200 down to 8.
-5. *What bottom limit does this hit?* Waiting & Movement — skipping redundant grid cells breaks the full-grid compute bottleneck.
+5. *What bottom limit does this hit?* Waiting & Movement — skipping redundant grid cells breaks the full-grid computing choke point.
 
 ---
 

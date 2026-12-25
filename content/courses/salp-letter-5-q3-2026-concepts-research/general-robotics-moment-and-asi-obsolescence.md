@@ -28,7 +28,7 @@ Separating the two worlds clarifies both robotics timelines and asset valuation:
 
 ## Where This Stops Working — and How to Disprove It
 
-**Where it stops working:** If generative physics simulators completely close the gap between simulated touch and real-world contact without needing real physical trials, the data bottleneck for robot hands shrinks dramatically. On the business side, incumbents with deeply locked-in customer distribution and proprietary live data can hold margins longer than pure code-complexity businesses.
+**Where it stops working:** If generative physics simulators completely close the gap between simulated touch and real-world contact without needing real physical trials, the data logjam for robot hands shrinks dramatically. On the business side, incumbents with deeply locked-in customer distribution and proprietary live data can hold margins longer than pure code-complexity businesses.
 
 **How to disprove it:** Compare the present value of two firms as the arrival time of zero-cost software replication shortens from 20 years to 5 years: Firm A relies on copyable software know-how with a 15-year cash-return horizon and 80% of its value in distant years, while Firm B owns a scarce physical asset that returns its capital within 4 years. If shortening the obsolescence clock did not erase most of Firm A's present value while preserving Firm B's, this explanation would be proved wrong.
 

@@ -12,12 +12,12 @@ Meanwhile, even a single controller—such as a public-health team managing a fl
 
 The Princeton course notes and Chapter 20 show why classic hidden-state methods and naive central planning fail in real networks:
 1. **Exact hidden-state probability trees explode:** Classical hidden-state solvers try to track an exact probability distribution over every hidden world state and solve backward equations over that entire belief space. Beyond tiny toy problems, that math cannot run.
-2. **Real controllers face equation mismatch, not just unknown numbers:** In the **Flu Mitigation** problem, the environment's true infection dynamics differ structurally from the controller's simplified regression equations. Classical hidden-state solvers assume you already know the exact equations and only lack a few parameter values.
+2. **Real controllers face equation mismatch, not just unknown numbers:** In the **Flu Mitigation** problem, the environment's true infection dynamics differ structurally from the controller's simplified regression equations. Classical hidden-state solvers assume you already know the exact equations and only lack a few fixed numbers.
 3. **Hidden bias and shipping delays amplify into wild swings:** In the multi-stage **Beer Game** supply chain (retailer, wholesaler, distributor, factory), physical order and shipment delays paired with local adjustment habits turn tiny retail bumps into massive upstream factory order swings. Treating padded field requests as ground truth compounds that waste.
 
 ## Why modeling each side's separate view, beliefs, and message bias fixes the information limit
 
-The root bottleneck is **Missing or Mixed Information**: a controlling decision-maker cannot see the environment's true state or another team's private penalties directly, so every decision rides on incomplete, delayed, and slanted signals. Powell's multi-side framework fixes this by separating what each party actually owns, sees, and believes:
+The root limit is **Missing or Mixed Information**: a controlling decision-maker cannot see the environment's true state or another team's private penalties directly, so every decision rides on incomplete, delayed, and slanted signals. Powell's multi-side framework fixes this by separating what each party actually owns, sees, and believes:
 
 1. **Treat the environment itself as Agent 0:** Even in a single-controller task, separate the true physical world (Agent 0, holding exact hidden states and true dynamics) from the controller (Agent `q`, holding only partial readings and its own belief state). This exposes structural equation mismatch cleanly instead of hiding it.
 2. **Give every decision-maker its own three-part snapshot:** Each side tracks its own physical stock, local readings, and current beliefs about hidden conditions and other sides' behavior.

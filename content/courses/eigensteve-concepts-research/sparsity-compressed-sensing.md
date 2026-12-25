@@ -1,4 +1,4 @@
-# Why Plain Distance Ignores Broken Sensor Spikes and Recovers Sparse Signals
+# Why Plain Distance Ignores Broken Sensor Spikes and Rebuilds Mostly-Zero Signals
 
 - **Fundamental Limit:** Missing Data Coverage (`sample_support`)
 - **Verification Scripts:** `labs/lab03_sparsity_compressed_sensing.py`, `scripts/disproof_lab/exp_06_qr_sensor_placement.py`, `scripts/disproof_lab/exp_07_compressed_sensing_l1.py`
@@ -28,7 +28,7 @@ Adding plain, unsquared miss distances fixes this directly. Each unit of miss ge
 
 ### How can 32 readings rebuild 128 unknown numbers?
 
-Normally, 32 dots leave infinitely many curves through 128 unknowns. Yet real signals are usually sparse in the right building blocks. Out of 128 possible waves, only a few are active while the rest sit at exact zero.
+Normally, 32 dots leave infinitely many curves through 128 unknowns. Yet real signals are usually built from only a few active pieces in the right building blocks. Out of 128 possible waves, only a few are active while the rest sit at exact zero.
 
 Minimizing squared wave strengths punishes big numbers much harder than tiny ones, spreading blurry slop across all 128 waves. Minimizing plain absolute wave strengths has sharp corners that push unused waves to exact zero. That snaps recovery straight onto the few true waves.
 
@@ -40,7 +40,7 @@ Evenly spaced sensors can land right on the zero crossings of a wave, leaving it
 
 ## Where It Breaks
 
-Plain-distance fitting breaks when too many readings fail together in the same direction. Sparse rebuilding fails if the true signal is dense, with nearly all 128 waves active at once. Tailored sensor spots also fail if a brand-new fault appears in a shape never seen in past scans.
+Plain-distance fitting breaks when too many readings fail together in the same direction. Few-active rebuilding fails if the true signal is crowded, with nearly all 128 waves active at once. Tailored sensor spots also fail if a brand-new fault appears in a shape never seen in past scans.
 
 ---
 
@@ -49,7 +49,7 @@ Plain-distance fitting breaks when too many readings fail together in the same d
 | What Was Tested | Naive Baseline | First-Principles Fix | Measured Result |
 | :--- | :--- | :--- | :--- |
 | **10% Broken Sensor Readings** | Squared-error slope error **75.02%** (true slope **2.5**) | Plain absolute-error slope error **0.50%** (median gap **0.0699**) | **150×** lower slope error |
-| **Rebuilding 128 Points from 32** | Squared-strength guess error **0.840** | Plain absolute-strength guess error **1.75 × 10⁻¹⁵** | Exact sparse recovery |
+| **Rebuilding 128 Points from 32** | Squared-strength guess error **0.840** | Plain absolute-strength guess error **1.75 × 10⁻¹⁵** | Exact few-wave recovery |
 | **Choosing Sensor Spots** | Poorly placed sensors error amplification **2.97 × 10¹¹** | Tailored sensor spots error amplification **1.47** | **200-billion×** cleaner solve |
 
 ---
@@ -60,13 +60,13 @@ Plain-distance fitting breaks when too many readings fail together in the same d
 2. *Why did plain absolute distance cut slope error 150× down to 0.50%?* Every point pulls with equal weight per unit distance, so the 90% clean points anchor the true slope.
 3. *Why did plain absolute strength rebuild 128 points from 32 with 1.75 × 10⁻¹⁵ error?* Sharp corners in absolute-value sums force unused waves to exact zero instead of spreading blurry slop.
 4. *Why did tailored sensor placement drop error amplification from 2.97 × 10¹¹ to 1.47?* Placing each sensor where known shapes disagree most eliminates near-duplicate rows and blind spots.
-5. *What bottom limit does this hit?* Missing Data Coverage — sparse structure and smart placement let few readings stand in for a full grid.
+5. *What bottom limit does this hit?* Missing Data Coverage — mostly-zero structure and smart placement let few readings stand in for a full grid.
 
 ---
 
 ## How to Prove This Explanation Wrong
 
-Corrupt 10% of readings in a line fit and compare squared error against plain absolute error. Next, rebuild a sparse 128-point wave from 32 readings using squared vs. absolute wave sums. If squared error beats plain distance under 10% glitches, or rebuilds the 32-sample wave cleanly, this explanation is wrong.
+Corrupt 10% of readings in a line fit and compare squared error against plain absolute error. Next, rebuild a mostly-zero 128-point wave from 32 readings using squared vs. absolute wave sums. If squared error beats plain distance under 10% glitches, or rebuilds the 32-sample wave cleanly, this explanation is wrong.
 
 ---
 

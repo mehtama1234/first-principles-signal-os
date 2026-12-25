@@ -11,15 +11,15 @@ Yet running a plain single-guess schedule using average forecasted demand fails 
 ## Why plain average-guess schedules and giant scenario trees both break
 
 Week 9 of the Princeton course traces why operations teams in supply chains, freight, and power grids get stuck between two bad extremes:
-1. **Plain single-guess schedules run fragile at the edge:** Ordering just enough stock to meet forecasted demand leaves zero buffer when a supplier ships late or customer orders jump. Assigning trucks purely by today's lowest driving cost leaves older delayed loads stranded until customer service collapses.
-2. **Full future branching trees choke on high-dimensional schedules:** When a single step involves hundreds of coupled trucks, power lines, or inventory items, enumerating every future branch makes the solver far too slow for live dispatch.
+1. **Plain single-guess schedules run fragile at the edge:** Ordering just enough stock to meet forecasted demand leaves zero safety cushion when a supplier ships late or customer orders jump. Assigning trucks purely by today's lowest driving cost leaves older delayed loads stranded until customer service collapses.
+2. **Full future branching trees choke on high-dimensional schedules:** When a single step involves hundreds of linked trucks, power lines, or inventory items, enumerating every future branch makes the solver far too slow for live dispatch.
 3. **Ad-hoc manual tweaks stay miscalibrated:** Industrial teams already add manual safety stock or priority bonuses by hand, yet without testing those numbers in a realistic simulator, the hand-guessed cushions either waste cash on excess stock or still run dry during spikes.
 
-## Why tuning cushions and penalties inside a fast solver fixes the proxy-score limit
+## Why tuning cushions and penalties inside a fast solver fixes the wrong-score limit
 
-The root bottleneck is **Wrong Score vs. Real Goal**: a fast deterministic schedule optimizes a *proxy* score over *proxy* single-number forecasts, which diverges from true long-run cost under real uncertainty. Injecting a small set of tunable parameters into that fast solver—and tuning them in an outer simulator—closes the gap without slowing down the solver:
+The root limit is **Wrong Score vs. Real Goal**: a fast single-guess schedule optimizes a *stand-in* score over *stand-in* single-number forecasts, which diverges from true long-run cost under real uncertainty. Injecting a small set of tunable knobs into that fast solver—and tuning them in an outer simulator—closes the gap without slowing down the solver:
 
-1. **Supplier ordering with reserve stock:** Instead of requiring orders to meet forecasted demand exactly, require orders to meet forecasted demand *plus* a tunable safety cushion. The solver still runs at full deterministic speed while hedging against demand surges and transit delays.
+1. **Supplier ordering with reserve stock:** Instead of requiring orders to meet forecasted demand exactly, require orders to meet forecasted demand *plus* a tunable safety cushion. The solver still runs at full single-guess speed while hedging against demand surges and transit delays.
 2. **Truckload driver dispatch with delay bonuses:** Instead of minimizing only today's travel cost, add a tunable bonus or delay penalty for loads that have already waited. Drivers prioritize aging loads before service deadlines break.
 3. **Rolling battery schedules with forecast multipliers:** Inside a rolling-horizon battery schedule, multiply future horizon forecasts by tunable weights (one per lead time). As Week 9 notes on page 46, **when forecasts are perfect, the optimal multiplier equals 1**; when future forecasts grow noisier further out, tuning those multipliers in a simulator hedges against forecast error without building exponential future trees.
 
@@ -27,9 +27,9 @@ Because the outer simulator judges every candidate cushion setting by *true* rea
 
 ## Where this stops working — and how to disprove it
 
-This approach only hedges against uncertainties that actually have a knob inside the fast schedule. If a brand-new kind of disruption hits—such as a sudden demand shift in a neighborhood or product line that has no reserve buffer or penalty knob attached—tuning existing knobs cannot fix the blind spot. Performance also depends on human engineering judgment in deciding *where* to place the tunable cushions or penalties.
+This approach only hedges against uncertainties that actually have a knob inside the fast schedule. If a brand-new kind of disruption hits—such as a sudden demand shift in a neighborhood or product line that has no reserve cushion or penalty knob attached—tuning existing knobs cannot fix the blind spot. Performance also depends on human engineering judgment in deciding *where* to place the tunable cushions or penalties.
 
-**How to disprove this explanation:** Compare a fast deterministic schedule using plain point forecasts against the same schedule equipped with simulator-tuned reserve buffers or delay penalties across fresh out-of-sample noisy runs. If the tuned cushions fail to lower true realized shortages and total cost across realistic noise levels, the parameterization failed.
+**How to disprove this explanation:** Compare a fast single-guess schedule using plain point forecasts against the same schedule equipped with simulator-tuned reserve cushions or delay penalties across fresh out-of-sample noisy runs. If the tuned cushions fail to lower true realized shortages and total cost across realistic noise levels, the knob setup failed.
 
 ## Formal Names & Verified Sources
 

@@ -6,7 +6,7 @@
 
 Every physical plant obeys conservation of mass, energy, and momentum: accumulation rate equals what flows in minus what flows out, plus generation minus consumption. In a gravity-drained tank, outflow through the bottom valve grows with the square root of liquid height.
 
-Because of that square-root law, both how far the level moves per unit of inlet flow and how slowly it settles grow with the square root of height. A tank running at 4x the height responds twice as slowly and moves twice as far for the same inlet flow change. Watching the tank sit quietly at one low level gives zero information about how it will behave at high throughput.
+Because of that square-root law, both how far the level moves per unit of inlet flow and how slowly it settles grow with the square root of height. A tank running at 4x the height responds twice as slowly and moves twice as far for the same inlet flow change. Watching the tank sit quietly at one low level gives zero information about how it will behave at high flow rates.
 
 ## Why Passive Historian Data Breaks Model Fitting
 
@@ -14,7 +14,7 @@ Many teams try to fit models from months of passive plant logs without disturbin
 
 - **Quiet steady data carries no dynamic contrast:** When valves barely move, distinct physical speeds and delays produce nearly identical flat traces.
 - **Active feedback confounds cause and effect:** If a controller is already running during logging, the valve only moves because it is fighting hidden outside upsets. Fitting a model blindly to those correlated moves can estimate not just the wrong strength, but the wrong sign.
-- **Single-point tests miss nonlinear shifts:** Across gravity tanks, air drag on vehicles, and heat-making reactors, testing around one operating point gives zero support for how response strength and speed shift at other loads.
+- **Single-point tests miss curved shifts:** Across gravity tanks, air drag on vehicles, and heat-making reactors, testing around one operating point gives zero support for how response strength and speed shift at other loads.
 
 ## Why Conservation Balances and Planned Multi-Level Nudges Fix the Limit
 

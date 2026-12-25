@@ -22,10 +22,10 @@ If recovery waits for an on-call engineer to receive an alert, inspect dashboard
 
 Two structured frameworks replace all-or-nothing automation by matching what an automated system may change to how fast those changes can be checked and undone:
 
-- **Four levels of allowed change:** Control steps upward from **design** (checked over weeks with formal models and human review), to **implementation** (checked over minutes with builds and tests), to **policy** (checked over seconds on replayed or copied traffic), to **runtime** (checked live in milliseconds).
+- **Four levels of allowed change:** Control steps upward from **design** (checked over weeks with formal models and human review), to **implementation** (checked over minutes with builds and tests), to **decision rules** (checked over seconds on replayed or copied traffic), to **live execution** (checked while running live in milliseconds).
 - **Four adoption stages:** Teams climb from **Replicate** (routine code drafting checked by tests), to **Recombine** (combining known rules with separate writers and checkers), to **Reimagine** (live tuning bounded by automatic safety monitors), to **Reinvent** (redesigning hardware and software around built-in checkers).
 
-This design directly attacks the root limit: **Feedback and Delay** (`feedback_or_delay`). At the live runtime level, an independent timer monitor watches queue length and response times continuously. The moment traffic pushes past a fixed threshold, it switches automatically to a tested fallback rule in under a second, keeping the peak waiting line small and cutting recovery time down to seconds instead of minutes. A mandatory waiting period before turning the learned rule back on prevents rapid back-and-forth flipping.
+This design directly attacks the root limit: **Feedback and Delay** (`feedback_or_delay`). While running live, an independent timer monitor watches queue length and response times continuously. The moment traffic pushes past a fixed threshold, it switches automatically to a tested fallback rule in under a second, keeping the peak waiting line small and cutting recovery time down to seconds instead of minutes. A mandatory waiting period before turning the learned rule back on prevents rapid back-and-forth flipping.
 
 ## Where This Stops Working — and How to Disprove It
 

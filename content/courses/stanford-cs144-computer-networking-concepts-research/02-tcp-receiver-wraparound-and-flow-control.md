@@ -8,14 +8,14 @@ Inside a single computer, numbering every byte with a 64-bit counter takes nearl
 
 Three wire rules complicate matters further: numbers wrap modulo $2^{32}$, every new connection starts from a random 32-bit starting number (so old delayed packets from earlier connections are not confused with new ones), and the invisible start-of-stream and end-of-stream markers each consume one sequence number so they can be confirmed reliably.
 
-To translate each compact 32-bit wire number back into the true 64-bit stream slot, the receiver picks the 64-bit count closest to its current known position (its first unassembled byte). At the same time, every reply tells the sender two numbers: the next needed wire number (left edge) and how many free bytes remain in the receiver's buffer (window width), capping how far ahead the sender may transmit.
+To translate each compact 32-bit wire number back into the true 64-bit stream slot, the receiver picks the 64-bit count closest to its current known position (its first unassembled byte). At the same time, every reply tells the sender two numbers: the next needed wire number (left edge) and how many free bytes remain in the receiver's holding space (window width), capping how far ahead the sender may transmit.
 
-## Why Treating Raw Wire Numbers as Absolute Positions or Ignoring Buffer Room Breaks
+## Why Treating Raw Wire Numbers as Absolute Positions or Ignoring Holding Room Breaks
 
 Two shortcuts fail immediately on real connections:
 
 - **Comparing 32-bit numbers directly:** When a 3-byte message `"cat"` starts at $2^{32} - 2$, the start marker takes $2^{32} - 2$, `'c'` takes $2^{32} - 1$, `'a'` wraps to `0`, `'t'` takes `1`, and the end marker takes `2`. Treating `0` as older than $2^{32} - 1$ throws away live data right across the wrap point.
-- **Letting a fast sender transmit without an explicit room ceiling:** Without a receiver advertising its remaining free buffer space—capped at 65,535 bytes in the base 16-bit header field—a fast sender floods a slow reader's memory. When one side advertises only 4 bytes of room and the other advertises 3 bytes, the start marker itself uses 1 of those 4 slots, leaving room for only 3 data bytes (`"Hel"`) and forcing 6 back-and-forth segments instead of 1 or 2 under a 1,000-byte window.
+- **Letting a fast sender transmit without an explicit room ceiling:** Without a receiver advertising its remaining free holding space—capped at 65,535 bytes in the base 16-bit header field—a fast sender floods a slow reader's memory. When one side advertises only 4 bytes of room and the other advertises 3 bytes, the start marker itself uses 1 of those 4 slots, leaving room for only 3 data bytes (`"Hel"`) and forcing 6 back-and-forth segments instead of 1 or 2 under a 1,000-byte window.
 
 ## Why Closest-Anchor Unwrapping and Left-Plus-Width Window Advertising Fix the Root Limit
 

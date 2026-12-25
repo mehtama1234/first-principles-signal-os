@@ -12,9 +12,9 @@ The moment training code asks Python to print a loss number, inspect a scalar, o
 
 On small single-chip scripts, line-by-line Python looks harmless. At cluster scale, three silent software habits stall the hardware:
 
-1. **Line-by-line host dispatch and unfused memory round trips:** Running small element-by-element steps (normalization, activation curves, additions) one Python line at a time pays host launch delay on every op and writes intermediate tables out to main chip memory and back after every line.
+1. **Line-by-line host dispatch and unfused memory round trips:** Running small element-by-element steps (normalization, curve shaping, additions) one Python line at a time pays host launch delay on every op and writes intermediate tables out to main chip memory and back after every line.
 2. **Blocking host syncs inside the training loop:** Pulling even one scalar back to the host every step forces all chips to drain their queues and wait for the host to resume dispatching.
-3. **Silent automatic resharding copies:** Automatic compiler splitting propagates layout hints concisely across a whole program, yet can occasionally insert un-overlapped cross-chip copies or poorly scheduled collectives that pause matrix math.
+3. **Silent automatic resharding copies:** Automatic split-layout tools propagate layout hints concisely across a whole program, yet can occasionally insert un-overlapped cross-chip copies or poorly scheduled collectives that pause grid math.
 
 ## Whole-Graph Compilation, Async Dispatch, and Explicit Overlap Keep Queues Full
 
@@ -22,14 +22,14 @@ Eliminating host-feedback stalls and unfused memory traffic requires four concre
 
 1. **Compile the full training step into one static graph.** Tracing pure functional Python into a compiled executable removes per-op host dispatch and fuses consecutive element-by-element steps into a single pass inside fast on-chip memory, skipping main-memory round trips.
 2. **Keep host logging asynchronous or amortized.** Read metrics back to the host only every few dozen steps (or asynchronously) so the chip execution queue never runs dry.
-3. **Drop to explicit per-chip control when automatic splitting stalls.** Use automatic split-layout propagation for clean code, and switch to explicit per-chip collective primitives (explicit neighbor shifts, gathers, and sum-scatters) wherever traces show un-overlapped communication so transfers double-buffer behind math.
-4. **Use Python-embedded low-level kernel languages for custom pipelines.** Modern embedded kernel compilers give direct control over on-chip memory and asynchronous pipelines while cutting kernel compile times 20x to 30x compared to C++ templates—retaining fast iteration while hitting 71 percent utilization on flagship chips.
+3. **Drop to explicit per-chip control when automatic splitting stalls.** Use automatic split-layout propagation for clean code, and switch to explicit per-chip collective primitives (explicit neighbor shifts, gathers, and sum-scatters) wherever traces show un-overlapped communication so transfers alternate smoothly behind math.
+4. **Use Python-embedded low-level kernel tools for custom data streams.** Modern embedded kernel builders give direct control over on-chip memory and asynchronous work streams while cutting kernel build times 20x to 30x compared to C++ templates—retaining fast iteration while hitting 71 percent utilization on flagship chips.
 
-This directly resolves **Feedback and Delay**: removing synchronous host round-trips and fusing small passes keeps the hardware pipeline continuously fed.
+This directly resolves **Feedback and Delay**: removing synchronous host round-trips and fusing small passes keeps the hardware work stream continuously fed.
 
 ## Where This Stops Working — and How to Disprove It
 
-When a single compiled training step on huge batches already takes several seconds of heavy matrix math, a 1-millisecond host sync once per step becomes negligible compared to physical wire or memory ceilings. Whole-graph compilation and async dispatch also cannot fix a workload that is fundamentally bottlenecked by a tiny batch size or slow physical cables.
+When a single compiled training step on huge batches already takes several seconds of heavy grid math, a 1-millisecond host sync once per step becomes negligible compared to physical wire or memory ceilings. Whole-graph compilation and async dispatch also cannot fix a workload that is fundamentally capped by a tiny batch size or slow physical cables.
 
 **Disproof test:** Run a 100-step training loop comparing (a) line-by-line unfused operations with a blocking host metric read every step against (b) whole-graph compiled fused execution with async dispatch (logging every 50 steps) and 80 percent overlapped communication. If removing per-step host barriers and fusing element-by-element ops fails to cut exposed idle delay and lift chip utilization sharply, then the host-dispatch delay explanation is wrong.
 

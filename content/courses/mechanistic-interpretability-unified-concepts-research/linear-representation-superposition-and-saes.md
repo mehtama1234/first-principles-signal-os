@@ -14,7 +14,7 @@ The natural first instinct is to inspect one neuron at a time and write down wha
 
 Overlap creates direct cross-talk whenever two slanted directions fire together. If two unit directions sit `60` degrees apart, their overlap is `0.5`; when both fire at strength `1.0`, reading either direction gives `1.5` instead of `1.0`. Even when three directions sit `120` degrees apart in a two-slot plane (overlap `-0.5`), a zero-cutoff filter cleans up the `-0.5` bleed-through only while a single idea fires alone. As soon as two overlapping ideas fire at the same time, their bleed-through adds up and corrupts the readout.
 
-## Why Expanding Into a Wide Sparse Dictionary Unpacks Overlapping Ideas
+## Why Expanding Into a Wide Mostly-Quiet Dictionary Unpacks Overlapping Ideas
 
 This packing problem is forced by a **Hard Physical Boundary Law**: a layer's fixed channel width (`768` slots) is vastly smaller than the number of concepts the model must represent.
 
@@ -22,13 +22,13 @@ To unpack those overlapping directions, researchers train a separate, much wider
 
 In a one-layer model, this unpacked a `512`-neuron layer into over `4,000` cleaner directions—such as DNA sequences, legal text, Hebrew script, and web requests. At production scale on a middle layer of a large frontier model, dictionaries of `1 million`, `4 million`, and `34 million` directions isolated specific multilingual and visual concepts—such as a single Golden Gate Bridge direction that fired on English text, foreign-language articles, and bridge photos—alongside code bugs and deception cues.
 
-## Where Sparse Unpacking Stops Working — and How to Disprove It
+## Where Wide-Dictionary Unpacking Stops Working — and How to Disprove It
 
-Packed slanted directions break down whenever overlapping concepts occur together often instead of staying rare. Linear dictionaries also miss concepts stored on curved loops, such as days of the week arranged on a circle. Even where linear packing holds, wide dictionaries leave behind uncaptured leftover signal that still affects behavior, split one idea into finer sub-pieces as dictionary width grows, and suffer from specific directions swallowing broader ones.
+Packed slanted directions break down whenever overlapping concepts occur together often instead of staying rare. Straight-line dictionaries also miss concepts stored on curved loops, such as days of the week arranged on a circle. Even where straight-line packing holds, wide dictionaries leave behind uncaptured leftover signal that still affects behavior, split one idea into finer sub-pieces as dictionary width grows, and suffer from specific directions swallowing broader ones.
 
 Recent evidence in routed split-expert models (`Qwen3.6-35B-A3B`) also reopened the unit-of-analysis question: zeroing the weakest `92%` of routed neuron outputs per input raised language error by only `2.9%`, and a single pattern accounted for at least `90%` of knockout damage in `69%` of studied neuron poles (with `2.8` patterns on average, `95%` judge accuracy, and `73%` simulated damage recovery).
 
-**Disproof test:** Replace a model's live layer numbers with the sparse dictionary's reconstruction and run causal edits on the claimed concept direction. If the leftover error still carries the deciding behavior, or if a circular concept cannot be edited cleanly by any sparse linear sum, then linear sparse unpacking is insufficient for that concept.
+**Disproof test:** Replace a model's live layer numbers with the wide dictionary's reconstruction and run causal edits on the claimed concept direction. If the leftover error still carries the deciding behavior, or if a circular concept cannot be edited cleanly by any small straight-line sum, then straight-line dictionary unpacking is insufficient for that concept.
 
 ## Formal Names & Verified Sources
 

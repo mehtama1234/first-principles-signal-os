@@ -21,13 +21,13 @@ This decomposition tackles a **Missing or Mixed Information** limit: without sep
 
 Holding the prompt's final rescaling factor fixed turns the final raw score gap into an exact sum of per-unit direct writes. Across `160` clean name-tracking prompts, a handful of late units dominate: unit `9.9` writes `+3.06`, unit `9.6` writes `+1.18`, and unit `10.0` writes `+0.69` toward the right name, while negative units `10.7` (`-2.15`) and `11.10` (`-0.87`) push against it.
 
-Looking at unit `9.9`'s where-to-look scores explains how it copies the unrepeated name: exponential weighting turns even a modest score gap of `4.0` versus `2.0` into `88.1%` weight on the leader and `11.9%` on the runner-up. In the real model across all `160` prompts, unit `9.9` places `83.1%` of its attention weight on the unrepeated name (median `85%`, minimum `50%`), versus `5.2%` on the first mention of the repeated name and `2.1%` on its second mention.
+Looking at unit `9.9`'s where-to-look scores explains how it copies the unrepeated name: exponential weighting turns even a modest score gap of `4.0` versus `2.0` into `88.1%` weight on the leader and `11.9%` on the runner-up. In the real model across all `160` prompts, unit `9.9` places `83.1%` of its looking weight on the unrepeated name (median `85%`, minimum `50%`), versus `5.2%` on the first mention of the repeated name and `2.1%` on its second mention.
 
 ## Where Direct Accounting Stops Working — and How to Disprove It
 
-Early-layer word readouts safely show *where* an answer begins to appear, not its calibrated strength. Direct per-unit accounting and attention weights are strictly observational: they cannot credit upstream units that act indirectly by changing later queries or keys, and they cannot prove a high-writing unit is causally relied on without running an internal swap.
+Early-layer word readouts safely show *where* an answer begins to appear, not its calibrated strength. Direct per-unit accounting and looking weights are strictly observational: they cannot credit upstream units that act indirectly by changing later queries or keys, and they cannot prove a high-writing unit is causally relied on without running an internal swap.
 
-**Disproof test:** Freeze the final rescaling factor and sum the starting vector plus every block's direct write; if that sum fails to match the exact final raw score gap, the decomposition has an error. Conversely, swap an early unit that scores near `0` on direct credit; if the final answer collapses, direct accounting alone is proven incomplete.
+**Disproof test:** Freeze the final rescaling factor and sum the starting number list plus every block's direct write; if that sum fails to match the exact final raw score gap, the decomposition has an error. Conversely, swap an early unit that scores near `0` on direct credit; if the final answer collapses, direct accounting alone is proven incomplete.
 
 ## Formal Names & Verified Sources
 

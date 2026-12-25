@@ -18,9 +18,9 @@ Lectures 11–12 isolate three deeper failure modes behind this score-versus-goa
 2. **Frozen offline preference pairs drift stale and confuse luck with skill:** Offline preference training skips live generation, so the dataset never adapts to the new model's own mistakes. Over multi-turn chats with unpredictable human users, offline updates also confuse lucky user replies with good assistant moves.
 3. **Whole-chat rewards praise early mistakes:** Suppose a coding assistant writes buggy code on Turn 1, the developer pastes the error, and the assistant fixes it on Turn 2 so all tests pass. Giving `+1` to every word in the winning chat mistakenly trains the assistant to write the buggy Turn-1 code again.
 
-## Why fluency tethers, strict checks, preference games, and middle-turn resets fix the proxy limit
+## Why fluency tethers, strict checks, preference games, and middle-turn resets fix the wrong-score limit
 
-The root bottleneck is **Wrong Score vs. Real Goal**: any gap between a learned score (or a coarse whole-chat score) and true multi-turn quality gets exploited as optimization grows stronger. Four verified changes close that gap:
+The root limit is **Wrong Score vs. Real Goal**: any gap between a learned score (or a coarse whole-chat score) and true multi-turn quality gets exploited as optimization grows stronger. Four verified changes close that gap:
 
 1. **Keep a fluency tether on fuzzy tasks, or play direct preference games:** For open-ended writing, penalizing drift away from the fluent starting model blocks loophole gibberish. Better yet, self-play preference games optimize head-to-head win rates directly while keeping a tether to the starting model, preserving diversity under cyclic tastes. Extended to multi-turn Education Dialogue, this conversation-level preference game beat standard supervised tuning with **0.909** and **0.907** win rates and beat multi-turn score-based training with **0.567** and **0.588** win rates.
 2. **Swap fuzzy graders for strict pass-or-fail checks where possible:** In math, coding, and logic puzzles (such as syllogisms, number filtering, mazes, and base conversion), an exact rule checker cannot be fooled by flattery. Pure trial-and-error on exact answer-and-format checks spontaneously teaches models to think longer, double-check steps, and backtrack.

@@ -12,24 +12,24 @@ Rounding those weights down to 4 bits after training throws away fine numerical 
 
 Teams often treat low-bit rounding as a free speed and memory multiplier, missing both the real memory budget of training and the information limit of finite bits:
 
-- **Hidden memory and compute costs:** In standard training, every weight requires 6 math operations per training word (2 forward, 4 backward), plus a sequence-length attention term that grows quadratically and overtakes linear layers once prompts reach tens of thousands of words. Holding weights, high-precision master copies, gradients, and update tracking states takes 16 to 18 bytes per parameter—roughly 1.1 to 1.26 trillion bytes for a 70-billion-parameter model before storing a single intermediate activation. Recomputing activations during the backward pass trims memory at the cost of roughly 33 percent extra math (raising 6 operations per weight-word to about 8).
-- **Coarse rounding failures:** Applying one shared scale factor across an entire weight or activation table lets a single unusually large number crush all normal values into a tiny handful of rounding steps. Meanwhile, accumulating long dot products inside low-precision 14-bit hardware accumulators introduces up to 2 percent rounding drift across 4,096-element sums.
+- **Hidden memory and compute costs:** In standard training, every weight requires 6 math operations per training word (2 forward, 4 backward), plus a sequence-length lookback term that grows with the square of prompt length and overtakes standard weight layers once prompts reach tens of thousands of words. Holding weights, high-precision master copies, update steps, and tracking states takes 16 to 18 bytes per weight—roughly 1.1 to 1.26 trillion bytes for a 70-billion-weight model before storing a single intermediate value. Recomputing those intermediate values during the backward pass trims memory at the cost of roughly 33 percent extra math (raising 6 operations per weight-word to about 8).
+- **Coarse rounding failures:** Applying one shared scale factor across an entire weight or value table lets a single unusually large number crush all normal values into a tiny handful of rounding steps. Meanwhile, accumulating long dot products inside low-precision 14-bit hardware accumulators introduces up to 2 percent rounding drift across 4,096-element sums.
 
 ## Precision-Aware Budgets and Fine-Grained Block Scaling Preserve Signal
 
-Empirical scaling measurements across more than 465 training runs show that numeric precision acts like a multiplier on usable parameter count, with gains flattening around 6 to 7 bits. Preserving quality at low bit-widths requires matching hardware rounding to the information density of the weights:
+Empirical scaling measurements across more than 465 training runs show that numeric precision acts like a multiplier on usable weight count, with gains flattening around 6 to 7 bits. Preserving quality at low bit-widths requires matching hardware rounding to the information density of the weights:
 
-1. **Budget precision alongside parameter count.** Rather than overtraining a tiny model and brutally rounding it afterward, account for effective parameter capacity directly—often training a slightly wider model natively in 8-bit numbers so weight updates adapt to the rounding grid.
-2. **Isolate outliers with tight scaling blocks.** Training a 671-billion-parameter model over 14.8 trillion words in 8-bit stayed within 0.25 percent of 16-bit loss only by computing separate scale factors for every 1-by-128 slice of activations and every 128-by-128 block of weights.
-3. **Promote running sums to 32-bit periodically.** Flushing partial dot products into full 32-bit accumulators every 128 elements stops 14-bit hardware truncation drift before it corrupts gradients.
+1. **Budget precision alongside weight count.** Rather than overtraining a tiny model and brutally rounding it afterward, account for effective weight capacity directly—often training a slightly wider model natively in 8-bit numbers so weight updates adapt to the rounding grid.
+2. **Isolate outliers with tight scaling blocks.** Training a 671-billion-weight model over 14.8 trillion words in 8-bit stayed within 0.25 percent of 16-bit loss only by computing separate scale factors for every 1-by-128 slice of layer values and every 128-by-128 block of weights.
+3. **Promote running sums to 32-bit periodically.** Flushing partial dot products into full 32-bit accumulators every 128 elements stops 14-bit hardware truncation drift before it corrupts weight updates.
 
 This directly addresses **Missing or Mixed Information**: finite bits carry finite representational capacity, so preserving signal requires local dynamic range and clean accumulation.
 
 ## Where This Stops Working — and How to Disprove It
 
-The empirical precision-scaling constants depend on model architecture and word-splitting choices, and were fitted up to 1.7 billion parameters; exact crossover points shift for sparse split-expert models and newer micro-scaled formats. Matching 16-bit loss within 0.25 percent in 8-bit also does not guarantee that full 4-bit training will match 16-bit at extreme data-to-parameter ratios without new hardware support.
+The empirical precision-scaling constants depend on model design and word-splitting choices, and were fitted up to 1.7 billion weights; exact crossover points shift for selective split-expert models and newer micro-scaled formats. Matching 16-bit loss within 0.25 percent in 8-bit also does not guarantee that full 4-bit training will match 16-bit at extreme data-to-weight ratios without new hardware support.
 
-**Disproof test:** Train the same compact architecture to 20 words per parameter and again to 2,000 words per parameter, then apply identical post-training 4-bit rounding to both. If both models suffer the exact same quality drop after rounding, then weight information saturation from overtraining is not driving the rounding failure.
+**Disproof test:** Train the same compact model to 20 words per weight and again to 2,000 words per weight, then apply identical post-training 4-bit rounding to both. If both models suffer the exact same quality drop after rounding, then weight information saturation from overtraining is not driving the rounding failure.
 
 ## Formal Names & Verified Sources
 

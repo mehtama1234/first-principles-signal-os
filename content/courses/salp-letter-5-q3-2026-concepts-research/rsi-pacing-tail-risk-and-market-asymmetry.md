@@ -12,10 +12,10 @@ Lab insiders watch internal capability curves climb steadily and expect self-acc
 
 ## Why Relying on Only Past Cycles or Smooth Capability Curves Breaks
 
-Each camp has a blind spot baked into its favorite proxy:
+Each camp has a blind spot baked into its favorite yardstick:
 
 - **The financial-cycle blind spot:** Treating automated labor hardware like an ordinary past memory glut misses structural jumps in demand when software begins replacing large slices of paid knowledge work.
-- **The smooth-curve blind spot:** Extending clean straight lines on benchmark charts ignores institutional friction. National-security export rules, power-permitting delays, high-impact accidents, and emergency government intervention can abruptly halt a technical trend that looks unstoppable on paper.
+- **The smooth-curve blind spot:** Extending clean straight lines on test-score charts ignores institutional friction. National-security export rules, power-permitting delays, high-impact accidents, and emergency government intervention can abruptly halt a technical trend that looks unstoppable on paper.
 
 ## Why Pricing Across Distinct Regimes and Sizing for Political Shocks Fixes the Root Limit
 
@@ -24,7 +24,7 @@ This divide bottoms out in a **wrong score versus real goal** limit: using a sin
 Evaluating payoffs across distinct possible futures clarifies both opportunity and danger:
 
 - **Read what the market already prices in:** When heavy investor skepticism already bakes in a severe slowdown (such as 70% weight on a 0.5x progress year), an investor does not need an extreme 3x acceleration to come out ahead. Merely seeing a steady 1.0x continuation produces lopsided positive odds.
-- **Size explicitly for accident and policy shocks:** Because faster technical progress increases the chance of a sudden political or safety crackdown (modeled as a 15% discontinuous shock), any position must be sized to survive an abrupt regulatory pause rather than betting everything on an uninterrupted upward curve.
+- **Size explicitly for accident and government-rule shocks:** Because faster technical progress increases the chance of a sudden political or safety crackdown (modeled as a 15% discontinuous shock), any position must be sized to survive an abrupt regulatory pause rather than betting everything on an uninterrupted upward curve.
 
 ## Where This Stops Working — and How to Disprove It
 

@@ -14,7 +14,7 @@ Generating reasoning drafts hits three concrete delays that standard training ne
 
 - **Word-by-word generation bottlenecks:** Each training step asks the model to write many multi-thousand-word reasoning chains—often **4,000 to 32,000 word-pieces** each. Generating one word-piece at a time is limited by chip memory speed, making draft creation far slower than reading a batch of fixed text.
 - **The slowest-draft trap:** In synchronized training batches, the entire chip cluster must wait until the single longest draft finishes before the checker grades the batch and updates weights. When most drafts finish quickly while a rare outlier runs ten times longer, almost every chip sits idle waiting on that one straggler.
-- **Delayed, sparse grading signal:** The checker scores only the final answer after thousands of steps. Discovering rare winning moves—sometimes rated **1-in-10,000** by the starting model—takes many tries. Whenever every draft in a group fails (or every draft passes), the group produces zero contrast and teaches the model nothing.
+- **Delayed, rare grading signal:** The checker scores only the final answer after thousands of steps. Discovering rare winning moves—sometimes rated **1-in-10,000** by the starting model—takes many tries. Whenever every draft in a group fails (or every draft passes), the group produces zero contrast and teaches the model nothing.
 
 Because of these demands, post-training compute has grown rapidly—jumping from roughly **0.2%** of pre-training (**5,000 out of 2.788 million chip-hours**) in one frontier release to **more than 10%** of pre-training cost in its follow-up.
 
@@ -22,7 +22,7 @@ Because of these demands, post-training compute has grown rapidly—jumping from
 
 Modern reasoning pipelines attack the core limit—**Feedback and Delay** (`feedback_or_delay`)—on two fronts:
 
-- **Exact programmatic checkers:** Replacing noisy human-preference models with deterministic tests—unit tests for code, exact math checkers, and sandboxed desktop environments—eliminates grading tricks and supplies clean pass-or-fail feedback. Using this verified loop in sandboxed software tasks lifted one desktop-control model's score from **11.1 to 47.4**.
+- **Exact programmatic checkers:** Replacing noisy human-preference models with repeatable tests—unit tests for code, exact math checkers, and sandboxed desktop environments—eliminates grading tricks and supplies clean pass-or-fail feedback. Using this verified loop in sandboxed software tasks lifted one desktop-control model's score from **11.1 to 47.4**.
 - **Length caps and asynchronous serving:** Instead of freezing the whole cluster for one runaway draft, teams cap maximum draft length and decouple fast draft-writing engines from training clusters, streaming fresh prompts into idle chips and syncing updated weights on the fly.
 
 ## Where This Stops Working — and How to Disprove It

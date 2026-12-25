@@ -10,7 +10,7 @@ If each layer shrinks or stretches that backward error signal by even a tiny fac
 
 ## Why Multiplying Signals Across Dozens of Layers Destroys Early Feedback
 
-Every layer in a plain deep stack transforms its input with weights and nonlinear switches, $x_{k+1} = g_k(x_k)$. When error feedback flows backward, the chain rule multiplies every layer's local slope together from the output back to the first layer.
+Every layer in a plain deep stack transforms its input with weights and curved threshold switches, $x_{k+1} = g_k(x_k)$. When error feedback flows backward, the chain rule multiplies every layer's local slope together from the output back to the first layer.
 
 That creates the **multiplicative gain trap**:
 - If each layer scales signal strength by a factor $c \neq 1$, then across $L$ layers the signal scales as $c^L$.
@@ -22,8 +22,8 @@ That creates the **multiplicative gain trap**:
 Modern deep architectures directly solve the **Feedback and Delay** collapse with three concrete structural mechanisms:
 
 1. **Direct identity bypass around every layer:** Rewriting each layer as $x_{k+1} = x_k + f_k(x_k)$ adds the unchanged input directly to the layer's learned tweak. When the learned branch starts near zero mean and uncorrelated with the input, signal energies add instead of multiplying, and the backward error path gains an explicit straight-through factor of $1$ plus the branch's local slope. Error feedback reaches the earliest layers directly without being crushed by dozens of intermediate switches. Scaling branch outputs by $1 / \sqrt{2L}$ keeps variance steady across 50 to 100+ layers.
-2. **Per-layer rescaling before every block:** Re-centering and re-scaling intermediate numbers at every layer bounds signal spread regardless of upstream weight drift, keeping every nonlinear switch inside its active range. Modern backbones apply rescaling right before each sub-layer so training stays stable without brittle hand-tuned schedules.
-3. **Shared local pattern filters for structured inputs:** On images, replacing dense all-to-all pixel weights with small shared local filters enforces spatial locality and shift consistency—reusing the same detector everywhere instead of relearning separate rules at every pixel, which sharply lowers data requirements. Modernizing classic vision stacks shows that clean macro design—larger local windows, depthwise separable filters, layer rescaling, and inverted bottlenecks—drives much of the gain regardless of whether a block uses local filters or global attention.
+2. **Per-layer rescaling before every block:** Re-centering and re-scaling intermediate numbers at every layer bounds signal spread regardless of upstream weight drift, keeping every curved threshold switch inside its active range. Modern backbones apply rescaling right before each sub-layer so training stays stable without brittle hand-tuned schedules.
+3. **Shared local pattern filters for structured inputs:** On images, replacing dense all-to-all pixel weights with small shared local filters enforces spatial locality and shift consistency—reusing the same detector everywhere instead of relearning separate rules at every pixel, which sharply lowers data requirements. Modernizing classic vision stacks shows that clean macro design—larger local windows, depthwise separable filters, layer rescaling, and inverted bottlenecks—drives much of the gain regardless of whether a block uses local filters or global word comparison.
 
 ## Where Skip Paths and Rescaling Stop Working — and How to Disprove It
 

@@ -12,9 +12,9 @@ In training, duplicating full copies of weights, gradients, and update tables ac
 
 Modern AI workloads run into three distinct data-movement walls:
 
-1. **Unfused chip steps:** Running simple element-by-element math as separate steps reads and writes full number tables to slow main chip memory on every tiny step. Worse, on newer chips like B200, raw matrix-multiply speed doubled faster than on-chip memory bandwidth and special exponential circuits, turning non-multiply stalls into major bottlenecks.
+1. **Unfused chip steps:** Running simple element-by-element math as separate steps reads and writes full number tables to slow main chip memory on every tiny step. Worse, on newer chips like B200, raw table-multiply speed doubled faster than on-chip memory wire speed and special exponential circuits, turning non-multiply stalls into major bottlenecks.
 2. **Duplicated training memory:** Standard data-parallel training keeps a full copy of model weights, gradients, and update-rule tables on every chip, multiplying memory waste by the number of chips in the cluster.
-3. **Cross-stage serving interference:** Live serving splits into two opposite hardware regimes. Reading an entire prompt in parallel does heavy matrix math and sets the first-word wait time. Writing one word at a time per user does tiny vector math while waiting on memory wires, setting the between-word pace. Sharing one chip pool lets every incoming long prompt freeze active writers and locks both stages into the exact same chip-splitting layout.
+3. **Cross-stage serving interference:** Live serving splits into two opposite hardware regimes. Reading an entire prompt in parallel does heavy table math and sets the first-word wait time. Writing one word at a time per user does tiny single-row math while waiting on memory wires, setting the between-word pace. Sharing one chip pool lets every incoming long prompt freeze active writers and locks both stages into the exact same chip-splitting layout.
 
 ## Why Fused On-Chip Steps, Partitioned Training State, and Separate Serving Pools Lift Real Output
 
@@ -22,7 +22,7 @@ Three coordinated system changes directly attack the **Waiting and Moving Data**
 
 1. **Fuse operations inside fast on-chip memory:** Combining adjacent steps into fused on-chip routines keeps intermediate numbers next to the math units instead of bouncing them to main chip memory, while co-designing chip routines for newer hardware minimizes stalls on slower special-function units.
 2. **Partition training state across chips:** Instead of duplicating weights, gradients, and update tables on every chip, partitioning those three tables evenly across $N$ chips cuts per-chip memory by up to $N\times$. Overlapping cross-chip gather and scatter steps with forward and backward math hides the network traffic behind active computation.
-3. **Split prompt reading and word writing onto separate pools:** Assigning prompt reading and word writing to dedicated chip pools lets each pool pick its own chip-splitting layout for its exact time target—eliminating cross-stage freezes while placing matching layers close together so saved word states move over fast links. In verified OSDI benchmarks, splitting the two pools served up to **7.4× more requests** or met **12.6× tighter speed targets** while keeping **over 90% of requests** within latency limits.
+3. **Split prompt reading and word writing onto separate pools:** Assigning prompt reading and word writing to dedicated chip pools lets each pool pick its own chip-splitting layout for its exact time target—eliminating cross-stage freezes while placing matching layers close together so saved word states move over fast links. In verified OSDI benchmarks, splitting the two pools served up to **7.4× more requests** or met **12.6× tighter speed targets** while keeping **over 90% of requests** within response-time limits.
 
 ## Where Partitioning and Pool Splitting Stop Working — and How to Disprove It
 

@@ -19,7 +19,7 @@ Straight-line one-dimensional readouts hit a second failure on cyclic concepts. 
 This problem is governed by a **Missing or Mixed Information** limit: a narrow one-word projection or one-axis measurement discards multi-word structure, rotated coordinates, and two-dimensional ring geometry.
 
 Two changes widen the readout channel:
-1. **Using a full language model as the translator:** Instead of multiplying a middle state by a fixed word table, researchers copy that internal state into a placeholder spot inside a target inspection prompt—or pass it into a dedicated trained translator model—so full nonlinear layers can describe the state in multi-word plain English.
+1. **Using a full language model as the translator:** Instead of multiplying a middle state by a fixed word table, researchers copy that internal state into a placeholder spot inside a target inspection prompt—or pass it into a dedicated trained translator model—so full multi-step curved layers can describe the state in multi-word plain English.
 2. **Reading cyclic concepts with two axes instead of one:** Decoding both horizontal and vertical coordinates on a two-dimensional plane recovers the exact angle around the ring, separating opposite months or days that a one-dimensional straight line collapses together.
 
 ## Where Natural-Language Translators Stop Working — and How to Disprove a Reading

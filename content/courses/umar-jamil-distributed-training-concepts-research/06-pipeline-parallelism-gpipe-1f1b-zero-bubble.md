@@ -16,7 +16,7 @@ Simply cranking up the number of micro-batches to shrink the idle fraction break
 
 ## Why Splitting Backward Into Urgent Neighbor Feedback and Deferrable Weight Nudges Fixes the Root Limit
 
-Standard schedules miss a clean mathematical fact about reverse-mode learning: every backward step contains two separate matrix multiplications with completely different dependency deadlines:
+Standard schedules miss a clean mathematical fact about reverse-mode learning: every backward step contains two separate grid multiplications with completely different dependency deadlines:
 1. **Input-error step (`B`):** Computes the error signal that the *previous* chip needs before it can run. This sits directly on the critical waiting path.
 2. **Weight-update step (`W`):** Computes how much to adjust *this* chip's own weights. No other chip ever waits for `W`—it only has to finish before the final weight update at the end of the batch.
 

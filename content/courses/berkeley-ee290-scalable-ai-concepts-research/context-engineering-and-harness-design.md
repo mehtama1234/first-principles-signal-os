@@ -24,7 +24,7 @@ Treating a giant memory window as a substitute for state management and checking
 Reliable multi-step systems split control into two layers around the same underlying model:
 
 1. **Curated working memory:** On each turn, the system passes only high-signal rules, needed facts, a short verified summary of current progress, and tightly scoped tool definitions, while reusing stable opening text to keep read costs low.
-2. **Outer checking loop:** Deterministic software rails wrap the model with isolated sandboxes, format and test checks, saved checkpoints, and strict local retry limits.
+2. **Outer checking loop:** Repeatable software rails wrap the model with isolated sandboxes, format and test checks, saved checkpoints, and strict local retry limits.
 
 This directly solves the root limit: **Feedback and Delay** (`feedback_or_delay`). Checking each action right after it happens catches a mistake at step three and retries it locally within a fixed budget, before broken state ever spreads downstream. Although each individual turn adds a small check cost, total spend per *completed* job drops sharply because runaway broken trajectories stop early instead of burning tens of thousands of word-pieces on unusable output. Multi-hour software studies confirm that structured checking loops and clean state summaries dramatically raise completion rates using the exact same model weights.
 

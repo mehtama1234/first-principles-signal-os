@@ -4,13 +4,13 @@
 
 ## Why does making an AI design writer ten times faster barely speed up system design?
 
-Modern software can propose a new code change, compiler rule, or chip layout in a few seconds. Checking whether that proposal truly works takes far longer. Full builds, tick-by-tick chip simulators, wire placement, and signal-timing sign-off take minutes, hours, or days.
+Modern software can propose a new code change, code-translator rule, or chip layout in a few seconds. Checking whether that proposal truly works takes far longer. Full builds, tick-by-tick chip simulators, wire placement, and signal-timing sign-off take minutes, hours, or days.
 
 When checking takes a thousand times longer than writing, speeding up the writer changes almost nothing. The total search pace is pinned by the slow check. Cutting that wait requires a fast early screen that throws away weak ideas in seconds, while keeping the slow exact check required before anything ships.
 
 ## Why Slow Exact Checks Stall Automated Search
 
-A cross-stack survey of **more than 275 papers** across **11 application areas** and **3 layers** of computing found the same bottleneck everywhere: idea creation has outrun exact verification.
+A cross-stack survey of **more than 275 papers** across **11 application areas** and **3 layers** of computing found the same choke point everywhere: idea creation has outrun exact verification.
 
 In a simple propose-and-check loop, every candidate pays the writing time plus the full verification time. Whenever verification takes an hour and writing takes a few seconds, verification consumes nearly the entire clock budget. Making the writer ten times faster frees almost zero time, because the slowest step sets the pace of the whole loop.
 
@@ -31,7 +31,7 @@ Keeping Stage 2 mandatory changes the cost of a screening mistake. When the fast
 
 **Answer-changing condition:** Two-step screening breaks down in two ways. First, if a team treats the fast screen as a replacement for exact sign-off, bad designs slip directly into production. Second, if evolutionary search moves into unfamiliar designs without regular retraining, the fast screen's rankings drift away from truth and wrongly discard winning designs early.
 
-**How to disprove this explanation:** Replace the trained early screen with a random filter whose rankings have zero link to the exact checker. Count how many truly passing designs each setup finds per hour of clock time. If the random filter finds as many verified winners as the trained two-step pipeline, then the early screen's predictive skill does not cause the speedup.
+**How to disprove this explanation:** Replace the trained early screen with a random filter whose rankings have zero link to the exact checker. Count how many truly passing designs each setup finds per hour of clock time. If the random filter finds as many verified winners as the trained two-step assembly chain, then the early screen's predictive skill does not cause the speedup.
 
 ## Formal Names & Verified Sources
 

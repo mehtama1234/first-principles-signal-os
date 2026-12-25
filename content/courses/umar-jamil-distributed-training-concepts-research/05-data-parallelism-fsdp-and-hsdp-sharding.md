@@ -14,15 +14,15 @@ Splitting those 16 bytes evenly across `N` chips shrinks static memory to `16 / 
 - **Inside an 8-chip server box:** Direct internal wires move roughly 900 gigabytes per second.
 - **Between separate server boxes:** Inter-server network cables move roughly 50 gigabytes per second.
 
-Running pure 64-way splitting across 8 server boxes forces every single layer to fetch weights across those slower 50-gigabyte-per-second cables—costing 840 milliseconds of network waiting per step in the lab model. A second hidden trap hits when layer-splitting pipelines run multiple small slices through the same layer before backward begins: freeing weights right after every forward slice forces four times more weight-gathering traffic (56.0 gigabytes versus 14.0 gigabytes in a four-slice pipeline).
+Running pure 64-way splitting across 8 server boxes forces every single layer to fetch weights across those slower 50-gigabyte-per-second cables—costing 840 milliseconds of network waiting per step in the lab model. A second hidden trap hits when layer-splitting stages run multiple small slices through the same layer before backward begins: freeing weights right after every forward slice forces four times more weight-gathering traffic (56.0 gigabytes versus 14.0 gigabytes in a four-slice run).
 
-## Why Hybrid Two-Level Splitting, Pipeline-Aware Holding, and Selective Recomputation Fix the Root Limit
+## Why Hybrid Two-Level Splitting, Stage-Aware Holding, and Selective Recomputation Fix the Root Limit
 
 The reference training framework fixes these stalls by matching the memory split directly to the physical cable speeds:
 1. **Two-level hybrid splitting:** Splits weights, updates, and running averages only across the 8 chips inside each fast server box (14.0 gigabytes of static state per chip on a 7-billion-weight model) and replicates across the 8 boxes, syncing updates across boxes only once per step. In the lab model, that cuts communication waiting from 840 milliseconds down to 116.67 milliseconds—a 7.2-times speedup.
-2. **Pipeline-aware weight holding:** Under the default rule, chips keep assembled layer weights in memory whenever layer-pipelining is active (avoiding fourfold redundant gathers across micro-batches), and also keep the final output layer assembled because backward starts there immediately.
-3. **Explicit look-ahead fetching and safe expert slicing:** For routed expert layers, if splitting along the expert count would leave some chips with zero experts, the code automatically slices along the next matrix dimension instead; it also wires explicit forward and backward look-ahead chains so host synchronization does not stall background fetching.
-4. **Selective recomputation:** To save extra room for intermediate values, selective saving keeps expensive word-comparison results in memory while discarding and recomputing every second plain matrix multiply during backward.
+2. **Stage-aware weight holding:** Under the default rule, chips keep assembled layer weights in memory whenever multi-stage layer splitting is active (avoiding fourfold redundant gathers across micro-batches), and also keep the final output layer assembled because backward starts there immediately.
+3. **Explicit look-ahead fetching and safe expert slicing:** For routed expert layers, if splitting along the expert count would leave some chips with zero experts, the code automatically slices along the next weight-table dimension instead; it also wires explicit forward and backward look-ahead chains so host synchronization does not stall background fetching.
+4. **Selective recomputation:** To save extra room for intermediate values, selective saving keeps expensive word-comparison results in memory while discarding and recomputing every second plain grid multiply during backward.
 
 This bottoms out in **Waiting and Moving Data**: finite chip memory forces weights to be split across chips, yet moving weights across 50-gigabyte-per-second inter-server cables stalls math circuits unless splitting stays inside 900-gigabyte-per-second server boxes.
 

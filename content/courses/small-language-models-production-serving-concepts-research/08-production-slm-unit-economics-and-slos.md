@@ -23,15 +23,15 @@ This trade-off bottoms out in **waiting and moving data**: cross-chip synchroniz
 
 Three production design rules keep unit costs at the floor:
 
-- **Keep weights on one chip with lean history layers:** Hosting a 7-billion to 9-billion model on one chip removes cross-chip synchronization completely and moves roughly 10 times fewer weight bytes per step than a 70-billion model. A 9-billion hybrid model fits 128,000-word contexts on a single 24-gigabyte chip at up to 6 times the throughput of a uniform 8-billion model.
+- **Keep weights on one chip with lean history layers:** Hosting a 7-billion to 9-billion model on one chip removes cross-chip synchronization completely and moves roughly 10 times fewer weight bytes per step than a 70-billion model. A 9-billion hybrid model fits 128,000-word contexts on a single 24-gigabyte chip at up to 6 times the output speed of a uniform 8-billion model.
 - **Pack requests up to the speed-target knee:** Continuous batching groups incoming requests to amortize weight reads until the exact batch size where queueing would breach first-word or per-word speed targets.
-- **Share one base chip across many skills:** Multiplexing thousands of lightweight specialist adapters onto one shared base model—and using cheap routing layers (\$3.19 to \$3.32 per million requests on a single \$0.80-per-hour chip)—keeps chip utilization high without paying for idle hardware per skill.
+- **Share one base chip across many skills:** Multiplexing thousands of lightweight specialist adapters onto one shared base model—and using cheap sorting layers (\$3.19 to \$3.32 per million requests on a single \$0.80-per-hour chip)—keeps chip utilization high without paying for idle hardware per skill.
 
 ## Where This Stops Working — and How to Disprove It
 
 **Where it stops working:** Self-hosting a dedicated compact model loses on total cost whenever average request volume sits below the chip's utilization break-even point, or whenever long multi-step thinking chains force the compact model to stream so many extra words that total memory-access cost overtakes a concise larger model.
 
-**How to disprove it:** Benchmark a single-chip 8-billion model against a 4-chip 70-billion model across a full request-rate sweep while holding strict interactive speed targets (such as 500 milliseconds to first word and 40 milliseconds per word). If the single-chip model fails to deliver lower dollars per million word pieces at compliant saturation, or if real traffic sits below the idle-chip break-even line against a pay-per-use endpoint, self-hosting loses.
+**How to disprove it:** Test a single-chip 8-billion model against a 4-chip 70-billion model across a full request-rate sweep while holding strict interactive speed targets (such as 500 milliseconds to first word and 40 milliseconds per word). If the single-chip model fails to deliver lower dollars per million word pieces at compliant saturation, or if real traffic sits below the idle-chip break-even line against a pay-per-use endpoint, self-hosting loses.
 
 ## Formal Names & Verified Sources
 

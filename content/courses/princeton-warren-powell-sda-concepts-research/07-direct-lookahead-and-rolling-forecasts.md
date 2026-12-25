@@ -6,7 +6,7 @@
 
 Suppose a microgrid manager schedules battery charging and power dispatch for the next 24 hours, locks in only the very first hour, and then discards hours 2 through 24 to re-solve from scratch an hour later. To an outsider, throwing away 23 hours of planned work every single hour looks wasteful.
 
-In reality, no forecast stays right for 24 hours. Wind shifts, power prices jump, and equipment trips. Planning ahead over a moving window keeps the current hour from violating coupled physical limits later in the day, while taking only the first step lets the controller react the instant real weather and prices differ from the forecast.
+In reality, no forecast stays right for 24 hours. Wind shifts, power prices jump, and equipment trips. Planning ahead over a moving window keeps the current hour from violating linked physical limits later in the day, while taking only the first step lets the controller react the instant real weather and prices differ from the forecast.
 
 ## Why one-shot long plans and exact full-future trees both break
 
@@ -17,7 +17,7 @@ Week 12 of the Princeton course separates the **true base problem** from the **t
 
 ## Why five structured simplifications and selective tree search fix the boundary limit
 
-The root bottleneck is a **Hard Physical Boundary Law**: a planner must enforce coupled physical limits across time (battery capacity, grid lines, crew schedules) while keeping each hourly solve fast enough to run live. Rolling lookahead planning achieves this through five explicit simplifications of the future window:
+The root limit is a **Hard Physical Boundary Law**: a planner must enforce linked physical limits across time (battery capacity, grid lines, crew schedules) while keeping each hourly solve fast enough to run live. Rolling lookahead planning achieves this through five explicit simplifications of the future window:
 
 1. **Shorten the planning window:** Plan over a limited moving stretch (`t` to `t + H`) instead of the entire month or year.
 2. **Collapse future stages:** Simplify multi-stage future reactions into a two-stage "now versus later" plan.

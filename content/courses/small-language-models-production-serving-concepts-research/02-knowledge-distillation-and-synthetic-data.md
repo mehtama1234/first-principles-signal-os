@@ -17,7 +17,7 @@ Two naive shortcuts stall small-model learning:
 
 ## Why Plurality-Filtered, Verified Stepwise Synthesis Fixes the Root Limit
 
-This bottleneck bottoms out in **missing or mixed information**: unedited text hides the intermediate reasoning signal needed for left-to-right learning.
+This choke point bottoms out in **missing or mixed information**: unedited text hides the intermediate reasoning signal needed for left-to-right learning.
 
 Reshaping the training data around verified stepwise density directly lifts a compact student past its teacher on reasoning:
 
@@ -28,7 +28,7 @@ Reshaping the training data around verified stepwise density directly lifts a co
 
 **Where it stops working:** Stepwise synthetic practice sharpens derivation skills, yet it does not expand a small model's raw memory for arbitrary trivia. The exact same 14-billion student that beat its teacher on hard math scored only 3.0 on a pure factual-recall test compared to its teacher's 39.4. Also, models at 3 billion weights or smaller struggle to absorb overly long teacher reasoning chains unless trained on mixed-length or student-matched traces.
 
-**How to disprove it:** Train two identical 14-billion models on the exact same number of word pieces—one on unfiltered single-pass teacher replies and one on majority-filtered, execution-checked, self-revised stepwise drafts seeded from real questions. If held-out post-cutoff competition math showed no score gain for the filtered stepwise pipeline, this explanation would be proved wrong.
+**How to disprove it:** Train two identical 14-billion models on the exact same number of word pieces—one on unfiltered single-pass teacher replies and one on majority-filtered, execution-checked, self-revised stepwise drafts seeded from real questions. If held-out post-cutoff competition math showed no score gain for the filtered stepwise workflow, this explanation would be proved wrong.
 
 ## Formal Names & Verified Sources
 

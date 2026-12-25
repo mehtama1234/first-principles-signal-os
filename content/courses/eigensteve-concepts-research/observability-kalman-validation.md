@@ -1,6 +1,6 @@
 # Why an Overconfident Tracker Stops Listening to Fresh GPS Readings
 
-- **Fundamental Limit:** Proxy vs. True Goal Gap (`incentive_or_proxy_gap`) & Hidden Information (`information`)
+- **Fundamental Limit:** Stand-In Score vs. True Goal Gap (`incentive_or_proxy_gap`) & Hidden Information (`information`)
 - **Verification Scripts:** `labs/lab08_observability_kalman_validation.py`, `scripts/disproof_lab/exp_11_kalman_q_divergence.py`
 - **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
@@ -58,7 +58,7 @@ Setting the unknown-push allowance too high makes the tracker trust noisy GPS to
 2. *Why did its error-bar honesty score explode to 409,372.9?* The tracker kept shrinking its claimed error bars while actual drift grew larger every step.
 3. *Why did admitting realistic unknown pushes cut position error 14× to 0.314?* Nonzero push allowance kept GPS weight positive so live fixes corrected wind drift every step.
 4. *Why did the honesty score land at 1.78 near the ideal value of 2.0?* Realistic uncertainty kept reported error bars matched to actual tracking errors.
-5. *What bottom limit does this hit?* Proxy vs. True Goal Gap — internal confidence scores lie whenever unmodeled reality is assumed away.
+5. *What bottom limit does this hit?* Stand-In Score vs. True Goal Gap — internal confidence scores lie whenever unmodeled reality is assumed away.
 
 ---
 

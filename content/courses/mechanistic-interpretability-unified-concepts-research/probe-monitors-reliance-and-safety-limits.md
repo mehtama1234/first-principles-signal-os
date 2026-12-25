@@ -12,8 +12,8 @@ The moment you add that detector's score into the training penalty, the score ca
 
 Relying on a frozen internal detector breaks down for two distinct reasons:
 
-1. **Presence is not use:** A detector only checks whether an idea is present inside a layer's numbers, not whether the output relies on it. Consider two tiny linear models sharing the same concept direction `(1, 0)` and the same middle state `(3, 1)`. Both have identical concept presence of `3`. Yet Model A uses readout weights `(2, 0)` and relies on that concept with strength `4`, while Model B uses readout weights `(0, 2)` and relies on it with strength `0`. A classifier reading the middle state sees the exact same score (`3`) on both models and cannot tell them apart.
-2. **Evasion under training pressure:** When training updates flow straight through a frozen detector, gradient updates have three easy escape routes: rotate the concept's direction so it sits perpendicular to the detector's weights, move the concept to another layer where no detector is attached, or bend it into a curved shape that a straight-line detector cannot read.
+1. **Presence is not use:** A detector only checks whether an idea is present inside a layer's numbers, not whether the output relies on it. Consider two tiny straight-line models sharing the same concept direction `(1, 0)` and the same middle state `(3, 1)`. Both have identical concept presence of `3`. Yet Model A uses readout weights `(2, 0)` and relies on that concept with strength `4`, while Model B uses readout weights `(0, 2)` and relies on it with strength `0`. A classifier reading the middle state sees the exact same score (`3`) on both models and cannot tell them apart.
+2. **Evasion under training pressure:** When training updates flow straight through a frozen detector, weight-nudge steps have three easy escape routes: rotate the concept's direction so it sits perpendicular to the detector's weights, move the concept to another layer where no detector is attached, or bend it into a curved shape that a straight-line detector cannot read.
 
 ## Why Refitting Fresh Detectors and Testing Output Reliance Expose the Gap
 
@@ -25,7 +25,7 @@ The exact same failure appears when training penalizes visible bad reasoning in 
 
 ## Where This Stops Working — and How to Disprove a Safe-Monitor Claim
 
-If training never sends update pressure against a detector, a fixed monitor can remain informative. Even when you refit a fresh straight-line detector at the same layer to catch direction rotation, that check still misses concepts that migrated to an unmonitored layer or switched to a curved nonlinear encoding.
+If training never sends update pressure against a detector, a fixed monitor can remain informative. Even when you refit a fresh straight-line detector at the same layer to catch direction rotation, that check still misses concepts that migrated to an unmonitored layer or switched to a curved multi-step encoding.
 
 **Disproof test:** At each training checkpoint, refit fresh detectors across multiple layers and run direct causal swaps on the model's inputs or internal states. If the frozen detector drops toward chance (`0.57`) while a freshly refitted detector still reads `0.97` to `0.98`—or if the unwanted behavior still fires under counterfactual tests—the claim that the habit was removed is disproven.
 

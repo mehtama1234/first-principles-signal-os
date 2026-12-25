@@ -20,14 +20,14 @@ Across oil wells, refineries, and chemical plants, the highest-profit operating 
 
 Active boundary control attacks the real ceiling directly instead of steering an easier stand-in:
 
-- **Equalize room below the hottest wall:** Instead of matching outlet gas temperatures across parallel cracking coils, the controller shifts feed or firing so every coil shares equal safety room below its actual tube metal ceiling. That extends run length and raises throughput without waiting for one fouled tube to trip the unit.
+- **Equalize room below the hottest wall:** Instead of matching outlet gas temperatures across parallel cracking coils, the controller shifts feed or firing so every coil shares equal safety room below its actual tube metal ceiling. That extends run length and raises total output without waiting for one fouled tube to trip the unit.
 - **Cut temperature swing to shrink safety backoff:** Every degree of random controller swing forces operators to back away from the wall limit. If a furnace metal ceiling is 1050 °C and temperature swings by ±20 °C, the plant must hold average metal temperature down at 1030 °C. Tightening swing to ±5 °C lets the plant safely run at 1045 °C—gaining free extra output from the exact same steel.
 
 ## Where This Stops Working — and How to Disprove It
 
 Running closer to a hard ceiling pays off only when the sensor watching that ceiling is trustworthy. A miscalibrated furnace pyrometer, a rag-fouled desalter interface probe, or a sticky control valve forces operators to widen safety margins manually—or risks tube rupture and unannounced trips. Once every parallel tube approaches its metallurgical limit, decoking is still unavoidable.
 
-**Disproof test:** Run a multi-pass cracking furnace where one coil has heavier internal coke fouling than the others. If a controller that equalizes coil outlet gas temperatures reaches the same total throughput before the hottest tube hits its 1050 °C metal ceiling as a controller that equalizes tube metal headroom, then this explanation fails.
+**Disproof test:** Run a multi-pass cracking furnace where one coil has heavier internal coke fouling than the others. If a controller that equalizes coil outlet gas temperatures reaches the same total output before the hottest tube hits its 1050 °C metal ceiling as a controller that equalizes tube metal headroom, then this explanation fails.
 
 ## Formal Names & Verified Sources
 

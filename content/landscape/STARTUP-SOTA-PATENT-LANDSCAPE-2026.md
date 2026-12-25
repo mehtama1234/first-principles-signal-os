@@ -1,6 +1,6 @@
 # Physical-World AI: Research Trajectory, Startup Landscape, and Open Patent Space (December 2026)
 
-> **Writing Standard:** Plain everyday words anyone without technical background can follow. Zero clichés, zero analogies, zero unanchored technical terms before `## Formal Names & Verified Sources`. Every market figure, company milestone, patent count, and test result is pinned to a verified public source or a deterministic test.
+> **Writing Standard:** Plain everyday words anyone without technical background can follow. Zero clichés, zero analogies, zero unanchored technical terms before `## Formal Names & Verified Sources`. Every market figure, company milestone, patent count, and test result is pinned to a verified public source or a repeatable test.
 
 ---
 
@@ -23,7 +23,7 @@ Research across all six physical-AI industries has moved through five clear stag
 
 1. **Full Grid Simulators (Classical):** Break an object into millions of tiny boxes and solve balance laws step by step. Reliable, but hours or days per run.
 2. **Pure Pattern Matching (Unexplained AI):** Train a large network on past runs. Runs in milliseconds, but silently breaks physical conservation laws and fails on new shapes or extreme weather.
-3. **Soft-Penalty Physics Networks (2019–2024):** Add a gentle penalty score during training whenever the network breaks a physical rule. Faster to set up, yet our deterministic heat test (`lab09`) proves a hidden flaw: a tiny inside mismatch (`0.000589`) can still hide a **`58.18%`** real temperature error whenever wall boundaries are weighted weakly.
+3. **Soft-Penalty Physics Networks (2019–2024):** Add a gentle penalty score during training whenever the network breaks a physical rule. Faster to set up, yet our repeatable heat test (`lab09`) proves a hidden flaw: a tiny inside mismatch (`0.000589`) can still hide a **`58.18%`** real temperature error whenever wall boundaries are weighted weakly.
 4. **Shape-to-Shape Learned Maps (2023–2026):** Learn a reusable mapping rule that turns any new boundary shape or starting state directly into the full physical field (weather, airflow, heat). Runs **`1,000×` to `1,000,000×`** faster than full grid solvers, yet still struggles with sharp shocks, unseen walls, and long-horizon drift.
 5. **Hard-Wall, Self-Checking Hybrids (2026–2028):** Build physical laws, hard safety walls, and live error self-checks directly into the model and controller — so the system runs in milliseconds **and** raises an alarm or applies a hard brake before it can drift into unsafe territory.
 

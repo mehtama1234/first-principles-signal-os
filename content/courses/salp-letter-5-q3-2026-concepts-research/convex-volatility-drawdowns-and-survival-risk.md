@@ -10,7 +10,7 @@ When you use borrowed money on a wildly swinging asset, two traps spring shut at
 
 ## Why Chasing Average Expected Return with Borrowed Money Breaks
 
-The standard shortcut is to maximize average expected return across many imaginary copies of the world. On paper, doubling your borrowed money doubles your expected return. That linear math tempts investors with high conviction to borrow heavily on a winning thesis.
+The standard shortcut is to maximize average expected return across many imaginary copies of the world. On paper, doubling your borrowed money doubles your expected return. That straight-line math tempts investors with high conviction to borrow heavily on a winning thesis.
 
 In one real timeline, that shortcut fails catastrophically. A real fund grew from \$100 million in November 2024 to over \$4 billion by January 2026, climbed nearly tenfold again through June 2026, and then suffered a 67% net drop in July 2026 during a correlated selloff. Because compound growth subtracts a penalty that grows with the square of both your borrowing and the asset's price swings, pushing borrowing past a strict mathematical ceiling turns a positive-return bet into guaranteed long-run decay. Worse, real markets have margin calls and investor withdrawals: a single 40% to 60% correlated drop forces liquidation at the trough, ending compounding permanently.
 

@@ -4,7 +4,7 @@
 
 ## Why Can a Supplier's Promise to Buy Unused Hours Still Leave Lenders Exposed to Falling Used-Server Prices?
 
-A chipmaker may promise to rent unsold cloud hours, and a property policy may cover fire or water leaks, yet neither contract puts a cash floor under what used servers sell for in year four. Worse, the chipmaker's own business depends on the exact same AI spending boom—so when demand slows, borrower cash flow, used hardware prices, and supplier strength all weaken at the same time.
+A chipmaker may promise to rent unsold cloud hours, and a property insurance contract may cover fire or water leaks, yet neither agreement puts a cash floor under what used servers sell for in year four. Worse, the chipmaker's own business depends on the exact same AI spending boom—so when demand slows, borrower cash flow, used hardware prices, and supplier strength all weaken at the same time.
 
 ## Why Treating Vendor Support or Property Insurance as a Principal Guarantee Breaks Down
 
@@ -13,7 +13,7 @@ A common shortcut in 2026 credit markets assumes that "chipmaker-backed" means a
 - **Data-center rent guarantees (\$3.5 billion maximum):** Covers select cloud firms' building rent to facility landlords—zero payout for falling chip prices.
 - **Ohio campus real-estate lease guarantees (capped at \$105 billion across roughly 4.25 gigawatts):** If the tenant defaults on campus rent, NVIDIA covers the shortfall on real-estate lease and power value—explicitly excluding the computing servers inside.
 
-Physical insurance leaves equally dangerous gaps. A data center's property policy covers only the building shell, never tenant servers. Every financed cluster therefore needs four separate layers, each with sharp exclusions:
+Physical insurance leaves equally dangerous gaps. A data center's building insurance covers only the building shell, never tenant servers. Every financed cluster therefore needs four separate layers, each with sharp exclusions:
 1. **All-risk computer property coverage:** Covers physical perils such as fire, burst cooling pipes, sprinkler discharge, power surges, and theft, yet many insurers still place AI clusters on unregulated surplus-lines paper (with no state guaranty fund and roughly 3 percent state tax in California) under a crypto-mining class. Buying depreciated cash-value coverage instead of full replacement cost can slash a \$400,000 two-year-old server to \$150,000, and falling below an 80 percent replacement-value threshold during a memory price spike cuts every partial claim proportionally. Unscheduled switches, cables, or drives are completely uninsured. Internal electrical breakdown and terrorism require separate riders (certified terrorism cover adds roughly 4 percent), and catastrophe deductibles on a \$36 million cluster run 2 to 5 percent (\$720,000 to \$1.8 million out of pocket) for Florida windstorms and 10 to 15 percent (\$3.6 million to \$5.4 million) for California earthquakes.
 2. **Transit coverage:** Property cover starts only when racks arrive at the building. Per day, shipping risk on trucks and loading docks is four to six times higher than building risk, often costing roughly half of a full year's property premium for one move.
 3. **Maker warranty:** Covers factory defects only for one to three years, with standard replacements taking seven to fourteen business days.
@@ -25,11 +25,11 @@ Credit teams fix this confusion by separating cash-flow support, physical damage
 
 That separation directly confronts circular financing and wrong-way risk. International Monetary Fund warnings in late 2026 flagged deals where the same dominant chipmaker acts at once as hardware seller, equity investor, and capacity backstop—recycling capital into demand for its own chips. Meanwhile, Moody's warned in October 2026 of a concentrated 2027–2029 wall of maturing private-credit debt. Because a chipmaker's core business is shipping faster next-generation chips every 18 to 24 months, its strongest commercial incentive directly pushes down the resale price of the older chips it helped finance. Counting a pledged capacity backstop only toward monthly debt-service coverage, while buying independent, A-rated, reinsured resale-floor coverage for liquidation value, moves tail risk outside the semiconductor cycle.
 
-This bottoms out in **Wrong Score vs. Real Goal**: a dominant chipmaker's goal is selling new-generation silicon, not propping up older used hardware. Treating vendor rent promises or fire insurance as a proxy for independent resale protection leaves lenders exposed to correlated wrong-way loss across the exact same spending downturn.
+This bottoms out in **Wrong Score vs. Real Goal**: a dominant chipmaker's goal is selling new-generation silicon, not propping up older used hardware. Treating vendor rent promises or fire insurance as a stand-in for independent resale protection leaves lenders exposed to correlated wrong-way loss across the exact same spending downturn.
 
 ## Where This Stops Working — and How to Disprove It
 
-Wrong-way vendor risk is broken when an independent, A-rated third-party insurer with diversified capital outside the AI hardware supply chain writes an unconditional resale-floor policy—with no hidden clause voiding coverage if public chip prices crash—and when the borrower maintains strict equipment schedules and eligible-sale rules.
+Wrong-way vendor risk is broken when an independent, A-rated third-party insurer with diversified capital outside the AI hardware supply chain writes an unconditional resale-floor contract—with no hidden clause voiding coverage if public chip prices crash—and when the borrower maintains strict equipment schedules and eligible-sale rules.
 
 To disprove this explanation, inspect NVIDIA's public filings through October 2026 (including its August 2026 quarterly report and September 2025 capacity filing) alongside standard computer property policies. If signed vendor capacity backstops legally obligate the chipmaker to buy back used year-four servers at fixed cash prices regardless of market downturns, the claim that vendor backstops leave resale risk uncovered is false.
 

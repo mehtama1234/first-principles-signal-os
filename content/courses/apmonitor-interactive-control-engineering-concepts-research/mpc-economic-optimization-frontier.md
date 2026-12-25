@@ -8,7 +8,7 @@ Traditional plant controllers optimize a stand-in score: keeping temperature, pr
 
 When electricity prices jump during peak afternoon hours, holding a freezer or thermal unit rigidly at one fixed target forces compressors and heaters to run at the most expensive time of day. A controller that refuses to move inside an allowed safety band throws away free thermal or material storage.
 
-## Why Rigid Target Tracking Creates a Proxy Gap
+## Why Rigid Target Tracking Creates a Score Gap
 
 Holding one constant number ignores two realities of real equipment:
 
@@ -23,7 +23,7 @@ Predictive economic control closes the **Wrong Score vs. Real Goal** limit throu
 - **Apply only the first move, then re-solve:** As soon as one step passes, fresh sensor readings arrive and the entire multi-step plan is solved again from the new real state. This continuous re-planning absorbs unexpected upsets and small model errors automatically.
 - **Penalize rapid valve moves:** Adding move-suppression penalties and hard rate-of-change caps keeps the planner from slamming valves back and forth, balancing dollar savings against equipment life.
 
-When plant dynamics change strongly across wide operating shifts, full nonlinear physical equations—or data-driven planners built from past input-output trajectories, or simulator-trained policies backed by hard safety interlocks (such as controlling 19 magnetic coils on a real tokamak)—extend look-ahead planning beyond straight-line models.
+When plant behavior curves strongly across wide operating shifts, full curved physical equations—or data-driven planners built from past input-output histories, or simulator-trained rules backed by hard safety interlocks (such as controlling 19 magnetic coils on a real tokamak)—extend look-ahead planning beyond straight-line models.
 
 ## Where This Stops Working — and How to Disprove It
 

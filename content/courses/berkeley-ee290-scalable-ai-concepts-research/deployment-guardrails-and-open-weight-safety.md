@@ -15,21 +15,21 @@ Both hosted and open-weight failures stem from measuring the wrong thing. Defend
 - **Hosted applications:** Even when attackers only send inputs, the live app includes system instructions, document search pipelines, and external tools. Attackers hide commands inside retrieved documents, disguise requests with unusual encodings, or push connected tools past their intended scope. A base-model refusal score ignores all of those paths.
 - **Open-weight releases:** Once weights are public, anyone can run direct weight updates on private machines. Standard refusal training suppresses bad replies on the surface without removing the underlying capability, so brief adversarial retraining reverses it reliably.
 
-## Why Layered Probing, Runtime Wrappers, and Tamper-Resistant Locks Address the Root Limit
+## Why Layered Probing, Live Wrappers, and Tamper-Resistant Locks Address the Root Limit
 
 The core limit is **Wrong Score vs. Real Goal** (`incentive_or_proxy_gap`): a static safety score on known prompts is a weak stand-in for surviving an active adversary. Durable defense matches each threat model with its own structural boundary:
 
 - **Continuous full-app scanning:** Automated vulnerability scanners—packing **50+ probe modules**—attack the entire live endpoint, including document search and tool calls, turning safety into an ongoing scan-and-patch loop instead of a one-time pre-release score.
-- **External programmable wrappers:** Independent runtime rails sit outside the model weights to enforce input rules, topic bounds, and tool permissions. When a new exploit appears, teams patch the wrapper immediately without retraining the base model.
+- **External programmable wrappers:** Independent live rails sit outside the model weights to enforce input rules, topic bounds, and tool permissions. When a new exploit appears, teams patch the wrapper immediately without retraining the base model.
 - **Tamper-resistant weight locks:** For open-weight releases, two-stage adversarial training simulates retraining attackers during training so weights resist having safeguards stripped. In reported tests across dangerous biology, chemistry, and cyber domains, these weight locks survived **26 retraining attackers** over hundreds of steps, keeping harmful recall near random chance.
 
 That weight-level hardening carries a real cost: an average **10.6% drop** in normal helpful task accuracy.
 
 ## Where This Stops Working — and How to Disprove It
 
-**Answer-changing condition:** Weight-level locks are not permanent armor. Later 2026 evaluations show that adaptive attacks and non-retraining bypasses can still break hardened open weights, proving open-weight defense remains an ongoing arms race. Weight locks therefore cannot replace runtime isolation and external wrappers in hosted applications.
+**Answer-changing condition:** Weight-level locks are not permanent armor. Later 2026 evaluations show that adaptive attacks and non-retraining bypasses can still break hardened open weights, proving open-weight defense remains an ongoing arms race. Weight locks therefore cannot replace live isolation and external wrappers in hosted applications.
 
-**How to disprove this explanation:** Show that standard refusal training alone blocks 100% of disguised encodings, hidden document injections, and direct weight-retraining attacks with zero drop in normal task accuracy. If that holds, then external runtime wrappers, continuous vulnerability probing, and tamper-resistant training are unnecessary.
+**How to disprove this explanation:** Show that standard refusal training alone blocks 100% of disguised encodings, hidden document injections, and direct weight-retraining attacks with zero drop in normal task accuracy. If that holds, then external live wrappers, continuous vulnerability probing, and tamper-resistant training are unnecessary.
 
 ## Formal Names & Verified Sources
 

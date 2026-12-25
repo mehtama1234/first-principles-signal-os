@@ -4,7 +4,7 @@
 
 ## Why does rounding every model weight to three or four bits wreck answers unless you protect one tiny percent of channels?
 
-When a text model writes one word at a time, the chip spends almost all its time hauling stored weights out of memory rather than doing math. On a desktop graphics card running a 7-billion-weight model, reading a 200-word prompt takes 10 milliseconds, while writing just 20 reply words takes 310 milliseconds. Weight reads outnumber live signal reads by 79 times in attention layers (134 megabytes versus 1.7 megabytes) and 1,700 times in feed-forward layers (271 megabytes versus 0.2 megabytes).
+When a text model writes one word at a time, the chip spends almost all its time hauling stored weights out of memory rather than doing math. On a desktop graphics card running a 7-billion-weight model, reading a 200-word prompt takes 10 milliseconds, while writing just 20 reply words takes 310 milliseconds. Weight reads outnumber live signal reads by 79 times in cross-checking layers (134 megabytes versus 1.7 megabytes) and 1,700 times in feed-forward layers (271 megabytes versus 0.2 megabytes).
 
 Shrinking stored weights from 16 bits down to 4 bits cuts memory traffic fourfold. Yet naively rounding every weight to a coarse 3-bit or 4-bit grid ruins the model's answers.
 
@@ -25,7 +25,7 @@ A simple algebraic trick protects those vital channels while keeping every store
 
 - **Scale weights up before rounding, divide the live signal by the same factor:** Multiply a vital weight column by a scale factor greater than 1 before rounding, and fold the inverse division into the preceding layer. Because boosting a tiny fraction of weights rarely changes the largest value in a 128-weight block, the block's rounding step stays almost flat while the vital channel's relative rounding error shrinks by nearly 1 divided by the scale factor.
 - **Balance vital versus ordinary channels with one tuning knob:** On the 6.7-billion model, scaling vital channels by 2 changed the block maximum in only 8.2% of blocks (raising the step size by just 1.038x), cutting vital-channel error nearly in half (0.519x) and dropping error from 23.54 down to 11.92—and searching one smooth exponent brought it all the way to 11.39 without overfitting to a small calibration dataset.
-- **Pair uniform 4-bit packing with fused unpacking code:** Keeping uniform 4-bit tables lets specialized chip routines unpack weights on the fly, delivering a measured 3.2 to 3.3 times wall-clock speedup over 16-bit serving (such as 30 words per second for a 13-billion model on an 8-gigabyte laptop chip, and fitting a 20-billion sparse model inside 16 gigabytes with native 4-bit floating-point storage).
+- **Pair uniform 4-bit packing with fused unpacking code:** Keeping uniform 4-bit tables lets specialized chip routines unpack weights on the fly, delivering a measured 3.2 to 3.3 times wall-clock speedup over 16-bit serving (such as 30 words per second for a 13-billion model on an 8-gigabyte laptop chip, and fitting a 20-billion selective-slice model inside 16 gigabytes with native 4-bit floating-point storage).
 
 ## Where This Stops Working — and How to Disprove It
 

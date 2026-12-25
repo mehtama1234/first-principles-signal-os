@@ -17,14 +17,14 @@ Weeks 3 and 7 of the Princeton course show that "randomness" is not one thing. R
 
 ## Why sorting uncertainty into twelve distinct classes fixes the sample-support limit
 
-The root bottleneck is **Few Measurements and Broken Readings**: finite historical records lack real examples of how the system reacts to new choices, partial fulfillment, shifting forecasts, and rare extreme shocks. Powell's framework splits uncertainty into **12 distinct classes** so teams build realistic testbeds instead of replaying stale logs:
+The root limit is **Few Measurements and Broken Readings**: finite historical records lack real examples of how the system reacts to new choices, partial fulfillment, shifting forecasts, and rare extreme shocks. Powell's framework splits uncertainty into **12 distinct classes** so teams build realistic testbeds instead of replaying stale logs:
 
 1. **Measurement errors** in reading the current state (noisy sensors, uncertain counts).
 2. **External arrivals** spanning base trends, fast jitter, and slow regime shifts.
 3. **Forecast drift** as predictions of future events evolve step by step.
 4. **Hidden-state diagnosis** uncertainty (equipment wear, patient health).
 5. **Repeated trial noise** across lab or field experiments.
-6. **Unknown parameter values** inside the initial system model.
+6. **Unknown fixed numbers** inside the initial system model.
 7. **Model-equation mismatch** (such as using a straight line for a curved physical law).
 8. **Transition shocks** that perturb known physical equations.
 9. **Execution gaps** between what you asked for and what actually happened (ordering 10, receiving 8; driver declines).

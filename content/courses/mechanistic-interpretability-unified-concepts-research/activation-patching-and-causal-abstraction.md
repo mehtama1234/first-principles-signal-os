@@ -12,7 +12,7 @@ To prove which internal step actually drives the answer, you must test it with a
 
 The usual shortcut is to wipe an internal part to zero and see if the model breaks. That test is misleading. Setting internal numbers to zero pushes downstream layers into strange combinations they never see during normal reading. The output can turn into nonsense even when that part was not carrying the target decision at all.
 
-A second shortcut is to check only the final word position or to assume separate parts add up cleanly. In a 12-layer language model solving a name-tracking sentence across 15 word positions, a part that works on an early word scores `0.00` when tested at the final word. Meanwhile, fast single-pass linear estimates break down around sharp switching steps inside attention layers.
+A second shortcut is to check only the final word position or to assume separate parts add up cleanly. In a 12-layer language model solving a name-tracking sentence across 15 word positions, a part that works on an early word scores `0.00` when tested at the final word. Meanwhile, fast single-pass straight-line estimates break down around sharp switching steps inside word-matching layers.
 
 ## Why Paired Swaps Across Layers and Word Positions Expose the True Path
 

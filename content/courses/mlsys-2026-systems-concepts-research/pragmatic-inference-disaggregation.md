@@ -17,19 +17,19 @@ Moving to a fixed split between reading chips and writing chips runs directly in
 
 ## Why Elastic Role Switching, Hybrid Pools, and Coherent Memory Rotation Fix the Tradeoff
 
-This serving architecture is governed by a **Hard Physical Boundary Law**: conflicting first-word and between-word latency budgets cannot be satisfied without paying either local interference, cross-node memory transfer, or stranded pool capacity.
+This serving architecture is governed by a **Hard Physical Boundary Law**: conflicting first-word and between-word wait-time budgets cannot be satisfied without paying either local interference, cross-node memory transfer, or stranded pool capacity.
 
 Four systems designs navigate that boundary directly:
-1. **Mapping the true crossover frontier:** Systematic at-scale studies map throughput against interactivity across model sizes, prompt lengths, and network speeds, showing exactly when separating pools beats chunked shared serving and when it does not.
+1. **Mapping the true crossover frontier:** Systematic at-scale studies map total word output rate against interactivity across model sizes, prompt lengths, and network speeds, showing exactly when separating pools beats chunked shared serving and when it does not.
 2. **Hybrid three-stage pools for multimodal models:** Decouple image encoding, text reading, and word writing across flexible pools so heavy vision steps do not stall text generation or leave chips underused.
-3. **Coherent superchip memory rotation:** On tightly linked processor-and-accelerator superchips, high request rates overflow fast chip memory and cause head-of-line blocking when standard expansion buses are too slow. Rotating active saved-memory contexts over high-bandwidth coherent links preserves strict latency targets without stalling in-flight words.
+3. **Coherent superchip memory rotation:** On tightly linked processor-and-accelerator superchips, high request rates overflow fast chip memory and cause head-of-line blocking when standard expansion buses are too slow. Rotating active saved-memory contexts over high-capacity coherent links preserves strict wait-time targets without stalling in-flight words.
 4. **Elastic role switching and fast cold starts:** Modern serving engines drain workers dynamically between reading and writing roles—or split compute blocks on one chip—while profiling and trimming startup compilation overhead so autoscaling stays responsive.
 
 ## Where Disaggregated Pools Stop Working — and How to Disprove the Static-Split Advantage
 
 Separating reading and writing pools wins on large multi-node clusters serving long prompts under tight between-word spacing targets with fast interconnects and elastic role switching. On small clusters, short-prompt workloads, slower interconnects, or rapidly scaling serverless pools, running chunked prompt reading alongside writing on shared chips often delivers more on-time completed work per dollar.
 
-**Disproof test:** Measure on-time completed work per dollar for static split pools versus shared chunked serving as input-to-output length ratios drift and network bandwidth drops. If static split pools still beat shared serving and elastic role switching when traffic ratios flip and saved-memory transfers saturate the network, the boundary-tradeoff explanation is disproven.
+**Disproof test:** Measure on-time completed work per dollar for static split pools versus shared chunked serving as input-to-output length ratios drift and network transfer capacity drops. If static split pools still beat shared serving and elastic role switching when traffic ratios flip and saved-memory transfers saturate the network, the boundary-tradeoff explanation is disproven.
 
 ## Formal Names & Verified Sources
 

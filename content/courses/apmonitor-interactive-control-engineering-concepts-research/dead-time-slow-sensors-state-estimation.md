@@ -25,7 +25,7 @@ Both tools attack the **Feedback and Delay** limit directly by separating alread
 
 ## Where This Stops Working — and How to Disprove It
 
-Prediction trades reactive lag for model accuracy. First, no predictive controller can react to an unmeasured upset before the travel delay finishes and the upset reaches a sensor. Second, travel delay in real plants changes whenever flowrate or conveyor belt speed changes. In mining mills, steel casters, and bioreactors, a 25% to 40% mismatch between the true delay and the modeled delay can make an aggressive predictive loop swing worse than a calm reactive loop. The modeled delay must update with throughput or belt speed, and soft sensors must be re-checked when raw material grades shift.
+Prediction trades reactive lag for model accuracy. First, no predictive controller can react to an unmeasured upset before the travel delay finishes and the upset reaches a sensor. Second, travel delay in real plants changes whenever flowrate or conveyor belt speed changes. In mining mills, steel casters, and bioreactors, a 25% to 40% mismatch between the true delay and the modeled delay can make an aggressive predictive loop swing worse than a calm reactive loop. The modeled delay must update with flow rate or belt speed, and soft sensors must be re-checked when raw material grades shift.
 
 **Disproof test:** Run a plant whose travel delay is at least 2x its main response time constant, and give a predictive controller the exact delay model. If it shows no reduction in settling time compared to a conservative reactive loop—or conversely, if perturbing the plant's true delay by 35% while freezing the model fails to destabilize an aggressive predictor—then this explanation fails.
 

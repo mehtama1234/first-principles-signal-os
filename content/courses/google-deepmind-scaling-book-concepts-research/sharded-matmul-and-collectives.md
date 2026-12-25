@@ -10,7 +10,7 @@ If the shared inner edge stays intact on every chip, each chip multiplies its lo
 
 ## Serialized Reductions Turn Overlap Into Pure Idle Time
 
-In default distributed execution, chips often complete a full matrix multiply, pause all math circuits, run a global sum-and-broadcast across the network, and only resume math after every byte returns. When math time equals wire time, adding them sequentially cuts hardware utilization from 100 percent down to 50 percent.
+In default distributed execution, chips often complete a full table multiply, pause all math circuits, run a global sum-and-broadcast across the network, and only resume math after every byte returns. When math time equals wire time, adding them sequentially cuts hardware utilization from 100 percent down to 50 percent.
 
 Two extra mistakes multiply that waste:
 - **Redundant intermediate syncs:** Splitting two back-to-back weight layers in the same direction forces a full cross-chip sync after every single layer instead of once per pair.
@@ -22,13 +22,13 @@ Three concrete structural changes collapse wasted wire waiting back toward the p
 
 1. **Pair column-split and row-split layers.** In a two-layer feed-forward block, split the first weight table by output columns (zero communication because the shared inner edge is untouched) and split the second weight table by input rows. That eliminates the middle sync completely, leaving only one cross-chip sum at the end of the two-layer block.
 2. **Scatter partial sums instead of broadcasting them.** When downstream layers accept split outputs, sum and deliver each chip only its own piece. That cuts wire traffic exactly in half compared to summing and copying the full result to every chip.
-3. **Break work into chunks so math and wires run together.** By slicing a matrix multiply into staggered chunks—or splitting forward and backward passes into fine stages running on dedicated communication units while math circuits keep multiplying—the chip ships chunk $k+1$ while multiplying chunk $k$. Total step time drops from math time plus wire time to the larger of the two, doubling speed when math and wire time are equal.
+3. **Break work into chunks so math and wires run together.** By slicing a table multiply into staggered chunks—or splitting forward and backward passes into fine stages running on dedicated communication units while math circuits keep multiplying—the chip ships chunk $k+1$ while multiplying chunk $k$. Total step time drops from math time plus wire time to the larger of the two, doubling speed when math and wire time are equal.
 
 This attacks **Waiting and Moving Data** directly by overlapping wire transfers behind active multiplication.
 
 ## Where This Stops Working — and How to Disprove It
 
-Overlap can only hide wire time up to the length of the math time; if wire time strictly exceeds math time, even perfect overlap remains stuck at wire time. Slicing work into too many tiny chunks also backfires: every extra chunk adds kernel launch delay and network header overhead, and tiny matrix tiles under-fill hardware math circuits, creating a practical sweet spot often around 4 to 8 chunks. Dedicating compute units solely to communication also trims peak math capacity slightly.
+Overlap can only hide wire time up to the length of the math time; if wire time strictly exceeds math time, even perfect overlap remains stuck at wire time. Slicing work into too many tiny chunks also backfires: every extra chunk adds kernel launch delay and network header overhead, and tiny number tiles under-fill hardware math circuits, creating a practical sweet spot often around 4 to 8 chunks. Dedicating compute units solely to communication also trims peak math capacity slightly.
 
 **Disproof test:** Set up a balanced workload where math time equals wire transfer time, and replace a serialized global sum with chunked overlapped execution. If total step time fails to fall below 75 percent of the unoverlapped sum of math time plus wire time, then chunked overlap is not hiding wire movement.
 

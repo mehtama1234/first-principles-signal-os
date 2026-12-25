@@ -13,18 +13,18 @@ If one single controller uses the exact same strength on both sides, it hits an 
 Nuclear fission and fusion systems expose two sharp sides of the **Hard Physical Boundary Law** limit:
 
 - **Nine-to-one actuator mismatch:** Simply softening the single controller by 9x so the cold spray never oscillates leaves the electric heaters dangerously sluggish when a large steam load drops pressure.
-- **Physics that helps versus physics that tips:** A pressurized water reactor core is built with helpful built-in physics: when steam demand rises and primary water cools slightly, denser water slows neutrons more cleanly and fission power rises automatically even before control rods move. By contrast, an elongated fusion plasma inside a tokamak is vertically unstable on millisecond timescales and must be shaped across 10 to 20 coupled magnetic coils without touching the vessel wall or exceeding coil current and voltage limits.
+- **Physics that helps versus physics that tips:** A pressurized water reactor core is built with helpful built-in physics: when steam demand rises and primary water cools slightly, denser water slows neutrons more cleanly and fission power rises automatically even before control rods move. By contrast, an elongated fusion plasma inside a tokamak is vertically unstable on millisecond timescales and must be shaped across 10 to 20 interacting magnetic coils without touching the vessel wall or exceeding coil current and voltage limits.
 
 ## Why Gain-Matched Split Branches and Independent Safety Layers Fix the Limit
 
 Keeping pressure and plasma safely inside physical walls requires matching the controller to the real hardware strength and separating normal steering from last-resort protection:
 
 - **Scale gain down by 9x on the spray branch:** Engineers measure the physical strength of the heaters and the spray separately. When the command crosses from heating to cooling, controller strength drops by roughly 9x so total loop responsiveness stays uniform on both sides. A narrow calm middle band keeps heaters and spray from fighting at the handoff.
-- **Wrap fast or learned controllers inside hard protection envelopes:** Even when a simulator-trained neural policy commands magnetic coils on a real tokamak to hold complex plasma shapes—conventional, negative-triangularity, snowflake, or two-plasma droplets—it operates strictly underneath hardwired coil current, voltage, and wall-protection limits. Likewise, nuclear fission plants keep normal rod and pressure loops completely separate from independent safety-grade shutdown systems.
+- **Wrap fast or learned controllers inside hard protection envelopes:** Even when a simulator-trained learned controller commands magnetic coils on a real tokamak to hold complex plasma shapes—conventional, negative-triangularity, snowflake, or two-plasma droplets—it operates strictly underneath hardwired coil current, voltage, and wall-protection limits. Likewise, nuclear fission plants keep normal rod and pressure loops completely separate from independent safety-grade shutdown systems.
 
 ## Where This Stops Working — and How to Disprove It
 
-Gain-matched split branches cannot fix a physically stuck spray valve or a failed pressure sensor, and no learned plasma policy can replace deterministic hardware protection trips if a coil fails or the plasma moves outside its modeled regime. Independent defense-in-depth safety systems remain mandatory.
+Gain-matched split branches cannot fix a physically stuck spray valve or a failed pressure sensor, and no learned plasma controller can replace fixed, guaranteed hardware protection trips if a coil fails or the plasma moves outside its modeled range. Independent defense-in-depth safety systems remain mandatory.
 
 **Disproof test:** Tune a single fixed-gain pressure controller so slow electric heaters recover cleanly from a pressure drop, then hand that same fixed gain to a 9x stronger cold-water spray valve. If pressure settles smoothly without hunting or oscillating when the spray opens, then this explanation fails.
 

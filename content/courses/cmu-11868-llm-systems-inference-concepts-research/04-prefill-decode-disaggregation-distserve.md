@@ -12,8 +12,8 @@ A server pushing 10 total requests per second can collapse to just 3 on-time req
 
 Answering a prompt has two stages with opposite hardware demands:
 
-- **Prompt reading is math-heavy:** Reading all input words at once runs huge matrix multiplications. Even one long prompt fills up a chip's math circuits completely.
-- **Word-by-word writing is memory-wire-heavy:** Generating one new word per user turns big matrix multiplications into small vector reads, so the chip needs a large group of active users just to keep its math circuits busy.
+- **Prompt reading is math-heavy:** Reading all input words at once runs huge grid multiplications. Even one long prompt fills up a chip's math circuits completely.
+- **Word-by-word writing is memory-wire-heavy:** Generating one new word per user turns big grid multiplications into small single-row reads, so the chip needs a large group of active users just to keep its math circuits busy.
 
 When both stages share the same chips, two structural delays break user deadlines:
 
@@ -25,10 +25,10 @@ When both stages share the same chips, two structural delays break user deadline
 Splitting prompt reading and word writing onto separate chip pools directly attacks the fundamental limit of **Feedback and Delay**:
 
 1. **Zero cross-stage freezes:** Dedicated reading pools tune purely for fast first-word delivery. Dedicated writing pools tune purely for smooth word-by-word pacing and are never paused by incoming long prompts.
-2. **Independent chip layouts:** Each pool picks its own way to split work across chips. For example, a 2-reader, 1-writer pool can deliver **2× more on-time work per chip** than sharing the same chips. Large sparse-expert models take this even further by running narrow splits for prompt reading and wide 320-way expert splits for word writing.
-3. **Fast layer-by-layer state handoff:** After reading a prompt, the reading pool sends the saved word states to a writing chip over high-speed links. Because saved states move strictly between matching model layers, placing matching layers on the same machine keeps transfers on ultra-fast chip-to-chip links. Even over slower server bus links on a 175-billion-parameter model, sending the saved states takes less time than a single word-writing step.
+2. **Independent chip layouts:** Each pool picks its own way to split work across chips. For example, a 2-reader, 1-writer pool can deliver **2× more on-time work per chip** than sharing the same chips. Large selective-expert models take this even further by running narrow splits for prompt reading and wide 320-way expert splits for word writing.
+3. **Fast layer-by-layer state handoff:** After reading a prompt, the reading pool sends the saved word states to a writing chip over high-speed links. Because saved states move strictly between matching model layers, placing matching layers on the same machine keeps transfers on ultra-fast chip-to-chip links. Even over slower server bus links on a 175-billion-weight model, sending the saved states takes less time than a single word-writing step.
 
-In verified course benchmarks, separating the two stages delivered **2.0× to 4.48× more on-time completed work per chip** than shared serving (2.0–3.4× for chat, 3.2× for code completion, and 4.5× for summarization), and served up to **7.4× more requests** or met **12.6× tighter deadlines** for over 90% of users. Production cluster planners extend this by dynamically shifting chips between reading and writing pools as traffic changes, paired with asynchronous state-transfer libraries and cache-aware routing.
+In verified course benchmarks, separating the two stages delivered **2.0× to 4.48× more on-time completed work per chip** than shared serving (2.0–3.4× for chat, 3.2× for code completion, and 4.5× for summarization), and served up to **7.4× more requests** or met **12.6× tighter deadlines** for over 90% of users. Production cluster planners extend this by dynamically shifting chips between reading and writing pools as traffic changes, paired with asynchronous state-transfer libraries and cache-aware steering.
 
 ## Where Separate Pools Stop Working — and How to Disprove It
 

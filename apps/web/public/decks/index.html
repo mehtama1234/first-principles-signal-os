@@ -153,7 +153,7 @@
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">Why Sharp Time Cuts Splatter False Tones Across Every Frequency</div>
+                <div class="label">Why Sharp Time Cuts Splatter False Tones Across Every Pitch</div>
                 <p>A microphone records a spinning motor for ten seconds. A slow, steady hum runs the whole time. At second 4.20, a tiny crack makes a sharp, high-pitched click lasting one millisecond. Measuring pitches across all ten seconds pins down the hum&#x27;s exact pitch, yet loses when the click happened. Slicing one millisecond around second 4.20 catches the click, yet blurs the hum completely.</p>
               </div>
               <div class="card">
@@ -162,7 +162,7 @@
               </div>
               <div class="card warn">
                 <div class="label">Tracing the Cause Step by Step</div>
-                <p>1. Why did whole-recording pitch sums lose the click&#x27;s timestamp? Adding every instant into one total removes all information about when each burst occurred. 2. Why did narrowing the time window 4.00× widen pitch blur by exact 4.00×? Shorter slices contain fewer wave cycles, making neighboring pitches harder to tell apart. 3. Why did the blur product stay pinned at 0.5000? A smooth bell window already sits at the hard mathematical floor of time-versus-pitch sharpness. 4. Why did a sharp square cut jump the blur product 13.7× to 6.882? Abrupt cliff edges contain fake high-frequency energy that splatters across neighboring pitches. 5. What bottom limit does this hit? Hard Boundary Law — time sharpness and pitch sharpness trade off against an unbreakable 0.500 floor.</p>
+                <p>1. Why did whole-recording pitch sums lose the click&#x27;s timestamp? Adding every instant into one total removes all information about when each burst occurred. 2. Why did narrowing the time window 4.00× widen pitch blur by exact 4.00×? Shorter slices contain fewer wave cycles, making neighboring pitches harder to tell apart. 3. Why did the blur product stay pinned at 0.5000? A smooth bell window already sits at the hard mathematical floor of time-versus-pitch sharpness. 4. Why did a sharp square cut jump the blur product 13.7× to 6.882? Abrupt cliff edges contain fake fast-wiggle energy that splatters across neighboring pitches. 5. What bottom limit does this hit? Hard Boundary Law — time sharpness and pitch sharpness trade off against an unbreakable 0.500 floor.</p>
               </div>
             </div>
             <div class="col">
@@ -202,7 +202,7 @@
               </div>
               <div class="card warn">
                 <div class="label">Tracing the Cause Step by Step</div>
-                <p>1. Why did the zero-allowance tracker drift to 4.39 position error? Its internal uncertainty collapsed to zero, causing it to ignore fresh GPS updates. 2. Why did its error-bar honesty score explode to 409,372.9? The tracker kept shrinking its claimed error bars while actual drift grew larger every step. 3. Why did admitting realistic unknown pushes cut position error 14× to 0.314? Nonzero push allowance kept GPS weight positive so live fixes corrected wind drift every step. 4. Why did the honesty score land at 1.78 near the ideal value of 2.0? Realistic uncertainty kept reported error bars matched to actual tracking errors. 5. What bottom limit does this hit? Proxy vs. True Goal Gap — internal confidence scores lie whenever unmodeled reality is assumed away.</p>
+                <p>1. Why did the zero-allowance tracker drift to 4.39 position error? Its internal uncertainty collapsed to zero, causing it to ignore fresh GPS updates. 2. Why did its error-bar honesty score explode to 409,372.9? The tracker kept shrinking its claimed error bars while actual drift grew larger every step. 3. Why did admitting realistic unknown pushes cut position error 14× to 0.314? Nonzero push allowance kept GPS weight positive so live fixes corrected wind drift every step. 4. Why did the honesty score land at 1.78 near the ideal value of 2.0? Realistic uncertainty kept reported error bars matched to actual tracking errors. 5. What bottom limit does this hit? Stand-In Score vs. True Goal Gap — internal confidence scores lie whenever unmodeled reality is assumed away.</p>
               </div>
             </div>
             <div class="col">
@@ -242,7 +242,7 @@
               </div>
               <div class="card warn">
                 <div class="label">Tracing the Cause Step by Step</div>
-                <p>1. Why did shrinking 400,000 cells to 15 weights fail to speed up curved physics? Curved terms cannot be pre-multiplied on the 15 shapes, forcing full-grid rebuilds at every step. 2. Why can 8 anchor spots stand in for all 200 cells? The curved output map itself blends only a few repeating spatial shapes. 3. Why pick anchor spots where remaining shapes disagree most? Choosing maximally distinct spots prevents near-duplicate readings and keeps the 8-number solve stable. 4. Why did held-out error stay at 0.6273% while work dropped 25.0×? Eight shapes captured nearly all field variation while cutting formula evaluations from 200 down to 8. 5. What bottom limit does this hit? Waiting &amp; Movement — skipping redundant grid cells breaks the full-grid compute bottleneck.</p>
+                <p>1. Why did shrinking 400,000 cells to 15 weights fail to speed up curved physics? Curved terms cannot be pre-multiplied on the 15 shapes, forcing full-grid rebuilds at every step. 2. Why can 8 anchor spots stand in for all 200 cells? The curved output map itself blends only a few repeating spatial shapes. 3. Why pick anchor spots where remaining shapes disagree most? Choosing maximally distinct spots prevents near-duplicate readings and keeps the 8-number solve stable. 4. Why did held-out error stay at 0.6273% while work dropped 25.0×? Eight shapes captured nearly all field variation while cutting formula evaluations from 200 down to 8. 5. What bottom limit does this hit? Waiting &amp; Movement — skipping redundant grid cells breaks the full-grid computing choke point.</p>
               </div>
             </div>
             <div class="col">
@@ -309,7 +309,7 @@
         </section>
         <section class="slide" data-idx="7">
           <div class="kicker">FEW MEASUREMENTS &amp; OUTLIERS</div>
-          <h2>Why Plain Distance Ignores Broken Sensor Spikes and Recovers Sparse Signals</h2>
+          <h2>Why Plain Distance Ignores Broken Sensor Spikes and Rebuilds Mostly-Zero Signals</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
@@ -322,7 +322,7 @@
               </div>
               <div class="card warn">
                 <div class="label">Tracing the Cause Step by Step</div>
-                <p>1. Why did 10% broken readings drag the squared-error slope off by 75.02%? Squaring magnifies big errors far faster than small ones, letting a few spikes overpower clean readings. 2. Why did plain absolute distance cut slope error 150× down to 0.50%? Every point pulls with equal weight per unit distance, so the 90% clean points anchor the true slope. 3. Why did plain absolute strength rebuild 128 points from 32 with 1.75 × 10⁻¹⁵ error? Sharp corners in absolute-value sums force unused waves to exact zero instead of spreading blurry slop. 4. Why did tailored sensor placement drop error amplification from 2.97 × 10¹¹ to 1.47? Placing each sensor where known shapes disagree most eliminates near-duplicate rows and blind spots. 5. What bottom limit does this hit? Missing Data Coverage — sparse structure and smart placement let few readings stand in for a full grid.</p>
+                <p>1. Why did 10% broken readings drag the squared-error slope off by 75.02%? Squaring magnifies big errors far faster than small ones, letting a few spikes overpower clean readings. 2. Why did plain absolute distance cut slope error 150× down to 0.50%? Every point pulls with equal weight per unit distance, so the 90% clean points anchor the true slope. 3. Why did plain absolute strength rebuild 128 points from 32 with 1.75 × 10⁻¹⁵ error? Sharp corners in absolute-value sums force unused waves to exact zero instead of spreading blurry slop. 4. Why did tailored sensor placement drop error amplification from 2.97 × 10¹¹ to 1.47? Placing each sensor where known shapes disagree most eliminates near-duplicate rows and blind spots. 5. What bottom limit does this hit? Missing Data Coverage — mostly-zero structure and smart placement let few readings stand in for a full grid.</p>
               </div>
             </div>
             <div class="col">

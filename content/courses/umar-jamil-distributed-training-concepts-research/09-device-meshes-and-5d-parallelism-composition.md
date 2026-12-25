@@ -4,7 +4,7 @@
 
 ## Why Must Five Simultaneous Model-Splitting Directions Obey Strict Whole-Number Divisibility and Cable Ordering on One Chip Grid?
 
-Frontier training runs split work along five directions at the exact same time: layers across stages, copies across data groups, weights across memory groups, long documents across sequence chunks, and single matrix multiplies across width slices—plus specialist routing across expert groups. Every splitting count must multiply cleanly to the exact total number of chips, every sequence length and head count must divide with zero remainder, and high-frequency splits must sit on fast internal server wires rather than slow inter-server cables. Violate even one boundary rule and the run either crashes on startup or slows down by five to ten times.
+Frontier training runs split work along five directions at the exact same time: layers across stages, copies across data groups, weights across memory groups, long documents across sequence chunks, and single weight-grid multiplies across width slices—plus sending words to specialist groups. Every splitting count must multiply cleanly to the exact total number of chips, every sequence length and head count must divide with zero remainder, and the most frequent cross-chip splits must sit on fast internal server wires rather than slow inter-server cables. Violate even one boundary rule and the run either crashes on startup or slows down by five to ten times.
 
 ## Why Treating Each Splitting Method Separately Breaks Down
 
@@ -12,7 +12,7 @@ Studying layer-splitting, weight-splitting, document-splitting, width-splitting,
 1. **Total chip product:** The five dense splitting counts must multiply exactly to total cluster size (`dp_replicate * dp_shard * cp * tp * pp == world_size`). For example, on 64 chips: `2 * 2 * 2 * 4 * 2 = 64`.
 2. **Document-length divisibility:** Sequence length must divide evenly by `tp * cp * 2`. With `tp = 4` and `cp = 2`, every document length must be a multiple of `16`, because sequence-sliced norms split by `tp` and load-balanced causal document splitting divides each sequence into `2 * cp` chunks. Feeding a length of 24 leaves ragged leftovers and fails immediately.
 3. **Comparison-head divisibility:** Total comparison heads must divide evenly by `tp` so every chip holds an equal whole number of heads.
-4. **Expert-borrowing conservation:** Sparse specialist layers borrow chips from the weight-split, document-split, and width-split axes while preserving the exact product `dp_shard * cp * tp == efsdp * ep * etp` (`2 * 2 * 4 = 16`). If expert width-splitting matches dense width-splitting (`4`), then 2-way expert splitting leaves 2-way expert weight splitting (`2 * 2 * 4 = 16`); if expert width-splitting is disabled (`1`), 16-way expert splitting leaves 1-way expert weight splitting (`1 * 16 * 1 = 16`).
+4. **Expert-borrowing conservation:** Selective specialist layers borrow chips from the weight-split, document-split, and width-split axes while preserving the exact product `dp_shard * cp * tp == efsdp * ep * etp` (`2 * 2 * 4 = 16`). If expert width-splitting matches dense width-splitting (`4`), then 2-way expert splitting leaves 2-way expert weight splitting (`2 * 2 * 4 = 16`); if expert width-splitting is disabled (`1`), 16-way expert splitting leaves 1-way expert weight splitting (`1 * 16 * 1 = 16`).
 
 Hardware topology adds an equally rigid rule: width-splitting fires synchronous network sums inside every single layer, so placing it across slow inter-server cables instead of fast internal server wires causes a five-to-ten-times slowdown.
 
@@ -21,12 +21,12 @@ Hardware topology adds an equally rigid rule: width-splitting fires synchronous 
 The reference framework solves this by building one flat list of all chips and reshaping it into synchronized coordinate views rather than disconnected worker lists:
 - **Data-loading view:** Groups chips working on the same document slice so they read the exact same text batch, while a paired loss view sums valid word-pieces globally.
 - **Dense-layer view:** Merges the weight-split and document-split axes so dense layers split weights across both (`2 * 2 = 4` ways in the 64-chip example) while keeping width-splitting on the innermost fast-wire axis.
-- **Sparse-expert view:** Re-maps the exact same 64 chips so specialist layers trade width-split and document-split chips for extra expert chips without changing global alignment.
+- **Selective-expert view:** Re-maps the exact same 64 chips so specialist layers trade width-split and document-split chips for extra expert chips without breaking global agreement.
 
 Applying these splits also requires a strict four-step sequence:
 1. Apply width and sequence splitting on the innermost fast-wire group, leaving shared compact projections unsplit.
-2. Apply specialist expert splitting on the sparse view.
-3. Wrap each block with selective memory recomputation and per-block compilation (allowing dynamic routing counts on expert blocks).
+2. Apply specialist expert splitting on the selective-expert view.
+3. Wrap each block with selective memory recomputation and per-block compilation (allowing changing word counts per specialist on expert blocks).
 4. Apply weight splitting last—over the dense group for standard layers, and over the expert weight group for routed specialists (automatically switching from splitting along expert count to splitting along hidden width whenever the group exceeds local experts, so no chip gets an empty slice, and disabling post-forward weight release whenever layer pipelining is active).
 
 This bottoms out in a **Hard Physical Boundary Law**: exact integer divisibility across cluster size, head counts, sequence chunks, and expert borrowing—combined with fast-inner versus slow-outer cable placement—forms a rigid structural boundary that every multi-axis training run must satisfy.

@@ -4,21 +4,21 @@
 
 ## Why Can a Single-Layer Snapshot Show Active Ideas Without Showing How One Idea Causes the Next?
 
-Unpacking one layer of a language model into sparse concept directions tells you *which* ideas are active at that exact layer. It does not tell you *how* an earlier idea turned into a later idea across the nonlinear memory block between layers.
+Unpacking one layer of a language model into mostly-quiet concept directions tells you *which* ideas are active at that exact layer. It does not tell you *how* an earlier idea turned into a later idea across the curved memory block between layers.
 
 In multi-step questions—such as naming the capital of the state containing Dallas, tracking whether a cup placed in a fridge is now cold, or planning a rhyme word before writing a line of verse—the real computation happens as intermediate signals move and transform from layer to layer. A static snapshot at one layer misses the handoff between steps.
 
 ## Why Single-Layer Dictionaries and Brute-Force Swaps Break Down
 
-Standard single-layer sparse dictionaries reconstruct the exact same number list they read in. Because they sit at one point, the nonlinear block after them stays opaque—you cannot directly read off which earlier sparse direction turned on which later sparse direction.
+Standard single-layer wide dictionaries reconstruct the exact same number list they read in. Because they sit at one point, the curved block after them stays opaque—you cannot directly read off which earlier active direction turned on which later active direction.
 
 Testing every possible step by hand with paired counterfactual swaps also hits a practical wall. Brute-force mediation checks require designing clean minimal prompt pairs for every intermediate step, which quickly becomes too slow and expensive when tracing dozens of interacting steps inside a large model.
 
-## Why Sparse Input-to-Output Bridges Reveal Multi-Step Paths Across Layers
+## Why Mostly-Quiet Input-to-Output Bridges Reveal Multi-Step Paths Across Layers
 
 Multi-step reasoning and forward planning are bounded by **Waiting and Moving Data**: intermediate facts must be computed in early layers and moved into later layers and word positions before the final word is chosen.
 
-To trace that cross-layer movement directly, researchers train a **sparse bridge** at each layer to imitate the nonlinear memory block—mapping the block's *input* numbers straight to its *output* numbers through a sparse intermediate code. Stacking those bridges across layers and holding the prompt's word-lookup weights fixed lets you compute explicit direct link strengths from earlier active clues to later active clues and final word scores.
+To trace that cross-layer movement directly, researchers train a **selective bridge** at each layer to imitate the curved memory block—mapping the block's *input* numbers straight to its *output* numbers through a handful of active middle codes. Stacking those bridges across layers and holding the prompt's word-lookup weights fixed lets you compute explicit direct link strengths from earlier active clues to later active clues and final word scores.
 
 Pruning weak links yields a prompt-specific flow map. On a frontier language model (`Claude 3.5 Haiku`), these maps revealed two concrete multi-step behaviors:
 - **Two-hop fact lookup:** On *"the capital of the state containing Dallas,"* an explicit intermediate **"Texas"** feature lights up before driving the final **"Austin"** output, showing a real two-step chain rather than a single memorized jump.
@@ -26,7 +26,7 @@ Pruning weak links yields a prompt-specific flow map. On a frontier language mod
 
 ## Where Prompt-Specific Flow Maps Stop Working — and How to Disprove a Traced Path
 
-Every sparse bridge is an approximation of the real memory block. The leftover difference between the bridge's output and the real block's output sits outside the traced map. If that unmodeled gap—or shifting word-lookup routes that were held fixed—carries most of the deciding signal, the traced path misses the real cause of the answer.
+Every selective bridge is an approximation of the real memory block. The leftover difference between the bridge's output and the real block's output sits outside the traced map. If that unmodeled gap—or shifting word-lookup routes that were held fixed—carries most of the deciding signal, the traced path misses the real cause of the answer.
 
 In addition, a flow map is drawn for one specific prompt and does not prove the same path holds across different prompts, training runs, or model families. While cross-layer shared dictionaries aim to track features across layers or checkpoints, the inspected local sources contain no empirical benchmarks for them and leave full cross-model validation open.
 

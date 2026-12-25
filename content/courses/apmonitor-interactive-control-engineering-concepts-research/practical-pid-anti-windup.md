@@ -22,7 +22,7 @@ Four practical engineering changes keep everyday loops calm across hard stops an
 
 - **Tie error memory to the real valve position:** Using back-calculation tracking—feeding the gap between desired command and actual clamped valve position back into the running sum—or computing incremental step changes directly from the real clamped valve stops internal memory from ever growing past 0% or 100%.
 - **Differentiate only the filtered measurement:** Measuring rate of change on the smoothed sensor reading rather than the error removes violent kicks when operators change targets.
-- **Tune around one transparent speed knob:** Setting desired response speed no faster than the plant's travel delay prevents high-frequency noise amplification and avoids slamming valves needlessly into their stops.
+- **Tune around one transparent speed knob:** Setting desired response speed no faster than the plant's travel delay prevents rapid sensor jitter from being amplified and avoids slamming valves needlessly into their stops.
 - **Schedule gains where physics bends:** Adjusting tuning smoothly with road speed or chemical pH keeps loop behavior steady across wide operating ranges.
 
 ## Where This Stops Working — and How to Disprove It

@@ -21,7 +21,7 @@ Standard testing habits fail in offline physical labs for three reasons:
 
 ## Why scoring one-step decision change and sharing correlated updates fixes the information limit
 
-The root bottleneck is **Missing or Mixed Information**: every physical test spends a permanent slice of a fixed budget to reduce uncertainty about unknown true averages. One-step value-of-information scoring extracts the highest decision-changing gain per trial:
+The root limit is **Missing or Mixed Information**: every physical test spends a permanent slice of a fixed budget to reduce uncertainty about unknown true averages. One-step value-of-information scoring extracts the highest decision-changing gain per trial:
 
 1. **Measure the expected jump in the winning choice:** For every candidate option, compute the exact closed-form expected increase in the *maximum* estimated average across all options if you test that candidate next. The formula depends directly on the gap between that candidate and the best *other* option, divided by how much one test can move its estimate.
 2. **Zero free exploration knobs:** Because the score is computed directly from current averages, uncertainties, and measurement noise, it requires **zero** hand-tuned exploration constants.
@@ -32,7 +32,7 @@ The root bottleneck is **Missing or Mixed Information**: every physical test spe
 
 This method relies on your starting beliefs, correlation structure, and measurement noise estimates being reasonably calibrated. If your starting uncertainty or correlation map is badly wrong, early tests can chase the wrong neighborhood. Also, when a single noisy measurement has very weak signal-to-noise (the S-curve effect), a one-step lookahead can underestimate the value of running a multi-test batch on one candidate.
 
-**How to disprove this explanation:** Run a finite-budget offline selection benchmark comparing one-step decision-change scoring against pure random testing and untuned exploration rules. If one-step decision-change scoring needs more trials to find the true best candidate, or yields lower final selection quality at equal test budgets, this explanation is wrong.
+**How to disprove this explanation:** Run a finite-budget offline selection test comparing one-step decision-change scoring against pure random testing and untuned exploration rules. If one-step decision-change scoring needs more trials to find the true best candidate, or yields lower final selection quality at equal test budgets, this explanation is wrong.
 
 ## Formal Names & Verified Sources
 

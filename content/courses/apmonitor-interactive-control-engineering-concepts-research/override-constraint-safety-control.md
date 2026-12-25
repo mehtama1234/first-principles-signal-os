@@ -6,7 +6,7 @@
 
 Industrial plants earn their highest margin right next to physical limits—maximum compressor head, highest safe furnace tube temperature, or peak turbine temperature—and suffer violent trips or hardware destruction just past those limits. Backing far away from every limit wastes capacity all day long.
 
-Instead, plants let two controllers share a single valve: a normal production controller that chases throughput, and a dedicated safety guard that watches the hard equipment limit. In a centrifugal compressor, throttling flow too low pushes the machine past its surge line into violent flow reversal and pressure pounding. The moment the compressor nears that surge line, a safety guard takes over the recycle valve and opens it to save the rotor.
+Instead, plants let two controllers share a single valve: a normal production controller that pushes output, and a dedicated safety guard that watches the hard equipment limit. In a centrifugal compressor, throttling flow too low pushes the machine past its surge line into violent flow reversal and pressure pounding. The moment the compressor nears that surge line, a safety guard takes over the recycle valve and opens it to save the rotor.
 
 ## Why Idle Safety Loops Fail When an Emergency Finally Hits
 
@@ -17,17 +17,17 @@ Sharing one valve between two goals hits two subtle traps governed by **Hard Phy
 
 ## Why Instant Selectors, Live Valve Tracking, and Smooth Barrier Filters Fix the Limit
 
-Three deterministic guards keep high-value equipment inside its physical envelope without sacrificing normal output:
+Three predictable, rule-based guards keep high-value equipment inside its physical envelope without sacrificing normal output:
 
 - **High- or low-select gates:** A fast selector compares the production command and the safety command at every millisecond and immediately passes whichever command keeps the plant on the safe side (such as opening an anti-surge recycle valve or cutting jet-engine fuel at peak turbine temperature).
 - **Track the actual selected valve:** Feeding the real selected valve position back into every competing controller's memory keeps the idle safety guard aligned with the valve at all times. When an emergency hits, takeover is instant and smooth with zero unwind lag.
-- **Smooth multivariable safety filters:** On complex nonlinear machines—including multi-coil fusion plasmas or multi-axis robots—a continuous safety filter computes the smallest bend to any nominal command that keeps the system inside its safe region, slowing approach speed smoothly as the boundary nears instead of slamming hard at the last millisecond.
+- **Smooth multivariable safety filters:** On complex, curving machines—including multi-coil fusion plasmas or multi-axis robots—a continuous safety filter computes the smallest bend to any normal command that keeps the system inside its safe region, slowing approach speed smoothly as the boundary nears instead of slamming hard at the last millisecond.
 
 ## Where This Stops Working — and How to Disprove It
 
 Neither a fast selector gate nor a continuous safety filter can save a machine if the shared valve lacks the physical capacity to arrest an upset once the braking margin is too narrow, or if the safety sensor itself fails. Independent hardwired shutdown trips remain mandatory underneath all software selectors.
 
-**Disproof test:** Throttle downstream flow on a centrifugal compressor protected by a throughput loop and an anti-surge recycle selector. If the compressor still enters violent surge swings with the selector active—or if removing live valve-position feedback from the idle anti-surge loop causes zero delay during takeover—then this explanation fails.
+**Disproof test:** Throttle downstream flow on a centrifugal compressor protected by a flow-production loop and an anti-surge recycle selector. If the compressor still enters violent surge swings with the selector active—or if removing live valve-position feedback from the idle anti-surge loop causes zero delay during takeover—then this explanation fails.
 
 ## Formal Names & Verified Sources
 

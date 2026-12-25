@@ -6,7 +6,7 @@
 
 Every computer and router sits between two completely separate addressing worlds. Global network packets carry a 32-bit worldwide destination address that stays fixed across many hops. Local link frames carry a 48-bit hardware card address that travels only **one single hop** across a local wire.
 
-A global address is assigned hierarchically for worldwide routing and carries zero bits telling you which physical network card currently owns that address on your local wire. Even worse, when sending a packet to a far-away web server, the local link interface does not care about the final web server's address—it cares *only* about the **next-hop neighbor** (such as the local default router) that will carry the packet one hop further. That is why, on a cold machine visiting a website, the very first packets on the wire are a local broadcast asking for the first-hop router's hardware address and its reply—before name lookups or web requests can even leave the local cable.
+A global address is assigned hierarchically for worldwide path-finding and carries zero bits telling you which physical network card currently owns that address on your local wire. Even worse, when sending a packet to a far-away web server, the local link interface does not care about the final web server's address—it cares *only* about the **next-hop neighbor** (such as the local default router) that will carry the packet one hop further. That is why, on a cold machine visiting a website, the very first packets on the wire are a local broadcast asking for the first-hop router's hardware address and its reply—before name lookups or web requests can even leave the local cable.
 
 ## Why Broadcasting Every Packet or Caching Mappings Forever Breaks
 

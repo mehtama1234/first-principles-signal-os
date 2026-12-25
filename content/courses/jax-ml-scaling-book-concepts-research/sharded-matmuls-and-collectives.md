@@ -2,7 +2,7 @@
 
 > **Core Limit:** Waiting and Moving Data · **Course:** `jax-ml-scaling-book-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
-## Why does splitting a distributed matrix multiplication along one dimension require zero network chatter while splitting the shared summing dimension forces every chip to merge partial answers?
+## Why does splitting a distributed table multiplication along one dimension require zero network chatter while splitting the shared summing dimension forces every chip to merge partial answers?
 
 In high-level code, multiplying two tables looks identical whether those tables sit on one chip or across a hundred chips. Underneath, every distributed multiplication follows one sharp physical rule based on which dimension gets cut across chips.
 
@@ -10,9 +10,9 @@ When you split only an outer dimension (the rows of the first table or the colum
 
 ## Accidental Resharding and Full Broadcasts Silently Double Network Traffic
 
-A single misplaced split annotation can make a compiler insert an unplanned full-table gather inside every model layer, silently cutting cluster speed in half. Even when engineers intend to split the shared summing edge, using a monolithic sum-and-broadcast wastes half the wire budget whenever the next layer can consume a split result.
+A single misplaced split annotation can make an automatic scheduler insert an unplanned full-table gather inside every model layer, silently cutting cluster speed in half. Even when engineers intend to split the shared summing edge, using a monolithic sum-and-broadcast wastes half the wire budget whenever the next layer can consume a split result.
 
-Every distributed matrix multiply reduces to four physical communication patterns on a ring of $N$ chips with link bandwidth $W$ moving a table of $S$ bytes:
+Every distributed table multiply reduces to four physical communication patterns on a ring of $N$ chips with link speed $W$ moving a table of $S$ bytes:
 - **Gather all slices onto every chip:** Costs `(N - 1) / N * (S / W)`, which approaches `S / W` regardless of chip count $N$ on a one-way ring (and half that on a two-way ring).
 - **Sum partial results and scatter distinct slices:** Costs `S / W`, leaving each chip with its own `1 / N` share of the summed output.
 - **Sum and broadcast the full total everywhere:** Equivalent to a sum-and-scatter followed by a gather, costing `2 * S / W`—double the bytes.
@@ -20,17 +20,17 @@ Every distributed matrix multiply reduces to four physical communication pattern
 
 ## Tracking Shared Versus Outer Edges Minimizes Cross-Chip Bytes
 
-Labeling every table dimension with the physical chip axis it sits on lets engineers and compilers eliminate unnecessary wire movement:
+Labeling every table dimension with the physical chip axis it sits on lets engineers and build tools eliminate unnecessary wire movement:
 
 1. **Keep the shared summing edge unsplit whenever possible.** Splitting outer edges lets each chip multiply locally with zero network chatter.
-2. **Replace full sum-and-broadcast with sum-and-scatter plus gather.** Keeping intermediate activations split between layers eliminates redundant copies and lets compilers overlap slice transfers with local matrix multiplies.
+2. **Replace full sum-and-broadcast with sum-and-scatter plus gather.** Keeping intermediate layer values split between layers eliminates redundant copies and lets build tools overlap slice transfers with local table multiplies.
 3. **Pair two-layer feed-forward splits.** Split the first weight table by output columns (zero network traffic) and the second by input rows so only one cross-chip merge occurs across the entire two-layer block.
 
 This directly targets **Waiting and Moving Data**: it strips away redundant wire bytes so multi-chip multiplications stay math-bound.
 
 ## Where This Stops Working — and How to Disprove It
 
-The clean ring-bandwidth rule (`S / W` independent of chip count $N$) holds only when tables are large enough that per-hop startup delay (`N * hop_latency`) stays negligible compared to transfer time. For tiny messages, extra hops slow rings down linearly with $N$. The balanced all-to-all bound also assumes even slices; skewed split-expert routing creates heavy stragglers that blow past ideal ring time.
+The clean ring-speed rule (`S / W` independent of chip count $N$) holds only when tables are large enough that per-hop startup delay (`N * hop_latency`) stays negligible compared to transfer time. For tiny messages, extra hops slow rings down linearly with $N$. The balanced all-to-all bound also assumes even slices; skewed split-expert assignment creates heavy stragglers that blow past ideal ring time.
 
 **Disproof test:** Measure total cross-chip bytes and ring transfer time for multiplying two tables across 8 chips under three layouts: outer-edge splitting, shared-edge sum-and-scatter, and shared-edge sum-and-broadcast. If sum-and-broadcast fails to move roughly twice the bytes of sum-and-scatter, or if outer-edge splitting fails to move zero bytes, then the distributed multiplication rules are wrong.
 

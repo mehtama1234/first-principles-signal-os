@@ -1,4 +1,4 @@
-# Every Way of Splitting Training Work Hits a Coupled Hardware Wall
+# Every Way of Splitting Training Work Hits a Linked Hardware Wall
 
 > **Core Limit:** Hard Physical Boundary Law · **Course:** `google-deepmind-scaling-book-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
@@ -12,18 +12,18 @@ Copying a winning split from a blog post onto a cluster with a different total b
 
 Each of the four splits runs into its own hard ceiling:
 
-- **Copying the full model onto every chip:** Works only when the model weights and update tracking state fit in one chip's memory. At roughly 16 bytes per parameter, a 70-billion-parameter model needs about 1.1 trillion bytes—far past a single chip holding 80 to 192 billion bytes.
+- **Copying the full model onto every chip:** Works only when the model weights and update tracking state fit in one chip's memory. At roughly 16 bytes per weight, a 70-billion-weight model needs about 1.1 trillion bytes—far past a single chip holding 80 to 192 billion bytes.
 - **Splitting weights across chips and fetching them per layer:** Cuts per-chip memory linearly, but forces every chip to pull weights across the wires before each layer. If splitting across too many chips shrinks each chip's local batch of words below the wire-speed balance point, every layer stalls waiting for weights to arrive.
-- **Splitting each layer's inner math across chips:** Shrinks activation memory and cuts per-chip batch size, but triggers two cross-chip sums per layer. Past roughly 8 chips on standard switched servers (or 8 to 16 chips on direct-wired grids), layer-by-layer wire traffic exceeds layer math.
-- **Splitting layers into sequential stages:** Moves only small activation handoffs between stages, making it fit slower cross-rack cables. However, while the first and last micro-batches fill and drain the chain, chips sit idle for a bubble share equal to `(stages - 1) / (stages - 1 + micro_batches)`.
+- **Splitting each layer's inner math across chips:** Shrinks working-value memory and cuts per-chip batch size, but triggers two cross-chip sums per layer. Past roughly 8 chips on standard switched servers (or 8 to 16 chips on direct-wired grids), layer-by-layer wire traffic exceeds layer math.
+- **Splitting layers into sequential stages:** Moves only small intermediate handoffs between stages, making it fit slower cross-rack cables. However, while the first and last micro-batches fill and drain the chain, chips sit idle for a bubble share equal to `(stages - 1) / (stages - 1 + micro_batches)`.
 
 ## Solving All Four Boundaries Together Keeps Every Chip Fed
 
 Over 4,100 empirical experiments across up to 512 AI chips confirm there is no single universal split. Instead, engineers solve all four inequalities together:
 
-1. **Meet the memory floor first.** Ensure the product of weight splits, layer-math splits, and sequential stages brings per-chip weights plus activations safely under fast chip memory capacity.
-2. **Keep high-frequency splits inside fast links.** Keep per-layer math splits strictly inside the fast local server domain (at most 8 chips on standard 8-chip servers), and cap weight-splitting so each chip's local batch of words stays above the wire-transfer balance point.
-3. **Use outer links for low-frequency handoffs.** Place sequential layer stages or pure data copies across slower cross-server links, and supply far more micro-batches than stages (or use bidirectional stage schedules) to shrink startup and drain bubbles. For example, a 671-billion-parameter split-expert model trained across 2,048 chips used zero per-layer math splitting, combining 16 bidirectional pipeline stages, 64-way expert splitting capped at 4 servers per word, and data splitting to stay inside every wire boundary at once.
+1. **Meet the memory floor first.** Ensure the product of weight splits, layer-math splits, and sequential stages brings per-chip weights plus working values safely under fast chip memory capacity.
+2. **Keep frequent splits inside fast links.** Keep per-layer math splits strictly inside the fast local server domain (at most 8 chips on standard 8-chip servers), and cap weight-splitting so each chip's local batch of words stays above the wire-transfer balance point.
+3. **Use outer links for infrequent handoffs.** Place sequential layer stages or pure data copies across slower cross-server links, and supply far more micro-batches than stages (or use bidirectional stage schedules) to shrink startup and drain bubbles. For example, a 671-billion-weight split-expert model trained across 2,048 chips used zero per-layer math splitting, combining 16 bidirectional layer stages, 64-way expert splitting capped at 4 servers per word, and data splitting to stay inside every wire boundary at once.
 
 This directly obeys a **Hard Physical Boundary Law**: memory capacity, global batch size, wire speed, and stage count form a tight feasible zone where violating any single inequality stalls the entire cluster.
 
@@ -31,7 +31,7 @@ This directly obeys a **Hard Physical Boundary Law**: memory capacity, global ba
 
 Global batch size cannot be raised without limit just to keep weight-splitting fed, because past the statistical batch limit, larger batches waste total training math per unit of learning progress. If the allowed global batch size is too small for the total chip count, no static layout can keep every chip math-bound at once. Analytical bounds also do not capture slow outlier chips, network congestion jitter, or uneven expert loads.
 
-**Disproof test:** Double the number of chips sharing split weights past the point where each chip's local word count drops below the wire-speed balance point. If step-time scaling stays flat with no drop in useful math rate, then the coupled wire-speed boundary is not binding.
+**Disproof test:** Double the number of chips sharing split weights past the point where each chip's local word count drops below the wire-speed balance point. If step-time scaling stays flat with no drop in useful math rate, then the linked wire-speed boundary is not binding.
 
 ## Formal Names & Verified Sources
 

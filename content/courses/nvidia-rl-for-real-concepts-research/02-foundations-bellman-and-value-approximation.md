@@ -19,7 +19,7 @@ Real systems break that clean setup in three ways:
 
 ## Why step-ahead guesses and baselines fix the delay limit
 
-The root bottleneck is **Feedback and Delay**: waiting for distant outcomes mixes an early choice with every later choice and random event. Lectures 02 and 03 show how four stacked changes cut through that delay without needing a giant table:
+The root limit is **Feedback and Delay**: waiting for distant outcomes mixes an early choice with every later choice and random event. Lectures 02 and 03 show how four stacked changes cut through that delay without needing a giant table:
 
 1. **Replace giant tables with smooth predictors:** Instead of storing a separate number for all 10 billion situations, train a compact predictor that estimates the future score of similar situations, or directly adjust the move-picking rule itself.
 2. **Count only future scores:** When judging a move at step `t`, drop all scores earned before step `t`. Only outcomes after the move can belong to it. This keeps the average update exact while cutting scatter.

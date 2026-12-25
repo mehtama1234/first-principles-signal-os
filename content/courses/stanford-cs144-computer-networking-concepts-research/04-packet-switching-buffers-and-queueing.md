@@ -1,36 +1,36 @@
-# Oversized Router Buffers Multiply Waiting Time Without Speeding Up the Bottleneck Wire
+# Oversized Router Waiting Rooms Multiply Delay Without Speeding Up the Narrowest Wire
 
 > **Core Limit:** Waiting and Moving Data · **Course:** `stanford-cs144-computer-networking-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
-## Why does giving a network router a much larger packet buffer often double or triple waiting time without moving data any faster?
+## Why does giving a network router a much larger packet waiting room often double or triple waiting time without moving data any faster?
 
 Every packet crossing a multi-hop network pays three physical delays at each link: travel time across the wire (for example, 5 milliseconds across 1,000 kilometers of optical fiber at $2 \times 10^8$ meters per second), serialization time to push all packet bits onto the link, and waiting time sitting in a router's output line behind earlier packets.
 
 Travel time and serialization time are fixed by distance, packet size, and wire speed. Waiting time is dynamic and drives large real-world swings—roughly 50 milliseconds of delay variation between Stanford and Princeton, and roughly 200 milliseconds between Stanford and Tsinghua. When two back-to-back 10-kilobit packets arrive over a 10-megabit-per-second link and must leave over a 1-megabit-per-second link, the second packet arrives 1 millisecond after the first while the first takes 10 milliseconds to leave, forcing a 9-millisecond wait in line.
 
-Giving that router a giant holding buffer never increases the outgoing wire's fixed departure rate. Under persistent traffic that keeps ramping up until a packet drops, a giant buffer simply fills to the top and forces every packet to wait behind a massive standing line.
+Giving that router a giant holding room never increases the outgoing wire's fixed departure rate. Under persistent traffic that keeps ramping up until a packet drops, a giant holding room simply fills to the top and forces every packet to wait behind a massive standing line.
 
-## Why Deep Drop-Tail Buffers and Unbounded Priority Lines Break
+## Why Deep Drop-Tail Waiting Rooms and Unbounded Priority Lines Break
 
-Two standard router shortcuts create severe latency or starvation:
+Two standard router shortcuts create severe waiting delays or starvation:
 
-- **Deep first-come-first-served drop-tail buffers:** In steady state, average standing queue size equals average arrival rate times average wait time. Making a drop-tail buffer 10 times deeper while throughput stays pinned at the bottleneck wire rate only inflates waiting time up to buffer size divided by wire rate—creating bloated queues with zero throughput gain.
-- **Naive strict priority without rate caps:** Serving high-priority packets first helps short bursts, yet leaves lower-priority flows completely starved whenever high-priority traffic runs unchecked. Meanwhile, zero buffer at all is also unworkable because any two packets arriving together from faster incoming links immediately collide and drop.
+- **Deep first-come-first-served drop-tail waiting rooms:** In steady state, average standing queue size equals average arrival rate times average wait time. Making a drop-tail waiting room 10 times deeper while delivery speed stays pinned at the narrowest wire rate only inflates waiting time up to holding-room size divided by wire rate—creating bloated queues with zero delivery-speed gain.
+- **Naive strict priority without rate caps:** Serving high-priority packets first helps short bursts, yet leaves lower-priority flows completely starved whenever high-priority traffic runs unchecked. Meanwhile, zero holding room at all is also unworkable because any two packets arriving together from faster incoming links immediately collide and drop.
 
-## Why One-Pipe-Full Buffers, Early Drop Signals, and Fair Rate-Capped Queues Fix the Root Limit
+## Why One-Pipe-Full Holding Rooms, Early Drop Signals, and Fair Rate-Capped Queues Fix the Root Limit
 
-This trade-off bottoms out in **waiting and moving data**: packets cannot leave faster than the bottleneck wire's departure rate, so any sustained excess arrival turns directly into standing queue delay.
+This trade-off bottoms out in **waiting and moving data**: packets cannot leave faster than the narrowest wire's departure rate, so any sustained excess arrival turns directly into standing queue delay.
 
 Sizing and scheduling router lines directly around the physical pipe keeps the wire full without bloated queues:
 
-- **Match single-flow buffer size to one pipe-full of bytes:** On a 1-megabit-per-second bottleneck link with a 300-millisecond minimum round-trip time, the wire holds 300 kilobits in flight. A loss-driven sender that halves its sending window on a drop needs a peak window of 600 kilobits and a router buffer of exactly 300 kilobits (one full pipe) so the wire stays 100% busy right after halving. Every byte of buffer beyond that threshold adds pure standing delay.
-- **Isolate flows with fair scheduling and burst regulators:** Bit-by-bit fair scheduling guarantees each flow its weighted share of wire rate while lagging ideal smooth service by at most one maximum packet's serialization time. Pairing fair scheduling with a burst-and-rate shaper that caps each flow's burst size and long-run rate below its guaranteed share and buffer guarantees zero drops and a hard upper bound on per-hop waiting time.
+- **Match single-flow holding room to one pipe-full of bytes:** On a 1-megabit-per-second narrowest link with a 300-millisecond minimum round-trip time, the wire holds 300 kilobits in flight. A loss-driven sender that halves its sending window on a drop needs a peak window of 600 kilobits and a router holding room of exactly 300 kilobits (one full pipe) so the wire stays 100% busy right after halving. Every byte of holding room beyond that threshold adds pure standing delay.
+- **Isolate flows with fair scheduling and burst regulators:** Bit-by-bit fair scheduling guarantees each flow its weighted share of wire rate while lagging ideal smooth service by at most one maximum packet's serialization time. Pairing fair scheduling with a burst-and-rate shaper that caps each flow's burst size and long-run rate below its guaranteed share and holding room guarantees zero drops and a hard upper bound on per-hop waiting time.
 
 ## Where This Stops Working — and How to Disprove It
 
-**Where it stops working:** If traffic arrives only in brief, isolated bursts whose long-run rate stays below the bottleneck wire speed, a larger buffer absorbs spikes without building a permanent standing line. Also, the exact one-pipe-full buffer rule applies to a single synchronized loss-driven flow (many independent flows can keep a link busy with smaller buffers), and strict multi-hop delay bounds require coordinating every router along the path—rarely deployed on the public internet.
+**Where it stops working:** If traffic arrives only in brief, isolated bursts whose long-run rate stays below the narrowest wire speed, a larger holding room absorbs spikes without building a permanent standing line. Also, the exact one-pipe-full holding rule applies to a single synchronized loss-driven flow (many independent flows can keep a link busy with smaller holding rooms), and strict multi-hop delay bounds require coordinating every router along the path—rarely deployed on the public internet.
 
-**How to disprove it:** Drive a persistent loss-driven sender into a bottleneck link with a one-pipe-full buffer versus a 10x oversized drop-tail buffer. If the 10x buffer raised link throughput above the wire rate—or failed to multiply average waiting time proportionally to standing queue size—this explanation would be proved wrong.
+**How to disprove it:** Drive a persistent loss-driven sender into a narrowest link with a one-pipe-full holding room versus a 10x oversized drop-tail holding room. If the 10x holding room raised link delivery speed above the wire rate—or failed to multiply average waiting time proportionally to standing queue size—this explanation would be proved wrong.
 
 ## Formal Names & Verified Sources
 

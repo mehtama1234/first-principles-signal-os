@@ -8,15 +8,15 @@ No single router can store a flat list of all $2^{32}$ (over four billion) indiv
 
 To move packets across those hard memory and ownership boundaries, routers split their job into two layers: fast per-packet forwarding using compact prefix rules, and background route exchange governed by who pays whom.
 
-## Why Flat Tables, Hop-Free Loops, and Shortest-Path-Only Routing Break
+## Why Flat Tables, Hop-Free Loops, and Shortest-Path-Only Steering Break
 
-Three naive routing shortcuts collapse at global scale:
+Three naive steering shortcuts collapse at global scale:
 
-- **Storing individual addresses or ignoring loop counters:** Flat per-host tables blow past router memory limits. Meanwhile, transient routing disagreements can bounce a packet back and forth between two routers forever unless every packet carries a strict hop counter that drops it at zero.
+- **Storing individual addresses or ignoring loop counters:** Flat per-host tables blow past router memory limits. Meanwhile, transient path disagreements can bounce a packet back and forth between two routers forever unless every packet carries a strict hop counter that drops it at zero.
 - **Sharing only bare distances when links break:** Simple distance-sharing tables settle quickly when everything works (4 rounds on an 8-router graph), yet when a link fails, neighbors only share a bare number without listing which routers are on the path—allowing two neighbors to route through each other while counting upward toward infinity.
-- **Assuming networks always pick the shortest physical path:** Global routing is shaped by money. In a customer-provider relationship, the customer pays the provider for full global reach. A network will never pay one provider to carry a second provider's traffic just because the path is shorter—so global routes routinely skip shorter physical links to respect commercial borders.
+- **Assuming networks always pick the shortest physical path:** Global path selection is shaped by money. In a customer-provider relationship, the customer pays the provider for full global reach. A network will never pay one provider to carry a second provider's traffic just because the path is shorter—so global routes routinely skip shorter physical links to respect commercial borders.
 
-## Why Longest-Prefix Forwarding, Hop Decrements, and Policy-Filtered Full Paths Fix the Root Limit
+## Why Longest-Prefix Forwarding, Hop Decrements, and Rule-Filtered Full Paths Fix the Root Limit
 
 This architecture bottoms out in a **hard physical boundary law**: finite router memory tables, strict packet lifetime limits, and independent administrative and commercial borders constrain every forwarding decision.
 
@@ -24,13 +24,13 @@ Three coordinated mechanisms make global delivery work within those boundaries:
 
 - **Most-specific prefix matching plus hop countdown:** Addresses are grouped into leading-bit blocks (such as 8 fixed bits covering $2^{24}$ addresses, or 17 fixed bits covering $2^{15}$ addresses, plus a 0-bit default fallback). On every arriving packet, the router checks all matching rules and picks the one matching the most leading bits—letting one broad rule cover millions of hosts while a longer rule overrides a specific subnetwork. It then subtracts 1 from the packet's hop counter, dropping the packet if it starts at or reaches 0, and hands it to the chosen outgoing link interface without needing to know anything about higher-layer streams or payloads.
 - **Full-path announcements stop loops structurally:** Across network borders, border routers advertise the *entire list of traversed networks* for each address block. Any router immediately spots and rejects a route containing its own network ID, preventing multi-network loops.
-- **Commercial export filters enforce payment borders:** Providers announce customer routes to everyone, but announce provider and free-peering routes only to paying customers. When choosing among valid paths, border routers apply a strict preference ladder: highest local policy preference first, then shortest network-hop count, then neighbor tiebreakers, and finally "hot-potato" handoff to push traffic out of their own network at the nearest exit.
+- **Commercial export filters enforce payment borders:** Providers announce customer routes to everyone, but announce provider and free-peering routes only to paying customers. When choosing among valid paths, border routers apply a strict preference ladder: highest local business-rule preference first, then shortest network-hop count, then neighbor tiebreakers, and finally "hot-potato" handoff to push traffic out of their own network at the nearest exit.
 
 ## Where This Stops Working — and How to Disprove It
 
-**Where it stops working:** Policy-first border routing prioritizes business agreements over shortest physical latency, small internal link-weight tweaks can abruptly shift huge traffic volumes under hot-potato routing, and standard border announcements lack built-in cryptographic proof that an announcing network actually owns the address block.
+**Where it stops working:** Rule-first border steering prioritizes business agreements over shortest physical travel time, small internal link-weight tweaks can abruptly shift huge traffic volumes under hot-potato handoffs, and standard border announcements lack built-in cryptographic proof that an announcing network actually owns the address block.
 
-**How to disprove it:** Feed a router overlapping 0-bit, 16-bit, and 24-bit prefix rules plus a packet with a remaining hop count of 1. If the router picks the shorter 16-bit rule over the 24-bit rule, forwards the hop-1 packet instead of dropping it, or if bare distance-only routing avoids counting upward on a broken link without loop suppression or full path lists, this explanation fails.
+**How to disprove it:** Feed a router overlapping 0-bit, 16-bit, and 24-bit prefix rules plus a packet with a remaining hop count of 1. If the router picks the shorter 16-bit rule over the 24-bit rule, forwards the hop-1 packet instead of dropping it, or if bare distance-only path sharing avoids counting upward on a broken link without loop suppression or full path lists, this explanation fails.
 
 ## Formal Names & Verified Sources
 

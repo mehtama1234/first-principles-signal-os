@@ -12,18 +12,18 @@ When a shared cluster cranks up group sizes to push raw words per second higher,
 
 Datacenter AI serving operates under brutal physical and economic pressure: model math demand has grown **4.2× per year**, and power (over 150 megawatts at 100,000-chip scale) is becoming the hard ceiling. Across that fleet, traffic mixes wildly different jobs—from offline training (which cares only about raw volume) to live code completion (which demands instant responses), with inputs stretching past 1 million words and long multi-step outputs.
 
-Chasing raw total output on shared chips fails for two coupled reasons:
+Chasing raw total output on shared chips fails for two tied reasons:
 
 1. **Wrong metric hides missed promises:** Raw speed counts late replies as successes. A cluster that doubles raw words per second by piling more users onto shared chips can silently fail most users' first-word or between-word speed targets, driving up dollars per on-time reply.
-2. **Coupled hardware forces interference:** Prompt reading is math-heavy while word writing is memory-wire-heavy. Forcing both onto the same chips means every long incoming prompt freezes active writers, and both stages are locked into the same chip count and splitting layout even though each stage wants a different setup.
+2. **Shared hardware forces interference:** Prompt reading is math-heavy while word writing is memory-wire-heavy. Forcing both onto the same chips means every long incoming prompt freezes active writers, and both stages are locked into the same chip count and splitting layout even though each stage wants a different setup.
 
-## Why Fleet-Wide Pool Splitting, Cache-Aware Routing, and Live Planning Align Cost with Promises
+## Why Fleet-Wide Pool Splitting, Cache-Aware Steering, and Live Planning Align Cost with Promises
 
 Datacenter serving orchestrators directly fix the **Wrong Score vs. Real Goal** gap by scheduling the entire fleet around on-time completed work instead of raw volume:
 
 1. **Separate reading and writing pools with live autoscaling:** Prompt reading and word writing run on independent chip pools with their own layouts. An online planner tracks live first-word and between-word delays, forecasts incoming demand using time-series predictors, and resizes reading and writing pools independently to hold deadlines. In a verified production deployment, live planning cut first-word wait by **80%** while using **5% fewer chips**.
 2. **Fast offline search over cluster layouts:** Instead of burning **2 days** of expensive chip sweeps to guess the best split for a model, workload length, and speed target, an offline profiler searches the trade-off curve in **under 1 minute on a laptop** and outputs a ready-to-run cluster plan.
-3. **Cache-aware fleet routing:** Rather than spreading requests blindly across servers, the router tracks which servers already hold matching opening word states and balances prefix hit rate against live queue load. In a verified 480-billion-parameter production test, cache-aware routing delivered **2× faster first-word wait**, **1.5× faster word-by-word pace**, and **1.6× higher words per second**.
+3. **Cache-aware fleet steering:** Rather than spreading requests blindly across servers, the router tracks which servers already hold matching opening word states and balances prefix hit rate against live queue load. In a verified 480-billion-weight production test, cache-aware steering delivered **2× faster first-word wait**, **1.5× faster word-by-word pace**, and **1.6× higher words per second**.
 4. **Four-tier memory offloading and fault-tolerant orchestration:** Saved word states spill cleanly across four tiers—fast chip memory, host server memory, local solid-state drives, and network storage—using a unified cross-node transfer layer. Combining split pools with multi-tier offloading delivered **2.2× faster first-word wait** across multi-turn chat, coding, and agent workloads, while topology-aware cluster scheduling migrates in-flight requests word-by-word if a server fails.
 
 ## Where Deadline-Driven Fleet Splitting Stops Working — and How to Disprove It
@@ -32,9 +32,9 @@ Fleet-wide splitting and live planning only beat simpler shared setups when **st
 
 - **Offline batch jobs with no deadline:** For background jobs like offline post-training where raw volume *is* the real goal, shared chips match or beat split pools on dollars per million words without paying any cross-node state-transfer cost.
 - **Short prompts and static ratios:** When prompts are very short and rarely reused, moving saved states across nodes adds delay without removing meaningful pauses. Likewise, a fixed ratio of reading chips to writing chips wastes hardware whenever traffic shifts abruptly from long-document reading to long-output reasoning unless the online planner resizes pools quickly.
-- **Routing hotspots:** A cache-aware router that sends every matching prompt to one worker without weighing live queue depth will overload that worker and break its own deadlines.
+- **Steering hotspots:** A cache-aware router that sends every matching prompt to one worker without weighing live queue depth will overload that worker and break its own deadlines.
 
-**How to disprove this explanation:** Remove all first-word and between-word deadlines (treating every finished reply as equally valuable regardless of delay), or feed tiny prompts whose reading time never delays active writers. If split pools and deadline-driven planning still lower dollars per million words over shared chips there, the proxy-metric and interference explanation is wrong.
+**How to disprove this explanation:** Remove all first-word and between-word deadlines (treating every finished reply as equally valuable regardless of delay), or feed tiny prompts whose reading time never delays active writers. If split pools and deadline-driven planning still lower dollars per million words over shared chips there, the wrong-score and interference explanation is wrong.
 
 ## Formal Names & Verified Sources
 

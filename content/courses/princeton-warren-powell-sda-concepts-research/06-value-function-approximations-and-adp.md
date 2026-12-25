@@ -11,23 +11,23 @@ Working backward through every possible future state, weather shock, and action 
 ## Why exact backward planning and unguided value tables both break
 
 Weeks 10 and 11 of the Princeton course expose three walls that stop exact backward planning and naive lookup tables cold:
-1. **Three simultaneous explosions:** Exact backward equations explode along three axes at once—multi-dimensional states (such as wind, grid price, load, and battery level together), multi-dimensional random outcomes, and multi-variable vector actions (such as 5 or more simultaneous power flows).
+1. **Three simultaneous explosions:** Exact backward equations explode along three axes at once—multi-dimensional states (such as wind, grid price, load, and battery level together), multi-dimensional random outcomes, and multi-part action bundles (such as 5 or more simultaneous power flows).
 2. **Flat lookup tables stall around 3 dimensions:** Learning a separate value for every state-action cell without a transition model cannot scale past roughly **3 dimensions**.
 3. **Picking the highest of noisy guesses creates upward bias:** When a learner updates values by taking the maximum over noisy action estimates, random positive spikes get picked repeatedly. Week 10 demonstrates this on a roulette test where the true optimal value is **0**, yet unguided value-table learning overestimates action values across **10,000 iterations**.
 
 ## Why post-decision landing spots and natural shape rules fix the waiting-or-moving limit
 
-The root bottleneck is **Waiting and Moving Data**: you must price the future value of holding a battery charge or positioning a vehicle without paying exponential compute across every future path. Two structural changes cut that cost dramatically:
+The root limit is **Waiting and Moving Data**: you must price the future value of holding a battery charge or positioning a vehicle without paying exponential compute across every future path. Two structural changes cut that cost dramatically:
 
 1. **Score the landing spot right after your move:** Instead of averaging over all possible random surprises *inside* the decision step, define the post-decision landing spot—the state immediately after your action and *before* new outside news arrives. Now picking the best action only adds today's immediate payoff to the learned score of that landing spot. You remove the random-outcome loop from the decision step completely, then update the score forward along simulated paths.
 2. **Enforce natural rising-value shape rules:** In many real operations—equipment replacement, queues, battery storage, clinical trials, and cash reserves—having more of a good resource (like stored energy or cash) is never worth less than having less. Enforcing that rising-value shape lets every single simulated observation tighten the estimates of many neighboring states at once instead of learning each cell alone.
-3. **Measured speedup on clinical trials:** On the clinical-trial benchmark in Week 11 (page 17), exact backward planning took **268 to 485 hours**, whereas forward-and-backward approximate planning exploiting this rising-value shape reached **within 1.2% of optimal in 20 minutes to 18–30 hours**.
+3. **Measured speedup on clinical trials:** On the clinical-trial test in Week 11 (page 17), exact backward planning took **268 to 485 hours**, whereas forward-and-backward approximate planning exploiting this rising-value shape reached **within 1.2% of optimal in 20 minutes to 18–30 hours**.
 
 ## Where this stops working — and how to disprove it
 
 Even with post-decision landing spots and rising-value shape constraints, flat lookup tables still hit a practical ceiling around **7 dimensions** (Week 11, page 16). In addition, pure model-free value scores struggle in shifting industrial operations—such as driverless electric-vehicle dispatching—when sample budgets are small and hard physical constraints must never be broken.
 
-**How to disprove this explanation:** Compare unguided lookup-table value learning against post-decision value learning with rising-value shape enforcement on a multi-period energy storage or clinical-trial benchmark. If post-decision scoring and shape enforcement fail to cut runtime or sample error, or if unguided lookup-table learning avoids upward overestimation on the zero-value roulette test across 10,000 iterations, this explanation is wrong.
+**How to disprove this explanation:** Compare unguided lookup-table value learning against post-decision value learning with rising-value shape enforcement on a multi-period energy storage or clinical-trial test. If post-decision scoring and shape enforcement fail to cut compute time or sample error, or if unguided lookup-table learning avoids upward overestimation on the zero-value roulette test across 10,000 iterations, this explanation is wrong.
 
 ## Formal Names & Verified Sources
 

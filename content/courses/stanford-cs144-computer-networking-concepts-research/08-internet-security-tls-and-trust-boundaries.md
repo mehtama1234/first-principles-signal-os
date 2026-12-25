@@ -6,11 +6,11 @@
 
 Ordinary packet checksums catch accidental wire glitches, yet provide zero defense against an active attacker sitting on the network path: anyone can alter a packet and recompute a matching checksum. Stopping intentional tampering requires a shared secret session key that lets only the real sender and receiver compute an unforgeable authentication tag.
 
-Yet sharing a secret key only protects you if you actually establish it with the real destination, not an imposter. Because you cannot meet every website in person, internet security delegates identity and routing checks to outside proxies: roughly 173 root certificate issuers trusted by browsers, browser warning rules, unauthenticated global route announcements, and vendor auto-updaters. Whenever any trusted proxy is compromised—or has commercial incentives that diverge from strict user protection—attackers intercept traffic without ever breaking the encryption math.
+Yet sharing a secret key only protects you if you actually establish it with the real destination, not an imposter. Because you cannot meet every website in person, internet security delegates identity and path checks to outside middlemen: roughly 173 root certificate issuers trusted by browsers, browser warning rules, unauthenticated global route announcements, and vendor auto-updaters. Whenever any trusted middleman is compromised—or has commercial incentives that diverge from strict user protection—attackers intercept traffic without ever breaking the encryption math.
 
 ## Why Bloated Protocols, Weak Certificate Trust, and Unchecked Route Announcements Break
 
-Real-world internet breaches expose four structural proxy failures:
+Real-world internet breaches expose four structural middleman failures:
 
 - **Anyone of 173 trusted issuers can forge any site:** Stealing a server's public certificate does nothing because it is public; stealing a server's private key lets an attacker impersonate the site and decrypt traffic (and deleting only the session key without replacing the server's key pair fails to stop them). Worse, stealing the private key of *any single one* of roughly 173 trusted root certificate authorities lets an attacker mint a valid fake certificate for *any* website on earth. And even when sites try to pin their keys, browsers silently allow locally installed corporate root certificates to inspect traffic without a persistent warning—because breaking corporate firewalls costs browser market share.
 - **Protocol bloat causes logic bugs far more often than memory bugs:** Out of 17 major transport-security and remote-login vulnerabilities audited over several years, only 3 would have been stopped by memory-safe programming languages; the rest were verification logic flaws driven by committee feature bloat.
@@ -19,19 +19,19 @@ Real-world internet breaches expose four structural proxy failures:
 
 ## Why Keyed Authentication, Cryptographic Route Origin Checks, and Minimal Attack Surfaces Fix the Root Limit
 
-These breaches bottom out in a **wrong score versus real goal** limit: padlock icons, unauthenticated route announcements, and broad root-authority lists act as weak proxies whose commercial or operational incentives do not match strict user security.
+These breaches bottom out in a **wrong score versus real goal** limit: padlock icons, unauthenticated route announcements, and broad root-authority lists act as weak stand-ins whose commercial or operational incentives do not match strict user security.
 
 Closing the gap requires authenticating both the route and the channel while shrinking delegated trust:
 
 - **Use keyed authenticated encryption and rotate compromised keys:** Replace unkeyed checksums with shared-secret authenticated encryption so on-path tampering fails verification immediately, and rotate compromised server key pairs to protect future sessions.
 - **Validate route origin cryptographically:** Check border route announcements against cryptographic origin authorizations so routers reject an unauthorized 24-bit hijack overriding a legitimate 23-bit allocation.
-- **Strip unnecessary protocol complexity and trust proxies:** Minimal designs (such as a compact remote shell using only a single authenticated cipher without negotiation bloat, public-key ceremony, replay caches, or root privileges) and delegated logins that avoid storing user passwords cut out entire classes of verification bugs.
+- **Strip unnecessary protocol complexity and trust middlemen:** Minimal designs (such as a compact remote shell using only a single authenticated cipher without negotiation bloat, public-key ceremony, replay caches, or root privileges) and delegated logins that avoid storing user passwords cut out entire classes of verification bugs.
 
 ## Where This Stops Working — and How to Disprove It
 
-**Where it stops working:** Even strong transport encryption cannot protect users when a trusted root issuer or local corporate middlebox is compromised, when unvalidated global routing hijacks unencrypted name lookups, or when bloated handshake logic contains a verification bug.
+**Where it stops working:** Even strong transport encryption cannot protect users when a trusted root issuer or local corporate middlebox is compromised, when unvalidated global path signs hijack unencrypted name lookups, or when bloated handshake logic contains a verification bug.
 
-**How to disprove it:** Simulate an active on-path attacker against (a) unkeyed checksums versus shared-secret authenticated encryption, and (b) unvalidated border routing versus cryptographic origin filtering during a more-specific 24-bit hijack. If unkeyed checksums blocked tampering, if a compromised root issuer failed to impersonate a site, or if unvalidated routing blocked the 24-bit hijack, this explanation would be proved wrong.
+**How to disprove it:** Simulate an active on-path attacker against (a) unkeyed checksums versus shared-secret authenticated encryption, and (b) unvalidated border path sharing versus cryptographic origin filtering during a more-specific 24-bit hijack. If unkeyed checksums blocked tampering, if a compromised root issuer failed to impersonate a site, or if unvalidated path sharing blocked the 24-bit hijack, this explanation would be proved wrong.
 
 ## Formal Names & Verified Sources
 

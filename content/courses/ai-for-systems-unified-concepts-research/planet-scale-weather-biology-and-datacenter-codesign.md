@@ -14,7 +14,7 @@ Weather is chaotic: tiny errors in the starting state of the air double over and
 
 That blur carries a direct dollar cost when sizing a data center's cooling plant. Water-based cooling weakens when outdoor air is both hot and humid. Because engineers must keep the building safe during the rarest extreme heat hours over its multi-decade life, wide uncertainty forces them to add a large safety margin on top of their heat estimate. Coarse readings hide hot spots at some sites while forcing unnecessary upfront cooling spending at cooler sites.
 
-In biology, a related measurement bottleneck appears. Roughly **98% of human DNA** does not build proteins; instead, it controls when and where genes turn on. Checking how one single-letter change affects gene control requires reading a **1-million-letter** stretch of DNA. Re-running that heavy model from scratch for every researcher question multiplies computing cost with every query.
+In biology, a related measurement choke point appears. Roughly **98% of human DNA** does not build proteins; instead, it controls when and where genes turn on. Checking how one single-letter change affects gene control requires reading a **1-million-letter** stretch of DNA. Re-running that heavy model from scratch for every researcher question multiplies computing cost with every query.
 
 ## Why Hourly Direct Sensing and Precomputed Atlases Fix the Root Limit
 

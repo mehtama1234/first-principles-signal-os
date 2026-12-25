@@ -12,26 +12,26 @@ Powell and Meisel settled that debate by building **five distinct test worlds** 
 
 Every pure rule leans on one shortcut, and that shortcut turns into a liability as soon as the market shifts:
 1. **Simple price cutoffs win only with steady, spiky prices (World 1):** When electricity prices have wild, heavy-tailed spikes around a steady pattern, buying below a low cutoff and selling above a high cutoff captures spikes without trusting noisy forecasts. Yet fixed cutoffs ignore daily load cycles and shifting regimes.
-2. **Buffered linear schedules win with steady, moderate noise (World 2):** Optimizing over a horizon with tunable upper and lower storage bounds hedges moderate steady price and wind swings cleanly, yet still struggles when forecasts degrade and daily patterns shift.
+2. **Cushioned straight-line schedules win with steady, moderate noise (World 2):** Optimizing over a horizon with tunable upper and lower storage bounds hedges moderate steady price and wind swings cleanly, yet still struggles when forecasts degrade and daily patterns shift.
 3. **Time-indexed value tables win when forecasts are bad (World 3):** When loads vary across the day and wind forecasts are inaccurate, learning a piecewise-sloped value curve for stored energy directly from simulation avoids trusting bad forecasts—yet value tables lag behind when regimes shift suddenly.
 4. **Plain rolling forward planners win only when forecasts are accurate (World 4):** In low-noise worlds with accurate forecasts, a clean rolling schedule plans accurately with zero extra bias. As soon as wind forecasts turn noisy, a plain forward planner over-commits to false predictions and gets burned.
 
-## Why blending a forward planner with a tuned safety buffer fixes the proxy-score limit
+## Why blending a forward planner with a tuned safety cushion fixes the wrong-score limit
 
-The root bottleneck is **Wrong Score vs. Real Goal**: every pure rule optimizes a simplified stand-in (a fixed price cutoff, a single point forecast, or a static value curve). In **World 5**—where electricity prices and wind are both noisy, forecasts have errors, and patterns shift over time—every single pure stand-in drifts away from true long-run profit.
+The root limit is **Wrong Score vs. Real Goal**: every pure rule optimizes a simplified stand-in (a fixed price cutoff, a single point forecast, or a static value curve). In **World 5**—where electricity prices and wind are both noisy, forecasts have errors, and patterns shift over time—every single pure stand-in drifts away from true long-run profit.
 
 Blended rules neutralize each other's weak spots:
-- **Forward planner + tuned safety buffer:** Run a fast rolling-horizon schedule to track time-varying forecasts, while embedding tunable upper/lower reserve bounds or forecast multipliers tuned in a simulator against true realized profit. This turns the manual safety margins grid operators already add by hand into a calibrated, simulator-verified policy.
+- **Forward planner + tuned safety cushion:** Run a fast rolling-horizon schedule to track time-varying forecasts, while embedding tunable upper/lower reserve bounds or forecast multipliers tuned in a simulator against true realized profit. This turns the manual safety margins grid operators already add by hand into a calibrated, simulator-verified rule.
 - **Value table + fast price cutoff:** Use a time-indexed value curve to track daily load shifts while letting a fast price-cutoff rule react instantly to extreme real-time price spikes.
-- **Buffered short plan + fast cutoff:** Keep a short-horizon buffered schedule for coupled limits while delegating rapid switching to a threshold rule.
+- **Cushioned short plan + fast cutoff:** Keep a short-horizon cushioned schedule for linked limits while delegating rapid switching to a threshold rule.
 
-As Week 7 summarizes on page 84: *"any policy might be best depending on the data."* Diagnosing noise level, spike severity, forecast error, and time drift tells you which pure rule or blend matches reality.
+As Week 7 summarizes on page 84, any decision rule might be best depending on the data. Diagnosing noise level, spike severity, forecast error, and time drift tells you which pure rule or blend matches reality.
 
 ## Where this stops working — and how to disprove it
 
-Blended rules add tuning effort and require a realistic simulator that captures actual shifting dynamics. In calm, low-noise worlds with highly accurate forecasts (World 4), a plain rolling forward planner already suffices without extra tuning knobs. And if market dynamics shift faster than you can re-tune the buffer in simulation, even a blended rule falls behind.
+Blended rules add tuning effort and require a realistic simulator that captures actual shifting dynamics. In calm, low-noise worlds with highly accurate forecasts (World 4), a plain rolling forward planner already suffices without extra tuning knobs. And if market dynamics shift faster than you can re-tune the cushion in simulation, even a blended rule falls behind.
 
-**How to disprove this explanation:** Run all four pure policy families across all five regimes of the same energy-storage benchmark. If any single pure family—such as a plain rolling point-forecast planner or a single price-cutoff rule—earns the highest share of hindsight-optimal profit across all five regimes without blending or switching, this explanation is wrong.
+**How to disprove this explanation:** Run all four pure rule families across all five regimes of the same energy-storage test. If any single pure family—such as a plain rolling point-forecast planner or a single price-cutoff rule—earns the highest share of hindsight-optimal profit across all five regimes without blending or switching, this explanation is wrong.
 
 ## Formal Names & Verified Sources
 

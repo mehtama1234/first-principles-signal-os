@@ -13,15 +13,15 @@ Automated coding agents already speed up the thinking part sharply. Yet if physi
 Two shortcuts cause people to misread early automation gains inside research labs:
 
 - **Ignoring fixed physical wait times:** Even when software agents write experiment scripts and low-level hardware routines far faster than humans, each new generation of models still waits on multi-day physical runs and months-to-years hardware buildouts before the next generation can learn from verified results.
-- **Confusing 50% demo success with unsupervised reliability:** Popular task-horizon charts measure how long a human task an agent can finish with a 50% chance of success. Inside a real research pipeline where one quiet bug ruins a \$10 million training run, 50% reliability is nowhere near enough. Unsupervised research requires an 80% to 95% reliability horizon, which is much shorter.
+- **Confusing 50% demo success with unsupervised reliability:** Popular task-horizon charts measure how long a human task an agent can finish with a 50% chance of success. Inside a real research workflow where one quiet bug ruins a \$10 million training run, 50% reliability is nowhere near enough. Unsupervised research requires an 80% to 95% reliability horizon, which is much shorter.
 
 ## Why Measuring Physical Experiment Shrinkage and High-Reliability Horizons Fixes the Root Limit
 
-This bottleneck bottoms out in **feedback and delay**: wall-clock experiment time puts a hard floor under how fast a self-improving research loop can turn.
+This choke point bottoms out in **feedback and delay**: wall-clock experiment time puts a hard floor under how fast a self-improving research loop can turn.
 
 Tracking both sides of the loop separates real acceleration from hype:
 
-- **Separate thinking time from physical experiment time:** Total cycle speedup hits a strict ceiling equal to 1 divided by the fixed physical share of the loop. Progress only bends sharply upward when automated researchers discover shortcuts that shrink the physical experiment time itself—such as sharper small-scale proxy tests, better scaling rules, or faster hardware routines that cut required training runs.
+- **Separate thinking time from physical experiment time:** Total cycle speedup hits a strict ceiling equal to 1 divided by the fixed physical share of the loop. Progress only bends sharply upward when automated researchers discover shortcuts that shrink the physical experiment time itself—such as sharper small-scale stand-in tests, better scaling rules, or faster hardware routines that cut required training runs.
 - **Track high-reliability unsupervised horizons:** Measuring what agents complete at 80% to 95% reliability—not 50% best-case demos—shows how much of the research loop can safely run overnight without human rescue.
 
 ## Where This Stops Working — and How to Disprove It

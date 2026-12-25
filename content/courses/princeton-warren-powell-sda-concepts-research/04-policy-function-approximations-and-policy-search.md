@@ -17,15 +17,15 @@ Direct rules look easy to run, yet tuning their numbers is surprisingly tricky b
 
 ## Why two-run simultaneous nudges and matched random paths fix the delay limit
 
-The root bottleneck is **Feedback and Delay**: in sequential rule tuning, you only learn whether early choices paid off after a full episode of delayed outside shocks. Direct rules tuned offline handle that limit with three mechanisms:
+The root limit is **Feedback and Delay**: in sequential rule tuning, you only learn whether early choices paid off after a full episode of delayed outside shocks. Direct rules tuned offline handle that limit with three mechanisms:
 
-1. **Move all tuning offline so live execution stays instant:** Direct mappings—lookup tables, buy/sell threshold rules, linear rules, or small neural rules—skip embedded optimization completely at runtime. They execute in microseconds and stay easy for operators to inspect.
+1. **Move all tuning offline so live execution stays instant:** Direct mappings—lookup tables, buy/sell threshold rules, weighted-sum rules, or small neural rules—skip embedded optimization completely during live decisions. They execute in microseconds and stay easy for operators to inspect.
 2. **Reuse the exact same random price path when comparing nearby rules:** Testing two slightly different cutoffs on two *different* random weather or price paths buries the real difference under random luck. Feeding the exact same simulated sequence into both runs cuts comparison noise sharply.
 3. **Nudge all knobs at once in just two runs:** Instead of running `2p` separate simulations to test `p` knobs one by one, simultaneous random nudging shifts every knob together in one positive run and one opposite run. That gives a usable slope estimate in **just two simulator runs regardless of how many knobs exist**. For low-dimensional single-peak surfaces, noisy golden-ratio bracket search offers a derivative-free alternative.
 
 ## Where this stops working — and how to disprove it
 
-Direct cutoff and linear rules break down when a decision is a large vector of coupled choices bound by tight, shifting limits—such as routing an entire airline fleet or scheduling hundreds of power-plant switches at once. On bumpy, multi-peak noisy surfaces, offline rule search also gives no guarantee of finding the single global peak without careful starting points and step-size tuning.
+Direct cutoff and weighted-sum rules break down when a decision is a large bundle of linked choices bound by tight, shifting limits—such as scheduling routes for an entire airline fleet or scheduling hundreds of power-plant switches at once. On bumpy, multi-peak noisy surfaces, offline rule search also gives no guarantee of finding the single global peak without careful starting points and step-size tuning.
 
 **How to disprove this explanation:** Compare a tuned charge/discharge cutoff rule against a full embedded optimization solver on a fast low-dimensional battery trading task. If the cutoff rule cannot run faster at decision time, or if two-run simultaneous nudging with matched random paths and tuned step sizes fails to beat random cutoff guessing, this explanation is wrong.
 

@@ -12,9 +12,9 @@ Yet most teams route every single step to one giant generalist cloud service. Ru
 
 Three structural habits keep teams overpaying for giant models on routine work:
 
-- **Wrong benchmark scoreboard:** Engineering teams choose models using broad open-domain exams rather than narrow tool-call reliability, exact schema compliance, and cost per finished task.
+- **Wrong exam scoreboard:** Engineering teams choose models using broad open-domain exams rather than narrow tool-call reliability, exact schema compliance, and cost per finished task.
 - **Centralized cloud lock-in:** Roughly \$57 billion in centralized hosting infrastructure was built around single generalist endpoints, nudging organizations toward one central bill even when multi-step agent loops multiply word-piece costs.
-- **Unnecessary model size on narrow tasks:** Audits of three open-source agent systems estimate that specialized compact models can replace roughly 40% of calls in workflow automation, 60% in role-based software engineering, and 70% in desktop interface control. Independent step-level routing studies confirm that frontier-only agents spend 60% to 80% of their budget on steps smaller models handle equally well—and routing steps across tiers cuts cost by 72% while keeping 97.3% of top-tier quality.
+- **Unnecessary model size on narrow tasks:** Audits of three open-source agent systems estimate that specialized compact models can replace roughly 40% of calls in workflow automation, 60% in role-based software engineering, and 70% in desktop interface control. Independent step-level sorting studies confirm that frontier-only agents spend 60% to 80% of their budget on steps smaller models handle equally well—and sorting steps across tiers cuts cost by 72% while keeping 97.3% of top-tier quality.
 
 ## Why Converting Logged Routine Clusters into Fine-Tuned Specialists Fixes the Root Limit
 
@@ -22,8 +22,8 @@ This waste bottoms out in a **wrong score versus real goal** limit: optimizing f
 
 A six-step conversion loop replaces oversized defaults safely while keeping a generalist ready for rare hard cases:
 
-- **Log, clean, and cluster real work:** Record non-interactive prompts, tool payloads, and outcomes through encrypted pipelines, collect 10,000 to 100,000 examples, strip private details, and cluster recurring narrow subtasks.
-- **Train compact specialists on exact formats:** Fine-tune compact models (under 10 billion weights) in just a few chip-hours on each routine cluster. Empirical results show 7-billion to 8-billion specialists matching or beating much larger frontier models on tool-calling tests, a 1.5-billion hybrid beating 13-billion models on instruction following at 3.5 times the speed, and a 350-million fine-tuned model reaching 77.55% on tool-use benchmarks. A local prompt-trimming harness cuts tool-call prompt size by 57% on average.
+- **Log, clean, and cluster real work:** Record non-interactive prompts, tool payloads, and outcomes through encrypted channels, collect 10,000 to 100,000 examples, strip private details, and cluster recurring narrow subtasks.
+- **Train compact specialists on exact formats:** Fine-tune compact models (under 10 billion weights) in just a few chip-hours on each routine cluster. Empirical results show 7-billion to 8-billion specialists matching or beating much larger frontier models on tool-calling tests, a 1.5-billion hybrid beating 13-billion models on instruction following at 3.5 times the speed, and a 350-million fine-tuned model reaching 77.55% on tool-use tests. A local prompt-trimming harness cuts tool-call prompt size by 57% on average.
 - **Escalate exceptions and retrain:** Route recurring clusters to the specialist by default, escalate ambiguous multi-step planning or dynamic error recovery to the generalist, and retrain periodically as traffic shifts.
 
 ## Where This Stops Working — and How to Disprove It

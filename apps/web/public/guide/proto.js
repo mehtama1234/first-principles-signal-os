@@ -69,7 +69,7 @@
       var t = tops[i], ry = rows[i], col = s.focus ? T.rust : T.muted, tc = s.focus ? T.rust : T.ink, L = '';
       L += '<path d="M' + f1(t[0]) + ' ' + f1(t[1]) + 'V' + f1(ry) + 'H' + f1(t[0] + 16) + '" fill="none" stroke="' + col + '" stroke-width="' + (s.focus ? 1.5 : 1) + '"' + (s.ghost ? ' stroke-dasharray="4 3"' : '') + '/>';
       L += '<circle cx="' + f1(t[0]) + '" cy="' + f1(t[1]) + '" r="2.6" fill="' + col + '"/>';
-      L += '<text x="' + f1(t[0] + 24) + '" y="' + f1(ry + 5) + '" font-family="' + MONO + '" font-size="' + fs + '" font-weight="500" fill="' + tc + '">' + esc(pad(i + 1) + '  ' + s.name) + '</text>';
+      L += '<text x="' + f1(t[0] + 24) + '" y="' + f1(ry + 5) + '" font-family="' + MONO + '" font-size="' + fs + '" font-weight="500" fill="' + tc + '">' + esc(s.name) + '</text>';
       var sub = s.ghost ? '—  ' + (s.ghostTag || 'no source') : s.short;
       if (sub) {
         if (s.ghost) { var gw = sub.length * fs * 0.6 + 14; L += '<path d="M' + f1(t[0] + 18) + ' ' + f1(ry + 11) + 'h' + f1(gw) + 'v22h' + f1(-gw) + 'Z" fill="' + T.paper + '" stroke="' + T.ctl + '" stroke-width="1.5" stroke-dasharray="4 3"/>'; }
@@ -241,7 +241,7 @@
   /* ---------- chrome ---------- */
   var main = $('main');
   (R[page] || R.notfound)(main);
-  $$('[data-tb]').forEach(function (el) { var d = el.dataset; el.innerHTML = Guide.svg('titleblock', { dwg: d.tb, rev: 'B', scale: P.scale || '1:1 NTS', status: 'PROTOTYPE v2', w: +d.w || 420 }); });
+  $$('[data-tb]').forEach(function (el) { el.innerHTML = ''; });
   var btn = $('.menu-btn'), nav = $('#nav');
   if (btn) btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); btn.textContent = o ? 'Close' : 'Menu'; });
   taskBanner();

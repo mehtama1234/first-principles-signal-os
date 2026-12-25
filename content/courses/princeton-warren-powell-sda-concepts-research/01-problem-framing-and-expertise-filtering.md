@@ -4,7 +4,7 @@
 
 ## Why does choosing a favorite math solver before listening to the manager produce bad plans?
 
-Suppose a warehouse manager has to book delivery trucks every morning before knowing exact afternoon orders. An analyst who loves static linear tables immediately writes a single fixed-day plan using average demand. Another analyst who loves trial-and-error learning builds a massive simulator for a power microgrid where a simple threshold rule already works.
+Suppose a warehouse manager has to book delivery trucks every morning before knowing exact afternoon orders. An analyst who loves static flat-rate tables immediately writes a single fixed-day plan using average demand. Another analyst who loves trial-and-error learning builds a massive simulator for a power microgrid where a simple threshold rule already works.
 
 Both teams fall into the same trap: they pick their favorite math tool first and bend the real operation to fit it. When you start with a tool instead of the real workflow, you silently drop decision delays, hard capacity limits, and the exact moment new facts arrive.
 
@@ -17,7 +17,7 @@ Across energy grids, drug discovery, materials testing, e-commerce, battery trad
 
 ## Why plain-English framing before picking a solver fixes the information limit
 
-The root bottleneck is **Missing or Mixed Information**: choosing a solver too early discards critical facts about what is known, what is controlled, and what arrives unpredictably. Powell's fix is a five-step plain-English conversation with the domain manager *before* any solver is chosen:
+The root limit is **Missing or Mixed Information**: choosing a solver too early discards critical facts about what is known, what is controlled, and what arrives unpredictably. Powell's fix is a five-step plain-English conversation with the domain manager *before* any solver is chosen:
 
 1. **Plain-English story:** Write a short description of the real operation with zero solver jargon.
 2. **Score and tradeoffs:** Name exactly what you want to raise or cut over time, and how you weigh cost against risk or missed service.

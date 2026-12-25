@@ -4,14 +4,14 @@
 
 ## Why can a single long prompt make replies stutter for every other user on the same server even when average load looks moderate?
 
-Interactive text serving enforces two separate speed promises at once: how fast the first word appears after a user hits send, and how steadily each following word streams onto the screen. The first promise is controlled by math-heavy prompt reading; the second is controlled by memory-bandwidth-heavy word-by-word writing.
+Interactive text serving enforces two separate speed promises at once: how fast the first word appears after a user hits send, and how steadily each following word streams onto the screen. The first promise is controlled by math-heavy prompt reading; the second is controlled by memory-wire-heavy word-by-word writing.
 
 When both jobs share the same pool of chips, a single 8,000-word prompt locks the math circuits for hundreds of milliseconds. Every other user currently receiving words on those chips freezes mid-sentence until that long prompt finishes.
 
 ## Optimizing Average Output Speed Hides Severe User Stutter
 
 Serving systems face a sharp tradeoff between per-user speed and total chip output:
-- **Fastest per-user reply speed** comes from small batches (down to 1 user) and splitting weights across more chips to multiply combined memory bandwidth—until cross-chip wire syncs overtake memory reads.
+- **Fastest per-user reply speed** comes from small batches (down to 1 user) and splitting weights across more chips to multiply combined memory wire speed—until cross-chip wire syncs overtake memory reads.
 - **Highest total words per chip** comes from large batches past the chip's balance point and minimal weight splitting, so every weight read serves many users without cross-chip sync overhead.
 
 When a shared pool runs both prompt reading and reply writing together, teams often celebrate 60 percent average chip activity while worst-case wait times for the first word spike past 4 seconds and active replies stutter. Even breaking long prompts into smaller chunks only bounds each individual stall; it still forces both stages onto one shared chip-splitting layout and steals memory and compute from active reply batches whenever prompt bursts arrive.
@@ -20,7 +20,7 @@ When a shared pool runs both prompt reading and reply writing together, teams of
 
 The fix is to judge serving systems by **on-time completed work**—the highest request rate where more than 90 percent of users meet BOTH the first-word target and the per-word target—and to separate the two stages onto dedicated chip pools:
 
-1. **Match each pool's chip layout to its physical bottleneck.** Prompt-reading pools use low cross-chip splitting and high batching to saturate math circuits. Reply-writing pools use wider weight or expert splitting to maximize memory bandwidth per generated word. For example, production deployments of a 671-billion-parameter split-expert model split clusters into 32-chip (4-server) prompt-reading units and 320-chip (40-server) reply-writing units so each reply chip can host one routed expert at low per-word delay.
+1. **Match each pool's chip layout to its physical wall.** Prompt-reading pools use low cross-chip splitting and high batching to saturate math circuits. Reply-writing pools use wider weight or expert splitting to maximize memory wire speed per generated word. For example, production deployments of a 671-billion-weight split-expert model split clusters into 32-chip (4-server) prompt-reading units and 320-chip (40-server) reply-writing units so each reply chip can host one routed expert at low per-word delay.
 2. **Hand off saved prompt history over fast links—or pool it across cluster memory.** Benchmarks show that separating prompt reading from reply writing and transferring saved prompt history over fast inter-chip links lets a cluster serve up to 7.4x more requests—or meet 12.6x tighter speed targets—than shared-pool baselines. Pooling idle host memory and solid-state drives as a shared saved-history tier also avoids recomputing shared system prefixes across multi-turn sessions.
 
 This directly controls **Feedback and Delay**: isolating heavy prompt bursts prevents cross-stage queuing interference from breaking live user feedback loops.

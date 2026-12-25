@@ -14,8 +14,8 @@ Speed depends on how many math steps a program completes for every byte it moves
 
 Two common patterns trap modern AI models below that crossover point:
 
-- **Giant temporary attention tables:** Standard attention computes a full grid of pairwise scores across every word-piece, writes that grid to off-chip memory, normalizes it, and reads it right back. At a sequence length of **32,768 word-pieces**, a single score table generates **2 GiB** of off-chip memory traffic per attention head—turning a modest math step into a severe traffic jam.
-- **Unaligned specialist groups and stored intermediates:** In split-specialist layers, saving intermediate values explodes memory traffic, while sending uneven counts of word-pieces to each specialist forces hardware matrix units to pad partial blocks with empty zeros, burning math cycles on blank filler.
+- **Giant temporary cross-word lookup tables:** Standard cross-word lookup computes a full grid of pairwise scores across every word-piece, writes that grid to off-chip memory, normalizes it, and reads it right back. At a sequence length of **32,768 word-pieces**, a single score table generates **2 GiB** of off-chip memory traffic per lookup head—turning a modest math step into a severe traffic jam.
+- **Unaligned specialist groups and stored intermediates:** In split-specialist layers, saving intermediate values explodes memory traffic, while sending uneven counts of word-pieces to each specialist forces hardware number-grid units to pad partial blocks with empty zeros, burning math cycles on blank filler.
 
 Cutting math operations without reducing off-chip trips leaves run time unchanged—and can even slow a program down if scattered lookups break clean memory reads.
 
@@ -26,11 +26,11 @@ Memory-aware chip programs directly solve the core limit—**Waiting and Moving 
 - **On-chip block tiling with running normalization:** Instead of writing full score tables to off-chip memory, the program loads small blocks into fast on-chip memory, tracks running row maximums and sums locally, and produces the exact same mathematical output without ever storing the huge table off chip. On the backward pass, it recomputes cheap blocks on chip rather than reloading gigabytes from off-chip memory.
 - **Overlapping memory transfers with clean block rounding:** For split-specialist layers, newer chip programs overlap off-chip memory loads with live math and trim saved backward values. They also snap uneven word-piece groups to exact hardware block boundaries to cut zero-padding waste.
 
-On Hopper chips, this memory-aware design cut activation memory by **45%** and delivered **1.86x higher math speed** on a 7-billion-weight model. It reached **213 billion word-pieces per day on 64 chips**, nearly matching an earlier program's **225 billion per day on 96 chips**. On Blackwell chips, it achieved **25% faster forward** and **15% faster backward** passes. Snapping uneven groups to clean blocks added an extra **1.16x speedup** under high sparsity.
+On Hopper chips, this memory-aware design cut live layer-signal memory by **45%** and delivered **1.86x higher math speed** on a 7-billion-weight model. It reached **213 billion word-pieces per day on 64 chips**, nearly matching an earlier program's **225 billion per day on 96 chips**. On Blackwell chips, it achieved **25% faster forward** and **15% faster backward** passes. Snapping uneven groups to clean blocks added an extra **1.16x speedup** under high sparsity.
 
 ## Where This Stops Working — and How to Disprove It
 
-**Answer-changing condition:** Once a program already reuses each loaded byte enough times to sit well above the chip's math-to-memory crossover point—such as a very large dense matrix multiply (**4096 by 4096** or larger)—math circuits are already saturated. Further memory-traffic cuts or recomputation then add overhead without shortening run time.
+**Answer-changing condition:** Once a program already reuses each loaded byte enough times to sit well above the chip's math-to-memory crossover point—such as a very large dense number-grid multiply (**4096 by 4096** or larger)—math circuits are already saturated. Further memory-traffic cuts or recomputation then add overhead without shortening run time.
 
 **How to disprove this explanation:** Run on-chip block tiling and transfer overlap on a workload already far past the math-to-memory crossover point, or on a chip whose off-chip memory matches on-chip memory speed. If tiling still yields large wall-clock speedups under those conditions, then off-chip memory movement is not the governing limit.
 

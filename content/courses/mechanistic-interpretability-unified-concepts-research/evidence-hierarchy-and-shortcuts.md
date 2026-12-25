@@ -16,11 +16,11 @@ Even watching where a model's internal reader looks can fool you. In a 12-layer 
 
 Relying on final probabilities also hides what happens inside. Near `0%` or `100%`, probabilities flatten out. A raw score gap of `3` points already puts `95.3%` of the two-choice probability on the leading name, so big internal shifts can look tiny if you only watch probabilities.
 
-## Why Deliberate Internal Swaps and Linear Score Gaps Close the Blind Spot
+## Why Deliberate Internal Swaps and Straight-Line Score Gaps Close the Blind Spot
 
 This problem hits a hard **Missing or Mixed Information** limit. Final outputs and passive readouts mix genuine clues with background passengers that happen to travel alongside them. To separate what is merely present from what is actually used, researchers climb a five-step evidence ladder: final behavior, input sensitivity, passive readouts, internal concept directions, and finally deliberate internal edits.
 
-At the top step, you build paired normal sentences that differ in exactly one word—such as swapping which name repeats in a sentence where one person gives a book to another. Across 160 such pairs in a 12-layer model, the model answers all 160 clean and all 160 swapped sentences right (`93.8%` top choice across a 50,257-word vocabulary). Instead of saturated probabilities, you measure the raw score gap between the two candidate names: `+3.90` on clean sentences and `-3.97` on swapped sentences, a clean `7.86`-point linear span. Because that raw gap adds up cleanly across internal parts, swapping one internal value directly proves whether the model truly reads that clue.
+At the top step, you build paired normal sentences that differ in exactly one word—such as swapping which name repeats in a sentence where one person gives a book to another. Across 160 such pairs in a 12-layer model, the model answers all 160 clean and all 160 swapped sentences right (`93.8%` top choice across a 50,257-word vocabulary). Instead of saturated probabilities, you measure the raw score gap between the two candidate names: `+3.90` on clean sentences and `-3.97` on swapped sentences, a clean `7.86`-point straight-line span. Because that raw gap adds up cleanly across internal parts, swapping one internal value directly proves whether the model truly reads that clue.
 
 ## Where This Evidence Stops Working — and How to Disprove a Claim
 

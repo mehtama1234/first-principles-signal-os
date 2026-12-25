@@ -8,23 +8,23 @@ Suppose an airport ride-sharing app estimates average pickup wait time by blendi
 
 Choosing how much weight to give each new observation is not a throwaway detail—it is its own ongoing decision problem. Shrinking the step too fast freezes you in the past during a real shift; keeping the step too large makes your estimate bounce wildly around random daily noise.
 
-## Why textbook `1/n` schedules and single-valley bounds break in live policy tuning
+## Why textbook `1/n` schedules and single-valley bounds break in live rule tuning
 
 Week 3 of the Princeton course and Ghadimi's non-single-valley optimization lecture pinpoint two reasons why textbook step-size rules break in real operations:
 1. **`1/n` and harmonic schedules assume a frozen world:** Weighting new readings by `1/n` or `a / (a + n)` is ideal only when estimating one fixed, unchanging average. In value-function updates (where the target itself moves as the decision rule improves) and live markets (pricing, ad bidding, seasonal demand), data is *inherently shifting*. Once `n` grows large, a fixed shrinking schedule stalls completely.
-2. **Bumpy policy landscapes have no global speed guarantee:** When tuning rule thresholds, safety buffers, or neural policies through simulation, the payoff surface has multiple hills and valleys. Unlike smooth single-valley problems—where reaching within `epsilon` of the best score takes `O(1 / epsilon^2)` steps—no general rate can guarantee finding the single global peak on a bumpy noisy surface.
+2. **Bumpy decision-rule landscapes have no global speed guarantee:** When tuning rule thresholds, safety buffers, or neural rules through simulation, the payoff surface has multiple hills and valleys. Unlike smooth single-valley problems—where reaching within `epsilon` of the best score takes `O(1 / epsilon^2)` steps—no general rate can guarantee finding the single global peak on a bumpy noisy surface.
 
 ## Why feedback-driven step sizes and multi-run flat-spot selection fix the delay limit
 
-The root bottleneck is **Feedback and Delay**: every update trades slow reaction to real shifts against overreacting to random noise. Two verified mechanisms manage that tradeoff directly from observed feedback:
+The root limit is **Feedback and Delay**: every update trades slow reaction to real shifts against overreacting to random noise. Two verified mechanisms manage that tradeoff directly from observed feedback:
 
 1. **Shrink the step only when errors flip direction:** Instead of shrinking the step on every clock tick, watch consecutive update directions. When errors keep pointing in the same direction (all positive after the new airport terminal opens), the system is in a real shift—keep the step large to catch up quickly. Only when consecutive updates flip back and forth between positive and negative (signaling oscillation around a steady target) shrink the step size.
-2. **Track bias versus noise automatically:** A single-parameter adaptive filter estimates how much of the current error comes from real drift versus random jitter. It stays near `1` during rapid shifts or low noise and naturally drops toward `1/n` (never below `1/n`) once the target settles into noisy balance. Per-coordinate adaptive scaling also adjusts each knob by its own history of squared updates.
-3. **Stop at a random step and pick the flattest candidate across runs:** On bumpy noisy policy landscapes, Ghadimi's randomized gradient method stops at a randomly chosen step and reaches an `epsilon`-flat spot in `O(1 / epsilon^4)` noisy slope calls. Running multiple independent or warm-started trajectories and picking the candidate with the smallest measured slope delivers high-probability flat-spot reliability in `O(log(1 / failure_chance) / epsilon^4)` calls.
+2. **Track bias versus noise automatically:** A single-knob adaptive filter estimates how much of the current error comes from real drift versus random jitter. It stays near `1` during rapid shifts or low noise and naturally drops toward `1/n` (never below `1/n`) once the target settles into noisy balance. Per-coordinate adaptive scaling also adjusts each knob by its own history of squared updates.
+3. **Stop at a random step and pick the flattest candidate across runs:** On bumpy noisy rule landscapes, Ghadimi's randomized slope-step method stops at a randomly chosen step and reaches an `epsilon`-flat spot in `O(1 / epsilon^4)` noisy slope calls. Running multiple independent or warm-started trajectories and picking the candidate with the smallest measured slope delivers high-probability flat-spot reliability in `O(log(1 / failure_chance) / epsilon^4)` calls.
 
 ## Where this stops working — and how to disprove it
 
-Adaptive step sizes still face a fundamental tradeoff when a real shift is smaller than daily observation noise, or when a freak streak of random noise mimics a brief shift and causes temporary overreaction. On bumpy policy landscapes, multi-run randomized tuning guarantees reaching a *local flat spot* rather than proving you found the single best global peak.
+Adaptive step sizes still face a fundamental tradeoff when a real shift is smaller than daily observation noise, or when a freak streak of random noise mimics a brief shift and causes temporary overreaction. On bumpy rule landscapes, multi-run randomized tuning guarantees reaching a *local flat spot* rather than proving you found the single best global peak.
 
 **How to disprove this explanation:** Run a mid-stream regime shift (such as doubling true wait times after 10,000 observations) and compare a fixed shrinking schedule `a / (a + n)` against a sign-flip or bias-variance adaptive step size with zero manual resets. If the fixed shrinking schedule tracks the shift with lower squared error than the adaptive rules, this explanation is wrong.
 

@@ -13,7 +13,7 @@ Real internet paths make that feedback noisy. Hour-long live network measurement
 Three naive sender shortcuts fail under real delayed feedback:
 
 - **Resending at a fixed short interval during loss bursts:** When a path is overloaded or temporarily down, hammering it with repeated copies at the original timeout piles up traffic and worsens congestion collapse.
-- **Going completely silent when the receiver reports zero free room:** If the receiver's buffer fills up and it advertises zero window space, stopping all transmissions permanently risks deadlock—if the receiver's later "space is open again" message gets dropped, the sender waits forever.
+- **Going completely silent when the receiver reports zero free room:** If the receiver's holding space fills up and it advertises zero window space, stopping all transmissions permanently risks deadlock—if the receiver's later "space is open again" message gets dropped, the sender waits forever.
 - **Measuring round-trip delay from a retransmitted chunk:** Once a chunk has been sent twice and a confirmation finally returns, the sender cannot tell whether the confirmation came from the first transmission (meaning the path is slow) or the second copy (meaning the path is fast). Updating the round-trip timer from that ambiguous reply corrupts future timeouts and triggers storms of premature resends.
 
 ## Why Exponential Backoff, Zero-Room Probing, and Unambiguous Timing Fix the Root Limit
@@ -31,7 +31,7 @@ Four concrete rules keep delivery reliable and stable:
 
 **Where it stops working:** A single fixed initial timeout with doubling backoff handles basic loss recovery, yet on high-speed long-distance paths it recovers slowly without dynamic round-trip tracking, fast resending after three duplicate replies, or selective gap reporting. Also, measuring round-trip times via diagnostic echo packets does not always match how routers queue or rate-limit real data traffic.
 
-**How to disprove it:** Inject a sudden round-trip delay spike longer than the initial timeout followed by a burst of packet drops. If a sender that fails to double its timeout—or that updates its round-trip estimate from ambiguous resent copies—avoided surging duplicate traffic and throughput collapse, this explanation would be proved wrong.
+**How to disprove it:** Inject a sudden round-trip delay spike longer than the initial timeout followed by a burst of packet drops. If a sender that fails to double its timeout—or that updates its round-trip estimate from ambiguous resent copies—avoided surging duplicate traffic and delivery-rate collapse, this explanation would be proved wrong.
 
 ## Formal Names & Verified Sources
 

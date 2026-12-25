@@ -16,7 +16,7 @@ Minimizing only upfront training compute ignores everything that happens after l
 - **Stale repeats lose value fast:** Classic formulas assume every training word-piece is a fresh draw from an infinite pool. In reality, repeating identical or low-diversity text gives rapidly shrinking gains compared to clean, deduplicated text balanced across web pages, code, math, books, and papers.
 - **Uneven weight updates:** Standard update rules adjust each single weight on its own, ignoring the two-dimensional table shape of neural layers. As a result, updates collapse onto a few loud directions while under-training quieter ones.
 
-## Why Serving-Aware Overtraining, Clean Curation, and Matrix Updates Fix the Root Limit
+## Why Serving-Aware Overtraining, Clean Curation, and Number-Grid Updates Fix the Root Limit
 
 Modern pre-training confronts the core limit—**Few Measurements and Broken Readings** (`sample_support`)—by aligning compute budgets, data freshness, and update geometry:
 
