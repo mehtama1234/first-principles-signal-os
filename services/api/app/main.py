@@ -108,9 +108,11 @@ def health() -> dict[str, Any]:
 # ---------------- Observatory: Deep Surveys, Pillar MMLs & Podcast Kits ----------------
 @app.get("/api/v1/library")
 def get_library() -> dict[str, Any]:
+    from pathlib import Path
     from .seed import DEFAULT_CORPUS_ROOT
     root = DEFAULT_CORPUS_ROOT.resolve()
-    surveys_dir = root / "research" / "deep-surveys"
+    canonical_wp = Path(__file__).resolve().parents[3] / "content" / "whitepapers"
+    surveys_dir = canonical_wp if canonical_wp.is_dir() and any(canonical_wp.glob("*.md")) else (root / "research" / "deep-surveys")
     mml_dir = root / "mml"
     nb_dir = root / "data" / "exports" / "notebooklm"
     labs_file = root / "data" / "exports" / "lab-verification-results.json"
