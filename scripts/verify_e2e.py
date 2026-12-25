@@ -27,6 +27,16 @@ BANNED_CLICHES = [
     r"\bnext-gen\b",
     r"\bworld-class\b",
     r"\btransformative\b",
+    r"\bpatent moat\b",
+    r"\bwhite[- ]space wedge\b",
+    r"\blow-friction\b",
+    r"\baudit-ready\b",
+    r"\bdrop-in\b",
+    r"\bmodel-agnostic\b",
+    r"\bcategory-defining\b",
+    r"\bno hand-waving\b",
+    r"\bfrom ground zero\b",
+    r"\bkey read-out\b",
 ]
 
 

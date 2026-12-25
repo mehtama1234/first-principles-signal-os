@@ -153,8 +153,8 @@ SVG_SOTA_TRAJECTORY = """
     <!-- Frontier Highlight (Espresso + Rust accent) -->
     <rect x="698" y="32" width="150" height="60" rx="10" fill="#EDE4D5" stroke="#1E1510" stroke-width="1.6"/>
     <circle cx="775" cy="57" r="6.5" fill="#A84223"/>
-    <text x="773" y="82" text-anchor="middle" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E1510">NEXT WAVE</text>
-    <text x="775" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#A84223">Hard-Wall Hybrids</text>
+    <text x="773" y="82" text-anchor="middle" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E1510">NEXT STEP</text>
+    <text x="775" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#A84223">Hard-Wall Models</text>
   </g>
 
   <rect x="92" y="16" width="445" height="26" rx="6" fill="#F6F1E7" stroke="#D8CBB8"/>
@@ -166,7 +166,7 @@ SVG_SOTA_TRAJECTORY = """
 """
 
 SVG_QUADRANT = """
-<svg viewBox="0 0 880 330" role="img" aria-label="2x2 White-Space Quadrant: Real-Time Speed versus Hard Physical Guarantees" style="width:100%;height:auto;display:block">
+<svg viewBox="0 0 880 330" role="img" aria-label="2x2 Unclaimed Quadrant: Real-Time Speed versus Hard Physical Guarantees" style="width:100%;height:auto;display:block">
   <rect x="4" y="4" width="872" height="322" rx="14" fill="#FCF9F3" stroke="#D8CBB8" stroke-width="1.4"/>
   <!-- Quadrant fills in pure Cream / Toasted Cream / Soft Rust -->
   <rect x="90" y="28" width="375" height="128" fill="#F6F1E7"/>
@@ -182,7 +182,7 @@ SVG_QUADRANT = """
   <text x="28" y="156" text-anchor="middle" transform="rotate(-90 28 156)" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">HARD PHYSICAL GUARANTEES →</text>
 
   <text x="106" y="48" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#6B5340">SAFE BUT TOO SLOW</text>
-  <text x="824" y="48" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#1E1510">★ OPEN SPACE</text>
+  <text x="824" y="48" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#1E1510">★ UNCLAIMED</text>
   <text x="106" y="272" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#8A6A4E">MANUAL HAND TUNING</text>
   <text x="824" y="272" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#A84223">FAST BUT SILENTLY BREAKS LIMITS</text>
 
@@ -201,11 +201,11 @@ SVG_QUADRANT = """
   <text x="606" y="138" font-size="12" font-family="Inter Tight, sans-serif" font-weight="700" fill="#4A3728">Fast AI Models &amp; Robot Brains</text>
   <text x="606" y="153" font-size="10.5" font-family="Inter Tight, sans-serif" fill="#6B5340">Fast answers; weak edge &amp; drift checks</text>
 
-  <!-- White Space Wedge -->
+  <!-- Unclaimed Space Wedge -->
   <circle cx="755" cy="86" r="30" fill="#1E1510" opacity="0.12" stroke="#1E1510" stroke-width="2" stroke-dasharray="4 3"/>
   <circle cx="755" cy="86" r="8.5" fill="#1E1510"/>
   <text x="714" y="77" text-anchor="end" font-size="13.5" font-family="Fraunces, Georgia, serif" font-weight="700" fill="#1E1510">Hard-Wall,</text>
-  <text x="714" y="95" text-anchor="end" font-size="13.5" font-family="Fraunces, Georgia, serif" font-weight="700" fill="#1E1510">Self-Checking Hybrids</text>
+  <text x="714" y="95" text-anchor="end" font-size="13.5" font-family="Fraunces, Georgia, serif" font-weight="700" fill="#1E1510">Self-Checking Models</text>
   <text x="714" y="112" text-anchor="end" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#A84223">ms speed · 0 breaches · proven bounds</text>
 </svg>
 """
@@ -266,7 +266,7 @@ SVG_VERTICAL_4_CHART = """
 SVG_VERTICAL_5_FLOW = """
 <svg viewBox="0 0 380 86" style="width:100%;height:auto;display:block;margin-top:0.25rem">
   <rect width="380" height="86" rx="8" fill="#F6F1E7"/>
-  <text x="12" y="20" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">CLOSED-LOOP WEATHER &amp; WILDFIRE STEERING</text>
+  <text x="12" y="20" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">WEATHER SENSING &amp; STEERING LOOP</text>
   <rect x="12" y="34" width="96" height="36" rx="7" fill="#FCF9F3" stroke="#8A6A4E"/><text x="60" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E1510">Satellites</text>
   <path d="M112 52 L134 52" stroke="#4A3728" stroke-width="1.8"/>
   <rect x="138" y="34" width="104" height="36" rx="7" fill="#1E1510"/><text x="190" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FCF9F3">Fast Storm Map</text>
@@ -351,7 +351,7 @@ SVG_PATENT_CHARTS = """
 """
 
 SVG_PATENT_HEATMAP = """
-<svg viewBox="0 0 880 285" role="img" aria-label="Patent density versus open white space heatmap" style="width:100%;height:auto;display:block">
+<svg viewBox="0 0 880 285" role="img" aria-label="Patent density versus open unclaimed space heatmap" style="width:100%;height:auto;display:block">
   <rect x="4" y="4" width="872" height="277" rx="14" fill="#FCF9F3" stroke="#D8CBB8" stroke-width="1.4"/>
   <g font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#4A3728" text-anchor="middle">
     <text x="335" y="34">OFFLINE TRAINING</text>
@@ -442,7 +442,7 @@ SVG_ARCHITECTURE_STACK = """
 
   <!-- Bottom -->
   <rect x="20" y="198" width="840" height="74" rx="12" fill="#1E1510"/>
-  <text x="42" y="226" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#D8CBB8">HARD PHYSICAL WALLS &amp; FAST KERNEL</text>
+  <text x="42" y="226" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#D8CBB8">HARD PHYSICAL WALLS &amp; FAST MATH</text>
   <text x="42" y="252" font-size="15" font-family="Inter Tight, sans-serif" font-weight="600" fill="#FCF9F3">Millisecond safety brakes (0 wall crossings), hard-wall models (877×), and 8 smart anchor spots (25×)</text>
 </svg>
 """
@@ -453,7 +453,7 @@ SVG_GTM_ROADMAP = """
   <rect x="10" y="20" width="268" height="200" rx="14" fill="#FCF9F3" stroke="#A84223" stroke-width="1.8"/>
   <rect x="26" y="36" width="96" height="22" rx="11" fill="#F3E2DA"/>
   <text x="74" y="51" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#A84223">START NOW</text>
-  <text x="26" y="84" font-size="17" font-family="Fraunces, Georgia, serif" font-weight="700" fill="#1E1510">Drop-In Safety Wrapper</text>
+  <text x="26" y="84" font-size="17" font-family="Fraunces, Georgia, serif" font-weight="700" fill="#1E1510">Add a Safety Layer First</text>
   <text x="26" y="114" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#4A3728">Sit in front of existing cooling,</text>
   <text x="26" y="132" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#4A3728">robot, or simulation software.</text>
   <text x="26" y="158" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#4A3728">Catch wall slips &amp; sensor drift</text>
@@ -471,7 +471,7 @@ SVG_GTM_ROADMAP = """
   <text x="322" y="132" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#4A3728">hard-wall fast models.</text>
   <text x="322" y="158" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#4A3728">Every answer ships with a live</text>
   <text x="322" y="176" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#4A3728">error bound and break test.</text>
-  <text x="322" y="204" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">Large contracts · Patent moat</text>
+  <text x="322" y="204" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#4A3728">Large contracts · Hard to copy</text>
 
   <path d="M580 120 L600 120" stroke="#8A6A4E" stroke-width="2.2" stroke-linecap="round"/>
 
@@ -480,11 +480,11 @@ SVG_GTM_ROADMAP = """
   <rect x="618" y="36" width="118" height="22" rx="11" fill="#4A3728"/>
   <text x="677" y="51" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#FCF9F3">YEAR 3+</text>
   <text x="618" y="84" font-size="17" font-family="Fraunces, Georgia, serif" font-weight="700" fill="#FCF9F3">Physical Operating Layer</text>
-  <text x="618" y="114" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#EDE4D5">Closed-loop sensing, modeling,</text>
+  <text x="618" y="114" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#EDE4D5">Reading sensors, checking the math,</text>
   <text x="618" y="132" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#EDE4D5">and safe control across fleets</text>
   <text x="618" y="158" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#EDE4D5">of power plants, server halls,</text>
   <text x="618" y="176" font-size="12.5" font-family="Inter Tight, sans-serif" fill="#EDE4D5">aircraft, and factory lines.</text>
-  <text x="618" y="204" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#D8CBB8">Core industrial infrastructure</text>
+  <text x="618" y="204" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#D8CBB8">Everyday plant software</text>
 </svg>
 """
 
@@ -532,7 +532,7 @@ def build_html() -> str:
         {
             "kicker": "RESEARCH ARC · 2018 TO 2028",
             "title": "How Physical-World AI Evolved — and What Wins Real Factories",
-            "notes": "Walk left to right: Full Grid Math was accurate but slow; Pure Pattern AI was fast but broke physical laws; Soft-Penalty AI hid 58% wall errors; Shape Maps gave 1,000x speed; Hard-Wall Hybrids build safety inside.",
+            "notes": "Walk left to right: Full Grid Math was accurate but slow; Pure Pattern AI was fast but broke physical laws; Soft-Penalty AI hid 58% wall errors; Shape Maps gave 1,000x speed; Hard-Wall Models build safety inside.",
             "body": f"""
             {SVG_SOTA_TRAJECTORY}
             <div class="three-col">
@@ -573,13 +573,13 @@ def build_html() -> str:
         # SLIDE 6: SIX MARKETS
         {
             "kicker": "STARTUP LANDSCAPE",
-            "title": "Six Physical-World Markets Solving Hardware Bottlenecks Today",
+            "title": "Six Physical-World Markets Solving Real Hardware Limits Today",
             "notes": "Give a crisp 30-second overview of all six markets before walking through each pair with verified data charts.",
             "body": f"""
             <div class="six-grid">
               <div class="vert-card"><div class="vert-ico">{ICON_ENERGY}</div><h4>Energy &amp; Cooling Control</h4><p><strong>Active:</strong> Phaidra, Camus Energy</p><p class="muted">Server-hall liquid cooling &amp; flexible grid power.</p></div>
               <div class="vert-card"><div class="vert-ico">{ICON_SENSING}</div><h4>Sensing &amp; GPS-Free Nav</h4><p><strong>Active:</strong> SandboxAQ, Q-CTRL, Gecko, Augury</p><p class="muted">Magnetic-map navigation &amp; climbing inspection robots.</p></div>
-              <div class="vert-card"><div class="vert-ico">{ICON_SIM}</div><h4>Fast Engineering Simulation</h4><p><strong>Active:</strong> PhysicsX, Luminary Cloud, BeyondMath</p><p class="muted">Real-time airflow, heat, and part strength checks.</p></div>
+              <div class="vert-card"><div class="vert-ico">{ICON_SIM}</div><h4>Fast Engineering Simulation</h4><p><strong>Active:</strong> PhysicsX, Luminary Cloud, BeyondMath</p><p class="muted">Instant airflow, heat, and part strength checks.</p></div>
               <div class="vert-card"><div class="vert-ico">{ICON_ROBOT}</div><h4>Robotics &amp; Safe Motion</h4><p><strong>Active:</strong> Skild AI, Physical Intelligence, Figure</p><p class="muted">General robot brains for factories &amp; warehouses.</p></div>
               <div class="vert-card"><div class="vert-ico">{ICON_WEATHER}</div><h4>Weather &amp; Earth Systems</h4><p><strong>Active:</strong> Tomorrow.io, WindBorne, OroraTech</p><p class="muted">Satellite + AI extreme storm &amp; wildfire alerts.</p></div>
               <div class="vert-card"><div class="vert-ico">{ICON_MATERIALS}</div><h4>Materials &amp; Molecules</h4><p><strong>Active:</strong> CuspAI, Lila Sciences, Periodic, Orbital</p><p class="muted">Computer-designed battery liquids, chips &amp; filters.</p></div>
@@ -696,7 +696,7 @@ def build_html() -> str:
             "body": f"""
             {SVG_PATENT_CHARTS}
             <div class="callout-bar">
-              <strong>Key Read-Out:</strong> Two-thirds of all filings sit across small one- or two-patent entrants. Western industrial software giants (such as Siemens, <code>WO2025023920A1</code>, Jan 2025) are only beginning to file.
+              <strong>What This Means:</strong> Two-thirds of all filings sit across small one- or two-patent entrants. Western industrial software giants (such as Siemens, <code>WO2025023920A1</code>, Jan 2025) are only beginning to file.
             </div>
             """,
         },
@@ -732,21 +732,21 @@ def build_html() -> str:
             "body": f"""
             {SVG_ARCHITECTURE_STACK}
             <div class="three-col">
-              <div class="mini-card"><strong>Technical Edge:</strong> Directly solves the exact six hard walls where black-box AI stalls in real plants.</div>
-              <div class="mini-card"><strong>Compounding Evidence:</strong> Every caught near-miss and break-test makes the next deployment safer.</div>
-              <div class="mini-card dark-card"><strong>Audit-Ready Trust:</strong> Plain-word records + cryptographic source pinning for safety teams and regulators.</div>
+              <div class="mini-card"><strong>Why It Works:</strong> Directly solves the exact six hard walls where unchecked AI fails in real plants.</div>
+              <div class="mini-card"><strong>Gets Safer Over Time:</strong> Every caught near-miss and break-test makes the next deployment safer.</div>
+              <div class="mini-card dark-card"><strong>Clear Written Records:</strong> Plain-word logs and exact source records for safety teams and regulators.</div>
             </div>
             """,
         },
         # SLIDE 14: ROLLOUT
         {
             "kicker": "COMMERCIAL ROLLOUT",
-            "title": "Start With a 30-Day Safety Wrapper, Grow Into the Core Layer",
+            "title": "Start With a Safety Layer, Then Expand",
             "notes": "Never ask a plant leader to rip out working gear on day one. Land fast as a protective wrapper, then expand.",
             "body": f"""
             {SVG_GTM_ROADMAP}
             <div class="callout-bar dark-bar">
-              <strong>Low-Friction Adoption:</strong> Starting as a drop-in wrapper requires zero hardware replacement, prevents outages right away, and gathers the operating evidence needed for full expansion.
+              <strong>Why Plants Adopt This Fast:</strong> Adding a safety layer needs no new hardware, stops outages right away, and collects the field data needed to expand.
             </div>
             """,
         },
@@ -758,12 +758,12 @@ def build_html() -> str:
             "body": f"""
             <table class="buyer-table">
               <thead>
-                <tr><th>Buyer Group</th><th>Urgent Daily Pain</th><th>30-Day Drop-In Entry</th><th>Measured Benchmark</th></tr>
+                <tr><th>Buyer Group</th><th>Urgent Daily Pain</th><th>First 30 Days</th><th>Measured Benchmark</th></tr>
               </thead>
               <tbody>
                 <tr>
                   <td><div class="buyer-cell"><span class="mini-ico">{ICON_ENERGY}</span><strong>AI Server Halls &amp; Grids</strong></div></td>
-                  <td>Cooling lag &amp; power limits cap compute output</td>
+                  <td>Cooling lag and power limits slow down servers</td>
                   <td>Hard-wall cooling &amp; load safety wrapper</td>
                   <td>&lt;10s reaction · 0 heat breaches</td>
                 </tr>
@@ -781,7 +781,7 @@ def build_html() -> str:
                 </tr>
                 <tr>
                   <td><div class="buyer-cell"><span class="mini-ico">{ICON_ROBOT}</span><strong>Robotics &amp; Factory Lines</strong></div></td>
-                  <td>Learned policies fail on new loads &amp; noisy sensors</td>
+                  <td>Learned robot controls fail on new weights and noisy sensors</td>
                   <td>Live smooth rule finding + hard safety brake</td>
                   <td>2,455× lower noise error · 0 wall breaches</td>
                 </tr>
@@ -802,7 +802,7 @@ def build_html() -> str:
                   <li><strong>Soft-penalty AI</strong> → Physics-Informed Neural Network (PINN)</li>
                   <li><strong>Shape-to-shape learned map</strong> → Neural Operator (FNO / DeepONet)</li>
                   <li><strong>Smooth-average rule finding</strong> → Weak-Form SINDy</li>
-                  <li><strong>8 smart anchor spots</strong> → DEIM Hyper-Reduction</li>
+                  <li><strong>8 smart anchor spots</strong> → DEIM Sparse Anchor Selection</li>
                   <li><strong>Hard safety-brake layer</strong> → Control Barrier Function (CBF-QP)</li>
                   <li><strong>Self-checking tracker</strong> → Calibrated-Q Kalman Filter + NEES Audit</li>
                   <li><strong>Patent groups</strong> → G06F (solvers), G06N (AI), G05B (control), G01C/S (nav)</li>
@@ -838,7 +838,7 @@ def build_html() -> str:
               <div class="slide-body">{s['body']}</div>
               <aside class="presenter-note" hidden><strong>Presenter Note:</strong> {s['notes']}</aside>
               <footer class="slide-foot">
-                <span>First-Principles Signal OS · Frontier &amp; Startup Keynote (Dec 2026)</span>
+                <span>Industry &amp; Research Deck (Dec 2026)</span>
                 <span>Slide {idx} / {len(slides)}</span>
               </footer>
             </section>
@@ -1084,7 +1084,7 @@ def build_html() -> str:
     <div style="display:flex;gap:0.5rem;align-items:center">
       <a href="../index.html">← Signal OS</a>
       <a href="./index.html">9-Topic Technical Deck</a>
-      <strong style="margin-left:0.35rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem">FRONTIER &amp; STARTUP KEYNOTE</strong>
+      <strong style="margin-left:0.35rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem">INDUSTRY &amp; RESEARCH DECK</strong>
     </div>
     <div class="dots" id="dots"></div>
     <div style="display:flex;gap:0.45rem;align-items:center">

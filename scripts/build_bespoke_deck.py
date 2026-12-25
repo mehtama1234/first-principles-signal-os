@@ -138,7 +138,7 @@ def main() -> None:
             <div class="col">
               {_bar_svg(p['slug'])}
               <div class="card">
-                <div class="label">How to Test &amp; Disprove It</div>
+                <div class="label">What Would Prove This Wrong</div>
                 <p>{html.escape(disproof)}</p>
               </div>
             </div>
@@ -189,7 +189,7 @@ def main() -> None:
 <body>
   <div class="topbar">
     <strong>Nine Core Physical &amp; Data Principles</strong>
-    <div><a href="../index.html">← Back to Guide</a> · <a href="./frontier-keynote.html">Frontier &amp; Startup Keynote ↗</a> · <a href="../guide/evidence.html">Source Proof ↗</a></div>
+    <div><a href="../index.html">← Back to Guide</a> · <a href="./frontier-keynote.html">Industry &amp; Research Deck ↗</a> · <a href="../guide/evidence.html">Source Proof ↗</a></div>
   </div>
   <main class="deck">
     {"".join(slides_html)}

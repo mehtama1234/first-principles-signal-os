@@ -288,7 +288,7 @@ export function App() {
               className="sos-nav-btn"
               style={{ textDecoration: 'none', background: 'var(--sos-accent)', color: '#fff', borderColor: 'var(--sos-accent)', fontWeight: 600 }}
             >
-              Frontier &amp; Startup Keynote ↗
+              Industry &amp; Research Deck ↗
             </a>
             <a href="./decks/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               9-Pillar Deck ↗

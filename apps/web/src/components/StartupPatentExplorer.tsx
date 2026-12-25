@@ -16,7 +16,7 @@ const VERTICALS: StartupVertical[] = [
     id: 'energy',
     name: 'Energy & Cooling',
     leaders: 'Phaidra · Camus Energy',
-    verifiedSignal: '<10s liquid-cooling reaction (CoreWeave & Applied Digital, Mar 2026); +10–15% compute output; grid energy alliance w/ Google & NVIDIA (Dec 2026)',
+    verifiedSignal: '<10s liquid-cooling reaction (CoreWeave & Applied Digital, Mar 2026); +10–15% server output; grid energy alliance w/ Google & NVIDIA (Dec 2026)',
     problem: 'Large AI server halls heat up faster than old chillers react while power grids take years to expand.',
     limit: 'Feedback & Delay (3.081 extra bulge on tipping systems)',
     whiteSpace: 'Hard safety brakes over learned cooling and grid agents so sudden power drops never trip heat or breaker walls.',
@@ -57,7 +57,7 @@ const VERTICALS: StartupVertical[] = [
     name: 'Weather & Earth',
     leaders: 'Tomorrow.io · NVIDIA Earth-2 · WindBorne · Atmo · OroraTech',
     verifiedSignal: 'Tomorrow.io picked by NOAA for national forecast center (Sep 2026); NVIDIA Earth-2 open models (Jan 2026); OroraTech wildfire grid (Dec 2026)',
-    problem: 'Extreme storms and wildfires move faster and at finer local scales than old weather grids refresh.',
+    problem: 'Extreme storms and wildfires move faster and in smaller local areas than old weather grids refresh.',
     limit: 'Rare Extreme Events & Sensor Placement',
     whiteSpace: 'Physics-checked extreme-storm forecasts paired with smart sensor steering for balloons and satellites.',
     ipId: 'hard-wall-models',
@@ -81,7 +81,7 @@ interface IpDossier {
   cpc: string;
   density: string;
   priorArt: string;
-  wedge: string;
+  mechanism: string;
   proof: string;
 }
 
@@ -91,9 +91,9 @@ const IP_DOSSIERS: Record<string, IpDossier> = {
     shortLabel: 'Hard-Wall Models',
     title: 'Hard-Wall Fast Physics Models with Live Error Bounds',
     cpc: 'G06F 30/27 + G06N 3/04',
-    density: 'Wide-Open Space (Generic soft-penalty models are crowded; hard-wall + 8-anchor fast models are open)',
+    density: 'Unclaimed Area (Generic soft-penalty models are crowded; hard-wall + 8-anchor fast models are open)',
     priorArt: 'PatSnap Sep 2026 (81 records, +1,400% growth, 21% Top-5 share); Siemens WO2025023920A1 feeds walls as inputs instead of enforcing zero wall drift.',
-    wedge: 'Hard-wall structure + 8 smart anchor spots + live interior-vs.-wall error certificate.',
+    mechanism: 'Hard-wall structure + 8 smart anchor spots + live interior-vs.-wall error certificate.',
     proof: '877× lower wall error (58.18% → 0.0663%) + 25× less work at 0.63% error',
   },
   'safety-brakes': {
@@ -101,9 +101,9 @@ const IP_DOSSIERS: Record<string, IpDossier> = {
     shortLabel: 'Safety Brakes',
     title: 'Live Hard Safety-Brake Wrappers Over Learned AI Controllers',
     cpc: 'G05B 13/02 + G05B 9/02 + G06N 3/092',
-    density: 'Wide-Open Space (Unchecked learned controllers dominate; minimal-override safety wrappers are open)',
+    density: 'Unclaimed Area (Unchecked learned controllers dominate; minimal-override safety wrappers are open)',
     priorArt: 'Learned cooling agents and robot brains rely on soft penalties or blunt full-plant shutdown trips.',
-    wedge: 'Model-agnostic millisecond brake separating natural drift from motor push to guarantee 0 wall crossings.',
+    mechanism: 'Fast brake layer that works with any controller separating natural drift from motor push to guarantee 0 wall crossings.',
     proof: '0 wall crossings across 400 steps + exact separation of natural drift vs. motor push',
   },
   'self-checking-trackers': {
@@ -111,9 +111,9 @@ const IP_DOSSIERS: Record<string, IpDossier> = {
     shortLabel: 'Self-Checking Trackers',
     title: 'Self-Checking, Spike-Proof Sensor Blending for GPS-Free Nav & Plants',
     cpc: 'G01C 21/16 + G01S 19/49 + G05B 23/02',
-    density: 'Wide-Open Space (Fixed-setting trackers are crowded; live self-checking + spike rejection are open)',
+    density: 'Unclaimed Area (Fixed-setting trackers are crowded; live self-checking + spike rejection are open)',
     priorArt: 'Old fixed-setting trackers (e.g. US5051751A) grow overconfident under unexpected wind or load and ignore fresh sensor fixes.',
-    wedge: 'Live self-check alarm that keeps the tracker listening to fresh fixes + plain-distance spike rejection.',
+    mechanism: 'Live self-check alarm that keeps the tracker listening to fresh fixes + plain-distance spike rejection.',
     proof: '14× tighter lock (4.39 → 0.314) + 150× lower spike error',
   },
   'noise-proof-rules': {
@@ -121,9 +121,9 @@ const IP_DOSSIERS: Record<string, IpDossier> = {
     shortLabel: 'Noise-Proof Rules',
     title: 'Noise-Proof Live Rule Finding via Smooth Weighted Averages',
     cpc: 'G06F 17/18 + G05B 13/04 + G05B 23/02',
-    density: 'Wide-Open Space (Clean-data offline fits exist; noisy live factory-floor rule finding is open)',
+    density: 'Unclaimed Area (Clean-data offline fits exist; noisy live factory-floor rule finding is open)',
     priorArt: 'Subtracting noisy adjacent readings blows up 5% factory static into 1,000%+ rule errors.',
-    wedge: 'Shifts rate checks onto smooth bump averages in sliding windows to track live machine wear.',
+    mechanism: 'Shifts rate checks onto smooth bump averages in sliding windows to track live machine wear.',
     proof: '2,455× lower error (1,006.7% → 0.41% under 5% noise) + 13.7× sharper time-tone focus',
   },
 };
@@ -145,7 +145,7 @@ export function StartupPatentExplorer({ onJumpToLab }: { onJumpToLab?: () => voi
         </div>
         <div className="sos-row" style={{ gap: '0.45rem' }}>
           <a href="./decks/frontier-keynote.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
-            Open Keynote Deck ↗
+            Open Industry Deck ↗
           </a>
           {onJumpToLab && (
             <button type="button" className="sos-nav-btn" onClick={onJumpToLab}>
@@ -232,7 +232,7 @@ export function StartupPatentExplorer({ onJumpToLab }: { onJumpToLab?: () => voi
           </div>
           <div style={{ fontSize: '0.86rem', color: '#4A3728' }}><strong>Filing Density:</strong> {ip.density}</div>
           <div style={{ fontSize: '0.86rem', color: '#4A3728' }}><strong>Existing Filings Reviewed:</strong> {ip.priorArt}</div>
-          <div style={{ fontSize: '0.86rem', color: '#4A3728' }}><strong>What Can Be Patented:</strong> {ip.wedge}</div>
+          <div style={{ fontSize: '0.86rem', color: '#4A3728' }}><strong>What Can Be Patented:</strong> {ip.mechanism}</div>
           <div style={{ fontSize: '0.86rem', color: '#A84223', fontWeight: 700 }}>
             Measured Test Result: {ip.proof}
           </div>
