@@ -236,7 +236,7 @@ export function RadarView({
           <div className="sos-row" style={{ justifyContent: 'space-between', marginBottom: '0.5rem' }}>
             <div>
               <h3 style={{ margin: 0 }}>
-                RFC-001 Cross-Domain Limit Bridge · <span className="sos-mono">{selectedBridge.limit}</span>
+                Shared Physical Limit Across Fields · <span className="sos-mono">{selectedBridge.limit}</span>
               </h3>
               <p className="sos-muted" style={{ margin: '0.2rem 0 0', fontSize: '0.86rem' }}>
                 {selectedBridge.total_signals} signals across {selectedBridge.arena_count} arenas hit this exact physical/data limit.

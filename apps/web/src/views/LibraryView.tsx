@@ -300,7 +300,7 @@ export function LibraryView({
                 )}
               </div>
               <BoundaryNote>
-                <strong>Layer 1 · Everyday Words Answer:</strong> {activePacket.mml.question_and_purpose}{' '}
+                <strong>Plain Answer:</strong> {activePacket.mml.question_and_purpose}{' '}
                 {activePacket.mml.layer_1_plain_answer}
               </BoundaryNote>
               {activePacket.mml.answer_changing_condition && (

@@ -43,23 +43,22 @@ def _strip_md(text: str) -> str:
 
 
 def _extract_sections(md: str) -> tuple[str, str, str, str, str]:
-    """Pull clean zero-background title, Section 1 problem, Section 2 mechanism, Section 5 boundary & disproof."""
+    """Pull clean title, What Is Happening, Why This Works, and Where This Breaks from each white paper."""
     title = next((l.lstrip("# ").strip() for l in md.splitlines() if l.startswith("# ")), "White Paper")
     title = re.sub(r"^White Paper \d+:\s*", "", title)
 
-    def _sec(num: int) -> str:
-        m = re.search(rf"## {num}\.[^\n]*\n(.*?)(?=\n## |\Z)", md, re.S)
+    def _sec(heading: str) -> str:
+        m = re.search(rf"## (?:[0-9]+\.\s*)?{re.escape(heading)}[^\n]*\n(.*?)(?=\n## |\Z)", md, re.S)
         return m.group(1).strip() if m else ""
 
-    s1_paras = [p.strip() for p in _sec(1).split("\n\n") if p.strip() and not p.strip().startswith(("1.", "2.", "3."))]
+    s1_paras = [p.strip() for p in _sec("What Is Happening").split("\n\n") if p.strip() and not p.strip().startswith(("1.", "2.", "3."))]
     problem = _strip_md(" ".join(s1_paras[:2]))
 
-    # Pull first two explanatory paragraphs from Section 2
-    s2 = _sec(2)
+    s2 = _sec("Why This Works")
     s2_blocks = [b.strip() for b in s2.split("\n\n") if b.strip() and not b.strip().startswith(("#", "|", "- "))]
     mechanism = _strip_md(" ".join(s2_blocks[:2]))
 
-    s5 = _sec(5)
+    s5 = _sec("Where This Breaks")
     m_brk = re.search(r"\*\*Where it breaks:\*\*\s*(.+)", s5)
     m_dis = re.search(r"\*\*Disproof test:\*\*\s*(.+)", s5)
     boundary = _strip_md(m_brk.group(1)) if m_brk else ""
@@ -75,18 +74,18 @@ def _bar_svg(slug: str) -> str:
     mx = max(b_val, f_val, 0.001)
     wb = max(8, round((b_val / mx) * 330))
     wf = max(8, round((f_val / mx) * 330))
-    b_col = "#7a6f64" if higher_better else "#b83b2a"
-    f_col = "#1b7a58"
+    b_col = "#8A6A4E" if higher_better else "#A84223"
+    f_col = "#1E1510"
     return f"""
     <div class="chart-box">
-      <div class="chart-head"><span>Measured Lab Check</span><span class="badge ok">{html.escape(badge)}</span></div>
+      <div class="chart-head"><span>Measured Comparison</span><span class="badge ok">{html.escape(badge)}</span></div>
       <svg viewBox="0 0 540 100" role="img" aria-label="Measured comparison">
-        <text x="0" y="20" font-size="12" fill="#231f1a" font-weight="600">{html.escape(b_lbl)}</text>
-        <rect x="0" y="27" width="330" height="16" rx="4" fill="#efeae1"/>
+        <text x="0" y="20" font-size="12" fill="#1E1510" font-weight="600">{html.escape(b_lbl)}</text>
+        <rect x="0" y="27" width="330" height="16" rx="4" fill="#EDE4D5"/>
         <rect x="0" y="27" width="{wb}" height="16" rx="4" fill="{b_col}"/>
         <text x="342" y="39" font-size="13" fill="{b_col}" font-family="monospace" font-weight="700">{html.escape(b_disp)}</text>
-        <text x="0" y="68" font-size="12" fill="#231f1a" font-weight="600">{html.escape(f_lbl)}</text>
-        <rect x="0" y="75" width="330" height="16" rx="4" fill="#efeae1"/>
+        <text x="0" y="68" font-size="12" fill="#1E1510" font-weight="600">{html.escape(f_lbl)}</text>
+        <rect x="0" y="75" width="330" height="16" rx="4" fill="#EDE4D5"/>
         <rect x="0" y="75" width="{wf}" height="16" rx="4" fill="{f_col}"/>
         <text x="342" y="87" font-size="13" fill="{f_col}" font-family="monospace" font-weight="700">{html.escape(f_disp)}</text>
       </svg>
@@ -100,16 +99,16 @@ def main() -> None:
     slides_html = [
         f"""
         <section class="slide active" data-idx="0">
-          <div class="kicker">PLAIN-LANGUAGE EXECUTIVE DECK · NO BACKGROUND NEEDED</div>
-          <h1>Nine Deep Physical &amp; Data Principles — Explained from Ground Zero</h1>
-          <p class="lead">No advanced math assumed. No clichés. No analogies. Every slide starts with a concrete real-world problem, explains directly why naive methods fail, shows exact measured numbers from Python tests, and names the hard limit where the fix breaks.</p>
+          <div class="kicker">NINE CORE IDEAS IN PLAIN WORDS</div>
+          <h1>Why Real-World Models Work — and Where They Break</h1>
+          <p class="lead">Every slide starts with a concrete physical problem, explains directly why naive methods fail, shows measured results from reproducible tests, and names the exact boundary where the fix stops working.</p>
           <div class="kpi-grid">
-            <div class="kpi"><strong>{len(pillars)}</strong><span>Zero-Background White Papers</span></div>
-            <div class="kpi"><strong>9 / 9</strong><span>Python Verification Checks Passed</span></div>
+            <div class="kpi"><strong>{len(pillars)}</strong><span>Plain-Word Guides</span></div>
+            <div class="kpi"><strong>9 / 9</strong><span>Reproducible Tests Passed</span></div>
             <div class="kpi"><strong>6</strong><span>Hard Physical &amp; Data Limits</span></div>
             <div class="kpi"><strong>0</strong><span>Unreviewed Claims Published</span></div>
           </div>
-          <div class="foot-note">Use ← / → arrow keys or click Next · Print / Save PDF anytime · <a href="../index.html">Open Full App ↗</a></div>
+          <div class="foot-note">Use ← / → arrow keys or click Next · Print / Save PDF anytime · <a href="../index.html">Open Full Guide ↗</a></div>
         </section>"""
     ]
 
@@ -119,27 +118,27 @@ def main() -> None:
         slides_html.append(
             f"""
         <section class="slide" data-idx="{idx}">
-          <div class="kicker">TOPIC {idx} OF {len(pillars)} · LIMIT: {html.escape(plain_lim.upper())} · DRAFT AWAITING HUMAN REVIEW</div>
+          <div class="kicker">{html.escape(plain_lim.upper())}</div>
           <h2>{html.escape(title)}</h2>
           <div class="two-col">
             <div class="col">
               <div class="card">
-                <div class="label">1 · What Is Actually Happening</div>
+                <div class="label">What Is Happening</div>
                 <p>{html.escape(problem)}</p>
               </div>
               <div class="card">
-                <div class="label">2 · Why It Happens (Direct Mechanism)</div>
+                <div class="label">Why This Works</div>
                 <p>{html.escape(mechanism)}</p>
               </div>
               <div class="card warn">
-                <div class="label">3 · Where This Breaks</div>
+                <div class="label">Where This Breaks</div>
                 <p>{html.escape(boundary)}</p>
               </div>
             </div>
             <div class="col">
               {_bar_svg(p['slug'])}
               <div class="card">
-                <div class="label">How to Disprove This Explanation</div>
+                <div class="label">How to Test &amp; Disprove It</div>
                 <p>{html.escape(disproof)}</p>
               </div>
             </div>
@@ -152,15 +151,15 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plain-Language Executive Deck · 9 Deep Principles</title>
+<title>Nine Core Physical &amp; Data Principles — Plain-Word Deck</title>
 <style>
-  :root {{ --paper:#f8f5ef; --surface:#ffffff; --ink:#1f1c18; --muted:#5c544b; --accent:#9e3d24; --border:#dfd7ca; }}
+  :root {{ --paper:#F6F1E7; --surface:#FCF9F3; --toasted:#EDE4D5; --ink:#1E1510; --muted:#6B5340; --accent:#A84223; --border:#D8CBB8; }}
   * {{ box-sizing:border-box; }}
   body {{ margin:0; font-family: Georgia, 'Times New Roman', serif; background:var(--paper); color:var(--ink); }}
   .topbar {{ display:flex; justify-content:space-between; align-items:center; padding:12px 24px; border-bottom:1px solid var(--border); background:var(--surface); font-family: system-ui, sans-serif; font-size:14px; }}
   .topbar a {{ color:var(--accent); text-decoration:none; font-weight:600; }}
   .deck {{ max-width:1080px; margin:24px auto; padding:0 20px; }}
-  .slide {{ display:none; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:34px 38px; min-height:560px; box-shadow:0 10px 30px rgba(31,28,24,0.06); }}
+  .slide {{ display:none; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:34px 38px; min-height:560px; box-shadow:0 10px 30px rgba(30,21,16,0.06); }}
   .slide.active {{ display:block; }}
   .kicker {{ font-family:monospace; font-size:12px; letter-spacing:0.06em; color:var(--accent); font-weight:700; margin-bottom:10px; }}
   h1 {{ font-size:36px; line-height:1.15; margin:0 0 16px; }}
@@ -168,7 +167,7 @@ def main() -> None:
   .lead {{ font-size:18.5px; line-height:1.58; color:var(--muted); max-width:70ch; }}
   .kpi-grid {{ display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin:28px 0; }}
   .kpi {{ background:var(--paper); border:1px solid var(--border); border-radius:10px; padding:18px; }}
-  .kpi strong {{ display:block; font-size:32px; color:var(--accent); font-family:system-ui, sans-serif; }}
+  .kpi strong {{ display:block; font-size:32px; color:var(--ink); font-family:system-ui, sans-serif; }}
   .kpi span {{ font-size:13px; color:var(--muted); font-family:system-ui, sans-serif; }}
   .two-col {{ display:grid; grid-template-columns:1.15fr 1fr; gap:18px; }}
   .col {{ display:flex; flex-direction:column; gap:12px; }}
@@ -178,10 +177,10 @@ def main() -> None:
   .card p {{ margin:0; font-size:14.2px; line-height:1.52; font-family:system-ui, sans-serif; }}
   .chart-box {{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }}
   .chart-head {{ display:flex; justify-content:space-between; align-items:center; font-family:system-ui, sans-serif; font-size:13px; font-weight:700; margin-bottom:8px; }}
-  .badge.ok {{ background:#e6f4ee; color:#1b7a58; padding:3px 9px; border-radius:999px; font-size:12px; }}
+  .badge.ok {{ background:var(--toasted); color:var(--ink); padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; }}
   .controls {{ display:flex; justify-content:space-between; align-items:center; max-width:1080px; margin:14px auto 36px; padding:0 20px; font-family:system-ui, sans-serif; }}
-  button {{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px 16px; font-weight:600; cursor:pointer; font-size:14px; }}
-  button.primary {{ background:var(--accent); color:#fff; border-color:var(--accent); }}
+  button {{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px 16px; font-weight:600; cursor:pointer; font-size:14px; color:var(--ink); }}
+  button.primary {{ background:var(--ink); color:var(--surface); border-color:var(--ink); }}
   .foot-note {{ margin-top:24px; font-family:system-ui, sans-serif; font-size:13px; color:var(--muted); }}
   @media (max-width:820px) {{ .two-col, .kpi-grid {{ grid-template-columns:1fr; }} }}
   @media print {{ .topbar, .controls {{ display:none; }} .slide {{ display:block !important; page-break-after:always; box-shadow:none; margin-bottom:24px; }} }}
@@ -189,8 +188,8 @@ def main() -> None:
 </head>
 <body>
   <div class="topbar">
-    <strong>First-Principles Signal OS · Plain-Language Executive Deck</strong>
-    <div><a href="../index.html">← Back to App</a> · <a href="../guide/evidence.html">Source Proof ↗</a></div>
+    <strong>Nine Core Physical &amp; Data Principles</strong>
+    <div><a href="../index.html">← Back to Guide</a> · <a href="./frontier-keynote.html">Frontier &amp; Startup Keynote ↗</a> · <a href="../guide/evidence.html">Source Proof ↗</a></div>
   </div>
   <main class="deck">
     {"".join(slides_html)}

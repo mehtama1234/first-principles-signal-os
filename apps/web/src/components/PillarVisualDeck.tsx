@@ -138,17 +138,17 @@ export function PillarMeasuredChart({ slug }: { slug: string }) {
   const wBase = Math.max(6, Math.round((spec.baselineVal / maxV) * 340));
   const wFix = Math.max(6, Math.round((spec.fixVal / maxV) * 340));
 
-  const baseColor = spec.higherIsBetter ? '#8c7a6b' : '#c0392b';
-  const fixColor = '#1e7e5c';
+  const baseColor = spec.higherIsBetter ? '#8A6A4E' : '#A84223';
+  const fixColor = '#1E1510';
 
   return (
     <div className="sos-card" style={{ background: 'var(--sos-subtle)', padding: '0.9rem 1rem' }}>
       <div className="sos-row" style={{ justifyContent: 'space-between', marginBottom: '0.35rem' }}>
         <div>
           <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{spec.headline}</div>
-          <div className="sos-muted" style={{ fontSize: '0.8rem', marginTop: '0.1rem' }}>{spec.subtitle}</div>
+          <div className="sos-muted" style={{ fontSize: '0.8rem', marginTop: '0.1rem' }}>{spec.subtitle.replace(/^Lab \d+ · /, '')}</div>
         </div>
-        <span className="sos-pill ok">{spec.gainBadge}</span>
+        <span className="sos-pill" style={{ background: '#EDE4D5', color: '#1E1510', fontWeight: 700 }}>{spec.gainBadge}</span>
       </div>
 
       <svg
@@ -188,7 +188,7 @@ export function PillarSlideDeck({ pillar }: { pillar: LibraryPillar }) {
 
   const slides = [
     {
-      kicker: 'SLIDE 1 OF 5 · THE REAL PROBLEM (NO BACKGROUND ASSUMED)',
+      kicker: 'WHAT IS HAPPENING',
       title: pillar.title,
       body: (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -207,30 +207,30 @@ export function PillarSlideDeck({ pillar }: { pillar: LibraryPillar }) {
       ),
     },
     {
-      kicker: `SLIDE 2 OF 5 · BESPOKE DIAGRAM · ${plainLimit.toUpperCase()}`,
+      kicker: plainLimit.toUpperCase(),
       title: LIMIT_META[pillar.fundamental_limit]?.coreQuestion || plainLimit,
       body: <PillarBespokeDiagram slug={pillar.slug} fallbackLimit={pillar.fundamental_limit} />,
     },
     {
-      kicker: 'SLIDE 3 OF 5 · DIRECT MECHANISM (NO ANALOGIES, NO BUZZWORDS)',
-      title: 'What Changed and Why It Fixes the Bottleneck',
+      kicker: 'WHY THIS WORKS',
+      title: 'What Changed and Why It Fixes the Problem',
       body: (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.96rem', lineHeight: 1.55 }}>
           <div className="sos-card" style={{ background: 'var(--sos-subtle)', padding: '0.75rem' }}>
-            <strong>1. What actually changed:</strong> {pillar.why_ladder.what_changed}
+            <strong>What changed:</strong> {pillar.why_ladder.what_changed}
           </div>
           <div className="sos-card" style={{ background: 'var(--sos-subtle)', padding: '0.75rem' }}>
-            <strong>2. Why that fixes the bottleneck:</strong> {pillar.why_ladder.why_it_helps}
+            <strong>Why that works:</strong> {pillar.why_ladder.why_it_helps}
           </div>
           <div className="sos-card" style={{ background: 'var(--sos-accent-soft)', borderColor: 'var(--sos-accent)', padding: '0.75rem' }}>
-            <strong>3. Underlying physical / data limit ({plainLimit}):</strong> {pillar.why_ladder.why_that_matters}
+            <strong>Physical or data limit ({plainLimit}):</strong> {pillar.why_ladder.why_that_matters}
           </div>
         </div>
       ),
     },
     {
-      kicker: 'SLIDE 4 OF 5 · DETERMINISTIC LAB PROOF (EXACT MEASURED NUMBERS)',
-      title: pillar.lab ? `Verified in ${pillar.lab.lab_id}` : 'Measured Quantitative Comparison',
+      kicker: 'MEASURED TEST',
+      title: 'What Happened When We Tested It',
       body: (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
           <PillarMeasuredChart slug={pillar.slug} />
@@ -241,12 +241,12 @@ export function PillarSlideDeck({ pillar }: { pillar: LibraryPillar }) {
       ),
     },
     {
-      kicker: 'SLIDE 5 OF 5 · WHERE IT BREAKS & HOW TO DISPROVE IT',
-      title: 'Hard Boundaries and Falsifiable Test',
+      kicker: 'WHERE THIS BREAKS',
+      title: 'Boundaries and How to Disprove It',
       body: (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.96rem', lineHeight: 1.55 }}>
           <div className="sos-card" style={{ background: 'var(--sos-subtle)', padding: '0.8rem' }}>
-            <strong>Where this approach breaks:</strong> {pillar.boundary}
+            <strong>Where this stops working:</strong> {pillar.boundary}
           </div>
           <div className="sos-card" style={{ background: 'var(--sos-accent-soft)', borderColor: 'var(--sos-accent)', padding: '0.8rem' }}>
             <strong>Disproof test (what would prove this wrong):</strong> {pillar.why_ladder.disproof_test}

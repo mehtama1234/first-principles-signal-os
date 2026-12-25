@@ -153,14 +153,14 @@ export function LimitIllustration({
             />
             {/* Shaded areas */}
             <path d="M 14 62 L 14 96 C 48 96, 70 84, 96 62 Z" fill="var(--sos-accent)" opacity="0.16" />
-            <path d="M 96 62 C 122 40, 144 22, 166 28 C 186 34, 194 56, 206 62 Z" fill="#c0392b" opacity="0.22" />
+            <path d="M 96 62 C 122 40, 144 22, 166 28 C 186 34, 194 56, 206 62 Z" fill="#A84223" opacity="0.22" />
             <text x="14" y="16" fontSize="9" fill="var(--sos-muted)" fontFamily="monospace">
               BODE WATERBED · EQUAL AREA
             </text>
             <text x="20" y="84" fontSize="8" fill="var(--sos-accent)" fontFamily="monospace">
               - error (slow)
             </text>
-            <text x="128" y="48" fontSize="8" fill="#c0392b" fontFamily="monospace">
+            <text x="128" y="48" fontSize="8" fill="#A84223" fontFamily="monospace">
               + peak (fast)
             </text>
           </g>
@@ -176,16 +176,16 @@ export function LimitIllustration({
               <circle key={i} cx={cx} cy={cy} r="3.2" fill="var(--sos-accent)" />
             ))}
             {/* Unseen cliff */}
-            <line x1="132" y1="26" x2="132" y2="96" stroke="#c0392b" strokeWidth="1.6" strokeDasharray="3 3" />
-            <circle cx="174" cy="54" r="5" fill="none" stroke="#c0392b" strokeWidth="2.2" />
-            <text x="171" y="57" fontSize="9" fill="#c0392b" fontWeight="bold">?</text>
+            <line x1="132" y1="26" x2="132" y2="96" stroke="#A84223" strokeWidth="1.6" strokeDasharray="3 3" />
+            <circle cx="174" cy="54" r="5" fill="none" stroke="#A84223" strokeWidth="2.2" />
+            <text x="171" y="57" fontSize="9" fill="#A84223" fontWeight="bold">?</text>
             <text x="14" y="18" fontSize="9" fill="var(--sos-muted)" fontFamily="monospace">
               SEEN ISLAND vs. UNSEEN CLIFF
             </text>
             <text x="34" y="108" fontSize="8.5" fill="var(--sos-accent)" fontFamily="monospace">
               dense data
             </text>
-            <text x="140" y="108" fontSize="8.5" fill="#c0392b" fontFamily="monospace">
+            <text x="140" y="108" fontSize="8.5" fill="#A84223" fontFamily="monospace">
               no support
             </text>
           </g>
@@ -214,7 +214,7 @@ export function LimitIllustration({
             {/* Proxy score rising */}
             <path d="M 16 92 C 70 82, 130 50, 202 26" fill="none" stroke="var(--sos-accent)" strokeWidth="2.5" strokeDasharray="4 2" />
             {/* True goal rises then bends down (Goodhart cliff) */}
-            <path d="M 16 92 C 70 78, 114 44, 140 48 C 164 52, 182 76, 202 94" fill="none" stroke="#c0392b" strokeWidth="3" />
+            <path d="M 16 92 C 70 78, 114 44, 140 48 C 164 52, 182 76, 202 94" fill="none" stroke="#A84223" strokeWidth="3" />
             <line x1="138" y1="24" x2="138" y2="96" stroke="var(--sos-muted)" strokeWidth="1.2" strokeDasharray="2 2" />
             <text x="14" y="16" fontSize="9" fill="var(--sos-muted)" fontFamily="monospace">
               PROXY SCORE vs. TRUE OUTCOME
@@ -222,7 +222,7 @@ export function LimitIllustration({
             <text x="144" y="34" fontSize="8" fill="var(--sos-accent)" fontFamily="monospace">
               proxy ↑
             </text>
-            <text x="144" y="88" fontSize="8" fill="#c0392b" fontFamily="monospace">
+            <text x="144" y="88" fontSize="8" fill="#A84223" fontFamily="monospace">
               true goal ↓
             </text>
           </g>

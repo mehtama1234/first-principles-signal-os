@@ -17,10 +17,10 @@ function BlueprintFlowDiagram({ diagnosis }: { diagnosis: AdvisorResponse }) {
   const top = diagnosis.candidate_approaches[0];
   const exp = diagnosis.recommended_disproof_experiments[0];
   const stages = [
-    { k: '1 · Primary Limit', v: diagnosis.primary_limit, accent: true },
-    { k: '2 · Tested Mechanism', v: top ? top.title.slice(0, 34) + (top.title.length > 34 ? '…' : '') : '—', accent: false },
-    { k: '3 · Tradeoff Guard', v: diagnosis.secondary_limits[0] || 'boundary_constraint', accent: false },
-    { k: '4 · Disproof Gate', v: exp ? exp.experiment_id : 'verify_script', accent: true },
+    { k: 'Primary Limit', v: diagnosis.primary_limit, accent: true },
+    { k: 'Tested Mechanism', v: top ? top.title.slice(0, 34) + (top.title.length > 34 ? '…' : '') : '—', accent: false },
+    { k: 'Tradeoff Guard', v: diagnosis.secondary_limits[0] || 'boundary_constraint', accent: false },
+    { k: 'Break Test', v: exp ? exp.experiment_id : 'verify_script', accent: true },
   ];
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.5rem', margin: '0.35rem 0' }}>
@@ -89,10 +89,10 @@ export function AdvisorView({
     ];
 
     const steps: TaskStep[] = [
-      { label: '1 · Classify primary & secondary fundamental limits', state: 'done' },
-      { label: '2 · Retrieve cross-domain candidate mechanisms from SQLite graph', state: 'done' },
-      { label: '3 · Detect coupled-limit tradeoffs (e.g. Bode / reward hacking)', state: 'done' },
-      { label: '4 · Verify every citation ID & SHA-256 Disproof Lab receipt', state: 'done' },
+      { label: 'Identify primary & secondary limits', state: 'done' },
+      { label: 'Find matching mechanisms across fields', state: 'done' },
+      { label: 'Check for coupled-limit tradeoffs', state: 'done' },
+      { label: 'Attach verified sources & break-test proof', state: 'done' },
     ];
 
     const calls: ToolCall[] = [
