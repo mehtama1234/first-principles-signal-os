@@ -6,3 +6,6 @@ node_modules/
 dist/
 services/api/data/*.db
 .DS_Store
+
+# Private design kit checkout used by apps/web
+apps/web/vendor/

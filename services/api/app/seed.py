@@ -11,7 +11,7 @@ from .db import get_conn, init_db
 DEFAULT_CORPUS_ROOT = Path(
     os.environ.get(
         "SIGNAL_OS_CORPUS_ROOT",
-        "/home/antigravity/mehtama1234/eigensteve-concepts-research",
+        str(Path(__file__).resolve().parents[4] / "eigensteve-concepts-research"),
     )
 )
 

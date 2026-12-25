@@ -69,7 +69,7 @@
   ];
   var MOB_LEADERS = FOCUS_LEADERS.map(function (l, i) { return { n: l.n, label: '', value: '', x: l.x, y: l.y, z: l.z, dx: [26, 30, 34, 40][i], dy: [-60, -30, 30, 20][i], len: 8 }; });
   function drawMobile(ov, cr) {
-    var base = { cols: 8, G: 88, rows: floorRows('atlas-mep'), padL: 16, padR: 16, padTop: 120 };
+    var base = { cols: 8, G: 88, rows: floorRows('flagship'), padL: 16, padR: 16, padTop: 120 };
     var box = { l: 170, t: 150, w: 330, h: 250 };
     ov.innerHTML = Guide.floor(Object.assign({}, base, { leaders: null, detailBox: box, alt: 'Overview of the floor: 23 stations. A dashed box marks detail A around AtlasMEP.' }));
     cr.innerHTML = Guide.floor(Object.assign({}, base, { leaders: MOB_LEADERS, crop: box, cls: 'guide-crop', alt: 'Detail A at 2 times: AtlasMEP in rust with its two neighbours, four numbered leaders.' }));
@@ -77,10 +77,10 @@
   function drawFloor(el, opts) {
     opts = opts || {};
     if (opts.detail) opts.detailAt = [1104, -16];
-    el.innerHTML = Guide.floor({ detailAt: opts.detailAt, cols: 8, G: 88, rows: floorRows('atlas-mep'), leaders: opts.leaders === false ? null : FOCUS_LEADERS, padL: 16, padR: 16, padTop: opts.detail ? 70 : 120, extraR: opts.leaders === false ? 0 : 300, alt: 'Scale model of the factory floor: 23 ventures as stations in three rows on one plate, joined by the shared core. AtlasMEP is in focus.' });
+    el.innerHTML = Guide.floor({ detailAt: opts.detailAt, cols: 8, G: 88, rows: floorRows('flagship'), leaders: opts.leaders === false ? null : FOCUS_LEADERS, padL: 16, padR: 16, padTop: opts.detail ? 70 : 120, extraR: opts.leaders === false ? 0 : 300, alt: 'Scale model of the factory floor: 23 ventures as stations in three rows on one plate, joined by the shared core. AtlasMEP is in focus.' });
   }
   function legend(el) {
-    el.innerHTML = V.map(function (v) { var f = v.slug === 'atlas-mep'; return '<li><a href="venture.html?v=' + v.slug + '"' + (f ? ' class="focus"' : '') + '><span class="tg">' + String(v.n).padStart(2, '0') + '</span><span><span class="nm">' + esc(v.name) + '</span><span class="tm">' + esc(v.term) + '</span></span></a></li>'; }).join('') +
+    el.innerHTML = V.map(function (v) { var f = v.slug === 'flagship'; return '<li><a href="venture.html?v=' + v.slug + '"' + (f ? ' class="focus"' : '') + '><span class="tg">' + String(v.n).padStart(2, '0') + '</span><span><span class="nm">' + esc(v.name) + '</span><span class="tm">' + esc(v.term) + '</span></span></a></li>'; }).join('') +
       '<li><span style="display:flex;gap:10px;align-items:baseline;padding:4px 0;color:#54493f"><span class="tg mono" style="font-size:13px">··</span><span>Next venture<span class="tm">ghost · 0 measured yet</span></span></span></li>';
   }
 
@@ -137,7 +137,7 @@
     var i = V.indexOf(v), prev = V[(i - 1 + V.length) % V.length], next = V[(i + 1) % V.length];
     $('#vprev').href = 'venture.html?v=' + prev.slug; $('#vprev').textContent = '← ' + prev.name;
     $('#vnext').href = 'venture.html?v=' + next.slug; $('#vnext').textContent = next.name + ' →';
-    if (v.slug === 'atlas-mep') done(1);
+    if (v.slug === 'flagship') done(1);
     if (v.slug === 'mixcraft-materials' && store.get('t2ok')) { store.set('t2ok', null); done(2); }
   }
 

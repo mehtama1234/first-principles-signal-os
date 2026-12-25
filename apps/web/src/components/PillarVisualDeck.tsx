@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button } from '@mehtama1234/signal-desk-ui';
+import { Button } from '@house/design-kit';
 import { LibraryPillar } from '../api';
 import { LIMIT_META } from './LimitIllustration';
 import { PillarBespokeDiagram } from './PillarBespokeDiagram';

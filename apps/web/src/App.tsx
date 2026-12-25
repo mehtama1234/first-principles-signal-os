@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect, useState } from 'react';
-import '@mehtama1234/signal-desk-ui/fonts.css';
+import '@house/design-kit/fonts.css';
 import {
   BandFigure,
   BoundaryNote,
@@ -7,8 +7,8 @@ import {
   OpeningBand,
   StatusTag,
   UnitSquares,
-} from '@mehtama1234/signal-desk-ui';
-import { PanelBoundary } from '@mehtama1234/signal-desk-ui/editor';
+} from '@house/design-kit';
+import { PanelBoundary } from '@house/design-kit/editor';
 import { api, AdvisorResponse, CourseCatalog, ExperimentItem, FrontierLandscapeData, LibraryPillar, SignalAtom } from './api';
 import { CommandPalette, PaletteAction } from './components/CommandPalette';
 import { DeepWhyLadder } from './components/DeepWhyLadder';

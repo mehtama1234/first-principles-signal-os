@@ -39,14 +39,14 @@ jobs:
         with:
           path: first-principles-signal-os
 
-      - name: Checkout @mehtama1234/signal-desk-ui (when GH_PAT is configured)
+      - name: Checkout the private design kit (when DESIGN_KIT_REPO and GH_PAT are configured)
         id: ui-checkout
         continue-on-error: true
         uses: actions/checkout@v4
         with:
-          repository: mehtama1234/signal-desk-ui
+          repository: ${{ vars.DESIGN_KIT_REPO }}
           token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
-          path: signal-desk-ui
+          path: first-principles-signal-os/apps/web/vendor/design-kit
 
       - name: Setup Node 22
         if: steps.ui-checkout.outcome == 'success'
@@ -58,13 +58,13 @@ jobs:
         if: steps.ui-checkout.outcome == 'success'
         working-directory: first-principles-signal-os/apps/web
         env:
-          SIGNAL_DESK_UI_SRC: ${{ github.workspace }}/signal-desk-ui/src
+          DESIGN_KIT_SRC: ${{ github.workspace }}/first-principles-signal-os/apps/web/vendor/design-kit/src
         run: |
           npm ci || npm install
           npm run typecheck
           npm run build
 
-      - name: Skip notice when private signal-desk-ui token is not configured
+      - name: Skip notice when the private design kit is not configured
         if: steps.ui-checkout.outcome != 'success'
         run: |
-          echo "Note: @mehtama1234/signal-desk-ui is private. Live site is served from the gh-pages branch (deploy via 'make deploy-pages'), or add secret GH_PAT to enable cloud builds."
+          echo "Note: the design kit is private. Live site is served from the gh-pages branch (deploy via 'make deploy-pages'), or set variable DESIGN_KIT_REPO and secret GH_PAT to enable cloud builds."

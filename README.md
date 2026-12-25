@@ -1,6 +1,6 @@
 # First-Principles Signal OS (v2.0)
 
-One verifiable knowledge graph powering **6 flagship surfaces** built on [`@mehtama1234/signal-desk-ui`](https://github.com/mehtama1234/signal-desk-ui) (v0.4.0 — `/core`, `/charts`, `/editor`, `/flow`, `/agent`, `fonts.css`) unifying **35+ course & research repositories** (`411` MML packets, `92` deep surveys, `100+` pure-Python Zero-GPU labs, `182` cross-repo signals, `14` deterministic Disproof Lab benchmarks, and `24` synced NotebookLM Drive files):
+One verifiable knowledge graph powering **6 flagship surfaces** built on `@house/design-kit` (a private house design kit) (v0.4.0 — `/core`, `/charts`, `/editor`, `/flow`, `/agent`, `fonts.css`) unifying **35+ course & research repositories** (`411` MML packets, `92` deep surveys, `100+` pure-Python Zero-GPU labs, `182` cross-repo signals, `14` deterministic Disproof Lab benchmarks, and `24` synced NotebookLM Drive files):
 
 0. **Universal Course Atlas & Split-Pane Reading Studio** — Browse all 35+ course repos with `SplitPane` side-by-side layout (`MarkdownNote` deep survey left | 5-Rung Why-Ladder, SHA-256 provenance, Zero-GPU lab metrics & NotebookLM prompt right).
 1. **Frontier Signal Radar** — `HeatGrid` (Arena × Fundamental Limit), interactive `KnowledgeRings` cross-domain bridge graph with shortest-path finder, and `DiffViewer` visual Pulse Diff (`2026-11 → 2026-12`).

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { BoundaryNote, Button } from '@mehtama1234/signal-desk-ui';
-import { MessageBubble, TaskProgress } from '@mehtama1234/signal-desk-ui/agent';
-import type { AgentSource, Sentence, TaskItem, TaskStep, ToolCall } from '@mehtama1234/signal-desk-ui/agent';
+import { BoundaryNote, Button } from '@house/design-kit';
+import { MessageBubble, TaskProgress } from '@house/design-kit/agent';
+import type { AgentSource, Sentence, TaskItem, TaskStep, ToolCall } from '@house/design-kit/agent';
 import { AdvisorResponse } from '../api';
 import { LimitIllustration } from '../components/LimitIllustration';
 
