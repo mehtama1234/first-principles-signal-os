@@ -47,25 +47,39 @@ REFERENCE_SPLIT_RE = re.compile(
 )
 
 
-def audit_markdown(md: str) -> tuple[list[str], list[str], bool]:
-    """Return (jargon_hits, cliche_hits, has_why_question) for the plain-language body."""
+BANNED_GENERIC_HEADINGS = {
+    "why it works", "where it breaks", "introduction", "overview", "summary",
+    "conclusion", "background", "motivation", "key takeaways", "results",
+    "discussion", "methodology", "what happens when we run the numbers",
+    "tracing the cause step by step", "how to prove this explanation wrong",
+}
+
+
+def audit_markdown(md: str) -> tuple[list[str], list[str], bool, list[str]]:
+    """Return (jargon_hits, cliche_hits, has_why_question, generic_headings) for the plain-language body."""
     cut = REFERENCE_SPLIT_RE.split(md, maxsplit=1)[0]
     cut_no_code = re.sub(r"`[^`]+`", "", cut)
     low = cut_no_code.lower()
     j_hits = sorted({w for w in AUDIT_JARGON if re.search(r"\b" + re.escape(w) + r"\b", low)})
     c_hits = sorted({w for w in AUDIT_CLICHES if re.search(r"\b" + re.escape(w) + r"\b", low)})
     has_why = bool(re.search(r"(?i)\bwhy\b[^.\n]*\?", cut))
-    return j_hits, c_hits, has_why
+    gen_h = []
+    for line in cut.splitlines():
+        if line.startswith("## ") or line.startswith("### "):
+            h = line.lstrip("# ").strip().lower()
+            if h in BANNED_GENERIC_HEADINGS:
+                gen_h.append(line.lstrip("# ").strip())
+    return j_hits, c_hits, has_why, gen_h
 
 
 def main() -> None:
     files = sorted(CONTENT_DIR.rglob("*.md"))
     fails = 0
     for p in files:
-        j, c, w = audit_markdown(p.read_text(encoding="utf-8"))
-        if j or c or not w:
+        j, c, w, g = audit_markdown(p.read_text(encoding="utf-8"))
+        if j or c or not w or g:
             fails += 1
-            print(f"FAIL {p.relative_to(ROOT)} | jargon={j} | cliche={c} | why?={w}")
+            print(f"FAIL {p.relative_to(ROOT)} | jargon={j} | cliche={c} | why?={w} | generic_h={g}")
     print(f"AUDITED {len(files)} handcrafted .md files | fails={fails}")
     if fails:
         sys.exit(1)

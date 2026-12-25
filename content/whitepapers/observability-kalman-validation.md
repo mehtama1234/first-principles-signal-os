@@ -17,7 +17,7 @@ In a classic failure, the tracker reports 1-meter confidence while the real vehi
 
 ---
 
-## Why It Works
+## How Keeping Realistic Motion Doubt Forces a Tracker to Keep Listening to Fresh Sensors
 
 ### Why does zero model uncertainty make a tracker go blind?
 
@@ -37,13 +37,13 @@ A tracker that trusts its own formula over fresh GPS mirrors a model graded only
 
 ---
 
-## Where It Breaks
+## Where Even a Self-Checking Tracker Cannot Recover Unmeasured Directions
 
 Setting the unknown-push allowance too high makes the tracker trust noisy GPS too much, letting static shake the estimate. Standard straight-line trackers also struggle when motion bends sharply or when GPS glitches inject giant outlier jumps.
 
 ---
 
-## What Happens When We Run the Numbers
+## Measured Tracker Drift: Zero Motion Doubt vs. Live Self-Checked Doubt
 
 | What Was Tested | Overconfident Baseline (Zero Push Allowance) | Tuned Uncertainty Fix | Measured Result |
 | :--- | :--- | :--- | :--- |
@@ -52,7 +52,7 @@ Setting the unknown-push allowance too high makes the tracker trust noisy GPS to
 
 ---
 
-## Tracing the Cause Step by Step
+## Five-Step Cause Chain: From Zero Model Doubt to Ignoring Fresh GPS
 
 1. *Why did the zero-allowance tracker drift to 4.39 position error?* Its internal uncertainty collapsed to zero, causing it to ignore fresh GPS updates.
 2. *Why did its error-bar honesty score explode to 409,372.9?* The tracker kept shrinking its claimed error bars while actual drift grew larger every step.
@@ -62,13 +62,13 @@ Setting the unknown-push allowance too high makes the tracker trust noisy GPS to
 
 ---
 
-## How to Prove This Explanation Wrong
+## Exact Disproof Test for Tracker Overconfidence and Sensor Blind Spots
 
 Run a tracker with zero unknown-push allowance versus realistic push allowance on a vehicle pushed by small unmodeled wind. If zero allowance tracks closer and keeps error-bar honesty near 2.0, this explanation is wrong.
 
 ---
 
-## Source Files
+## Formal Names & Pinned Sources
 
 - **Transcript corpus:** `raw-material/youtube/transcripts/control-bootcamp/clean/` and `raw-material/youtube/transcripts/intro-to-data-science/clean/` (20 lectures).
 - **Validated lecture briefs:** `analysis/why-ladder/cb-016-observability.md`, `analysis/why-ladder/cb-018-kalman-filter.md`, `analysis/why-ladder/cb-021-kalman-filter-matlab.md`, `analysis/why-ladder/ids-001-overview.md`, `analysis/why-ladder/ids-011-cross-validation.md`, `analysis/why-ladder/ids-015-neural-networks-caveats.md`.

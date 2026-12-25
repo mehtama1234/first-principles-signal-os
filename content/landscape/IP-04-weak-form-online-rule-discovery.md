@@ -5,7 +5,7 @@
 
 ---
 
-## Why Does Just 5% Sensor Static Blow Up Live Rule Finding by Over 1,000%?
+## Why Does Small Sensor Static Blow Up Naive Live Rule Finding?
 
 Factory operators want short, human-readable physical rules pulled directly from live turbine, battery, pump, and robot readings so they can spot wear early without trusting unexplained software. To find a physical rule, you need to know how fast a quantity is changing from moment to moment.
 
@@ -13,7 +13,7 @@ The naive shortcut is subtracting each sensor reading from the one right before 
 
 ---
 
-## Why Moving Rate-of-Change Checks Onto Smooth Bump Averages Cuts Error 2,455×
+## Why Moving Rate-of-Change Checks Onto Smooth Bump Averages Cancels Sensor Static
 
 Instead of subtracting raw noisy readings at single instants, this design shifts the rate-of-change calculation onto smooth, gentle curves:
 

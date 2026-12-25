@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Two Server Rooms With the Exact Same Chip Count Cost Different Amounts and Resell Differently — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/gpu-compute-financing-neoclouds--bom-hardware-generations-and-oem-selection.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Gpu Compute Financing Neoclouds</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>Why Two Server Rooms With the Exact Same Chip Count Cost Different Amounts and <em>Resell Differently</em></h1>
+    <p class="lead">Counting the main computing chips in a server room leaves out roughly a quarter of the hardware bill and all of the physical limits that decide who can buy those servers later.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec boundary"><h2>Why Does Counting Chips Fail to Tell You What a Server Cluster Is Worth?</h2><p>Counting the main computing chips in a server room leaves out roughly a quarter of the hardware bill and all of the physical limits that decide who can buy those servers later.</p>
+<p>A flagship AI server holds more than computing chips. It needs system memory, networking cards, optical cables, switches, storage drives, power supplies, and cooling hardware. Those supporting parts, along with the builder&#x27;s warranty and the building&#x27;s cooling capacity, decide both the real upfront price and how much cash a lender can recover if the borrower stops paying.</p></section><section class="sec boundary"><h2>Why Underwriting by Headline Chip Count Breaks Down</h2><p>Lenders often size an equipment loan from a headline count, such as 512 or 256 top-tier computing chips. That shortcut hides three real-world failures before the racks even power on.</p>
+<p>First, raw chip count hides wide price swings in the rest of the server. Computing chips make up roughly 75 percent of a flagship server&#x27;s parts list. An eight-chip server from the 2022 generation costs \$200,000 to \$300,000 bare-bones, yet climbs to \$400,000 when fully outfitted with high-speed network cards, optics, switches, and storage. A newer eight-chip liquid-cooled server costs \$500,000 to \$600,000, and a 72-chip full-rack system runs roughly \$3 million. If a seller pads the parts list by 10 to 12.5 percent across 64 servers, the invoice rises by more than \$2 million. A loan that looked like 70 percent of value on paper becomes roughly 79 percent of true market value on day one.</p>
+<p>Second, advertised peak math speed misleads buyers about real work. Large grid-of-numbers multiplications account for 80 to 90 percent of AI training and answering work, yet different jobs hit different ceilings. Training runs hit the ceiling of raw chip math and chip-to-chip links. Live answering hits the ceiling of on-chip memory size and how fast data moves out of that memory, because every generated word must read the entire model plus the growing prompt history. Across generations from 2017 to 2026, on-chip memory speed jumped from 900 gigabytes per second to 22 terabytes per second, and chip-to-chip link speed jumped from 300 gigabytes per second to 3.6 terabytes per second. Two rooms with the same chip count but slower network links or smaller memory deliver very different real output.</p>
+<p>Third, heat and service contracts narrow who can buy the used hardware. Older data centers built before 2020 support 5 to 10 kilowatts per rack. A single newer eight-chip server pulls roughly 13 kilowatts, the next step up requires liquid cooling at 1,400 watts per chip, and a 72-chip rack pulls 120 to 600 kilowatts. Only a small share of buildings can supply that power and plumbing. At the same time, system memory holds resale value well, while standard processors, storage drives, and switches drop into the teens or lower. Server makers also differ sharply in buyer trust: top-tier enterprise builders with transferable four-hour onsite support resell roughly 18 percent higher than lesser-known makers, while makers facing accounting, related-party, or export-control indictments carry steep resale and contract risks.</p></section><section class="sec"><h2>Why Auditing the Full Parts List, Data Pipes, Heat Envelope, and Warranty Fixes the Root Limit</h2><p>Credit teams fix this failure by inspecting every line item on the parts list, the exact networking and memory tier, the cooling format, and whether the maker&#x27;s support contract legally transfers to a second-hand buyer.</p>
+<p>This audit works because it measures the actual physical and legal boundaries governing the hardware rather than a single marketing number. Verifying each line item catches 10 to 12.5 percent invoice markups before the 30-day purchase quote expires, protecting the lender&#x27;s day-one equity cushion. Checking on-chip memory speed, chip-to-chip links, and supported low-precision math formats confirms whether the servers can run modern workloads without sitting idle waiting for data. Checking whether the racks use standard air cooling or specialized liquid cooling, and whether a major builder&#x27;s warranty transfers on resale, measures how many outside buyers can physically host and service the racks in a forced sale.</p>
+<p>This bottoms out in a <strong>Hard Physical Boundary Law</strong>: on-chip memory speed, chip-to-chip link domains, 40 to 600 kilowatt rack cooling limits, and transferable builder warranties set hard physical and compatibility walls on both real cluster output and the pool of secondary buyers who can take over liquidated servers.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>Secondary-market resale limits stop mattering when a massive cloud giant buys custom-built racks straight from contract factories using its own cash and plans to run every server internally until end of life. Because no outside lender relies on forced-sale recovery, custom cooling and non-transferable warranties do not create loan-recovery loss. Debt-financed cloud firms do not have that cushion.</p>
+<p>To disprove this explanation, compare forced-sale recovery prices and time to sell for clusters with the exact same chip count across two groups: standard air-cooled servers from top-tier builders with transferable warranties versus custom liquid-cooled builds or servers with non-transferable warranties. If both groups sell at the same price and speed on the secondary market, the claim that parts, cooling boundaries, and transferable warranties govern collateral value is false.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Bill of Materials (BOM) Audit</td><td>Line-by-line inspection of all supporting parts, networking gear, and markups beyond raw chip count</td></tr><tr><td>Memory &amp; Interconnect Roofline (HBM / NVLink / InfiniBand)</td><td>The on-chip memory speed and chip-to-chip data pipes that set real computing speed rather than peak advertised TFLOPS</td></tr><tr><td>Dense vs. Sparsity TFLOPS (BF16 / FP8 / FP4)</td><td>Real math throughput across numeric precision formats without inflated 2:4 sparsity marketing numbers</td></tr><tr><td>SXM / HGX vs. PCIe Form Factors</td><td>Integrated baseboard chip modules versus older plug-in cards that are largely phased out after Hopper</td></tr><tr><td>OEM vs. ODM Supply Chain &amp; Warranty Transferability</td><td>Branded enterprise server makers (Dell, HPE, Lenovo, Supermicro) versus direct contract factories (Foxconn, Quanta, Wistron, Inventec), and whether support transfers to a second-hand buyer</td></tr><tr><td>Thermal Envelope (TDP / Direct Liquid Cooling)</td><td>Maximum rack power draw and cooling hardware (air vs. 40–600 kW liquid cooling) that restricts which buildings can host the servers</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Verified Upstream Survey:</strong> <code>gpu-compute-financing-neoclouds-concepts-research/research/deep-surveys/bom-hardware-generations-and-oem-selection.md</code></li><li><strong>Pinned Source SHA-256:</strong> <code>6d394fdc82b933d43e9f52fc6a3ba3873700dfa6c0aa1656ecdecfc8aa7ba472</code></li><li><strong>Upstream MML Packet:</strong> <code>gpu-compute-financing-neoclouds-concepts-research/mml/bom-hardware-generations-and-oem-selection.json</code></li><li><strong>Evidence Boundary:</strong> 2025 server maker revenue figures (Dell \$43.6B, Supermicro \$21.3B, HPE \$17.8B, Lenovo \$14.5B) cover total server, storage, and networking sales and do not by themselves guarantee the same resale premium on every individual chip model.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/gpu-compute-financing-neoclouds--bom-hardware-generations-and-oem-selection.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="gpu-compute-financing-neoclouds--colocation-power-and-deployment-schedule-risk.html">Next: Why a Power Delay or Building Rule Can… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/gpu-compute-financing-neoclouds-concepts-research/bom-hardware-generations-and-oem-selection.md</code></p>
+  </article>
+</main>
+</body>
+</html>

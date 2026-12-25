@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physical-World AI: Research Trajectory, Startup Landscape, and Open Patent Space (December 2026) — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/landscape-startup-sota-patent-landscape-2026.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Industry &amp; Patent Briefs</span>
+    <p class="eyebrow">First-Principles Physical &amp; Data Law</p>
+    <h1>Physical-World AI: Research Trajectory, Startup Landscape, and <em>Open Patent Space (December 2026)</em></h1>
+    <p class="lead">Software that predicts words can make a mistake and be corrected with one edit. Software that steers power plants, cooling loops, aircraft, factory robots, or chemical plants cannot. A <code>1%</code> mistake in a physical system can overheat a server rack, trip a power grid, or crash a vehicle.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Delayed Feedback &amp; Backward Credit" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · DELAYED FEEDBACK &amp; BACKWARD CREDIT</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When rewards arrive many steps late, updating each step from the next step&#x27;s estimate keeps credit sharp.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Timeline steps -->
+  <line x1="88" y1="196" x2="788" y2="196" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="120" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="290" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="460" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="630" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="776" cy="196" r="16" fill="#9b4019" stroke="#211a16" stroke-width="1.8"/>
+  <text x="92" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 1</text>
+  <text x="262" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 2</text>
+  <text x="432" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 3</text>
+  <text x="602" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 4</text>
+  <text x="728" y="232" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Late Outcome</text>
+  <!-- Backward credit propagation arcs -->
+  <path d="M768 176 Q702 126 638 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M622 176 Q540 126 468 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M452 176 Q370 126 298 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M282 176 Q200 126 128 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="276" y="118" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">← Step-by-step value updates carry late credit backward</text>
+  <text x="88" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Waiting for the final score blurs which early choice helped; local step updates pass credit back cleanly</text>
+
+</svg></figure>
+    <section class="sec boundary"><h2>Why Can Text Software Retry for Free While Physical Machines Break on a 1% Slip?</h2><p>Software that predicts words can make a mistake and be corrected with one edit. Software that steers power plants, cooling loops, aircraft, factory robots, or chemical plants cannot. A <code>1%</code> mistake in a physical system can overheat a server rack, trip a power grid, or crash a vehicle.</p>
+<p>In 2026, physical hardware and infrastructure spending surged:</p>
+<ul class="s2s-list"><li>The five largest AI infrastructure builders are forecast to spend <strong>$803 billion to $828 billion</strong> in total capital spending in 2026, while global 300mm chip-factory gear spending is projected to rise <strong>31%</strong> to <strong>$149 billion</strong> (Contrary Research, 2026).</li><li><strong>17 physical-AI robotics companies</strong> now hold valuations of <strong>$1 billion or more</strong> (roughly <strong>$61 billion</strong> combined), led by Skild AI (<strong>$14B+</strong>) and Physical Intelligence (<strong>$11.5B</strong>) (LeadWave, Nov 2026).</li><li>GPS jamming and spoofing now disrupt <strong>over 1,500 commercial flights every day</strong> — roughly five times early-2024 levels (R&amp;D World, Sep 2025).</li></ul>
+<p>Every one of these markets hits the same physical wall: <strong>classical step-by-step physics simulators are too slow for live decisions, while pure data-trained AI guesses break the moment real heat, wind, or weight shifts outside past recordings.</strong></p></section><section class="sec"><h2>Why Did Ten Years of Physics-AI Research Converge on Hard Walls and Live Self-Checks?</h2><p>Research across all six physical-AI industries has moved through five clear stages (2018 to 2028):</p>
+<ol class="s2s-olist"><li><strong>Full Grid Simulators (Classical):</strong> Break an object into millions of tiny boxes and solve balance laws step by step. Reliable, but hours or days per run.</li><li><strong>Pure Pattern Matching (Unexplained AI):</strong> Train a large network on past runs. Runs in milliseconds, but silently breaks physical conservation laws and fails on new shapes or extreme weather.</li><li><strong>Soft-Penalty Physics Networks (2019–2024):</strong> Add a gentle penalty score during training whenever the network breaks a physical rule. Faster to set up, yet our repeatable heat test (<code>lab09</code>) proves a hidden flaw: a tiny inside mismatch (<code>0.000589</code>) can still hide a <strong><code>58.18%</code></strong> real temperature error whenever wall boundaries are weighted weakly.</li><li><strong>Shape-to-Shape Learned Maps (2023–2026):</strong> Learn a reusable mapping rule that turns any new boundary shape or starting state directly into the full physical field (weather, airflow, heat). Runs <strong><code>1,000×</code> to <code>1,000,000×</code></strong> faster than full grid solvers, yet still struggles with sharp shocks, unseen walls, and long-horizon drift.</li><li><strong>Hard-Wall, Self-Checking Hybrids (2026–2028):</strong> Build physical laws, hard safety walls, and live error self-checks directly into the model and controller — so the system runs in milliseconds <strong>and</strong> raises an alarm or applies a hard brake before it can drift into unsafe territory.</li></ol></section><section class="sec"><h2>Why Do Six Physical Industries All Hit the Same Math Wall?</h2><h3>Energy, Grid, and Server-Hall Cooling Control</h3>
+<ul class="s2s-list"><li><strong>Why old tools fail:</strong> Gigawatt-scale AI server halls heat up faster than traditional chillers react, while local power grids take years to add new lines. Tightening control at one speed always pushes shaking into another speed (<code>lab07</code> proves a naturally tipping system forces a <strong><code>3.081</code></strong> extra bulge vs. <strong><code>0.013</code></strong> for a self-settling one).</li><li><strong>Active leaders:</strong></li><li><strong>Phaidra:</strong> Reads live rack power draw early to steer liquid-cooling units before heat builds up — cutting reaction delay from <strong>minutes to under 10 seconds</strong> in production with CoreWeave and Applied Digital (Mar 2026), and estimating <strong>10%–15% more monthly AI output</strong> without extra grid power by running cooling warmer (Dec 2026). Deployed Phaidra Prism with Aligned Data Centers (Sep 2026).</li><li><strong>Camus Energy:</strong> Connects flexible server-hall loads to local power utilities; joined the AI Energy Management Alliance alongside Google and NVIDIA (Dec 2026).</li><li><strong>Open commercial gap:</strong> Hardware-enforced safety brakes wrapped around learned cooling and grid agents, proving zero heat or breaker crossings even during sudden power drops.</li></ul>
+<h3>Industrial Sensing, Diagnostics, and GPS-Free Navigation</h3>
+<ul class="s2s-list"><li><strong>Why old tools fail:</strong> Rotating machinery wears out silently between inspections, and aircraft lose GPS across active jamming zones (<strong>1,500+ flights/day</strong>). Overconfident math trackers ignore fresh sensor fixes once their internal doubt shrinks too small (<code>lab08</code>: <strong><code>4.39</code></strong> drift vs. <strong><code>0.314</code></strong> when self-checked — a <strong><code>14×</code></strong> gap), and squared-error fits break under <code>10%</code> broken spikes (<code>lab03</code>: <strong><code>75.02%</code></strong> vs. <strong><code>0.50%</code></strong> — <strong><code>150×</code></strong>).</li><li><strong>Active leaders:</strong></li><li><strong>SandboxAQ (<code>AQNav</code>) &amp; Q-CTRL:</strong> Match local Earth magnetic readings to maps when GPS is jammed; SandboxAQ flight-tested <code>AQNav</code> on Northrop Grumman&#x27;s Lumberjack unmanned aircraft (Sep 2026); Q-CTRL demonstrated field magnetic navigation advantage (Apr 2025).</li><li><strong>Gecko Robotics (<code>$354M</code> raised, <code>$1.25B</code> valuation):</strong> Wall-climbing, crawling, and swimming inspection robots plus plant software; signed a <strong>$100M+ multi-year deal</strong> with NAES for U.S. power plants (Feb 2025) and partnered with Anduril on maritime manufacturing (Oct 2026).</li><li><strong>Augury:</strong> Continuous vibration and sound monitoring for factory machines.</li><li><strong>Open commercial gap:</strong> Self-checking sensor-blending engines that spot their own model drift live and stay immune to spiky broken sensors.</li></ul>
+<h3>Fast Engineering Simulation and Part Design</h3>
+<ul class="s2s-list"><li><strong>Why old tools fail:</strong> Designing a wing, turbine, battery pack, or chip cooler requires thousands of slow airflow and heat runs that stall scarce engineers. Soft-penalty models hide large real errors behind tiny inside scores (<code>lab09</code>: <strong><code>58.18%</code></strong> hidden error cut <strong><code>877×</code></strong> to <strong><code>0.0663%</code></strong> once wall limits are enforced), while fixed-grid compression blurs moving waves (<code>lab01</code>: <strong><code>20.11%</code></strong> vs. <strong><code>100%</code></strong> when following the wave).</li><li><strong>Active leaders:</strong></li><li><strong>PhysicsX:</strong> Pre-trained physics models claiming <strong><code>10,000×</code> to <code>1,000,000×</code></strong> speedup over classical grid tools, paired with embedded engineers (Contrary Research, 2026).</li><li><strong>Luminary Cloud:</strong> Fast cloud fluid solver plus large physics models; launched Private Cloud in Feb 2026.</li><li><strong>BeyondMath:</strong> Fast physics design engine claiming <strong><code>1,000×</code></strong> speedup for live engineering design.</li><li><strong>Open commercial gap:</strong> Hard-wall fast stand-in models that check only <code>8</code> smart anchor spots (<code>lab06</code>: <strong><code>25×</code></strong> less work at <strong><code>0.63%</code></strong> error) and attach a live error bound to every answer.</li></ul>
+<h3>Robotics, Drones, and Safe Motion</h3>
+<ul class="s2s-list"><li><strong>Why old tools fail:</strong> General robot brains trained on video and demonstrations struggle when box weights change, floors slip, or contact forces spike. Learned policies rarely guarantee hard collision or force limits under unexpected pushes, and mixing motor push with natural motion fails on new commands (<code>lab05</code>: <strong><code>1.616</code></strong> error vs. <strong><code>~0.0</code></strong> when separated).</li><li><strong>Active leaders:</strong></li><li><strong>Skild AI:</strong> Raised <strong>$1.4B</strong> (Jan 2026) at a <strong>$14B+</strong> valuation; reports <strong>$100M+ yearly sales</strong> across 60+ paying customers with its general robot brain.</li><li><strong>Physical Intelligence (<code>$11.5B</code>), Figure AI, NVIDIA Cosmos / Isaac GR00T:</strong> Building general robot control models and simulated training worlds.</li><li><strong>Open commercial gap:</strong> Lightweight, millisecond safety-brake layers sitting between any robot brain and its motors, guaranteeing zero wall or force crossings with minimal override.</li></ul>
+<h3>Weather, Climate, and Earth-System Forecasting</h3>
+<ul class="s2s-list"><li><strong>Why old tools fail:</strong> Extreme storms, wildfires, and wind shifts move faster and in smaller local areas than traditional supercomputer weather grids refresh. Pure data models blur rare, unprecedented storms because extreme events barely appear in past weather archives.</li><li><strong>Active leaders:</strong></li><li><strong>Tomorrow.io:</strong> Own weather satellites, radar, and AI forecasts; picked by <strong>NOAA</strong> for the U.S. national forecast center (Sep 2026).</li><li><strong>NVIDIA Earth-2</strong> (open weather models, Jan 2026), <strong>Atmo</strong>, <strong>WindBorne</strong>, <strong>Brightband</strong>, and <strong>OroraTech</strong> (space thermal wildfire detection deployed with Xcel Energy in Colorado, Dec 2026).</li><li><strong>Open commercial gap:</strong> Physics-checked extreme-storm forecasts paired with smart sensor steering (deciding <em>where</em> to send the next weather balloon or satellite look).</li></ul>
+<h3>Materials and Molecular Discovery</h3>
+<ul class="s2s-list"><li><strong>Why old tools fail:</strong> Finding a new battery liquid, carbon filter, or chip material takes 5–10 years of trial-and-error lab work. Software that predicts crystal stability often proposes materials that cost too much to make or break down under real operating heat.</li><li><strong>Active leaders:</strong></li><li><strong>CuspAI:</strong> Best-funded AI materials startup (<strong>$580M</strong> raised, estimated <strong>$3.0B–$5.6B</strong> valuation); launched its Materials Foundry (Jul 2026) with NVIDIA, Meta, Samsung, Hyundai, Henkel, and Applied Materials.</li><li><strong>Lila Sciences, Periodic Labs, Orbital Industries, SandboxAQ, Kebotix:</strong> Pairing computer molecule design with automated wet-lab testing.</li><li><strong>Open commercial gap:</strong> Rotation-locked 3D predictors tied directly to real lab break-tests so early trials convert into repeat factory orders.</li></ul></section><section class="sec"><h2>Why Patent Space Remains Wide Open Even as Filing Volume Surges</h2><p>Verified patent counts from the <strong>PatSnap Fluid-AI Dataset</strong> (published Sep 16, 2026; cut-off Aug 31, 2026; <code>81</code> published records across 2015–2026) show an unusually open window:</p>
+<ul class="s2s-list"><li><strong>Rapid Early Surge (<code>+1,400%</code>):</strong> Annual published filings rose from <strong><code>1</code> in 2021</strong> to <strong><code>15</code> in 2024</strong> (<code>+1,400%</code>), surged to <strong><code>36</code> in 2025</strong>, and reached <strong><code>15</code> in partial 2026</strong> (with an ~18-month publication lag still hiding recent filings).</li><li><strong>No Single Owner Yet:</strong> The <strong>top 5 owners hold only <code>21.0%</code></strong> of all <code>81</code> records, and the <strong>top 10 hold <code>33.3%</code></strong>. Two-thirds of all filings sit across small one- or two-patent entrants.</li><li><strong>Regional Imbalance:</strong> <strong><code>59</code> of <code>81</code> records</strong> were routed through Chinese offices, while Western industrial software leaders are only beginning to file (for example, <strong>Siemens Industry Software</strong>, <code>WO2025023920A1</code>, Jan 30, 2025).</li><li><strong>Technical Clustering:</strong> <strong><code>86.4%</code></strong> of records sit in digital numerical solvers (<code>G06F</code>) and <strong><code>85.2%</code></strong> in AI computing (<code>G06N</code>), with far thinner coverage in imaging (<code>G06T</code>, <code>12.3%</code>), computational chemistry (<code>G16C</code>, <code>9.9%</code>), and healthcare (<code>G16H</code>, <code>6.2%</code>).</li></ul>
+<div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Patent Area</th><th>Filing Density</th><th>What Is Already Crowded</th><th>Wide-Open Space to File Next</th></tr></thead><tbody><tr><td><strong>Fast Physics Solvers</strong> (<code>G06F</code> + <code>G06N</code>)</td><td>High / Crowded</td><td>Generic soft-penalty fluid and heat networks on fixed grids</td><td><strong>Hard-wall fast mapping models</strong> locking edge limits with live error bounds (<code>877×</code> lower wall error)</td></tr><tr><td><strong>Live Rule Finding from Noisy Sensors</strong> (<code>G06F</code> + <code>G05B</code>)</td><td>Low / Open</td><td>Offline curve fitting on clean synthetic runs</td><td><strong>Smooth weighted-average live rule finding</strong> immune to <code>5%+</code> static (<code>2,455×</code> lower error)</td></tr><tr><td><strong>Self-Checking Sensor Blending</strong> (<code>G01C</code> / <code>G01S</code> + <code>G06N</code>)</td><td>Emerging</td><td>Fixed-setting trackers and basic GPS fallback</td><td><strong>Live self-checking trackers</strong> that spot drift and reject <code>10%+</code> broken spikes (<code>14×–150×</code> gains)</td></tr><tr><td><strong>Safety Brakes for AI Controllers</strong> (<code>G05B 13/02</code> + <code>G06N</code>)</td><td>Wide Open</td><td>Unchecked learned policies for cooling, grids, and robots</td><td><strong>Millisecond hard safety-brake wrappers</strong> guaranteeing zero wall crossings over any AI planner</td></tr></tbody></table></div></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Plain Phrase Used Above</th><th>Formal Engineering or Patent Term</th></tr></thead><tbody><tr><td><strong>Soft-penalty physics network</strong></td><td>Physics-Informed Neural Network (PINN)</td></tr><tr><td><strong>Shape-to-shape learned map</strong></td><td>Neural Operator (Fourier Neural Operator / DeepONet)</td></tr><tr><td><strong>Smooth weighted-average rule finding</strong></td><td>Weak-Form SINDy (Sparse Identification of Nonlinear Dynamics)</td></tr><tr><td><strong>Smart anchor spots</strong></td><td>Discrete Empirical Interpolation Method (DEIM) hyper-reduction</td></tr><tr><td><strong>Hard safety-brake wrapper</strong></td><td>Control Barrier Function Quadratic Program (CBF-QP)</td></tr><tr><td><strong>Self-checking tracker</strong></td><td>Calibrated-Q Kalman Filter with Normalized Estimation Error Squared (NEES) audit</td></tr><tr><td><strong>Patent classes</strong></td><td><code>G06F</code> (numerical solvers), <code>G06N</code> (AI computing), <code>G05B</code> (control systems), <code>G01C</code>/<code>G01S</code> (navigation), <code>G16C</code> (computational chemistry)</td></tr></tbody></table></div>
+<h3>Verified Public Sources (Checked Dec 24, 2026)</h3>
+<ol class="s2s-olist"><li><strong>Contrary Research (2026):</strong> <em>PhysicsX Business Breakdown</em> (<code>$803B–$828B</code> AI CapEx, <code>$149B</code> 300mm fab spend, PhysicsX <code>10K–1M×</code> claims).</li><li><strong>Phaidra (Mar–Dec 2026):</strong> <em>CoreWeave &amp; Applied Digital Max-Q Liquid Cooling (<code>&lt;10s</code> delay)</em>; <em>Warmer Cooling (<code>+10%–15%</code> output)</em>; <em>Aligned Data Centers Phaidra Prism</em>.</li><li><strong>Camus Energy (Dec 10, 2026):</strong> <em>AI Energy Management Alliance with Google &amp; NVIDIA</em>.</li><li><strong>R&amp;D World (Sep 2025) / SandboxAQ (Sep 2026) / Q-CTRL (Apr 2025):</strong> <em>1,500+ daily GPS-jammed flights; AQNav Lumberjack UAS test; magnetic navigation field advantage</em>.</li><li><strong>Gecko Robotics / Tracxn (Feb 2025 – Dec 2026):</strong> <em><code>$354M</code> raised, <code>$1.25B</code> valuation, <code>$100M+</code> NAES deal, Anduril partnership</em>.</li><li><strong>LeadWave (Nov 2026) / Automate (Jan 2026):</strong> <em>17 physical-AI unicorns (<code>$61B</code> combined), Skild <code>$14B+</code> / <code>$100M+</code> ARR, Physical Intelligence <code>$11.5B</code></em>.</li><li><strong>NOAA (Sep 2026) / NVIDIA (Jan 2026):</strong> <em>Tomorrow.io EPIC selection; NVIDIA Earth-2 open weather models; OroraTech Xcel Energy deployment</em>.</li><li><strong>New Market Pitch (Dec 2026):</strong> <em>CuspAI (<code>$580M</code> raised, <code>$3.0B–$5.6B</code> est. valuation, Materials Foundry partners)</em>.</li><li><strong>PatSnap Research (Sep 16, 2026):</strong> <em>PINN Fluid Simulation Patents</em> (<code>81</code> records, <code>+1,400%</code> 2021–2024, <code>21.0%</code> top-5 share, <code>59/81</code> CN, <code>G06F</code> <code>86.4%</code>, <code>G06N</code> <code>85.2%</code>, Siemens <code>WO2025023920A1</code>).</li><li><strong>Deterministic Verification Labs:</strong> <code>labs/lab01</code> through <code>labs/lab09</code> (<code>15/15</code> PASS in <code>labs/run_all_labs.py</code>).</li></ol></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/landscape-startup-sota-patent-landscape-2026.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="wp-dmd-koopman-linear-lifting.html">Next: Why Separating Natural Drift From Motor… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/landscape/STARTUP-SOTA-PATENT-LANDSCAPE-2026.md</code></p>
+  </article>
+</main>
+</body>
+</html>

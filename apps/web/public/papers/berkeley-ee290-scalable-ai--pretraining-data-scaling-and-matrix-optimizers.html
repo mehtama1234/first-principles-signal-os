@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Teams Train Smaller Models Far Longer Than Classic Scaling Rules Say — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/berkeley-ee290-scalable-ai--pretraining-data-scaling-and-matrix-optimizers.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Berkeley Ee290 Scalable Ai</span>
+    <p class="eyebrow">Few Measurements and Broken Readings</p>
+    <h1>Why Teams Train Smaller Models Far Longer Than Classic <em>Scaling Rules Say</em></h1>
+    <p class="lead">Classic scaling rules balanced model size and training length to minimize one thing: the one-time bill for pre-training. That formula recommends roughly <strong>20 word-pieces per weight</strong>. Today, frontier labs routinely break that rule by training compact models on <strong>1 to 15+ trillion word-pieces</strong>—pushing the ratio <strong>100x to 10,000x</strong> higher.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Six Physical Laws · From Sensor Stream to Hard Hardware Safety" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">SIX PHYSICAL LAWS · FROM SENSOR STREAM TO HARD HARDWARE SAFETY</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Every real-world failure across physics, control, sensing, and AI chips maps back to six hard physical laws.</text>
+  
+  <rect x="24" y="68" width="832" height="262" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="40" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="58" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ride With the Wave</text><text x="58" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Moving coordinates</text><rect x="312" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Average Static Away</text><text x="330" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Smooth bump curves</text><rect x="584" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ignore Broken Spikes</text><text x="602" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Plain distance fit</text><rect x="40" y="198" width="256" height="96" rx="6" fill="#3a2e26" stroke="#9b4019" stroke-width="1.6"/><text x="58" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#fbf8f2">Pin Physical Walls</text><text x="58" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#e3b98f">Zero whole-bar shift</text><rect x="312" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Brake Before Limits</text><text x="330" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Hard safety margin</text><rect x="584" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Keep Trackers Honest</text><text x="602" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Live doubt self-check</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does training a smaller model on far more clean text beat the classic training-only recipe?</h2><p>Classic scaling rules balanced model size and training length to minimize one thing: the one-time bill for pre-training. That formula recommends roughly <strong>20 word-pieces per weight</strong>. Today, frontier labs routinely break that rule by training compact models on <strong>1 to 15+ trillion word-pieces</strong>—pushing the ratio <strong>100x to 10,000x</strong> higher.</p>
+<p>Two real-world forces explain the shift. First, answering billions of live user requests costs far more over a model&#x27;s life than training it once, and every answer scales directly with model size. Second, modern pre-training runs already burn <strong>4 to 40 trillion word-pieces</strong>, running straight into the finite supply of fresh, high-signal human text.</p></section><section class="sec boundary"><h2>Why Training-Only Formulas and Repeated Text Break Down</h2><p>Minimizing only upfront training compute ignores everything that happens after launch:</p>
+<ul class="s2s-list"><li><strong>Lifetime answering cost dominates:</strong> Total lifecycle compute equals upfront training cost plus live answering cost across all users and repeated reasoning tries. A giant model that minimized training cost forces every future user query—and every multi-attempt reasoning check—to pay a heavy per-word tax. Validations across <strong>more than 100 models</strong>, <strong>12 compute levels</strong>, and <strong>8 tested tasks</strong> show that classic training-only checkpoints behave inconsistently once test-time answering compute is counted, while smaller overtrained models improve steadily.</li><li><strong>Stale repeats lose value fast:</strong> Classic formulas assume every training word-piece is a fresh draw from an infinite pool. In reality, repeating identical or low-diversity text gives rapidly shrinking gains compared to clean, deduplicated text balanced across web pages, code, math, books, and papers.</li><li><strong>Uneven weight updates:</strong> Standard update rules adjust each single weight on its own, ignoring the two-dimensional table shape of neural layers. As a result, updates collapse onto a few loud directions while under-training quieter ones.</li></ul></section><section class="sec"><h2>Why Serving-Aware Overtraining, Clean Curation, and Number-Grid Updates Fix the Root Limit</h2><p>Modern pre-training confronts the core limit—<strong>Few Measurements and Broken Readings</strong> (<code>sample_support</code>)—by aligning compute budgets, data freshness, and update geometry:</p>
+<ol class="s2s-olist"><li><strong>Minimize total lifetime compute:</strong> Training a smaller model far longer pays more upfront so every billion future user answers costs proportionally less.</li><li><strong>Curate fresh multi-stage data:</strong> Strict deduplication, quality filtering, domain mixing, and clean synthetic textbooks and math problems stretch finite unique data across <strong>4 to 40 trillion word-pieces</strong>, followed by high-quality late-stage tuning.</li><li><strong>Equalize updates across table directions:</strong> Newer table-aware weight-update rules balance step sizes across every direction of a weight table and cut random minibatch noise, reaching lower prediction error—provided comparisons are checked against fairly tuned standard baselines.</li></ol>
+<p>Crucially, data quality still dominates: no clever update rule can rescue a small pool of noisy, duplicated text.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Answer-changing condition:</strong> Training a smaller model far past <strong>20 word-pieces per weight</strong> only saves total compute when cumulative live answering demand is large compared to training volume, and it degrades once unique high-signal data runs dry and turns into repetitive loops.</p>
+<p><strong>How to disprove this explanation:</strong> Train a model for a one-off offline experiment with almost zero live answering queries after training. If overtraining far past <strong>20 word-pieces per weight</strong> still cuts total combined compute—or if repeating the same tiny text pool matches fresh deduplicated text—then this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Chinchilla Scaling Law ($D \approx 20N$)</td><td>Training-only compute-optimal ratio balancing parameter count $N$ and training tokens $D$ without counting serving cost</td></tr><tr><td>Inference-Aware &amp; $T^2$ Scaling Laws</td><td>Minimizing combined training plus serving and test-time <code>pass@k</code> compute ($6ND + 2N \cdot D_{\text{inf}}$) (<code>arXiv:2604.01411</code>)</td></tr><tr><td>Repetition Decay &amp; Sample Support</td><td>Diminishing marginal information from repeating duplicate tokens once unique high-signal corpora are exhausted</td></tr><tr><td>Muon &amp; MARS-M Matrix Optimizers</td><td>Preconditioning 2D weight gradients via approximate orthogonalization (Newton-Schulz) and minibatch variance reduction (<code>arXiv:2411.10438</code>, <code>arXiv:2510.21800</code>)</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>research/deep-surveys/pretraining-data-scaling-and-matrix-optimizers.md</code></li><li><strong>Source SHA-256:</strong> <code>4d3ffa9f7443367c8799388b20b8b77d8d266a79ce5c1d48ba1b84113035e52a</code></li><li><strong>Citations:</strong> UC Berkeley EE 290/194 Fall 2026 (<code>raw-material/auto-ingested/lecture8.txt</code>, <code>lecture9.txt</code>, <code>lecture10.txt</code>), Sardana et al. (2024/2025), $T^2$ Scaling Laws (<code>arXiv:2604.01411</code>, Apr 2026), MARS / MARS-M (<code>arXiv:2411.10438</code>, <code>arXiv:2510.21800</code>), <code>arXiv:2605.06654</code> (May 2026).</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/berkeley-ee290-scalable-ai--pretraining-data-scaling-and-matrix-optimizers.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="berkeley-ee290-scalable-ai--roofline-io-and-kernel-tiling.html">Next: Why Cutting Math Operations Often Leaves… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/berkeley-ee290-scalable-ai-concepts-research/pretraining-data-scaling-and-matrix-optimizers.md</code></p>
+  </article>
+</main>
+</body>
+</html>

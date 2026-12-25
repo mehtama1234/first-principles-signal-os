@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Sharing One Valve Between Production and Safety Needs a Fast Switch and Live Memory Tracking — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/apmonitor-interactive-control-engineering--override-constraint-safety-control.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Apmonitor Interactive Control Engineering</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>Why Sharing One Valve Between Production and <em>Safety Needs a Fast Switch and Live Memory Tracking</em></h1>
+    <p class="lead">Industrial plants earn their highest margin right next to physical limits—maximum compressor head, highest safe furnace tube temperature, or peak turbine temperature—and suffer violent trips or hardware destruction just past those limits. Backing far away from every limit wastes capacity all day long.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Speed-Shaking Tradeoff &amp; Millisecond Safety Brake" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · SPEED-SHAKING TRADEOFF &amp; MILLISECOND SAFETY BRAKE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Quieting slow wobble on a tipping system forces shaking elsewhere; a hard safety brake trims commands before the wall.</text>
+  
+  <rect x="24" y="70" width="440" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">SPEED-SHAKING TRADEOFF · PUSH DOWN HERE, BULGE THERE</text>
+  <line x1="56" y1="204" x2="438" y2="204" stroke="#211a16" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="366" y="196" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">1× neutral line</text>
+  <!-- Waterbed curve: pushed below 1 on left, bulges above 1 in middle -->
+  <path d="M56 266 C120 264 168 258 210 204 C252 146 284 114 328 148 C362 174 396 198 438 202" fill="none" stroke="#9b4019" stroke-width="2.6"/>
+  <path d="M56 204 L56 266 C120 264 168 258 210 204 Z" fill="rgba(58,46,38,0.10)"/>
+  <path d="M210 204 C252 146 284 114 328 148 C362 174 396 198 438 202 L438 204 Z" fill="rgba(155,64,25,0.14)"/>
+  <text x="66" y="250" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#211a16">Slow wobble</text>
+  <text x="66" y="263" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#211a16">pushed down</text>
+  <text x="242" y="128" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Mandatory</text>
+  <text x="242" y="142" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">shaking bulge</text>
+  <text x="56" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Slow disturbance → Fast disturbance</text>
+
+  <rect x="484" y="70" width="372" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="500" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">MILLISECOND SAFETY BRAKE · ZERO WALL BREACH</text>
+  <!-- Hard physical wall -->
+  <rect x="782" y="114" width="16" height="170" fill="#211a16"/>
+  <text x="720" y="128" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#211a16">Hard wall</text>
+  <!-- Unsafe command trajectory crossing wall -->
+  <path d="M510 246 Q650 220 822 152" fill="none" stroke="#8f7d69" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Safe trimmed trajectory curving along wall -->
+  <path d="M510 246 Q670 222 764 176 Q774 166 774 126" fill="none" stroke="#9b4019" stroke-width="2.8"/>
+  <circle cx="712" cy="198" r="5" fill="#9b4019"/>
+  <text x="520" y="176" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Unchecked guess crosses wall</text>
+  <text x="520" y="280" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Brake trims only the unsafe push</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does running close to a profitable plant limit require a fast safety switch instead of a wide safety margin?</h2><p>Industrial plants earn their highest margin right next to physical limits—maximum compressor head, highest safe furnace tube temperature, or peak turbine temperature—and suffer violent trips or hardware destruction just past those limits. Backing far away from every limit wastes capacity all day long.</p>
+<p>Instead, plants let two controllers share a single valve: a normal production controller that pushes output, and a dedicated safety guard that watches the hard equipment limit. In a centrifugal compressor, throttling flow too low pushes the machine past its surge line into violent flow reversal and pressure pounding. The moment the compressor nears that surge line, a safety guard takes over the recycle valve and opens it to save the rotor.</p></section><section class="sec boundary"><h2>Why Idle Safety Loops Fail When an Emergency Finally Hits</h2><p>Sharing one valve between two goals hits two subtle traps governed by <strong>Hard Physical Boundary Law</strong>:</p>
+<ul class="s2s-list"><li><strong>Idle memory buildup:</strong> While the compressor is running safely away from surge, the safety guard is unselected, yet its measured reading sits far from its trip line. If its internal error memory keeps accumulating while idle, it winds all the way to an extreme rail. When a real surge emergency finally arrives, the safety guard wastes precious seconds unwinding that stale memory before the valve actually moves.</li><li><strong>Unmatched split-range handoffs:</strong> When one command span from 0% to 100% drives two opposite valves—such as a cooling valve across 0% to 50% and a heating valve across 50% to 100%—poor gain matching or no center deadband makes the two valves hunt back and forth or fight by heating and cooling at the same time.</li></ul></section><section class="sec"><h2>Why Instant Selectors, Live Valve Tracking, and Smooth Barrier Filters Fix the Limit</h2><p>Three predictable, rule-based guards keep high-value equipment inside its physical envelope without sacrificing normal output:</p>
+<ul class="s2s-list"><li><strong>High- or low-select gates:</strong> A fast selector compares the production command and the safety command at every millisecond and immediately passes whichever command keeps the plant on the safe side (such as opening an anti-surge recycle valve or cutting jet-engine fuel at peak turbine temperature).</li><li><strong>Track the actual selected valve:</strong> Feeding the real selected valve position back into every competing controller&#x27;s memory keeps the idle safety guard aligned with the valve at all times. When an emergency hits, takeover is instant and smooth with zero unwind lag.</li><li><strong>Smooth multivariable safety filters:</strong> On complex, curving machines—including multi-coil fusion plasmas or multi-axis robots—a continuous safety filter computes the smallest bend to any normal command that keeps the system inside its safe region, slowing approach speed smoothly as the boundary nears instead of slamming hard at the last millisecond.</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>Neither a fast selector gate nor a continuous safety filter can save a machine if the shared valve lacks the physical capacity to arrest an upset once the braking margin is too narrow, or if the safety sensor itself fails. Independent hardwired shutdown trips remain mandatory underneath all software selectors.</p>
+<p><strong>Disproof test:</strong> Throttle downstream flow on a centrifugal compressor protected by a flow-production loop and an anti-surge recycle selector. If the compressor still enters violent surge swings with the selector active—or if removing live valve-position feedback from the idle anti-surge loop causes zero delay during takeover—then this explanation fails.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Technical Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Override / Auctioneering Selector (<code>min</code> / <code>max</code>)</td><td>A fast gate handing a shared valve to whichever controller keeps the plant inside its safe envelope</td></tr><tr><td>External Reset Feedback</td><td>Feeding the actual selected valve position back into idle controllers so their internal memory never winds up</td></tr><tr><td>Split-Range Control (0–50% / 50–100%)</td><td>Dividing one controller output across two complementary actuators with gain matching and a center deadband</td></tr><tr><td>Compressor Anti-Surge Override</td><td>Opening a recycle valve the instant flow approaches the surge limit to stop destructive flow reversal</td></tr><tr><td>Control Barrier Function (CBF-QP, $\dot{h} + \alpha(h) \ge 0$)</td><td>A smooth multivariable safety filter that bends any nominal command just enough to guarantee forward safety invariance</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Survey Source:</strong> <code>research/deep-surveys/override-constraint-safety-control.md</code></li><li><strong>Source SHA-256:</strong> <code>d89925246abcf915c0d5eb0c6654e3498180c04f242559efa3918efdf91caf26</code></li><li><strong>Inspection Scope:</strong> <code>selected_sections_read</code> (Volumes 4, 18, 20; Ames et al. 2019; Degrave et al. 2022; Åström 2000)</li><li><strong>Evidence Boundary:</strong> Override selectors and barrier filters cannot guarantee safety under severe actuator saturation or unmodeled sensor faults; independent hardware trips remain mandatory.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/apmonitor-interactive-control-engineering--override-constraint-safety-control.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="apmonitor-interactive-control-engineering--practical-pid-anti-windup.html">Next: Why a Maxed-Out Valve Makes Standard… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/apmonitor-interactive-control-engineering-concepts-research/override-constraint-safety-control.md</code></p>
+  </article>
+</main>
+</body>
+</html>

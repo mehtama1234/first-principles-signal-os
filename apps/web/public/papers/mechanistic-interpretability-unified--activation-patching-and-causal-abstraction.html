@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proving Which Internal Step Actually Drives an AI Answer — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/mechanistic-interpretability-unified--activation-patching-and-causal-abstraction.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Mechanistic Interpretability Unified</span>
+    <p class="eyebrow">Feedback and Delay</p>
+    <h1>Proving Which Internal Step Actually Drives <em>an AI Answer</em></h1>
+    <p class="lead">An AI model produces an answer by passing lists of numbers through many stacked layers across every word in a sentence. Many internal parts light up at the same time as the right answer appears. Some of those parts truly carry the deciding signal. Others only move alongside it without affecting the final word at all.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Causal Intervention vs. Bystander Correlation" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · CAUSAL INTERVENTION VS. BYSTANDER CORRELATION</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Only changing an internal step and measuring whether the answer flips separates real causes from coincidence.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Input -->
+  <rect x="54" y="160" width="132" height="68" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <text x="74" y="199" font-family="'Inter Tight',sans-serif" font-size="13.5" font-weight="500" fill="#211a16">Input Prompt</text>
+
+  <!-- Top path: True causal pathway -->
+  <line x1="186" y1="178" x2="296" y2="136" stroke="#9b4019" stroke-width="2.4"/>
+  <rect x="300" y="106" width="248" height="64" rx="6" fill="rgba(155,64,25,0.12)" stroke="#9b4019" stroke-width="1.8"/>
+  <text x="318" y="132" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">CAUSAL PATHWAY</text>
+  <text x="318" y="154" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Swapping this flips the output</text>
+  <line x1="548" y1="138" x2="664" y2="178" stroke="#9b4019" stroke-width="2.4"/>
+
+  <!-- Bottom path: Shortcut / bystander -->
+  <line x1="186" y1="210" x2="296" y2="252" stroke="#8f7d69" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <rect x="300" y="220" width="248" height="64" rx="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="318" y="246" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">BYSTANDER CORRELATION</text>
+  <text x="318" y="268" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Looks active · zero real effect</text>
+  <line x1="548" y1="252" x2="664" y2="210" stroke="#8f7d69" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+  <!-- Output -->
+  <rect x="668" y="160" width="156" height="68" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="688" y="199" font-family="'Inter Tight',sans-serif" font-size="13.5" font-weight="500" fill="#fbf8f2">Verified Output</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Can Watching Internal Signals Never Prove Which Step Actually Made the Decision?</h2><p>An AI model produces an answer by passing lists of numbers through many stacked layers across every word in a sentence. Many internal parts light up at the same time as the right answer appears. Some of those parts truly carry the deciding signal. Others only move alongside it without affecting the final word at all.</p>
+<p>To prove which internal step actually drives the answer, you must test it with a controlled swap. Take two normal sentences that differ in only one key word and therefore flip the right answer. Run the second sentence, copy one internal number list from the first run into a single spot, and measure how much of the answer gap shifts back.</p></section><section class="sec boundary"><h2>Why Zeroing Out Parts or Testing Only One Spot Breaks Down</h2><p>The usual shortcut is to wipe an internal part to zero and see if the model breaks. That test is misleading. Setting internal numbers to zero pushes downstream layers into strange combinations they never see during normal reading. The output can turn into nonsense even when that part was not carrying the target decision at all.</p>
+<p>A second shortcut is to check only the final word position or to assume separate parts add up cleanly. In a 12-layer language model solving a name-tracking sentence across 15 word positions, a part that works on an early word scores <code>0.00</code> when tested at the final word. Meanwhile, fast single-pass straight-line estimates break down around sharp switching steps inside word-matching layers.</p></section><section class="sec"><h2>Why Paired Swaps Across Layers and Word Positions Expose the True Path</h2><p>Replacing zeroing with a swap from a valid paired sentence keeps every internal number inside the model&#x27;s normal working range. Every difference between the two runs traces directly back to the one word that changed. Measuring the recovered share of the full <code>7.86</code>-point raw score gap puts every site on the same clear scale from <code>0</code> (no effect) to <code>1</code> (full recovery).</p>
+<p>This directly tackles the root limit of <strong>Feedback and Delay</strong>. A deciding signal does not jump straight to the final word. Across 180 layer-and-position checks in a 12-layer model, the deciding name signal stays parked at the repeated subject word through layer 7 (recovering roughly <code>0.9</code> to <code>1.0</code> there and <code>0</code> at the end). Between layers 7 and 9, specific reader units move it to the final word: at layer 8 the signal splits (<code>0.67</code> at the repeated name, <code>0.30</code> at the end), and by layer 9 almost all of it sits at the end (<code>0.93</code> at the end, <code>0.04</code> at the repeated name). Swapping one key unit (unit <code>9.9</code>) at the final word moves the raw score gap from <code>-3.97</code> to <code>-2.22</code>, recovering <code>1.75 / 7.86 = 0.22</code> of the full gap.</p>
+<p>To verify that an internal group of numbers actually implements a clean rule—such as a carry digit in two-digit addition or a positional pointer in a sentence—researchers also check that each swap pair changes the target variable, flips the rule&#x27;s predicted answer, and separates that rule from rival explanations.</p></section><section class="sec boundary"><h2>Where Paired Swaps Stop Working — and How to Disprove a Path Claim</h2><p>A single-site swap reads <code>0</code> whenever you test the wrong word position or when backup units downstream absorb or cancel the change. Effects also fail to add linearly: swapping three name-moving units together recovers <code>0.36</code>, which is larger than the <code>0.31</code> sum of their separate swaps. On mirror-symmetric sentence pairs, copying clean values into the twin run matches the reverse direction within <code>0.003</code>, so running both directions does not give two independent proofs.</p>
+<p><strong>Disproof test:</strong> Build sentence pairs that change the claimed internal variable, flip the candidate rule&#x27;s output, and rule out rival variables. Swap the proposed internal direction between those runs. If the model&#x27;s actual output shift fails to match the candidate rule&#x27;s predicted shift, the claimed internal mechanism is disproven.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Activation Patching (Interchange Intervention)</strong></td><td>Swapping one internal number list from a valid paired run into another to measure causal shift</td></tr><tr><td><strong>Recovered Fraction ($R$)</strong></td><td>The share of the full clean-to-counterfactual raw score gap restored by a single swap</td></tr><tr><td><strong>Attribution Patching</strong></td><td>A fast first-order linear estimate of all swaps at once that must be verified by exact swaps near sharp switches</td></tr><tr><td><strong>Causal Abstraction</strong></td><td>Checking whether swapping an internal neural direction matches swapping a variable in a clear step-by-step rule</td></tr><tr><td><strong>Distributed Alignment Search (DAS)</strong></td><td>Finding a rotated internal direction whose swaps match the target rule while keeping model weights frozen</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Pinned Source:</strong> <code>mechanistic-interpretability-unified-concepts-research/research/deep-surveys/activation-patching-and-causal-abstraction.md</code></li><li><strong>Source SHA-256:</strong> <code>c687ab11b811d505d505a05ef8828a5d5de9d7fe2db5ca10b00bbf0d7289c1e5</code></li><li><strong>Verification Lab:</strong> <code>mechanistic-interpretability-unified-concepts-research/labs/lab03_activation_patching_and_causal_abstraction.py</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/mechanistic-interpretability-unified--activation-patching-and-causal-abstraction.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="mechanistic-interpretability-unified--evidence-hierarchy-and-shortcuts.html">Next: Why High Test Scores Hide Fragile… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/mechanistic-interpretability-unified-concepts-research/activation-patching-and-causal-abstraction.md</code></p>
+  </article>
+</main>
+</body>
+</html>

@@ -77,7 +77,7 @@ Research across all six physical-AI industries has moved through five clear stag
 
 ---
 
-## Why Is Patent Space Still Wide Open Despite +1,400% Filing Growth?
+## Why Patent Space Remains Wide Open Even as Filing Volume Surges
 
 Verified patent counts from the **PatSnap Fluid-AI Dataset** (published Sep 16, 2026; cut-off Aug 31, 2026; `81` published records across 2015–2026) show an unusually open window:
 

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oversized Router Waiting Rooms Multiply Delay Without Speeding Up the Narrowest Wire — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/stanford-cs144-computer-networking--04-packet-switching-buffers-and-queueing.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Stanford Cs144 Computer Networking</span>
+    <p class="eyebrow">Waiting and Moving Data</p>
+    <h1>Oversized Router Waiting Rooms Multiply Delay Without <em>Speeding Up the Narrowest Wire</em></h1>
+    <p class="lead">Every packet crossing a multi-hop network pays three physical delays at each link: travel time across the wire (for example, 5 milliseconds across 1,000 kilometers of optical fiber at $2 \times 10^8$ meters per second), serialization time to push all packet bits onto the link, and waiting time sitting in a router&#x27;s output line behind earlier packets.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Equal Step-Up, Half Cut-Down Sharing" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · EQUAL STEP-UP, HALF CUT-DOWN SHARING</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Adding equal small steps and cutting by half on congestion drives independent senders to an equal share.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="72" y1="278" x2="824" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="72" y1="104" x2="72" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Fair share line -->
+  <line x1="72" y1="186" x2="824" y2="186" stroke="#8f7d69" stroke-dasharray="5 4"/>
+  <text x="720" y="178" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Fair wire share</text>
+  <!-- Sender A sawtooth (starts high, drops by half, climbs +1) -->
+  <polyline points="84,124 220,108 220,192 380,152 380,214 540,174 540,224 700,180 700,226 810,186" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+  <!-- Sender B sawtooth (starts low, climbs +1, converges) -->
+  <polyline points="84,264 220,240 220,258 380,218 380,248 540,206 540,238 700,194 700,232 810,190" fill="none" stroke="#211a16" stroke-width="2.2"/>
+  <text x="104" y="114" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">Busy sender (halves on drop)</text>
+  <text x="104" y="252" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">New sender (+1 steady climb)</text>
+  <text x="72" y="304" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Round trips → Both senders converge to equal share without a central boss</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does giving a network router a much larger packet waiting room often double or triple waiting time without moving data any faster?</h2><p>Every packet crossing a multi-hop network pays three physical delays at each link: travel time across the wire (for example, 5 milliseconds across 1,000 kilometers of optical fiber at $2 \times 10^8$ meters per second), serialization time to push all packet bits onto the link, and waiting time sitting in a router&#x27;s output line behind earlier packets.</p>
+<p>Travel time and serialization time are fixed by distance, packet size, and wire speed. Waiting time is dynamic and drives large real-world swings—roughly 50 milliseconds of delay variation between Stanford and Princeton, and roughly 200 milliseconds between Stanford and Tsinghua. When two back-to-back 10-kilobit packets arrive over a 10-megabit-per-second link and must leave over a 1-megabit-per-second link, the second packet arrives 1 millisecond after the first while the first takes 10 milliseconds to leave, forcing a 9-millisecond wait in line.</p>
+<p>Giving that router a giant holding room never increases the outgoing wire&#x27;s fixed departure rate. Under persistent traffic that keeps ramping up until a packet drops, a giant holding room simply fills to the top and forces every packet to wait behind a massive standing line.</p></section><section class="sec boundary"><h2>Why Deep Drop-Tail Waiting Rooms and Unbounded Priority Lines Break</h2><p>Two standard router shortcuts create severe waiting delays or starvation:</p>
+<ul class="s2s-list"><li><strong>Deep first-come-first-served drop-tail waiting rooms:</strong> In steady state, average standing queue size equals average arrival rate times average wait time. Making a drop-tail waiting room 10 times deeper while delivery speed stays pinned at the narrowest wire rate only inflates waiting time up to holding-room size divided by wire rate—creating bloated queues with zero delivery-speed gain.</li><li><strong>Naive strict priority without rate caps:</strong> Serving high-priority packets first helps short bursts, yet leaves lower-priority flows completely starved whenever high-priority traffic runs unchecked. Meanwhile, zero holding room at all is also unworkable because any two packets arriving together from faster incoming links immediately collide and drop.</li></ul></section><section class="sec"><h2>Why One-Pipe-Full Holding Rooms, Early Drop Signals, and Fair Rate-Capped Queues Fix the Root Limit</h2><p>This trade-off bottoms out in <strong>waiting and moving data</strong>: packets cannot leave faster than the narrowest wire&#x27;s departure rate, so any sustained excess arrival turns directly into standing queue delay.</p>
+<p>Sizing and scheduling router lines directly around the physical pipe keeps the wire full without bloated queues:</p>
+<ul class="s2s-list"><li><strong>Match single-flow holding room to one pipe-full of bytes:</strong> On a 1-megabit-per-second narrowest link with a 300-millisecond minimum round-trip time, the wire holds 300 kilobits in flight. A loss-driven sender that halves its sending window on a drop needs a peak window of 600 kilobits and a router holding room of exactly 300 kilobits (one full pipe) so the wire stays 100% busy right after halving. Every byte of holding room beyond that threshold adds pure standing delay.</li><li><strong>Isolate flows with fair scheduling and burst regulators:</strong> Bit-by-bit fair scheduling guarantees each flow its weighted share of wire rate while lagging ideal smooth service by at most one maximum packet&#x27;s serialization time. Pairing fair scheduling with a burst-and-rate shaper that caps each flow&#x27;s burst size and long-run rate below its guaranteed share and holding room guarantees zero drops and a hard upper bound on per-hop waiting time.</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Where it stops working:</strong> If traffic arrives only in brief, isolated bursts whose long-run rate stays below the narrowest wire speed, a larger holding room absorbs spikes without building a permanent standing line. Also, the exact one-pipe-full holding rule applies to a single synchronized loss-driven flow (many independent flows can keep a link busy with smaller holding rooms), and strict multi-hop delay bounds require coordinating every router along the path—rarely deployed on the public internet.</p>
+<p><strong>How to disprove it:</strong> Drive a persistent loss-driven sender into a narrowest link with a one-pipe-full holding room versus a 10x oversized drop-tail holding room. If the 10x holding room raised link delivery speed above the wire rate—or failed to multiply average waiting time proportionally to standing queue size—this explanation would be proved wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Bandwidth-Delay Product (<code>BDP</code>)</strong></td><td>Bottleneck link rate times minimum round-trip time (<code>r2 * MinRTT</code>), the bytes needed to keep the wire full</td></tr><tr><td><strong>Bufferbloat</strong></td><td>Excessive standing queueing delay caused by oversized drop-tail FIFO buffers under loss-based senders</td></tr><tr><td>*<em>Little&#x27;s Law (<code>Q_bar = lambda </em> d_bar</code>)**</td><td>Steady-state identity linking average standing queue size to arrival rate times average wait time</td></tr><tr><td><strong>Weighted Fair Queueing (<code>WFQ</code>)</strong></td><td>Packet scheduler guaranteeing each flow weighted wire share <code>phi_i * R</code> within one max packet of bit-by-bit service</td></tr><tr><td><strong><code>(sigma, rho)</code> Leaky-Bucket Regulator</strong></td><td>Traffic shaper capping arrivals to at most <code>sigma + rho * t</code> bits in any interval <code>t</code> to guarantee bounded delay</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>stanford-cs144-computer-networking-concepts-research/research/deep-surveys/04-packet-switching-buffers-and-queueing.md</code></li><li><strong>Source SHA-256:</strong> <code>4c948db2eeefc0306055ec32f9518e9b43df3426e14224ca74ea23218eb94648</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/stanford-cs144-computer-networking--04-packet-switching-buffers-and-queueing.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="stanford-cs144-computer-networking--05-congestion-control-aimd-bbr-and-fairness.html">Next: Polite Senders Share a Crowded Link… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/stanford-cs144-computer-networking-concepts-research/04-packet-switching-buffers-and-queueing.md</code></p>
+  </article>
+</main>
+</body>
+</html>

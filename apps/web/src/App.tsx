@@ -289,20 +289,20 @@ export function App() {
           </div>
           <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <a
-              href="./decks/frontier-keynote.html"
+              href="./papers/index.html"
               className="sos-nav-btn"
               style={{ textDecoration: 'none', background: '#9b4019', color: '#fbf8f2', borderColor: '#9b4019', fontWeight: 500 }}
             >
-              Industry &amp; Research Deck ↗
+              All White Papers &amp; Decks ↗
+            </a>
+            <a href="./decks/frontier-keynote.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
+              Industry Keynote ↗
             </a>
             <a href="./decks/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
               Core Principles Deck ↗
             </a>
             <a href="./guide/index.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
-              Overview ↗
-            </a>
-            <a href="./guide/evidence.html" className="sos-nav-btn" style={{ textDecoration: 'none' }}>
-              Source Proof ↗
+              Field Guide ↗
             </a>
             <button className="sos-nav-btn" onClick={() => setPaletteOpen(true)}>
               Search <span className="sos-kbd">⌘K</span>

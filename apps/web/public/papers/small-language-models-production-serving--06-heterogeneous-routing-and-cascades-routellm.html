@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Trained Front-Desk Sorter Cuts Serving Bills Sharply Until Unfamiliar Questions Break Its Score — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/small-language-models-production-serving--06-heterogeneous-routing-and-cascades-routellm.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Small Language Models Production Serving</span>
+    <p class="eyebrow">Wrong Score vs. Real Goal</p>
+    <h1>A Trained Front-Desk Sorter Cuts Serving Bills Sharply Until <em>Unfamiliar Questions Break Its Score</em></h1>
+    <p class="lead">Sending every user question to a flagship model guarantees strong answers at steep prices—up to \$24.70 per million word pieces for one frontier model versus \$0.24 for a smaller rival, or \$75 versus \$1.25 per million output word pieces across tiers (a 50-fold to 100-fold spread). Sending every question to the cheap model slashes the bill but fails on hard reasoning prompts.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Six Physical Laws · From Sensor Stream to Hard Hardware Safety" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">SIX PHYSICAL LAWS · FROM SENSOR STREAM TO HARD HARDWARE SAFETY</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Every real-world failure across physics, control, sensing, and AI chips maps back to six hard physical laws.</text>
+  
+  <rect x="24" y="68" width="832" height="262" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="40" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="58" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ride With the Wave</text><text x="58" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Moving coordinates</text><rect x="312" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Average Static Away</text><text x="330" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Smooth bump curves</text><rect x="584" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ignore Broken Spikes</text><text x="602" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Plain distance fit</text><rect x="40" y="198" width="256" height="96" rx="6" fill="#3a2e26" stroke="#9b4019" stroke-width="1.6"/><text x="58" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#fbf8f2">Pin Physical Walls</text><text x="58" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#e3b98f">Zero whole-bar shift</text><rect x="312" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Brake Before Limits</text><text x="330" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Hard safety margin</text><rect x="584" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Keep Trackers Honest</text><text x="602" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Live doubt self-check</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why can a fast front-desk sorter decide before answering whether a cheap model will match an expensive expert, and when does that sorter backfire?</h2><p>Sending every user question to a flagship model guarantees strong answers at steep prices—up to \$24.70 per million word pieces for one frontier model versus \$0.24 for a smaller rival, or \$75 versus \$1.25 per million output word pieces across tiers (a 50-fold to 100-fold spread). Sending every question to the cheap model slashes the bill but fails on hard reasoning prompts.</p>
+<p>A pre-answer sorter solves this in a single step. Before any answer is written, a tiny win-prediction model scores the prompt to estimate the odds that the expensive expert will beat the cheap helper. If that score falls below a chosen cost threshold, the cheap helper answers; otherwise, the expert answers. Because only one model runs per query, users avoid the double wait of trying a cheap model first and redoing the answer later.</p></section><section class="sec"><h2>Why Uncalibrated General-Chat Sorters Perform Worse Than a Coin Flip Under Domain Shift</h2><p>The tempting shortcut is to train one sorter on public chat comparisons (such as 65,000 side-by-side human preference battles across 64 models grouped into 10 strength tiers) and deploy it everywhere.</p>
+<p>When live questions match the sorter&#x27;s training topics, that works well. When live questions drift into a different domain, the sorter&#x27;s predicted win score loses calibration and actively misfires:</p>
+<ul class="s2s-list"><li><strong>Academic multiple-choice shift:</strong> On a broad exam test set with low similarity (0.4823) to public chat battles, all four chat-only sorters scored near or below random coin-flip sorting (0.473 to 0.524 on gap recovery, where random is 0.500).</li><li><strong>Grade-school math shift:</strong> On math word problems (similarity 0.4926), all four chat-only sorters scored strictly worse than random (0.438 to 0.475 versus random 0.497). Sending hard math questions to the cheap helper destroyed quality per dollar.</li></ul></section><section class="sec"><h2>Why Augmenting Preference Data with Small In-Domain Examples Fixes the Root Limit</h2><p>This failure bottoms out in a <strong>wrong score versus real goal</strong> limit: a pre-answer difficulty score only tracks true answer quality when its training preferences overlap the live question distribution.</p>
+<p>Adding a small targeted batch of in-domain comparisons restores calibration at tiny overhead:</p>
+<ul class="s2s-list"><li><strong>Small targeted augmentation rescues shifted domains:</strong> Adding roughly 1,500 verified exam validation examples (under 2% of the training set) raised similarity to 0.5678 and lifted exam gap recovery to 0.572–0.603, cutting cost 1.41x at 92% expert quality. Adding roughly 120,000 automated judge comparisons (costing about \$700) lifted math similarity to 0.5335 and pushed all sorters above random (up to 0.622, cutting cost 1.49x). On conversational tests (similarity 0.6525), a table-based sorter reached 0.802 gap recovery (+60.4% over random), hitting 95% of frontier quality while calling the expert on only 13.40% of prompts—a 3.66x cost reduction.</li><li><strong>Negligible sorting overhead and cross-pair transfer:</strong> A lightweight table-based sorter runs at 155.16 requests per second on a single \$0.80-per-hour chip—just \$3.32 per million requests (under 0.4% of frontier generation cost)—and transfers without retraining to unseen model pairs, cutting expert calls to 29%–37% at 80% gap recovery.</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Where it stops working:</strong> Pre-answer sorters only see the prompt text; they cannot catch a prompt that looks simple on the surface but turns unexpectedly hard halfway through writing an answer (where confidence-checked two-step cascades help at the cost of double wait time on escalated calls). In addition, no single sorter architecture wins on every task, and zero-shot uncalibrated routers fail to beat random chance.</p>
+<p><strong>How to disprove it:</strong> Sweep the cost threshold on a held-out, uncontaminated test set and compute average quality-gap recovery against a random router (0.500). If the sorter scores at or below 0.500—as chat-only sorters did on math (0.438 to 0.475)—the sorter is failing to beat a coin flip.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>**Win Prediction Model `P_theta(win_s \</td><td>q)`**</td><td>Lightweight sorter estimating the odds that the strong model beats the weak model on prompt <code>q</code></td></tr><tr><td><strong>Performance Gap Recovered (<code>PGR</code> &amp; <code>APGR</code>)</strong></td><td>Fraction of the weak-to-strong quality gap kept across cost budgets (<code>0.50</code> equals random routing)</td></tr><tr><td><strong>Call-Performance Threshold (<code>CPT</code>)</strong></td><td>Minimum percentage of strong-model calls needed to reach a target quality level</td></tr><tr><td><strong>Benchmark-Dataset Similarity <code>S(B, D_pref)</code></strong></td><td>Score measuring how closely live queries match the sorter&#x27;s preference training set</td></tr><tr><td><strong>Confidence-Aware Cascade</strong></td><td>Running a cheap model first and escalating to a strong model only if mid-answer confidence drops</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>small-language-models-production-serving-concepts-research/raw-material/auto-ingested/routellm-cascade-routing-2406-18665.txt</code></li><li><strong>Source SHA-256:</strong> <code>fb43c19b4091b3e3f196409d1a93aea2ee9cb679e08fe0edd33b7788c1ea5951</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/small-language-models-production-serving--06-heterogeneous-routing-and-cascades-routellm.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="small-language-models-production-serving--07-on-device-and-edge-slm-serving.html">Next: Device Memory Ceilings, Memory Pipe… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/small-language-models-production-serving-concepts-research/06-heterogeneous-routing-and-cascades-routellm.md</code></p>
+  </article>
+</main>
+</body>
+</html>

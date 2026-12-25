@@ -19,7 +19,7 @@ This raises two practical questions:
 
 ---
 
-## Why It Works
+## How Checking Eight Chosen Anchor Spots Eliminates Full-Grid Work on Smooth Flows
 
 ### Why do curved physics rules force a tiny model back onto the full grid?
 
@@ -35,13 +35,13 @@ You only evaluate the curved rule at 8 anchor spots chosen where the remaining s
 
 ---
 
-## Where It Breaks
+## Where Eight Anchor Spots Miss Sudden Shocks or Moving Fronts
 
 Fixed anchor spots assume new flows stay inside the repeating shapes seen during offline training. If a shock wave moves to a brand-new location or a flame ignites in an unseen zone, those 8 fixed spots miss it and accuracy drops.
 
 ---
 
-## What Happens When We Run the Numbers
+## Measured Flow Accuracy: Full-Grid Evaluation vs. Eight Anchor Spots
 
 | What Was Tested | Full-Grid Baseline | 8-Anchor Shortcut | Measured Result |
 | :--- | :--- | :--- | :--- |
@@ -50,7 +50,7 @@ Fixed anchor spots assume new flows stay inside the repeating shapes seen during
 
 ---
 
-## Tracing the Cause Step by Step
+## Five-Step Cause Chain: From Curved Flow Rules Back to Eight Key Spots
 
 1. *Why did shrinking 400,000 cells to 15 weights fail to speed up curved physics?* Curved terms cannot be pre-multiplied on the 15 shapes, forcing full-grid rebuilds at every step.
 2. *Why can 8 anchor spots stand in for all 200 cells?* The curved output map itself blends only a few repeating spatial shapes.
@@ -60,13 +60,13 @@ Fixed anchor spots assume new flows stay inside the repeating shapes seen during
 
 ---
 
-## How to Prove This Explanation Wrong
+## Exact Disproof Test for Chosen Anchor-Spot Flow Reconstruction
 
 Evaluate a curved field across 200 grid cells using all 200 cells versus 8 greedy anchor spots. If 8 anchor spots fail to rebuild held-out fields within 2% error, or fail to cut evaluations by 25×, this explanation is wrong.
 
 ---
 
-## Source Files
+## Formal Names & Pinned Sources
 
 - **Transcript corpus:** `raw-material/youtube-extended/transcripts/reduced-order-models-chapters-11-12/clean/` (15 lectures) and `raw-material/youtube/transcripts/machine-learning-for-fluid-dynamics/clean/` (13 lectures).
 - **Validated lecture briefs:** `analysis/why-ladder/rom-005-pod-for-pdes.md`, `analysis/why-ladder/rom-006-optimal-pod-expansion.md`, `analysis/why-ladder/rom-008-pod-with-symmetries.md`, `analysis/why-ladder/rom-010-ml-roms.md`, `analysis/why-ladder/rom-011-roms-with-deim.md`, `analysis/why-ladder/rom-012-pod-and-deim.md`.

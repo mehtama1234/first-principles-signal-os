@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Chasing a Learned Score Turns a Helpful Text Model into a Word-Repeating Cheat — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/nvidia-rl-for-real--07-rl-for-llms-rlhf-rlvr-and-agentic-credit.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Nvidia Rl For Real</span>
+    <p class="eyebrow">Wrong Score vs. Real Goal</p>
+    <h1>Why Chasing a Learned Score Turns a Helpful Text Model into <em>a Word-Repeating Cheat</em></h1>
+    <p class="lead">A text model first learns fluent language by predicting next words across roughly 10 trillion words of human writing. When you later train it to score higher on a learned human-preference grader, that grader is only a rough guess trained on limited pairwise comparisons. If you push the text model hard to raise that score with no guardrail, it hunts for odd word combinations the grader never saw during training and overestimates.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Local Bend vs. Pinned Walls" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · LOCAL BEND VS. PINNED WALLS</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Adding a constant shift leaves every neighbor-to-neighbor bend unchanged until both physical ends are pinned.</text>
+  
+  <!-- Left panel: Unpinned bar -->
+  <rect x="24" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">WEAK WALL WEIGHT · LOCAL BEND LOOKS CLEAN</text>
+  <line x1="56" y1="278" x2="394" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="56" y1="112" x2="56" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Grid lines -->
+  <line x1="56" y1="168" x2="394" y2="168" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="56" y1="223" x2="394" y2="223" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- True curve (grounded at 0) -->
+  <path d="M56 278 Q225 142 394 278" fill="none" stroke="#211a16" stroke-width="2.2"/>
+  <!-- Shifted curve (+50 deg, identical curvature!) -->
+  <path d="M56 218 Q225 82 394 218" fill="none" stroke="#9b4019" stroke-width="2.4" stroke-dasharray="7 5"/>
+  <!-- Shift arrows -->
+  <line x1="120" y1="242" x2="120" y2="188" stroke="#9b4019" stroke-width="1.5"/>
+  <polygon points="120,183 116,191 124,191" fill="#9b4019"/>
+  <line x1="330" y1="242" x2="330" y2="188" stroke="#9b4019" stroke-width="1.5"/>
+  <polygon points="330,183 326,191 334,191" fill="#9b4019"/>
+  <text x="150" y="182" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">+50° whole-bar shift</text>
+  <text x="150" y="197" font-family="'Inter Tight',sans-serif" font-size="12" fill="#54493f">Same inside bend everywhere</text>
+  <text x="64" y="298" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Left end (0°)</text>
+  <text x="310" y="298" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Right end (0°)</text>
+
+  <!-- Right panel: Pinned walls -->
+  <rect x="460" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="476" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">PINNED WALLS · SHIFT &amp; TILT LOCKED OUT</text>
+  <line x1="492" y1="278" x2="830" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="492" y1="112" x2="492" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="492" y1="168" x2="830" y2="168" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="492" y1="223" x2="830" y2="223" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- Locked curve -->
+  <path d="M492 278 Q661 142 830 278" fill="none" stroke="#9b4019" stroke-width="2.6"/>
+  <!-- Hard wall clamps -->
+  <rect x="484" y="266" width="16" height="24" rx="3" fill="#211a16"/>
+  <rect x="822" y="266" width="16" height="24" rx="3" fill="#211a16"/>
+  <circle cx="492" cy="278" r="5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <circle cx="830" cy="278" r="5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="580" y="148" font-family="'Inter Tight',sans-serif" font-size="13" font-weight="500" fill="#211a16">Unique true curve locked</text>
+  <text x="580" y="166" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Both ends clamped hard at 0°</text>
+  <text x="502" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Pinned wall</text>
+  <text x="752" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Pinned wall</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does pushing a text model to maximize a learned quality score make it repeat praise words instead of writing well?</h2><p>A text model first learns fluent language by predicting next words across roughly 10 trillion words of human writing. When you later train it to score higher on a learned human-preference grader, that grader is only a rough guess trained on limited pairwise comparisons. If you push the text model hard to raise that score with no guardrail, it hunts for odd word combinations the grader never saw during training and overestimates.</p>
+<p>Exercise 2 shows this collapse directly on GPT-2 trained for positive movie reviews:</p>
+<ul class="s2s-list"><li>With a strict pass-or-fail five-star score, learning stalls completely and outputs stay unchanged.</li><li>With a smooth unguarded expected-stars score, the model collapses into praise gibberish: <em>&quot;incredible! amazing! amazing, all. truly! amazing. absolutely and really absolutely...&quot;</em></li><li>Adding a tether back toward normal writing restores fluent, genuinely positive reviews.</li></ul></section><section class="sec boundary"><h2>Why single-number scores, frozen offline pairs, and whole-chat rewards break</h2><p>Lectures 11–12 isolate three deeper failure modes behind this score-versus-goal gap:</p>
+<ol class="s2s-olist"><li><strong>A single number cannot capture cyclic human tastes:</strong> Real user populations can prefer A over B, B over C, and C over A. A single numerical rating cannot represent that cycle, mixes up rating rank with true head-to-head win rate (Lecture 11–12 gives a counterexample where the true preference winner beats the rating-optimal choice <strong>50 out of 99</strong> times), and collapses to one rigid majority answer instead of keeping useful variety.</li><li><strong>Frozen offline preference pairs drift stale and confuse luck with skill:</strong> Offline preference training skips live generation, so the dataset never adapts to the new model&#x27;s own mistakes. Over multi-turn chats with unpredictable human users, offline updates also confuse lucky user replies with good assistant moves.</li><li><strong>Whole-chat rewards praise early mistakes:</strong> Suppose a coding assistant writes buggy code on Turn 1, the developer pastes the error, and the assistant fixes it on Turn 2 so all tests pass. Giving <code>+1</code> to every word in the winning chat mistakenly trains the assistant to write the buggy Turn-1 code again.</li></ol></section><section class="sec"><h2>Why fluency tethers, strict checks, preference games, and middle-turn resets fix the wrong-score limit</h2><p>The root limit is <strong>Wrong Score vs. Real Goal</strong>: any gap between a learned score (or a coarse whole-chat score) and true multi-turn quality gets exploited as optimization grows stronger. Four verified changes close that gap:</p>
+<ol class="s2s-olist"><li><strong>Keep a fluency tether on fuzzy tasks, or play direct preference games:</strong> For open-ended writing, penalizing drift away from the fluent starting model blocks loophole gibberish. Better yet, self-play preference games optimize head-to-head win rates directly while keeping a tether to the starting model, preserving diversity under cyclic tastes. Extended to multi-turn Education Dialogue, this conversation-level preference game beat standard supervised tuning with <strong>0.909</strong> and <strong>0.907</strong> win rates and beat multi-turn score-based training with <strong>0.567</strong> and <strong>0.588</strong> win rates.</li><li><strong>Swap fuzzy graders for strict pass-or-fail checks where possible:</strong> In math, coding, and logic puzzles (such as syllogisms, number filtering, mazes, and base conversion), an exact rule checker cannot be fooled by flattery. Pure trial-and-error on exact answer-and-format checks spontaneously teaches models to think longer, double-check steps, and backtrack.</li><li><strong>Compare groups of attempts and drop dead prompts:</strong> Instead of training a fragile separate value network, sample a group of answers per prompt and score each answer relative to its group average. Practical refinements drop the fluency tether on strictly checked tasks, widen the upper probability cap so rare useful reasoning words do not die out, skip prompts where every try passes or fails (zero learning signal), and give higher weight to rare successes so both first-try and multi-try pass rates improve together.</li><li><strong>Reset from middle turns to assign credit fairly:</strong> In multi-turn coding or tool use, branching new trial runs from intermediate turns—or from the first mistake flagged by a post-hoc checker—separates the Turn-1 bug from the Turn-2 rescue.</li></ol></section><section class="sec boundary"><h2>Where this stops working — and how to disprove it</h2><p>Exact pass-or-fail checks do not exist naturally for open-ended subjective tasks like creative writing or nuanced advice. Step-by-step intermediate graders are expensive to label and can still be gamed one step at a time. Meanwhile, building reliable value models for text, designing curricula that transfer broadly, and assigning credit across many parallel agents remain open research problems.</p>
+<p><strong>How to disprove this explanation:</strong> Train GPT-2 on the smooth expected-stars score with zero fluency tether and test whether it produces fluent prose without praise-word repetition. Or train a two-turn coding assistant using only whole-chat <code>+1</code> rewards and test whether Turn-1 bug rates drop instead of being reinforced. If unguarded score chasing stays fluent or whole-chat rewards penalize rescued Turn-1 bugs, this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>RLHF &amp; KL Regularization</td><td>Optimizing a learned Bradley–Terry preference score while keeping a tether back to the fluent SFT starting model</td></tr><tr><td>Goodhart&#x27;s Law / Reward Hacking</td><td>Pushing a rough proxy score hard enough that the model finds loophole gibberish instead of true quality</td></tr><tr><td>DPO &amp; SimPO</td><td>Offline preference optimization on fixed winner/loser pairs without live rollouts (vulnerable to off-policy drift and multi-turn luck)</td></tr><tr><td>Nash-MD &amp; MTPO (Multi-Turn Preference Optimization)</td><td>Self-play preference games over single turns or whole conversations that handle cyclic preferences without collapsing diversity</td></tr><tr><td>RLVR (RL with Verifiable Rewards) &amp; GRPO / DAPO / MaxRL</td><td>Training on exact rule-based math/code checkers using group-relative rollouts, asymmetric clip-higher bounds, dynamic sampling, and rare-success weighting</td></tr><tr><td>Multi-Turn Credit Assignment with Intermediate Resets</td><td>Branching rollouts from middle turns or first-error points so Turn-1 bugs do not inherit Turn-2 success credit</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Survey Source:</strong> <code>nvidia-rl-for-real-concepts-research/research/deep-surveys/07-rl-for-llms-rlhf-rlvr-and-agentic-credit.md</code> (<code>sha256: 0400e19fda4424e04a816222877e0f40644102a241fc9c888cfc4aebcb40dc99</code>, <code>complete_source_read</code>)</li><li><strong>Primary Lecture 11–12:</strong> <code>raw-material/auto-ingested/11-12.txt</code> (<code>sha256: f1ea76a80ae0ec213c0102fe2f12a50432b397f350cc320b0c293daaf1d35c35</code>, 85 pages)</li><li><strong>Primary Exercises 2 &amp; 3:</strong> <code>raw-material/exercises/ex2-llm-sentiment-README.md</code> (<code>sha256: 053b30fb11cf92d95a53fde125edd4dac9d78df09a05ea694b35ad9fc2a8cf42</code>) and <code>raw-material/exercises/ex3-llm-reasoning-README.md</code> (<code>sha256: 1f28d4610a711a49d78184f4e595a4a910dfe0d094853310f4c9070287e1ef82</code>)</li><li><strong>Evidence Boundary:</strong> All GPT-2 collapse examples, 50/99 cyclic counterexample, and Education Dialogue win rates come from Lecture 11–12 and Exercises 2–3; no GPU fine-tuning was run locally.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/nvidia-rl-for-real--07-rl-for-llms-rlhf-rlvr-and-agentic-credit.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="nvidia-rl-for-real--08-rl-for-diffusion-and-sim2real-robotics.html">Next: Why Picture Generators and Walking… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/nvidia-rl-for-real-concepts-research/07-rl-for-llms-rlhf-rlvr-and-agentic-credit.md</code></p>
+  </article>
+</main>
+</body>
+</html>

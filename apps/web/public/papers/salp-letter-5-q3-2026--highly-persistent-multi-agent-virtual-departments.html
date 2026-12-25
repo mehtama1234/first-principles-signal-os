@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long Chains of Automated Agents Compound Mistakes Unless Every Handoff Has an Automated Check — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/salp-letter-5-q3-2026--highly-persistent-multi-agent-virtual-departments.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Salp Letter 5 Q3 2026</span>
+    <p class="eyebrow">Feedback and Delay</p>
+    <h1>Long Chains of Automated Agents Compound Mistakes Unless Every Handoff Has <em>an Automated Check</em></h1>
+    <p class="lead">When dozens of automated software agents pass work down a long chain, even a tiny 5% mistake rate at each handoff multiplies fast. After 20 unchecked handoffs, a 95% per-step success rate drops to 35.8% overall. After 50 handoffs, overall success collapses to 7.7%.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Six Physical Laws · From Sensor Stream to Hard Hardware Safety" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">SIX PHYSICAL LAWS · FROM SENSOR STREAM TO HARD HARDWARE SAFETY</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Every real-world failure across physics, control, sensing, and AI chips maps back to six hard physical laws.</text>
+  
+  <rect x="24" y="68" width="832" height="262" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="40" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="58" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ride With the Wave</text><text x="58" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Moving coordinates</text><rect x="312" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Average Static Away</text><text x="330" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Smooth bump curves</text><rect x="584" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ignore Broken Spikes</text><text x="602" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Plain distance fit</text><rect x="40" y="198" width="256" height="96" rx="6" fill="#3a2e26" stroke="#9b4019" stroke-width="1.6"/><text x="58" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#fbf8f2">Pin Physical Walls</text><text x="58" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#e3b98f">Zero whole-bar shift</text><rect x="312" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Brake Before Limits</text><text x="330" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Hard safety margin</text><rect x="584" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Keep Trackers Honest</text><text x="602" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Live doubt self-check</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why do a hundred automated workers compound mistakes faster than one careful worker unless every handoff is checked?</h2><p>When dozens of automated software agents pass work down a long chain, even a tiny 5% mistake rate at each handoff multiplies fast. After 20 unchecked handoffs, a 95% per-step success rate drops to 35.8% overall. After 50 handoffs, overall success collapses to 7.7%.</p>
+<p>Worse, automated agents do not just make independent slips. When manager and worker agents review each other&#x27;s messages in chat loops without outside ground truth, they echo each other&#x27;s fluent mistakes into confident false agreement.</p>
+<p>Software coding and formal math escape this trap because code checkers, automated tests, and proof checkers catch mistakes right at each handoff. Outside those checkable fields, long multi-agent chains quietly drift into compounding rework.</p></section><section class="sec boundary"><h2>Why Chaining More Agents Without Hard Checks Breaks</h2><p>Adding more specialized agents under manager agents looks promising on paper, yet empirical studies catalog 14 distinct failure modes across three buckets: unclear task instructions, agents drifting out of step with each other, and missing verification.</p>
+<p>Without an outside check at each step, every handoff carries forward any earlier slip. A manager agent built on the same underlying model shares the same blind spots as the worker agent. Instead of catching a subtle mistake, the manager accepts it and passes corrupted context to the next worker. As a result, a large team of unchecked agents frequently finishes with worse final results than a single careful model working alone.</p></section><section class="sec"><h2>Why Placing an Automated Verification Gate at Every Handoff Fixes the Root Limit</h2><p>This failure bottoms out in <strong>feedback and delay</strong>: when real error signals arrive only at the very end of a weeks-long chain, small slips have already multiplied exponentially and corrupted downstream decisions.</p>
+<p>Inserting a fast, repeatable rule-based check at every handoff changes the math completely:</p>
+<ul class="s2s-list"><li><strong>Reset the error rate locally:</strong> In software engineering and formal math, a code checker, unit test, or proof checker tests each output immediately. Catching 90% to 95% of local mistakes and triggering an immediate local retry stops exponential decay before corrupted work enters the next agent&#x27;s context, lifting overall reliability back above 90%.</li><li><strong>Break false-agreement loops with external ground truth:</strong> Because a code checker or test suite does not share the agents&#x27; language blind spots, it rejects fluent hallucinations on the spot.</li><li><strong>Keep uncheckable chains short:</strong> In fields like corporate strategy or ambiguous legal negotiation where no machine check exists, keeping handoff chains short and placing human review gates at critical junctions prevents silent drift.</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Where it stops working:</strong> Automated handoff gates solve checkable coding, math, and structured data workflows, yet they do not automatically invent objective checks for ambiguous human judgment tasks. Conversely, if single-step accuracy reached 99.9% or higher, or if subtasks ran completely in parallel with zero handoffs between agents, compounding handoff decay would vanish.</p>
+<p><strong>How to disprove it:</strong> Simulate a 25-handoff multi-agent workflow with 94% accuracy per handoff, comparing (a) unverified chaining against (b) a local automated gate that catches 90% of local mistakes and allows 1 retry per handoff. If unverified chaining kept high overall reliability across 25 handoffs without local error correction, this explanation would be proved wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Highly Persistent Multi-Agent (HPMA) Systems</strong></td><td>Large teams of automated agents working over days or weeks under manager agents</td></tr><tr><td><strong>Multi-Agent Error Cascades &amp; False Consensus (arXiv:2603.04474)</strong></td><td>Small mistakes multiplying across handoffs while agents echo each other into false agreement</td></tr><tr><td><strong>MAST 14-Mode Failure Taxonomy (arXiv:2503.13657)</strong></td><td>Catalog of 14 multi-agent failures across unclear specs, misalignment, and missing checks</td></tr><tr><td><strong>Error-Correcting Verification Repeater</strong></td><td>An automated local test and retry gate that resets error decay at every handoff</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>salp-letter-5-q3-2026-concepts-research/research/deep-surveys/highly-persistent-multi-agent-virtual-departments.md</code></li><li><strong>Source SHA-256:</strong> <code>375b2f8fe957f84d346512358333945a4b09b781b7f9e010a91246b8fb6ff71c</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/salp-letter-5-q3-2026--highly-persistent-multi-agent-virtual-departments.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="salp-letter-5-q3-2026--recursive-self-improvement-and-ai-rd-acceleration.html">Next: Faster Automated Research Coding Hits a… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/salp-letter-5-q3-2026-concepts-research/highly-persistent-multi-agent-virtual-departments.md</code></p>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Delayed Readings Turn Fast Corrections Into Wild Swings — Slide Deck</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--dark:#1a1410;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:var(--dark);color:var(--ink);font-family:var(--sans);overflow:hidden}
+.deck-chrome{height:100vh;display:flex;flex-direction:column}
+.deck-bar{height:56px;background:var(--espresso);color:var(--paper);border-bottom:1.5px solid #0f0b09;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0}
+.deck-bar a{color:var(--paper);text-decoration:none;font:500 13px/1 var(--mono)}
+.deck-bar a:hover{color:var(--peach)}
+.deck-bar .btn-sm{background:var(--peach);color:var(--ink);padding:8px 12px;border-radius:6px;border:1.5px solid var(--peach)}
+.deck-bar .btn-sm:hover{background:var(--paper)}
+.stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 24px;min-height:0}
+.stage{width:min(100%,calc((100vh - 140px) * 16 / 9));aspect-ratio:16/9;position:relative;border-radius:6px;overflow:hidden;border:1.5px solid var(--ink);box-shadow:8px 8px 0 rgba(15,11,9,.45);background:var(--paper)}
+.slide{position:absolute;inset:0;padding:48px 60px;display:none;flex-direction:column;justify-content:space-between;background:var(--paper);color:var(--ink);overflow:hidden}
+.slide.active{display:flex}
+.slide.cream{background:var(--page)}
+.slide.dark{background:var(--espresso);color:var(--paper)}
+.slide.dark .eyebrow{color:var(--peach)}
+.slide.dark h1,.slide.dark h2{color:var(--paper)}
+.slide.dark h1 em,.slide.dark h2 em{color:var(--peach)}
+.slide.dark .lead-lg,.slide.dark li,.slide.dark p{color:#e8dfd2}
+.eyebrow{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.slide h1{font:400 clamp(30px,3.6vw,50px)/1.1 var(--serif);margin:0 0 18px;letter-spacing:-.015em}
+.slide h1 em,.slide h2 em{font-style:italic;color:var(--rust)}
+.slide h2{font:400 clamp(24px,2.7vw,36px)/1.16 var(--serif);margin:0 0 16px}
+.lead-lg{font:400 clamp(16px,1.5vw,21px)/1.52 var(--sans);color:var(--muted);max-width:66ch;margin:0}
+.slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.slide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.scard{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:18px 20px;font-size:15.5px;line-height:1.48;color:var(--ink)}
+.slide.dark .scard{background:#2a211b;border-color:var(--peach);color:var(--paper)}
+.scard strong{color:var(--rust)}
+.slide.dark .scard strong{color:var(--peach)}
+.slide-diagram{width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+.slide-diagram .s2s-diagram{max-height:330px;width:auto;max-width:100%}
+.boundary-card{border:1.5px dashed var(--seam);background:var(--page);border-radius:6px;padding:22px 26px}
+.slide-tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--paper);border:1.5px solid var(--line)}
+.slide.dark .slide-tbl{background:#2a211b;border-color:#54493f;color:var(--paper)}
+.slide-tbl th{text-align:left;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;background:var(--sand);color:var(--ink);padding:9px 12px;border-bottom:1.5px solid var(--ink)}
+.slide.dark .slide-tbl th{background:#211a16;color:var(--peach);border-bottom-color:var(--peach)}
+.slide-tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.slide.dark .slide-tbl td{border-bottom-color:#44372d}
+.slide-foot{display:flex;align-items:center;justify-content:space-between;font:400 12px/1 var(--mono);color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+.slide.dark .slide-foot{color:var(--peach);border-top-color:#54493f}
+.deck-ctrl{height:58px;background:#140f0c;border-top:1.5px solid var(--espresso);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--paper);flex-shrink:0}
+.ctrl-btns{display:flex;gap:10px;align-items:center}
+.ctrl-btns button{font:500 13px/1 var(--mono);background:transparent;color:var(--paper);border:1.5px solid var(--peach);border-radius:6px;padding:8px 14px;cursor:pointer}
+.ctrl-btns button:hover{background:var(--peach);color:var(--ink)}
+.prog{flex:1;max-width:320px;height:6px;background:#2a211b;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--peach);width:0;transition:width 200ms ease}
+@media (max-width:860px){
+  .slide{padding:24px 28px}
+  .slide-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="deck-chrome">
+  <header class="deck-bar">
+    <a href="../../papers/index.html">← All Papers &amp; Decks</a>
+    <div style="display:flex;gap:14px;align-items:center">
+      <a href="../../guide/index.html">Field Guide</a>
+      <a class="btn-sm" href="../../papers/apmonitor-interactive-control-engineering--dead-time-slow-sensors-state-estimation.html">Read White Paper ↗</a>
+    </div>
+  </header>
+  <main class="stage-wrap">
+    <div class="stage">
+    <section class="slide dark active">
+      <div>
+        <p class="eyebrow">Apmonitor Interactive Control Engineering · Feedback and Delay</p>
+        <h1>Why Delayed Readings Turn Fast Corrections <em>Into Wild Swings</em></h1>
+      </div>
+      <div class="slide-body">
+        <p class="lead-lg">In a wood pellet grill, the controller turns an auger that feeds pellets into a firepot. Those pellets do not become heat right away. They ride the auger and ignite only after a pure travel delay.</p>
+      </div>
+      <div class="slide-foot">
+        <span>Built directly from content/courses/apmonitor-interactive-control-engineering-concepts-research/dead-time-slow-sensors-state-estimation.md</span>
+        <span>Use ← → keys or Space to advance</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Visual Mechanism</p>
+        <h2>Why does turning up the heat faster make a delayed grill or plant swing wildly hot and <em>cold?</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Speed-Shaking Tradeoff &amp; Millisecond Safety Brake" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · SPEED-SHAKING TRADEOFF &amp; MILLISECOND SAFETY BRAKE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Quieting slow wobble on a tipping system forces shaking elsewhere; a hard safety brake trims commands before the wall.</text>
+  
+  <rect x="24" y="70" width="440" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">SPEED-SHAKING TRADEOFF · PUSH DOWN HERE, BULGE THERE</text>
+  <line x1="56" y1="204" x2="438" y2="204" stroke="#211a16" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="366" y="196" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">1× neutral line</text>
+  <!-- Waterbed curve: pushed below 1 on left, bulges above 1 in middle -->
+  <path d="M56 266 C120 264 168 258 210 204 C252 146 284 114 328 148 C362 174 396 198 438 202" fill="none" stroke="#9b4019" stroke-width="2.6"/>
+  <path d="M56 204 L56 266 C120 264 168 258 210 204 Z" fill="rgba(58,46,38,0.10)"/>
+  <path d="M210 204 C252 146 284 114 328 148 C362 174 396 198 438 202 L438 204 Z" fill="rgba(155,64,25,0.14)"/>
+  <text x="66" y="250" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#211a16">Slow wobble</text>
+  <text x="66" y="263" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#211a16">pushed down</text>
+  <text x="242" y="128" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Mandatory</text>
+  <text x="242" y="142" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">shaking bulge</text>
+  <text x="56" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Slow disturbance → Fast disturbance</text>
+
+  <rect x="484" y="70" width="372" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="500" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">MILLISECOND SAFETY BRAKE · ZERO WALL BREACH</text>
+  <!-- Hard physical wall -->
+  <rect x="782" y="114" width="16" height="170" fill="#211a16"/>
+  <text x="720" y="128" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#211a16">Hard wall</text>
+  <!-- Unsafe command trajectory crossing wall -->
+  <path d="M510 246 Q650 220 822 152" fill="none" stroke="#8f7d69" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Safe trimmed trajectory curving along wall -->
+  <path d="M510 246 Q670 222 764 176 Q774 166 774 126" fill="none" stroke="#9b4019" stroke-width="2.8"/>
+  <circle cx="712" cy="198" r="5" fill="#9b4019"/>
+  <text x="520" y="176" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Unchecked guess crosses wall</text>
+  <text x="520" y="280" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="500" fill="#211a16">Brake trims only the unsafe push</text>
+
+</svg></div>
+      </div>
+      <div class="slide-foot">
+        <span>Feedback and Delay</span>
+        <span>Handcrafted mechanism diagram</span>
+      </div>
+    </section>
+    <section class="slide ">
+      <div>
+        <p class="eyebrow">First-Principles Mechanism</p>
+        <h2>Why does turning up the heat faster make a delayed grill or plant swing wildly hot and <em>cold?</em></h2>
+      </div>
+      <div class="slide-body"><div class="slide-cards"><div class="scard">In a wood pellet grill, the controller turns an auger that feeds pellets into a firepot. Those pellets do not become heat right away. They ride the auger and ignite only after a pure travel delay.</div><div class="scard">During those silent seconds—or during the hours it takes for a mining lab assay to come back—the temperature or quality sensor sees zero change from the latest move. A reactive controller reads that flat signal as a…</div></div></div>
+      <div class="slide-foot">
+        <span>Why Delayed Readings Turn Fast Corrections Into Wild Swings</span>
+        <span>Apmonitor Interactive Control Engineering</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Honest Boundary & Disproof Test</p>
+        <h2>Why Pushing a Reactive Loop <em>Faster Breaks Stability</em></h2>
+      </div>
+      <div class="slide-body"><div class="boundary-card"><p style='margin:0 0 12px;font-size:17px;line-height:1.5'>Pure travel delay creates a timing shift without shrinking the strength of the response. Every corrective push arrives late, after the temperature has already moved on. If the controller tries to react faster than…</p><p style='margin:0 0 12px;font-size:17px;line-height:1.5'>Because of this timing wall, a purely reactive controller has to slow its target response time down to at least the length of the travel delay. Turning the tuning knobs tighter cannot erase the silent travel time in…</p></div></div>
+      <div class="slide-foot">
+        <span>Why Delayed Readings Turn Fast Corrections Into Wild Swings</span>
+        <span>Apmonitor Interactive Control Engineering</span>
+      </div>
+    </section>
+    <section class="slide ">
+      <div>
+        <p class="eyebrow">First-Principles Mechanism</p>
+        <h2>Why Predicting Moves in Transit Fixes the <em>Feedback Delay Limit</em></h2>
+      </div>
+      <div class="slide-body"><div class="slide-cards"><div class="scard"><strong>Internal delay-free prediction:</strong> The controller runs a fast internal model of the grill or plant without the travel delay alongside a copy that includes the delay. It steers immediately from the delay-free…</div><div class="scard"><strong>Estimating hidden states between slow lab readings:</strong> When key quality numbers—such as ore composition, bioreactor biomass, or molten metal temperature—arrive only from slow or irregular lab tests, an estimator…</div></div></div>
+      <div class="slide-foot">
+        <span>Why Delayed Readings Turn Fast Corrections Into Wild Swings</span>
+        <span>Apmonitor Interactive Control Engineering</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Honest Boundary & Disproof Test</p>
+        <h2>Where This Stops Working — <em>and How to Disprove It</em></h2>
+      </div>
+      <div class="slide-body"><div class="boundary-card"><p style='margin:0 0 12px;font-size:17px;line-height:1.5'>Prediction trades reactive lag for model accuracy. First, no predictive controller can react to an unmeasured upset before the travel delay finishes and the upset reaches a sensor. Second, travel delay in real plants…</p><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>Disproof test:</strong> Run a plant whose travel delay is at least 2x its main response time constant, and give a predictive controller the exact delay model. If it shows no reduction in settling time compared to a…</p></div></div>
+      <div class="slide-foot">
+        <span>Why Delayed Readings Turn Fast Corrections Into Wild Swings</span>
+        <span>Apmonitor Interactive Control Engineering</span>
+      </div>
+    </section>
+    <section class="slide dark">
+      <div>
+        <p class="eyebrow">Formal Names & Pinned Sources</p>
+        <h2>Formal Names &amp; <em>Verified Sources</em></h2>
+      </div>
+      <div class="slide-body"><table class="slide-tbl"><thead><tr><th>Formal Technical Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Dead Time (Transport Delay, $\theta$)</td><td>The silent travel time before a control move shows up at the sensor</td></tr><tr><td>Smith Predictor</td><td>A fast delay-free internal model paired with a delayed model copy so feedback acts on moves already in transit</td></tr><tr><td>Moving Horizon Estimation (MHE)</td><td>Reconstructing hidden plant states over a sliding window of fast sensor readings and late lab assays while respecting physical bounds</td></tr><tr><td>State Observer / Kalman Filter / EKF</td><td>Blending fast secondary measurements with a dynamic model to track unmeasured quality variables between sparse tests</td></tr><tr><td>SIMC Bandwidth Limit ($\tau_c \ge \theta$)</td><td>The rule that a reactive feedback loop cannot safely settle faster than the process travel delay</td></tr></tbody></table></div>
+      <div class="slide-foot">
+        <span>Why Delayed Readings Turn Fast Corrections Into Wild Swings</span>
+        <span>Apmonitor Interactive Control Engineering</span>
+      </div>
+    </section></div>
+  </main>
+  <footer class="deck-ctrl">
+    <div class="ctrl-btns">
+      <button id="prevBtn" type="button">← Prev</button>
+      <button id="nextBtn" type="button">Next →</button>
+      <button id="fsBtn" type="button">Fullscreen</button>
+    </div>
+    <div class="prog"><div class="prog-fill" id="progFill"></div></div>
+    <span id="slideCounter" style="font:500 13px/1 var(--mono)">1 / 7</span>
+  </footer>
+</div>
+<script>
+(function(){
+  var slides = Array.from(document.querySelectorAll('.slide'));
+  var cur = 0;
+  var counter = document.getElementById('slideCounter');
+  var fill = document.getElementById('progFill');
+  function show(idx){
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach(function(s, i){ s.classList.toggle('active', i === cur); });
+    if(counter) counter.textContent = (cur + 1) + ' / ' + slides.length;
+    if(fill) fill.style.width = (((cur + 1) / slides.length) * 100) + '%';
+  }
+  document.getElementById('prevBtn').addEventListener('click', function(){ show(cur - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ show(cur + 1); });
+  document.getElementById('fsBtn').addEventListener('click', function(){
+    if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(function(){}); }
+    else { document.exitFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); show(cur + 1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); show(cur - 1); }
+    else if(e.key === 'Home'){ show(0); }
+    else if(e.key === 'End'){ show(slides.length - 1); }
+    else if(e.key === 'f' || e.key === 'F'){
+      if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(function(){}); }
+      else { document.exitFullscreen().catch(function(){}); }
+    }
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

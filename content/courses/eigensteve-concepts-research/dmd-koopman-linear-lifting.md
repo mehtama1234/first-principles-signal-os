@@ -17,7 +17,7 @@ This raises two practical questions:
 
 ---
 
-## Why It Works
+## How Splitting Natural Drift From Motor Push Turns Curved Motion Into Straight Steps
 
 ### Why does ignoring your own control knob ruin forecasts?
 
@@ -37,13 +37,13 @@ Stacking recent readings of a single sensor into a short history column reconstr
 
 ---
 
-## Where It Breaks
+## Where Straight-Step Lifting Fails When New Forces Hit Outside Past Data
 
 Most curved systems do not have a tiny list of extra features that stays closed forever. Picking the wrong extra features makes long-range forecasts drift. Also, if your control knob always copies the current state with no independent test nudges, no fit can separate natural drift from knob push.
 
 ---
 
-## What Happens When We Run the Numbers
+## Measured Forecast Drift: Mixing Motor Push vs. Separating Drift From Push
 
 | What Was Tested | Naive Baseline | First-Principles Fix | Measured Result |
 | :--- | :--- | :--- | :--- |
@@ -53,7 +53,7 @@ Most curved systems do not have a tiny list of extra features that stays closed 
 
 ---
 
-## Tracing the Cause Step by Step
+## Five-Step Cause Chain: From Hidden Motor Push to Forecast Divergence
 
 1. *Why did the mixed predictor estimate natural drift as 0.8031 instead of 0.85?* Without seeing the control input, it folded the external push into the natural decay rate.
 2. *Why did that mixed predictor hit 1.6163 error on a brand-new control input?* A new command breaks the old correlation between state and push, exposing the wrong drift number.
@@ -63,13 +63,13 @@ Most curved systems do not have a tiny list of extra features that stays closed 
 
 ---
 
-## How to Prove This Explanation Wrong
+## Exact Disproof Test for Separating Natural Drift From Motor Push
 
 Train a mixed predictor and a separated drift-plus-push predictor on forced data, then test both on a brand-new control command. If ignoring the control knob matches the separated predictor on new inputs, this explanation is wrong.
 
 ---
 
-## Source Files
+## Formal Names & Pinned Sources
 
 - **Transcript corpus:** `raw-material/youtube/transcripts/data-driven-science-and-engineering/clean/` (24 lectures).
 - **Validated lecture briefs:** `analysis/why-ladder/dmd.md`, `analysis/why-ladder/koopman.md`, `analysis/why-ladder/ddse-007-dmd-examples.md`, `analysis/why-ladder/ddse-013-koopman-representations.md`, `analysis/why-ladder/ddse-017-koopman-observable-subspaces.md`, `analysis/why-ladder/ddse-021-havok-short.md`, `analysis/why-ladder/ddse-022-havok-chaos-examples.md`.

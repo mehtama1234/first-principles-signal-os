@@ -1,37 +1,45 @@
-# Why Smart Software Breaks on Real Hardware — and the Six Physical Laws That Fix It
+# A Model Can Obey the Heat Rule Inside and Still Be Wrong Everywhere
 
 > **Core Limit:** Hard Physical Boundary Law (`boundary_constraint`) & Missing or Mixed Information (`information`)  
-> **Scope:** Canonical plain-language brief for the architectural overview site (`apps/web/public/guide/`).
+> **Scope:** Canonical plain-language source for the architectural overview landing pages (`apps/web/public/guide/`).
 
 ---
 
-## Why Can a Tiny Inside Score Still Hide a 58% Real-World Error?
+## Why Does Adding Fifty Degrees Everywhere Leave Every Local Bend Unchanged?
 
-Software that predicts words can make a mistake and be fixed with one edit. Software that controls cooling loops, aircraft, power grids, or factory robots cannot. A `1%` mistake breaks real hardware.
+Software that predicts text can make a mistake and fix it on the next try. Software that runs cooling loops, aircraft, power grids, or factory robots cannot. One small slip breaks real hardware.
 
 The surprise is *how* smart software fails in the physical world. It rarely looks broken on its own training chart:
-- **A tiny inside score (`0.00059`) can still hide a `58.18%` real heat error** when physical walls are weighted weakly — locking the walls cuts that error **`877×`** down to `0.066%`.
-- **Just `5%` sensor static blows up naive rule finding by `1,006.7%`** when you subtract noisy neighbors — averaging against smooth bump curves cuts error **`2,455×`** down to `0.41%`.
-- **Only `10%` broken sensor spikes drag a squared-error fit `75.02%` off course** — scoring by plain distance holds error at `0.50%` (**`150×`** cleaner).
-- **An overconfident tracker stops listening to fresh GPS fixes**, drifting **`4.39`** until a live self-check restores lock at **`0.314`** (**`14×`** tighter).
+
+- **Local inside checks miss a whole-bar shift:** Raising a heated metal bar by fifty degrees everywhere leaves every neighbor-to-neighbor temperature bend identical. Only pinning the physical walls locks the true temperature curve to reality.
+- **Raw neighbor subtraction magnifies sensor static:** Dividing small random jitter between adjacent readings by a tiny time step blows up fake acceleration spikes. Averaging against smooth bump curves cancels static before fitting the rule.
+- **Squared error obeys the worst broken sensor:** Squaring gaps hands control of the whole line to a handful of glitched readings. Scoring by plain distance lets honest readings win.
+- **Overconfident trackers stop listening to fresh fixes:** Telling a tracker its motion rule has zero uncertainty shrinks its doubt to zero, so it ignores live GPS right when wind hits. Keeping a live self-check preserves lock.
 
 ---
 
-## Why Six Physical Laws Decide Whether Real-World AI Holds or Fails
+## Six Physical Laws That Decide Whether Real-World Software Holds or Fails
 
-1. **Follow the Moving Wave:** A fixed camera splits one clean moving pulse into dozens of blurry frames (`20.11%` capture); shifting coordinates to ride with the pulse captures `100%` in one shape.
-2. **Smooth Over Static:** Subtracting adjacent noisy readings multiplies random static; moving the rate check onto smooth bump curves cancels static out (`2,455×` cleaner).
-3. **Ignore Broken Spikes:** Squaring gaps hands control to a handful of broken sensors; plain distance stays locked on the true line (`150×` cleaner).
-4. **Lock the Physical Walls:** Local inside rules cannot see a whole-part shift or tilt; enforcing physical edge walls eliminates silent drift (`877×` cleaner).
-5. **Brake Before the Limit:** Every feedback loop on a tipping system pays a mandatory shaking tradeoff (`3.081` extra bulge); a millisecond safety brake trims unsafe commands before any wall is crossed (`0` breaches).
-6. **Audit Tracker Doubt:** Never let a tracker assume its own math is perfect; keep a live self-check that forces it to keep listening to fresh real-world fixes (`14×` tighter lock).
+1. **Ride with the moving wave** (`content/whitepapers/svd-low-rank-coordinates.md`): A fixed camera splits one clean moving pulse into dozens of blurry frames; shifting coordinates to travel with the pulse collapses it back into a single clean shape.
+2. **Average static away** (`content/whitepapers/sindy-governing-equations.md`): Dividing noisy neighbor differences by a tiny time step blows up static; moving the rate check onto smooth bump curves cancels static before fitting.
+3. **Ignore broken spikes** (`content/whitepapers/sparsity-compressed-sensing.md`): Squaring gaps gives one bad reading ten times off a hundred times more pull; scoring by plain distance lets honest readings win.
+4. **Pin the physical walls** (`content/whitepapers/weighted-residuals-pinns-neural-operators.md`): Local inside heat rules cannot see a whole-part shift or tilt; locking physical edge walls pins the entire curve to reality.
+5. **Brake before the limit** (`content/whitepapers/feedback-control-waterbed-limits.md`): Pushing down slow wobble on a tipping machine forces faster shaking elsewhere; a millisecond safety brake trims unsafe commands before any wall is crossed.
+6. **Keep trackers honest** (`content/whitepapers/observability-kalman-validation.md`): Telling a tracker its motion math is exact shrinks its doubt to zero, making it ignore fresh GPS; keeping realistic doubt preserves lock.
 
 ---
 
-## Where Do These Fixes Stop Working — and How Could You Disprove Them?
+## Where Even These Physical Fixes Stop Working — and How to Break Them Live
 
-- **When the answer flips:** Every fix above has a hard physical edge. Locking walls fails if the wall sensor itself is broken; smooth averaging fails on sudden step-breaks faster than the window; plain distance fails if more than half of all sensors lie in the same direction; a safety brake fails if motor braking strength runs out before the wall.
-- **Exact break test:** Every single claim above is paired with a live interactive slider or reproducible Python check so you can drag the wall weight, sensor spikes, or safety brake yourself and watch the exact failure appear in real time.
+Every fix above has a hard physical edge where the answer flips:
+
+- **Broken wall sensors:** Pinning physical walls locks the curve to bad edge readings if the wall sensor itself is broken.
+- **Sudden step breaks:** Smooth bump averaging blurs a sharp cliff that happens faster than the averaging window.
+- **Majority corruption:** Plain distance fails if more than half of all sensors lie in the same direction at the same time.
+- **Unmeasured blind spots:** When no remaining sensor can physically see a motion direction, no software math can invent what was never measured.
+- **Saturated brakes:** A millisecond safety brake cannot stop a machine if motor braking force runs out too late before the wall.
+
+**Exact break test:** Every single claim above is paired with a live interactive browser sandbox or repeatable Python check so you can drag wall weights, inject broken sensor spikes, or weaken the safety brake yourself and watch the failure appear live.
 
 ---
 
@@ -39,9 +47,9 @@ The surprise is *how* smart software fails in the physical world. It rarely look
 
 | Plain Law Above | Formal Engineering Name |
 | :--- | :--- |
-| **Follow the Moving Wave** | Co-Moving Frame Alignment + Singular Value Decomposition (SVD) |
-| **Smooth Over Static** | Weak-Form SINDy (Integration by Parts) & Gabor Uncertainty Floor |
-| **Ignore Broken Spikes** | L1 Absolute-Distance Regression & Compressed Sensing |
-| **Lock the Physical Walls** | Hard-Boundary Projection + DEIM Sparse Anchor Selection |
-| **Brake Before the Limit** | Bode Waterbed Law + Control Barrier Function Quadratic Program (CBF-QP) |
-| **Audit Tracker Doubt** | Calibrated-Q Kalman Filter + Normalized Estimation Error Squared (NEES) |
+| **Ride with the moving wave** | Co-Moving Frame Alignment + Singular Value Decomposition (SVD) |
+| **Average static away** | Weak-Form SINDy (Integration by Parts) & Gabor Uncertainty Floor |
+| **Ignore broken spikes** | L1 Absolute-Distance Regression & Compressed Sensing |
+| **Pin the physical walls** | Hard-Boundary Projection + DEIM Sparse Anchor Selection |
+| **Brake before the limit** | Bode Waterbed Law + Control Barrier Function Quadratic Program (CBF-QP) |
+| **Keep trackers honest** | Calibrated-Q Kalman Filter + Normalized Estimation Error Squared (NEES) |

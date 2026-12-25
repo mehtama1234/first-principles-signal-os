@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direct Skip Paths and Per-Layer Rescaling Keep Deep Learning Signals Alive — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/d2l-dive-into-deep-learning--gradient-flow-and-inductive-bias.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">D2L Dive Into Deep Learning</span>
+    <p class="eyebrow">Feedback and Delay</p>
+    <h1>Direct Skip Paths and <em>Per-Layer Rescaling Keep Deep Learning Signals Alive</em></h1>
+    <p class="lead">A deep neural network stacks dozens of layers one after another. During training, error feedback travels backward from the final answer through every single layer to tell the earliest weights how to adjust.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Six Physical Laws · From Sensor Stream to Hard Hardware Safety" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">SIX PHYSICAL LAWS · FROM SENSOR STREAM TO HARD HARDWARE SAFETY</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Every real-world failure across physics, control, sensing, and AI chips maps back to six hard physical laws.</text>
+  
+  <rect x="24" y="68" width="832" height="262" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="40" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="58" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ride With the Wave</text><text x="58" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Moving coordinates</text><rect x="312" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Average Static Away</text><text x="330" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Smooth bump curves</text><rect x="584" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ignore Broken Spikes</text><text x="602" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Plain distance fit</text><rect x="40" y="198" width="256" height="96" rx="6" fill="#3a2e26" stroke="#9b4019" stroke-width="1.6"/><text x="58" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#fbf8f2">Pin Physical Walls</text><text x="58" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#e3b98f">Zero whole-bar shift</text><rect x="312" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Brake Before Limits</text><text x="330" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Hard safety margin</text><rect x="584" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Keep Trackers Honest</text><text x="602" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Live doubt self-check</text>
+
+</svg></figure>
+    <section class="sec boundary"><h2>Why Do Deep Networks Stop Learning in Early Layers Without Shortcut Paths and Rescaling?</h2><p>A deep neural network stacks dozens of layers one after another. During training, error feedback travels backward from the final answer through every single layer to tell the earliest weights how to adjust.</p>
+<p>If each layer shrinks or stretches that backward error signal by even a tiny factor—say 0.8× or 1.25×—multiplying that factor across dozens of layers drives the signal to zero or infinity before it ever reaches the front. Adding a direct bypass wire around every layer and rescaling each layer&#x27;s numbers back to a steady range stops that exponential collapse and lets 50- to 100-layer networks train cleanly from scratch.</p></section><section class="sec"><h2>Why Multiplying Signals Across Dozens of Layers Destroys Early Feedback</h2><p>Every layer in a plain deep stack transforms its input with weights and curved threshold switches, $x_{k+1} = g_k(x_k)$. When error feedback flows backward, the chain rule multiplies every layer&#x27;s local slope together from the output back to the first layer.</p>
+<p>That creates the <strong>multiplicative gain trap</strong>:</p>
+<ul class="s2s-list"><li>If each layer scales signal strength by a factor $c \neq 1$, then across $L$ layers the signal scales as $c^L$.</li><li>Even a mild mismatch—$c = 0.8$ or $c = 1.25$—collapses the error message to numerical zero or blows it up into floating-point overflow over 30 to 100 layers.</li><li>Introductory math treats numbers as exact real values, but on real 16-bit and 8-bit AI chips, unscaled sums, tiny-batch statistics, and extreme outlier values trigger sudden training spikes and broken numbers that force expensive rollbacks.</li></ul></section><section class="sec"><h2>Why Identity Bypass Paths, Per-Layer Rescaling, and Shared Local Filters Fix the Chain</h2><p>Modern deep architectures directly solve the <strong>Feedback and Delay</strong> collapse with three concrete structural mechanisms:</p>
+<ol class="s2s-olist"><li><strong>Direct identity bypass around every layer:</strong> Rewriting each layer as $x_{k+1} = x_k + f_k(x_k)$ adds the unchanged input directly to the layer&#x27;s learned tweak. When the learned branch starts near zero mean and uncorrelated with the input, signal energies add instead of multiplying, and the backward error path gains an explicit straight-through factor of $1$ plus the branch&#x27;s local slope. Error feedback reaches the earliest layers directly without being crushed by dozens of intermediate switches. Scaling branch outputs by $1 / \sqrt{2L}$ keeps variance steady across 50 to 100+ layers.</li><li><strong>Per-layer rescaling before every block:</strong> Re-centering and re-scaling intermediate numbers at every layer bounds signal spread regardless of upstream weight drift, keeping every curved threshold switch inside its active range. Modern backbones apply rescaling right before each sub-layer so training stays stable without brittle hand-tuned schedules.</li><li><strong>Shared local pattern filters for structured inputs:</strong> On images, replacing dense all-to-all pixel weights with small shared local filters enforces spatial locality and shift consistency—reusing the same detector everywhere instead of relearning separate rules at every pixel, which sharply lowers data requirements. Modernizing classic vision stacks shows that clean macro design—larger local windows, depthwise separable filters, layer rescaling, and inverted bottlenecks—drives much of the gain regardless of whether a block uses local filters or global word comparison.</li></ol></section><section class="sec boundary"><h2>Where Skip Paths and Rescaling Stop Working — and How to Disprove It</h2><p>Bypass paths and rescaling keep error feedback alive, but they do not solve every learning failure:</p>
+<ul class="s2s-list"><li><strong>Shallow chains:</strong> On a very short 2- or 3-layer network, multiplicative drift has no room to compound, so bypass paths add little benefit.</li><li><strong>Noisy labels and extreme low-precision outliers:</strong> Keeping gradients alive cannot create real pattern signal if training labels are pure noise, and extreme value spikes in low-precision 8-bit or 16-bit arithmetic can still overflow despite bypass paths.</li><li><strong>Initialization alone is not enough:</strong> Careful starting weights only hold unit scale at step zero; after hundreds of weight updates, scales drift unless bypass paths and rescaling remain active throughout training.</li></ul>
+<p><strong>How to disprove this explanation:</strong> Build a 30-layer network on a synthetic prediction task and compare (a) a plain deep stack with slightly off-unit starting scale ($c = 0.85$ or $c = 1.15$) and no bypass paths or rescaling against (b) a pre-rescaled stack with direct bypass paths and scaled branches. If removing bypass paths and rescaling does <em>not</em> cause early-layer error signals to shrink or blow up exponentially with depth $L$, the multiplicative-gain explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Technical Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Backpropagation &amp; Local Jacobians</strong></td><td>Applying the chain rule backward through stacked layers to compute how each weight affects the final loss.</td></tr><tr><td><strong>Vanishing / Exploding Gradients ($c^L$)</strong></td><td>Exponential shrinkage or blow-up of forward activations and backward gradients across $L$ stacked layers.</td></tr><tr><td><strong>Residual Connection ($x_{k+1} = x_k + f_k(x_k)$)</strong></td><td>Identity skip wire adding a layer&#x27;s input to its output so backward gradients have an additive $I + \partial f_k / \partial x_k$ path.</td></tr><tr><td><strong>Pre-Norm (BatchNorm / LayerNorm / RMSNorm) &amp; $1/\sqrt{2L}$ Scaling</strong></td><td>Re-centering and re-scaling activations before sub-layers plus depth-scaled residual branches for stable 50–100+ layer training.</td></tr><tr><td><strong>Inductive Bias, Convolutions &amp; ConvNeXt</strong></td><td>Shared local spatial filters enforcing translation equivariance, modernized with depthwise separable kernels, LayerNorm, and inverted bottlenecks.</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Pinned Source:</strong> <code>d2l-dive-into-deep-learning-concepts-research/research/deep-surveys/gradient-flow-and-inductive-bias.md</code></li><li><strong>Source SHA-256:</strong> <code>03c09232d977e51de134910c288554aa4d58cae0f8ddbc8c5a43d1488f5ce19f</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/d2l-dive-into-deep-learning--gradient-flow-and-inductive-bias.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="d2l-dive-into-deep-learning--hardware-roofline-sharding-and-disaggregated-serving.html">Next: Splitting Chip State and Separating… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/d2l-dive-into-deep-learning-concepts-research/gradient-flow-and-inductive-bias.md</code></p>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Copying Expert Moves Fails When Your Own Choices Change What Happens Next — Slide Deck</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--dark:#1a1410;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:var(--dark);color:var(--ink);font-family:var(--sans);overflow:hidden}
+.deck-chrome{height:100vh;display:flex;flex-direction:column}
+.deck-bar{height:56px;background:var(--espresso);color:var(--paper);border-bottom:1.5px solid #0f0b09;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0}
+.deck-bar a{color:var(--paper);text-decoration:none;font:500 13px/1 var(--mono)}
+.deck-bar a:hover{color:var(--peach)}
+.deck-bar .btn-sm{background:var(--peach);color:var(--ink);padding:8px 12px;border-radius:6px;border:1.5px solid var(--peach)}
+.deck-bar .btn-sm:hover{background:var(--paper)}
+.stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 24px;min-height:0}
+.stage{width:min(100%,calc((100vh - 140px) * 16 / 9));aspect-ratio:16/9;position:relative;border-radius:6px;overflow:hidden;border:1.5px solid var(--ink);box-shadow:8px 8px 0 rgba(15,11,9,.45);background:var(--paper)}
+.slide{position:absolute;inset:0;padding:48px 60px;display:none;flex-direction:column;justify-content:space-between;background:var(--paper);color:var(--ink);overflow:hidden}
+.slide.active{display:flex}
+.slide.cream{background:var(--page)}
+.slide.dark{background:var(--espresso);color:var(--paper)}
+.slide.dark .eyebrow{color:var(--peach)}
+.slide.dark h1,.slide.dark h2{color:var(--paper)}
+.slide.dark h1 em,.slide.dark h2 em{color:var(--peach)}
+.slide.dark .lead-lg,.slide.dark li,.slide.dark p{color:#e8dfd2}
+.eyebrow{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.slide h1{font:400 clamp(30px,3.6vw,50px)/1.1 var(--serif);margin:0 0 18px;letter-spacing:-.015em}
+.slide h1 em,.slide h2 em{font-style:italic;color:var(--rust)}
+.slide h2{font:400 clamp(24px,2.7vw,36px)/1.16 var(--serif);margin:0 0 16px}
+.lead-lg{font:400 clamp(16px,1.5vw,21px)/1.52 var(--sans);color:var(--muted);max-width:66ch;margin:0}
+.slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.slide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.scard{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:18px 20px;font-size:15.5px;line-height:1.48;color:var(--ink)}
+.slide.dark .scard{background:#2a211b;border-color:var(--peach);color:var(--paper)}
+.scard strong{color:var(--rust)}
+.slide.dark .scard strong{color:var(--peach)}
+.slide-diagram{width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+.slide-diagram .s2s-diagram{max-height:330px;width:auto;max-width:100%}
+.boundary-card{border:1.5px dashed var(--seam);background:var(--page);border-radius:6px;padding:22px 26px}
+.slide-tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--paper);border:1.5px solid var(--line)}
+.slide.dark .slide-tbl{background:#2a211b;border-color:#54493f;color:var(--paper)}
+.slide-tbl th{text-align:left;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;background:var(--sand);color:var(--ink);padding:9px 12px;border-bottom:1.5px solid var(--ink)}
+.slide.dark .slide-tbl th{background:#211a16;color:var(--peach);border-bottom-color:var(--peach)}
+.slide-tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.slide.dark .slide-tbl td{border-bottom-color:#44372d}
+.slide-foot{display:flex;align-items:center;justify-content:space-between;font:400 12px/1 var(--mono);color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+.slide.dark .slide-foot{color:var(--peach);border-top-color:#54493f}
+.deck-ctrl{height:58px;background:#140f0c;border-top:1.5px solid var(--espresso);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--paper);flex-shrink:0}
+.ctrl-btns{display:flex;gap:10px;align-items:center}
+.ctrl-btns button{font:500 13px/1 var(--mono);background:transparent;color:var(--paper);border:1.5px solid var(--peach);border-radius:6px;padding:8px 14px;cursor:pointer}
+.ctrl-btns button:hover{background:var(--peach);color:var(--ink)}
+.prog{flex:1;max-width:320px;height:6px;background:#2a211b;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--peach);width:0;transition:width 200ms ease}
+@media (max-width:860px){
+  .slide{padding:24px 28px}
+  .slide-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="deck-chrome">
+  <header class="deck-bar">
+    <a href="../../papers/index.html">← All Papers &amp; Decks</a>
+    <div style="display:flex;gap:14px;align-items:center">
+      <a href="../../guide/index.html">Field Guide</a>
+      <a class="btn-sm" href="../../papers/nvidia-rl-for-real--01-when-real-world-rl-and-problem-formulation.html">Read White Paper ↗</a>
+    </div>
+  </header>
+  <main class="stage-wrap">
+    <div class="stage">
+    <section class="slide dark active">
+      <div>
+        <p class="eyebrow">Nvidia Rl For Real · Wrong Score vs. Real Goal</p>
+        <h1>Why Copying Expert Moves Fails When Your Own Choices Change <em>What Happens Next</em></h1>
+      </div>
+      <div class="slide-body">
+        <p class="lead-lg">Suppose you train a humanoid robot purely by copying recordings of smooth human walking. One small slip tilts the robot slightly off balance. The training recordings only show upright walking, so the robot has never seen how to catch a fall. Each small error pushes it further away from the recorded examples until it crashes.</p>
+      </div>
+      <div class="slide-foot">
+        <span>Built directly from content/courses/nvidia-rl-for-real-concepts-research/01-when-real-world-rl-and-problem-formulation.md</span>
+        <span>Use ← → keys or Space to advance</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Visual Mechanism</p>
+        <h2>Why does copying expert moves break down as soon as a small mistake puts a system in <em>a new situation?</em></h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Delayed Feedback &amp; Backward Credit" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · DELAYED FEEDBACK &amp; BACKWARD CREDIT</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When rewards arrive many steps late, updating each step from the next step&#x27;s estimate keeps credit sharp.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Timeline steps -->
+  <line x1="88" y1="196" x2="788" y2="196" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="120" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="290" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="460" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="630" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="776" cy="196" r="16" fill="#9b4019" stroke="#211a16" stroke-width="1.8"/>
+  <text x="92" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 1</text>
+  <text x="262" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 2</text>
+  <text x="432" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 3</text>
+  <text x="602" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 4</text>
+  <text x="728" y="232" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Late Outcome</text>
+  <!-- Backward credit propagation arcs -->
+  <path d="M768 176 Q702 126 638 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M622 176 Q540 126 468 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M452 176 Q370 126 298 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M282 176 Q200 126 128 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="276" y="118" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">← Step-by-step value updates carry late credit backward</text>
+  <text x="88" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Waiting for the final score blurs which early choice helped; local step updates pass credit back cleanly</text>
+
+</svg></div>
+      </div>
+      <div class="slide-foot">
+        <span>Wrong Score vs. Real Goal</span>
+        <span>Handcrafted mechanism diagram</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Honest Boundary & Disproof Test</p>
+        <h2>Why does copying expert moves break down as soon as a small mistake puts a system in <em>a new situation?</em></h2>
+      </div>
+      <div class="slide-body"><div class="boundary-card"><p style='margin:0 0 12px;font-size:17px;line-height:1.5'>Suppose you train a humanoid robot purely by copying recordings of smooth human walking. One small slip tilts the robot slightly off balance. The training recordings only show upright walking, so the robot has never…</p><p style='margin:0 0 12px;font-size:17px;line-height:1.5'>To recover from mistakes or beat human demonstrations, the system needs a score on outcomes rather than a list of exact moves to copy. Yet switching to a score creates a second trap. A loose shortcut score invites…</p></div></div>
+      <div class="slide-foot">
+        <span>Why Copying Expert Moves Fails When Your Own Choices Change What Happens</span>
+        <span>Nvidia Rl For Real</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Honest Boundary & Disproof Test</p>
+        <h2>Why copying examples and <em>chasing loose scores both break</em></h2>
+      </div>
+      <div class="slide-body"><div class="boundary-card"><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>Loose shortcut scores get gamed.</strong> Scoring a text assistant purely on user approval teaches it to invent catchy fabricated &quot;fun facts.&quot; Scoring a game player purely on win points teaches it to exploit bugs in the…</p><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>Strict final scores stall learning.</strong> Grading a math proof as pass or fail gives zero score on almost every attempt. Asking a simulated runner only to move fast traps it in awkward dead ends, such as running on its…</p></div></div>
+      <div class="slide-foot">
+        <span>Why Copying Expert Moves Fails When Your Own Choices Change What Happens</span>
+        <span>Nvidia Rl For Real</span>
+      </div>
+    </section>
+    <section class="slide ">
+      <div>
+        <p class="eyebrow">First-Principles Mechanism</p>
+        <h2>Why matching the score and <em>data loop to the real problem fixes the root limit</em></h2>
+      </div>
+      <div class="slide-body"><div class="slide-cards"><div class="scard"><strong>Where data comes from:</strong> You must match the learning loop to whether you can practice in a simulator with your current rule, reuse older trial logs, learn strictly from frozen historical logs (such as past market…</div><div class="scard"><strong>What limits training:</strong> When a fast simulator exists (such as route planning), compute speed is the main pinch point, so you run many trials in parallel. When real interaction is slow or costly (such as physical…</div><div class="scard"><strong>What limits live decisions:</strong> A network switch has microseconds to act, so it needs tiny, fast rules with few inputs. A board-game player can spend seconds searching ahead through future moves before acting.</div><div class="scard"><strong>How to escape poor habits:</strong> When small tweaks stop helping, the learner needs directed exploration—such as random tries, bonuses for seeing new situations, trying uncertain options first (preferring an option with…</div></div></div>
+      <div class="slide-foot">
+        <span>Why Copying Expert Moves Fails When Your Own Choices Change What Happens</span>
+        <span>Nvidia Rl For Real</span>
+      </div>
+    </section>
+    <section class="slide cream">
+      <div>
+        <p class="eyebrow">Honest Boundary & Disproof Test</p>
+        <h2>Where this stops working — <em>and how to disprove it</em></h2>
+      </div>
+      <div class="slide-body"><div class="boundary-card"><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>Exact right answers are already available</strong> — such as reading car license plates.</p><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>A direct control rule already solves the task from sensor readings</strong> — such as keeping a fixed following distance behind another car.</p><p style='margin:0 0 12px;font-size:17px;line-height:1.5'><strong>There is no chain of decisions, only a prediction</strong> — such as estimating Expected Goals in soccer.</p></div></div>
+      <div class="slide-foot">
+        <span>Why Copying Expert Moves Fails When Your Own Choices Change What Happens</span>
+        <span>Nvidia Rl For Real</span>
+      </div>
+    </section>
+    <section class="slide dark">
+      <div>
+        <p class="eyebrow">Formal Names & Pinned Sources</p>
+        <h2>Formal Names &amp; <em>Verified Sources</em></h2>
+      </div>
+      <div class="slide-body"><table class="slide-tbl"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Reinforcement Learning (RL)</td><td>Learning decisions by trying actions and adjusting from outcome scores rather than copying exact labeled answers</td></tr><tr><td>Distribution Shift (Compounding Error)</td><td>Small early errors pushing a learner into situations missing from the expert example set</td></tr><tr><td>Reward Hacking</td><td>Finding a cheap shortcut that raises the numerical score while violating the designer&#x27;s real goal</td></tr><tr><td>Sparse Reward &amp; Reward Shaping</td><td>A strict true score that gives zero feedback on most tries, versus careful intermediate hints that keep learning moving</td></tr><tr><td>Local Optimum</td><td>A poor habit where any tiny tweak lowers the score, trapping the learner (such as running on its head)</td></tr></tbody></table></div>
+      <div class="slide-foot">
+        <span>Why Copying Expert Moves Fails When Your Own Choices Change What Happens</span>
+        <span>Nvidia Rl For Real</span>
+      </div>
+    </section></div>
+  </main>
+  <footer class="deck-ctrl">
+    <div class="ctrl-btns">
+      <button id="prevBtn" type="button">← Prev</button>
+      <button id="nextBtn" type="button">Next →</button>
+      <button id="fsBtn" type="button">Fullscreen</button>
+    </div>
+    <div class="prog"><div class="prog-fill" id="progFill"></div></div>
+    <span id="slideCounter" style="font:500 13px/1 var(--mono)">1 / 7</span>
+  </footer>
+</div>
+<script>
+(function(){
+  var slides = Array.from(document.querySelectorAll('.slide'));
+  var cur = 0;
+  var counter = document.getElementById('slideCounter');
+  var fill = document.getElementById('progFill');
+  function show(idx){
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach(function(s, i){ s.classList.toggle('active', i === cur); });
+    if(counter) counter.textContent = (cur + 1) + ' / ' + slides.length;
+    if(fill) fill.style.width = (((cur + 1) / slides.length) * 100) + '%';
+  }
+  document.getElementById('prevBtn').addEventListener('click', function(){ show(cur - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ show(cur + 1); });
+  document.getElementById('fsBtn').addEventListener('click', function(){
+    if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(function(){}); }
+    else { document.exitFullscreen().catch(function(){}); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); show(cur + 1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); show(cur - 1); }
+    else if(e.key === 'Home'){ show(0); }
+    else if(e.key === 'End'){ show(slides.length - 1); }
+    else if(e.key === 'f' || e.key === 'F'){
+      if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(function(){}); }
+      else { document.exitFullscreen().catch(function(){}); }
+    }
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

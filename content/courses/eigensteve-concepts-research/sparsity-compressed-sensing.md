@@ -18,7 +18,7 @@ This creates three practical engineering questions:
 
 ---
 
-## Why It Works
+## How Plain Absolute Distance Ignores Broken Spikes and Rebuilds Mostly-Zero Signals
 
 ### Why does one glitch hijack a squared-error fit?
 
@@ -38,13 +38,13 @@ Evenly spaced sensors can land right on the zero crossings of a wave, leaving it
 
 ---
 
-## Where It Breaks
+## Where Plain Distance Breaks When Over Half of Sensors Lie Together
 
 Plain-distance fitting breaks when too many readings fail together in the same direction. Few-active rebuilding fails if the true signal is crowded, with nearly all 128 waves active at once. Tailored sensor spots also fail if a brand-new fault appears in a shape never seen in past scans.
 
 ---
 
-## What Happens When We Run the Numbers
+## Measured Slope Error Under Spikes: Squared Error vs. Plain Absolute Distance
 
 | What Was Tested | Naive Baseline | First-Principles Fix | Measured Result |
 | :--- | :--- | :--- | :--- |
@@ -54,7 +54,7 @@ Plain-distance fitting breaks when too many readings fail together in the same d
 
 ---
 
-## Tracing the Cause Step by Step
+## Five-Step Cause Chain: From Squared Outliers to Hijacked Lines
 
 1. *Why did 10% broken readings drag the squared-error slope off by 75.02%?* Squaring magnifies big errors far faster than small ones, letting a few spikes overpower clean readings.
 2. *Why did plain absolute distance cut slope error 150× down to 0.50%?* Every point pulls with equal weight per unit distance, so the 90% clean points anchor the true slope.
@@ -64,13 +64,13 @@ Plain-distance fitting breaks when too many readings fail together in the same d
 
 ---
 
-## How to Prove This Explanation Wrong
+## Exact Disproof Test for Spike Resistance and Mostly-Zero Recovery
 
 Corrupt 10% of readings in a line fit and compare squared error against plain absolute error. Next, rebuild a mostly-zero 128-point wave from 32 readings using squared vs. absolute wave sums. If squared error beats plain distance under 10% glitches, or rebuilds the 32-sample wave cleanly, this explanation is wrong.
 
 ---
 
-## Source Files
+## Formal Names & Pinned Sources
 
 - **Transcript corpus:** `raw-material/youtube-extended/transcripts/sparsity-compressed-sensing-chapter-3/clean/` (20 clean lectures).
 - **Validated lecture briefs:** `analysis/why-ladder/cs-002-vastness-of-image-space.md`, `analysis/why-ladder/cs-004-compressed-sensing-overview.md`, `analysis/why-ladder/cs-008-beating-nyquist.md`, `analysis/why-ladder/cs-012-sparsity-l1-norm.md`, `analysis/why-ladder/cs-013-when-compressed-sensing-works.md`, `analysis/why-ladder/cs-014-robust-regression-l1.md`, `analysis/why-ladder/cs-019-robust-pca.md`.

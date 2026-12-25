@@ -17,7 +17,7 @@ This raises two sharp questions:
 
 ---
 
-## Why It Works
+## How Hard Tradeoffs Across Speeds Force Controllers to Pair Feedback With a Fast Safety Brake
 
 ### Why can you never block wind and sensor static at the same speed?
 
@@ -37,13 +37,13 @@ Place a fast safety filter directly before the motors. Measure the remaining dis
 
 ---
 
-## Where It Breaks
+## Where Safety Brakes and Feedback Loops Hit Hard Motor-Strength Limits
 
 No controller tuning can break the sum-to-one rule or erase the mandatory error bulge. Only faster motors, shorter sensor delays, or measuring wind before it hits can widen the budget. Safety gates also fail if motors hit maximum force before braking or if the position sensor itself lies.
 
 ---
 
-## What Happens When We Run the Numbers
+## Measured Shaking Bulge and Safety-Wall Clearance Under Control Limits
 
 | What Was Tested | Physical Law / Baseline | Measured Result | Plain Takeaway |
 | :--- | :--- | :--- | :--- |
@@ -53,7 +53,7 @@ No controller tuning can break the sum-to-one rule or erase the mandatory error 
 
 ---
 
-## Tracing the Cause Step by Step
+## Five-Step Cause Chain: From Tipping Instability to Mandatory Vibration Bulge
 
 1. *Why do wind leakage and sensor static leakage always add to 1.00?* Both disturbances enter the same feedback reading, so shrinking one fraction automatically raises the other.
 2. *Why did pushing slow errors down create a 2.286 peak bulge at higher speeds?* Finite motor and sensor response time conserves total log-sensitivity area across all speeds.
@@ -63,13 +63,13 @@ No controller tuning can break the sum-to-one rule or erase the mandatory error 
 
 ---
 
-## How to Prove This Explanation Wrong
+## Exact Disproof Test for the Speed-Shaking Tradeoff and Millisecond Safety Brake
 
 Measure wind leakage plus static leakage across speeds, and compare total error bulge for a stable craft versus a naturally tipping craft. If the two fractions fail to sum to 1.00, or if a tipping craft avoids the extra bulge without saturating motors, this explanation is wrong.
 
 ---
 
-## Source Files
+## Formal Names & Pinned Sources
 
 - **Transcript corpus:** `raw-material/youtube/transcripts/control-bootcamp/clean/` (36 lectures) and `raw-material/youtube-extended/transcripts/missing-from-initial-4/clean/` (2 recovered lectures).
 - **Validated lecture briefs:** `analysis/why-ladder/cb-002-linear-systems.md`, `analysis/why-ladder/cb-005-controllability.md`, `analysis/why-ladder/cb-013-pole-placement-pendulum.md`, `analysis/why-ladder/cb-031-sensitivity-complementary-1.md`, `analysis/why-ladder/cb-032-sensitivity-complementary-2.md`, `analysis/why-ladder/cb-035-sensitivity-robustness.md`.

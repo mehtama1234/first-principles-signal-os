@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a Narrow Layer Packs Thousands of Rare Ideas Into Shared Numbers — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/mechanistic-interpretability-unified--linear-representation-superposition-and-saes.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Mechanistic Interpretability Unified</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>How a Narrow Layer Packs Thousands of Rare Ideas <em>Into Shared Numbers</em></h1>
+    <p class="lead">A 12-layer language model has only <code>768</code> number slots at each word position, yet it tracks hundreds of thousands of facts, topics, and grammar rules. Giving every idea its own private slot is impossible.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Causal Intervention vs. Bystander Correlation" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · CAUSAL INTERVENTION VS. BYSTANDER CORRELATION</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Only changing an internal step and measuring whether the answer flips separates real causes from coincidence.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Input -->
+  <rect x="54" y="160" width="132" height="68" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <text x="74" y="199" font-family="'Inter Tight',sans-serif" font-size="13.5" font-weight="500" fill="#211a16">Input Prompt</text>
+
+  <!-- Top path: True causal pathway -->
+  <line x1="186" y1="178" x2="296" y2="136" stroke="#9b4019" stroke-width="2.4"/>
+  <rect x="300" y="106" width="248" height="64" rx="6" fill="rgba(155,64,25,0.12)" stroke="#9b4019" stroke-width="1.8"/>
+  <text x="318" y="132" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">CAUSAL PATHWAY</text>
+  <text x="318" y="154" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Swapping this flips the output</text>
+  <line x1="548" y1="138" x2="664" y2="178" stroke="#9b4019" stroke-width="2.4"/>
+
+  <!-- Bottom path: Shortcut / bystander -->
+  <line x1="186" y1="210" x2="296" y2="252" stroke="#8f7d69" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <rect x="300" y="220" width="248" height="64" rx="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="318" y="246" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">BYSTANDER CORRELATION</text>
+  <text x="318" y="268" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Looks active · zero real effect</text>
+  <line x1="548" y1="252" x2="664" y2="210" stroke="#8f7d69" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+  <!-- Output -->
+  <rect x="668" y="160" width="156" height="68" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="688" y="199" font-family="'Inter Tight',sans-serif" font-size="13.5" font-weight="500" fill="#fbf8f2">Verified Output</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Can a Small Bundle of Numbers Store Far More Ideas Than There Are Slots?</h2><p>A 12-layer language model has only <code>768</code> number slots at each word position, yet it tracks hundreds of thousands of facts, topics, and grammar rules. Giving every idea its own private slot is impossible.</p>
+<p>Instead, the model assigns each idea a slanted pattern across all <code>768</code> slots. In high-dimensional space, you can fit far more <em>nearly</em> non-overlapping directions than strictly perpendicular ones. Because almost all ideas stay quiet on any single word, the faint bleed-through between slanted directions stays small enough for a simple zero-cutoff filter to block it.</p></section><section class="sec boundary"><h2>Why Reading Individual Neurons One by One Breaks Down</h2><p>The natural first instinct is to inspect one neuron at a time and write down what it detects. That fails because packed directions do not line up with single neurons. One neuron participates in many unrelated ideas at once: in a small language model, a single neuron fired on academic citations, English dialogue, web requests, and Korean text; in an image model, one neuron fired on both cat faces and the fronts of cars.</p>
+<p>Overlap creates direct cross-talk whenever two slanted directions fire together. If two unit directions sit <code>60</code> degrees apart, their overlap is <code>0.5</code>; when both fire at strength <code>1.0</code>, reading either direction gives <code>1.5</code> instead of <code>1.0</code>. Even when three directions sit <code>120</code> degrees apart in a two-slot plane (overlap <code>-0.5</code>), a zero-cutoff filter cleans up the <code>-0.5</code> bleed-through only while a single idea fires alone. As soon as two overlapping ideas fire at the same time, their bleed-through adds up and corrupts the readout.</p></section><section class="sec"><h2>Why Expanding Into a Wide Mostly-Quiet Dictionary Unpacks Overlapping Ideas</h2><p>This packing problem is forced by a <strong>Hard Physical Boundary Law</strong>: a layer&#x27;s fixed channel width (<code>768</code> slots) is vastly smaller than the number of concepts the model must represent.</p>
+<p>To unpack those overlapping directions, researchers train a separate, much wider two-step translator on one layer&#x27;s internal numbers. It maps the narrow <code>768</code>-slot state into thousands or millions of candidate directions, uses a cutoff penalty so only a handful of directions stay non-zero for each word, keeps every output direction at unit length so the translator cannot cheat the penalty, and rebuilds the original numbers from that small active set.</p>
+<p>In a one-layer model, this unpacked a <code>512</code>-neuron layer into over <code>4,000</code> cleaner directions—such as DNA sequences, legal text, Hebrew script, and web requests. At production scale on a middle layer of a large frontier model, dictionaries of <code>1 million</code>, <code>4 million</code>, and <code>34 million</code> directions isolated specific multilingual and visual concepts—such as a single Golden Gate Bridge direction that fired on English text, foreign-language articles, and bridge photos—alongside code bugs and deception cues.</p></section><section class="sec boundary"><h2>Where Wide-Dictionary Unpacking Stops Working — and How to Disprove It</h2><p>Packed slanted directions break down whenever overlapping concepts occur together often instead of staying rare. Straight-line dictionaries also miss concepts stored on curved loops, such as days of the week arranged on a circle. Even where straight-line packing holds, wide dictionaries leave behind uncaptured leftover signal that still affects behavior, split one idea into finer sub-pieces as dictionary width grows, and suffer from specific directions swallowing broader ones.</p>
+<p>Recent evidence in routed split-expert models (<code>Qwen3.6-35B-A3B</code>) also reopened the unit-of-analysis question: zeroing the weakest <code>92%</code> of routed neuron outputs per input raised language error by only <code>2.9%</code>, and a single pattern accounted for at least <code>90%</code> of knockout damage in <code>69%</code> of studied neuron poles (with <code>2.8</code> patterns on average, <code>95%</code> judge accuracy, and <code>73%</code> simulated damage recovery).</p>
+<p><strong>Disproof test:</strong> Replace a model&#x27;s live layer numbers with the wide dictionary&#x27;s reconstruction and run causal edits on the claimed concept direction. If the leftover error still carries the deciding behavior, or if a circular concept cannot be edited cleanly by any small straight-line sum, then straight-line dictionary unpacking is insufficient for that concept.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Linear Representation Hypothesis</strong></td><td>Storing concepts as fixed slanted directions summed across shared number slots</td></tr><tr><td><strong>Polysemanticity</strong></td><td>One neuron firing on several unrelated concepts because packed directions overlap</td></tr><tr><td><strong>Superposition</strong></td><td>Packing more rare concepts than available slots using nearly perpendicular directions and a zero cutoff</td></tr><tr><td><strong>Sparse Autoencoder (SAE)</strong></td><td>A wide translator trained with an $L_1$ sparsity penalty and unit-norm decoder columns to unpack overlapping directions</td></tr><tr><td><strong>Feature Splitting &amp; Feature Absorption</strong></td><td>One concept breaking into sub-features as width grows, or a narrow feature swallowing a broader one</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Pinned Source:</strong> <code>mechanistic-interpretability-unified-concepts-research/research/deep-surveys/linear-representation-superposition-and-saes.md</code></li><li><strong>Source SHA-256:</strong> <code>873b13425a680b89e91a82c107ed19725ecc782edfcfde978e5302974d60c10e</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/mechanistic-interpretability-unified--linear-representation-superposition-and-saes.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="mechanistic-interpretability-unified--model-diffing-memorization-and-unlearning.html">Next: Why Patching One Wrong Fact Still Leaves… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/mechanistic-interpretability-unified-concepts-research/linear-representation-superposition-and-saes.md</code></p>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heavy Spending by a Few Power Users Drives Revenue Even While Most Companies Stay in Tiny Pilots — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/salp-letter-5-q3-2026--ai-revenue-intensification-vs-diffusion.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Salp Letter 5 Q3 2026</span>
+    <p class="eyebrow">Wrong Score vs. Real Goal</p>
+    <h1>Heavy Spending by a Few Power Users Drives Revenue Even While Most Companies Stay <em>in Tiny Pilots</em></h1>
+    <p class="lead">Most big companies move slowly. They run small trials that spend less than 0.1% of their operating budget on automated software. When you look only at the typical company, demand looks flat.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Six Physical Laws · From Sensor Stream to Hard Hardware Safety" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">SIX PHYSICAL LAWS · FROM SENSOR STREAM TO HARD HARDWARE SAFETY</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Every real-world failure across physics, control, sensing, and AI chips maps back to six hard physical laws.</text>
+  
+  <rect x="24" y="68" width="832" height="262" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="40" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="58" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ride With the Wave</text><text x="58" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Moving coordinates</text><rect x="312" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Average Static Away</text><text x="330" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Smooth bump curves</text><rect x="584" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ignore Broken Spikes</text><text x="602" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Plain distance fit</text><rect x="40" y="198" width="256" height="96" rx="6" fill="#3a2e26" stroke="#9b4019" stroke-width="1.6"/><text x="58" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#fbf8f2">Pin Physical Walls</text><text x="58" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#e3b98f">Zero whole-bar shift</text><rect x="312" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Brake Before Limits</text><text x="330" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Hard safety margin</text><rect x="584" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Keep Trackers Honest</text><text x="602" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Live doubt self-check</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why can spending on automated software explode while most large companies are still stuck in tiny trials?</h2><p>Most big companies move slowly. They run small trials that spend less than 0.1% of their operating budget on automated software. When you look only at the typical company, demand looks flat.</p>
+<p>Yet a small slice of early adopters behaves completely differently. Inside leading software labs, computing bills already make up a majority of operating expenses. At early-adopter tech firms, that share climbs from 1% toward 5% to 20% of total operating spending.</p>
+<p>When the top 10% of buyers pour huge shares of their budgets into automated coding and office tools, total vendor revenue can surge even while 80% of older corporations remain stuck in small trials. At the same time, earning high profit margins on each customer answer does not automatically leave free cash in the bank. Because each model loses its edge within 9 to 18 months, labs must plow much of today&#x27;s serving profit back into building next year&#x27;s training cluster.</p></section><section class="sec boundary"><h2>Why Measuring Average Company Adoption or Raw Serving Margins Breaks</h2><p>Both skeptics and optimists get misled when they watch the wrong scoreboard.</p>
+<p>Skeptics look at broad corporate surveys and see sluggish adoption. An independent study of 510 large public companies found that only about 11% had achieved deep integration—roughly 50% among tech firms, compared to only about 4% in financial services even though 68% were running pilots. Treating the median company as the whole market hides the heavy spending concentrated in the top decile.</p>
+<p>Optimists fall into the opposite trap. They look at the healthy profit margin earned when serving live answers to paying customers and assume the lab is printing free cash. In ordinary software, research costs are paid back over 5 to 10 years. Here, a frontier system ages out in 9 to 18 months. If a lab stops funding the next giant training cluster, rivals overtake it and its pricing power disappears.</p></section><section class="sec"><h2>Why Splitting Power-User Depth from Broad Adoption and Separating Serving Profit from Retraining Cost Fixes the Root Limit</h2><p>This problem bottoms out in a <strong>wrong score versus real goal</strong> limit. Average company adoption is a broken yardstick for a power-law market, and raw serving profit is a broken yardstick for full-cycle cash generation.</p>
+<p>Separating these two pairs of numbers restores clear sight:</p>
+<ul class="s2s-list"><li><strong>Depth inside power users versus spread across all firms:</strong> Tracking spending by buyer decile shows how verifiable software workflows—where the US computer and mathematical wage bill sits near \$632 billion across 5.26 million workers at a \$120,080 mean wage—can drive rapid annual recurring revenue growth (rising from \$78 billion in the third quarter to \$109 billion in the fourth quarter in coding markets) even while slow-moving industries stay near 0.1% of operating expenses.</li><li><strong>Serving profit versus retraining outlay:</strong> Separating the computing cost of answering live customer requests from the capital spent training next year&#x27;s replacement system exposes true cash flow. High serving margins only turn into lasting free cash once revenue grows faster than next-generation training outlays, or once training costs stop doubling every year.</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Where it stops working:</strong> If freely downloadable open models catch up to paid systems faster than labs can widen their lead, both live serving margins and customer pricing power shrink at the same time. In that world, neither heavy power-user spending nor strong initial margins protects lab cash flow.</p>
+<p><strong>How to disprove it:</strong> Model total spending across 100 companies—10 power adopters raising their budget share from 1% to 15% and 90 laggards stuck at 0.1%—alongside a lab&#x27;s net cash flow as next-year training spending doubles each year. If the top 10% failed to generate over 90% of total revenue while median adoption stayed tiny, or if high serving margins automatically produced positive free cash flow even when training spending grew faster than revenue, this explanation would be proved wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Intensification vs. Diffusion</strong></td><td>Deepening operating-expense share inside power users versus spreading thin pilots across all firms</td></tr><tr><td><strong>GPT Productivity Paradox (MIT IDE 10-K Study)</strong></td><td>Long lag where only ~11% of S&amp;P 500 firms reach deep integration despite widespread pilots</td></tr><tr><td><strong>Inference Gross Margin vs. R&amp;D Capex Intensity</strong></td><td>Profit earned on served tokens versus cash reinvested into next year&#x27;s training cluster</td></tr><tr><td><strong>Model Economic Depreciation (Shelf-Life)</strong></td><td>How quickly a frontier checkpoint loses pricing power to newer models (9–18 months)</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>salp-letter-5-q3-2026-concepts-research/research/deep-surveys/ai-revenue-intensification-vs-diffusion.md</code></li><li><strong>Source SHA-256:</strong> <code>bd42153d4109366ef078dfd2d169b323bfc13484818acc2c2fb14a1f84c859da</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/salp-letter-5-q3-2026--ai-revenue-intensification-vs-diffusion.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="salp-letter-5-q3-2026--convex-volatility-drawdowns-and-survival-risk.html">Next: Borrowed Money Turns Wild Swings into… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/salp-letter-5-q3-2026-concepts-research/ai-revenue-intensification-vs-diffusion.md</code></p>
+  </article>
+</main>
+</body>
+</html>

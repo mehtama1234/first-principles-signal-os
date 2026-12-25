@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Pairing a Column Split With a Row Split Cuts Intra-Layer Chip Syncs Down to One — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/umar-jamil-distributed-training--07-tensor-parallelism-and-block-matmul.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Umar Jamil Distributed Training</span>
+    <p class="eyebrow">Waiting and Moving Data</p>
+    <h1>Why Pairing a Column Split With a Row Split Cuts Intra-Layer Chip Syncs <em>Down to One</em></h1>
+    <p class="lead">When a single layer&#x27;s weight table is too wide or slow for one chip, you split each grid-of-numbers multiply across multiple chips. Splitting the first weight table by output columns lets every chip compute its own slice of the middle result independently with zero cross-chip messages. Splitting the second weight table by matching input rows turns those local slices directly into partial totals that need only one cross-chip sum at the very end. Because that single sync still sits directly on the critical waiting path of every layer, crossing slower inter-server cables turns a sub-millisecond wait into a 19-times slowdown.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Can Two Chips Split a Two-Step Grid Calculation and Combine Their Totals Only Once at the End — and Why Must That Split Stay Inside One Fast Server Box?</h2><p>When a single layer&#x27;s weight table is too wide or slow for one chip, you split each grid-of-numbers multiply across multiple chips. Splitting the first weight table by output columns lets every chip compute its own slice of the middle result independently with zero cross-chip messages. Splitting the second weight table by matching input rows turns those local slices directly into partial totals that need only one cross-chip sum at the very end. Because that single sync still sits directly on the critical waiting path of every layer, crossing slower inter-server cables turns a sub-millisecond wait into a 19-times slowdown.</p></section><section class="sec"><h2>Why Naive Layer Splitting Forces Too Many Syncs or Duplicates Memory</h2><p>Block-table math establishes a sharp rule for splitting a grid multiplication across two chips:</p>
+<ul class="s2s-list"><li><strong>Splitting along output columns:</strong> Chip 0 computes the left columns and Chip 1 computes the right columns. Their outputs never overlap, so zero bytes cross the wire.</li><li><strong>Splitting along the inner summed dimension (rows of the second table):</strong> Chip 0 computes the first half of each dot product and Chip 1 computes the second half. Neither chip holds the true answer until they sum their partial results across the wire.</li></ul>
+<p>If you split both steps the wrong way, chips must pause and sync after every single step inside a layer. Even when you pair column-first and row-second correctly, a second hidden waste appears: standard diagrams leave the normalization and skip-connection steps copied identically on every chip, duplicating that saved layer-output memory across all chips in the group.</p></section><section class="sec"><h2>Why Column-Then-Row Pairing Plus Sequence-Sliced Norms Fixes the Root Limit</h2><p>The reference implementation pairs a column-split first projection with a row-split second projection across both feed-forward blocks and multi-head comparison blocks:</p>
+<ol class="s2s-olist"><li><strong>Feed-forward block:</strong> Input word activations start split along text length across the two chips, so each chip runs normalization on its own word slice independently. One gather step assembles the full word sequence before the weighted multiplication layers. Both gate and up projection tables are split along output columns, giving each chip half of the 16 intermediate channels so the per-element curved gating step runs completely locally with zero network traffic. The down projection table is split along input rows, producing partial sums that one sum-and-scatter step merges and splits directly back into sequence-sliced activations before the skip-connection add.</li><li><strong>Multi-head comparison block:</strong> Query, key, and value weight tables are split along output columns, giving each chip half of the comparison heads (2 local heads per chip out of 4). Each chip runs local causal comparisons independently on its own heads with zero traffic. The output projection table is split along input rows, followed by one sum-and-scatter back to sequence-sliced activations.</li></ol>
+<p>Keeping normalization and skip connections sliced along text length removes all duplicated intermediate memory for <strong>zero extra network bytes</strong>, because a ring full-sum already consists of one sum-and-scatter plus one gather.</p>
+<p>This bottoms out in <strong>Waiting and Moving Data</strong>: pairing column-parallel and row-parallel splits cuts synchronous waiting inside each block to the theoretical minimum (one gather and one sum-and-scatter), while matching the group size to fast internal server wires keeps that wait tiny—0.0652 milliseconds per layer across 8 chips inside one box versus 1.2583 milliseconds across 16 chips spanning inter-server cables, a 19.29-times slowdown in the verified lab model.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>Intra-layer weight splitting requires the chip group size to evenly divide both the number of comparison heads and the hidden width. More importantly, because every layer pauses for a synchronous network sum on its critical path, stretching this split beyond a single 8-chip fast-wire server box onto slower inter-server cables makes communication waiting dominate step time.</p>
+<p>To disprove this explanation, compare an 8-chip intra-server split against a 16-chip inter-server split with identical per-layer message sizes, and compare the split block output against a single unsplit grid multiply. If the split output differs from the single-chip answer beyond floating-point rounding (<code>2.22e-16</code>), or if moving across a 19-times slower inter-server cable does not slow per-layer sync time proportionally, this explanation is false.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Tensor Parallelism (TP)</td><td>Splitting individual layer weight matrices across <code>P</code> GPUs inside a fast intra-node NVLink group (<code>TP &lt;= 8</code>)</td></tr><tr><td>Column-Parallel Linear (<code>Shard(0)</code>)</td><td>Slicing a weight table by output columns so each GPU computes non-overlapping middle channels with zero sync</td></tr><tr><td>Row-Parallel Linear (<code>Shard(1)</code>)</td><td>Slicing the next weight table by input rows to match the local middle channels, producing <code>Partial()</code> sums merged once</td></tr><tr><td>Sequence Parallelism (SP)</td><td>Keeping <code>RMSNorm</code> and residual activations <code>Shard(1)</code> along tokens via <code>AllGather</code> + <code>ReduceScatter</code> (same bytes as <code>AllReduce</code>, <code>P</code>x less norm memory)</td></tr><tr><td><code>DTensor</code> (<code>Shard</code> / <code>Replicate</code> / <code>Partial</code>)</td><td>PyTorch distributed tensor metadata tracking how each dimension is split, copied, or awaiting a collective sum</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Verified Upstream Survey:</strong> <code>umar-jamil-distributed-training-concepts-research/research/deep-surveys/07-tensor-parallelism-and-block-matmul.md</code></li><li><strong>Pinned Source:</strong> <code>raw-material/torchfeather/minimal_examples/tp_attention.py</code> (SHA-256: <code>bfd0fbf243f7a91573b72ae1bfc56aea4af0fd6b8143deb643d6a04510fe80f5</code>)</li><li><strong>Upstream MML Packet:</strong> <code>umar-jamil-distributed-training-concepts-research/mml/07-tensor-parallelism-and-block-matmul.json</code></li><li><strong>Evidence Boundary:</strong> <code>tp_attention.py</code> and <code>tp_swiglu.py</code> verify exact numerical equivalence against single-rank execution on CPU/gloo; the 0.0652 ms vs. 1.2583 ms (19.29x) intra-node vs. inter-node comparison comes from the verified lab bandwidth model.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/umar-jamil-distributed-training--07-tensor-parallelism-and-block-matmul.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="umar-jamil-distributed-training--08-context-parallelism-ring-attention-and-liquidcp.html">Next: Why Passing Long-Document Chunks Around… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/umar-jamil-distributed-training-concepts-research/07-tensor-parallelism-and-block-matmul.md</code></p>
+  </article>
+</main>
+</body>
+</html>

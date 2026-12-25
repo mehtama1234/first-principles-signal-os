@@ -7,6 +7,8 @@ seed:
 
 bundle:
 	$(PYTHON) scripts/export_static_bundle.py
+	$(PYTHON) scripts/build_guide_from_md.py
+	$(PYTHON) scripts/build_md_publications.py
 	$(PYTHON) scripts/build_bespoke_deck.py
 	$(PYTHON) scripts/build_frontier_keynote.py
 

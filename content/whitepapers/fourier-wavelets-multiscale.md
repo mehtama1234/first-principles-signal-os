@@ -19,7 +19,7 @@ This raises two sharp questions:
 
 ---
 
-## Why It Works
+## How Smooth Adaptive Windows Catch Both Slow Hums and Brief Clicks Without False Tones
 
 ### Why does checking pitch across the whole recording erase timing?
 
@@ -37,13 +37,13 @@ One fixed window width is always a bad compromise. Adaptive tools keep the 0.500
 
 ---
 
-## Where It Breaks
+## Where Every Window Hits the Hard Floor Between Exact Timing and Exact Pitch
 
 Smooth repeating waves ring near sudden cliffs or sharp jumps. Small overshoots appear right next to any abrupt step and never vanish completely. Adaptive windows can reshape the time-versus-pitch box, yet no window can ever beat the 0.500 product floor.
 
 ---
 
-## What Happens When We Run the Numbers
+## Measured Time-Pitch Blur: Sharp Box Cuts vs. Smooth Bell Windows
 
 | What Was Tested | Baseline | First-Principles Check | Measured Result |
 | :--- | :--- | :--- | :--- |
@@ -52,7 +52,7 @@ Smooth repeating waves ring near sudden cliffs or sharp jumps. Small overshoots 
 
 ---
 
-## Tracing the Cause Step by Step
+## Five-Step Cause Chain: From Sharp Time Cuts to Splatters Across Pitch
 
 1. *Why did whole-recording pitch sums lose the click's timestamp?* Adding every instant into one total removes all information about when each burst occurred.
 2. *Why did narrowing the time window 4.00× widen pitch blur by exact 4.00×?* Shorter slices contain fewer wave cycles, making neighboring pitches harder to tell apart.
@@ -62,13 +62,13 @@ Smooth repeating waves ring near sudden cliffs or sharp jumps. Small overshoots 
 
 ---
 
-## How to Prove This Explanation Wrong
+## Exact Disproof Test for the Time-Pitch Sharpness Floor
 
 Narrow a smooth bell window by 4.00× in time and measure both time blur and pitch blur. Compare that product against a sharp square-cut window. If the smooth product ever drops below 0.500, or if a square cut matches the smooth window, this explanation is wrong.
 
 ---
 
-## Source Files
+## Formal Names & Pinned Sources
 
 - **Transcript corpus:** `raw-material/youtube-extended/transcripts/fourier-wavelets-chapter-2/clean/` (37 clean lectures).
 - **Validated lecture briefs:** `analysis/why-ladder/fw-001-fourier-overview.md`, `analysis/why-ladder/fw-004-inner-products-hilbert-space.md`, `analysis/why-ladder/fw-010-fourier-transform.md`, `analysis/why-ladder/fw-011-fourier-derivatives.md`, `analysis/why-ladder/fw-012-fourier-convolution.md`, `analysis/why-ladder/fw-014-heat-equation-fourier.md`, `analysis/why-ladder/fw-017-fast-fourier-transform.md`.

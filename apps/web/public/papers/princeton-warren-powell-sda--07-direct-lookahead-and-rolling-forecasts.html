@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Rolling Schedules Keep Re-Planning Every Hour Instead of Trusting One Long Forecast — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/princeton-warren-powell-sda--07-direct-lookahead-and-rolling-forecasts.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Princeton Warren Powell Sda</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>Why Rolling Schedules Keep Re-Planning Every Hour Instead of Trusting <em>One Long Forecast</em></h1>
+    <p class="lead">Suppose a microgrid manager schedules battery charging and power dispatch for the next 24 hours, locks in only the very first hour, and then discards hours 2 through 24 to re-solve from scratch an hour later. To an outsider, throwing away 23 hours of planned work every single hour looks wasteful.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Delayed Feedback &amp; Backward Credit" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · DELAYED FEEDBACK &amp; BACKWARD CREDIT</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When rewards arrive many steps late, updating each step from the next step&#x27;s estimate keeps credit sharp.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Timeline steps -->
+  <line x1="88" y1="196" x2="788" y2="196" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="120" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="290" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="460" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="630" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="776" cy="196" r="16" fill="#9b4019" stroke="#211a16" stroke-width="1.8"/>
+  <text x="92" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 1</text>
+  <text x="262" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 2</text>
+  <text x="432" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 3</text>
+  <text x="602" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 4</text>
+  <text x="728" y="232" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Late Outcome</text>
+  <!-- Backward credit propagation arcs -->
+  <path d="M768 176 Q702 126 638 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M622 176 Q540 126 468 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M452 176 Q370 126 298 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M282 176 Q200 126 128 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="276" y="118" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">← Step-by-step value updates carry late credit backward</text>
+  <text x="88" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Waiting for the final score blurs which early choice helped; local step updates pass credit back cleanly</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does a microgrid controller plan 24 hours ahead, run only the first hour, and throw the rest of the plan away?</h2><p>Suppose a microgrid manager schedules battery charging and power dispatch for the next 24 hours, locks in only the very first hour, and then discards hours 2 through 24 to re-solve from scratch an hour later. To an outsider, throwing away 23 hours of planned work every single hour looks wasteful.</p>
+<p>In reality, no forecast stays right for 24 hours. Wind shifts, power prices jump, and equipment trips. Planning ahead over a moving window keeps the current hour from violating linked physical limits later in the day, while taking only the first step lets the controller react the instant real weather and prices differ from the forecast.</p></section><section class="sec boundary"><h2>Why one-shot long plans and exact full-future trees both break</h2><p>Week 12 of the Princeton course separates the <strong>true base problem</strong> from the <strong>temporary lookahead model</strong> built at time <code>t</code>. Both naive extremes fail:</p>
+<ol class="s2s-olist"><li><strong>Static long plans crash into physical limits:</strong> Solving one 30-day schedule at the start of the month and following it blindly pushes batteries empty or leaves customer demand unmet as soon as real arrivals drift away from early guesses.</li><li><strong>Exact multi-stage future models cannot finish on time:</strong> Modeling every future random branch over the full horizon explodes computationally.</li><li><strong>Blind end-of-window cutoffs drain reserves:</strong> If a 24-hour planning window ends with zero value placed on leftover battery charge at hour 24, the solver happily empties the battery right before the cutoff, leaving hour 25 defenseless.</li></ol></section><section class="sec"><h2>Why five structured simplifications and selective tree search fix the boundary limit</h2><p>The root limit is a <strong>Hard Physical Boundary Law</strong>: a planner must enforce linked physical limits across time (battery capacity, grid lines, crew schedules) while keeping each hourly solve fast enough to run live. Rolling lookahead planning achieves this through five explicit simplifications of the future window:</p>
+<ol class="s2s-olist"><li><strong>Shorten the planning window:</strong> Plan over a limited moving stretch (<code>t</code> to <code>t + H</code>) instead of the entire month or year.</li><li><strong>Collapse future stages:</strong> Simplify multi-stage future reactions into a two-stage &quot;now versus later&quot; plan.</li><li><strong>Replace full branching with forecasts or small samples:</strong> Use a single rolling point forecast or a small sampled set of scenarios instead of every possible branch.</li><li><strong>Coarsen time or grid steps:</strong> Group fine minutes into hourly blocks further out in the window.</li><li><strong>Drop secondary tracking variables:</strong> Ignore evolving forecast-update variables inside the temporary lookahead window while keeping them in the true base system.</li></ol>
+<p>For discrete choices with huge uncertainty states—such as Powell&#x27;s <strong>Hurricane Sandy emergency storm response</strong> example, where crews track both reported outages and unknown uncalled outages—selective forward tree search expands promising branches, uses a fast default rule to peek ahead, and updates upstream choices without enumerating the entire belief space.</p></section><section class="sec boundary"><h2>Where this stops working — and how to disprove it</h2><p>A plain rolling planner using single-number point forecasts still runs too close to physical limits whenever real outcomes swing asymmetrically or extreme spikes hit—unless paired with reserve buffers or end-of-window leftover value rules. Selective forward tree search handles huge hidden-state beliefs cleanly, yet as Week 12 notes on page 66, it breaks down when the number of discrete actions at each step is large.</p>
+<p><strong>How to disprove this explanation:</strong> Simulate a 30-day microgrid or inventory schedule under real forecast errors. Compare a single static 30-day plan, a plain rolling point-forecast window, and a reserve-guarded rolling window. If the static plan avoids empty-battery boundary violations as well as rolling re-planning, or if an unguarded point-forecast window matches a reserve-guarded window under asymmetric forecast errors, this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Direct Lookahead Approximation (DLA)</td><td>Solving a simplified temporary future model (tilde variables $\tilde{S}_{t,t&#x27;}, \tilde{x}_{t,t&#x27;}, \tilde{W}_{t,t&#x27;}$), executing only $x_t$, and re-solving next step</td></tr><tr><td>Deterministic Lookahead / Model Predictive Control (Det-DLA / MPC)</td><td>Rolling-horizon lookahead replacing future uncertainty with point forecasts</td></tr><tr><td>Five Lookahead Approximations</td><td>Horizon truncation, stage aggregation, outcome aggregation/sampling, discretization, and dimensionality reduction</td></tr><tr><td>Monte Carlo Tree Search (MCTS)</td><td>Selective discrete-action tree expansion with UCB branching, fast rollout simulation, and backpropagation (illustrated on Hurricane Sandy storm response)</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Survey Source:</strong> <code>princeton-warren-powell-sda-concepts-research/research/deep-surveys/07-direct-lookahead-and-rolling-forecasts.md</code> (<code>sha256: 4356bb96f7bc4f73f6a27bcd5b843cc51005a3173fb90eaf028ae6ff32c0c481</code>, <code>selected_sections_read</code>)</li><li><strong>Primary Course Source:</strong> <code>raw-material/auto-ingested/orf-544-week-12-lookahead-policies.txt</code> (<code>sha256: 7ff3b7f0437f153880589fc908e9e59c6c36ae9e4e0af62f73e71380c92301fb</code>, Pages 1–13, 62–77)</li><li><strong>Frontier Source:</strong> <code>raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md</code> (<code>sha256: ca6634b64da3722b1ce70a70b6e43fa4caeab2921f28c456a4b28e2568f400a6</code>)</li><li><strong>Evidence Boundary:</strong> Does not establish that deterministic rolling lookahead is optimal when forecast errors are asymmetric or extreme tail events dominate.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/princeton-warren-powell-sda--07-direct-lookahead-and-rolling-forecasts.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="princeton-warren-powell-sda--08-optimal-learning-and-knowledge-gradient.html">Next: Why an Expensive Experiment Only Pays… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/princeton-warren-powell-sda-concepts-research/07-direct-lookahead-and-rolling-forecasts.md</code></p>
+  </article>
+</main>
+</body>
+</html>

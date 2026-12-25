@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Following a Moving Wave Shrinks Fifteen Shapes Back Down to One — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/wp-svd-low-rank-coordinates.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Flagship White Papers</span>
+    <p class="eyebrow">Hidden Information</p>
+    <h1>Why Following a Moving Wave Shrinks Fifteen Shapes Back <em>Down to One</em></h1>
+    <p class="lead">A thermal camera with 10,000 pixels records 100 frames of a warming machine. That produces one million raw numbers. Most of those numbers repeat a few core heat patterns covered in camera static.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Fixed Grid vs. Moving-Wave Frame" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · FIXED GRID VS. MOVING-WAVE FRAME</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">A fixed grid chops one traveling pulse into many shapes; riding with the wave center keeps it as one shape.</text>
+  
+  <rect x="24" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">FIXED CAMERA · ONE PULSE BECOMES MANY SHAPES</text>
+  <line x1="48" y1="266" x2="396" y2="266" stroke="#211a16" stroke-width="1.5"/>
+  <!-- 5 shifted pulses -->
+  <path d="M56 266 Q88 150 120 266" fill="none" stroke="#8f7d69" stroke-width="1.6"/>
+  <path d="M110 266 Q142 150 174 266" fill="none" stroke="#8f7d69" stroke-width="1.6"/>
+  <path d="M164 266 Q196 150 228 266" fill="none" stroke="#54493f" stroke-width="1.8"/>
+  <path d="M218 266 Q250 150 282 266" fill="none" stroke="#54493f" stroke-width="1.8"/>
+  <path d="M272 266 Q304 150 336 266" fill="none" stroke="#211a16" stroke-width="2.2"/>
+  <!-- Motion arrow -->
+  <line x1="90" y1="132" x2="310" y2="132" stroke="#9b4019" stroke-width="1.6"/>
+  <polygon points="316,132 306,127 306,137" fill="#9b4019"/>
+  <text x="148" y="124" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">Wave travels across fixed pixels</text>
+  <text x="48" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Fixed grid sees 15+ separate overlapping shapes</text>
+
+  <rect x="460" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="476" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">MOVING FRAME · ONE SINGLE SHAPE</text>
+  <line x1="484" y1="266" x2="832" y2="266" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="658" y1="120" x2="658" y2="266" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Single collapsed pulse -->
+  <path d="M580 266 Q658 118 736 266" fill="rgba(155,64,25,0.12)" stroke="#9b4019" stroke-width="2.8"/>
+  <circle cx="658" cy="192" r="5" fill="#9b4019"/>
+  <text x="670" y="142" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Center stays fixed</text>
+  <text x="670" y="158" font-family="'Inter Tight',sans-serif" font-size="12" fill="#54493f">All frames stack cleanly</text>
+  <text x="484" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Tracking wave center collapses 15 shapes down to 1</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why a Fixed Camera Splits One Moving Wave Into Dozens of Shapes</h2><p>A thermal camera with 10,000 pixels records 100 frames of a warming machine. That produces one million raw numbers. Most of those numbers repeat a few core heat patterns covered in camera static.</p>
+<p>Trying to compress that million-number table immediately raises two sharp questions:</p>
+<ol class="s2s-olist"><li>Why does a rule like &quot;keep 90% of the table&quot; accidentally copy random static?</li><li>Why does one moving hot spot shatter into 15 separate shapes on a fixed pixel grid?</li></ol></section><section class="sec"><h2>How Tracking the Moving Wave Center Collapses Fifteen Shapes Back Down to One</h2><h3>Why does a noise-floor cutoff beat a fixed 90% energy rule?</h3>
+<p>Splitting a table into ordered shapes puts real machine motion at the top. Random static spreads evenly across every remaining shape. Each static piece is small on its own. Together, hundreds of tiny static pieces add up to a large total.</p>
+<p>A fixed 90% rule forces the computer to pull in dozens of pure-static shapes just to cross 90%. Pure random static always sits beneath a predictable flat ceiling set by the middle shape strength and the table&#x27;s height-to-width ratio. Cutting right above that ceiling keeps the real shapes and drops the static.</p>
+<h3>Why does tracking the moving center cut 15 shapes down to 1?</h3>
+<p>A fixed-grid compressor only compares values sitting at the exact same pixel address across frames. If a hot spot stays at pixel 50, one shape captures 100% of the movie.</p>
+<p>When that hot spot slides from pixels 10–15 to pixels 16–21 and then 22–27, those pixel groups barely overlap. The fixed grid treats each new spot as an unrelated shape. Shifting every frame to center the hot spot first restores full overlap. One single shape then captures 100.00% of the motion.</p>
+<h3>Why don&#x27;t you need a giant computer for a million-pixel table?</h3>
+<p>A recording with 1,000,000 pixels and 200 frames has at most 200 independent patterns. Comparing 200 frames against each other takes a tiny 200 × 200 table instead of a trillion pixel pairs. Random test combinations sketch the strongest shapes even faster.</p></section><section class="sec"><h2>Where Co-Moving Coordinates Split When Two Waves Cross at Different Speeds</h2><p>The noise-floor cutoff assumes independent random static and a small number of real shapes. Shifting frames to follow one center breaks when two waves travel at different speeds or cross paths. One single shift cannot hold both waves still at the same time.</p></section><section class="sec"><h2>Measured Shape Count: Fixed Camera vs. Moving-Wave Coordinates</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>What Was Tested</th><th>Naive Baseline</th><th>First-Principles Fix</th><th>Measured Result</th></tr></thead><tbody><tr><td><strong>Noise Cutoff (5 true shapes in static)</strong></td><td>Keep 90% rule keeps <strong>57</strong> shapes (error <strong>1.1388</strong>)</td><td>Noise-floor cutoff keeps <strong>5</strong> exact shapes (error <strong>0.3632</strong>)</td><td><strong>3.1×</strong> lower error, <strong>11.4×</strong> fewer shapes</td></tr><tr><td><strong>Sliding Pulse (1-shape capture)</strong></td><td>Fixed grid top shape captures <strong>20.11%</strong></td><td>Shifted frame top shape captures <strong>100.00%</strong></td><td><strong>4.97×</strong> higher capture</td></tr><tr><td><strong>Sliding Pulse (99% capture)</strong></td><td>Fixed grid needs <strong>15</strong> shapes (top shape <strong>14.4%</strong>)</td><td>Shifted frame needs <strong>1</strong> shape (<strong>100.00%</strong>)</td><td><strong>15×</strong> fewer shapes</td></tr></tbody></table></div></section><section class="sec"><h2>Five-Step Cause Chain: From Fixed Grids to Fifteen Blurry Shapes</h2><ol class="s2s-olist"><li><em>Why did the 90% rule keep 57 shapes when only 5 were real?</em> Hundreds of tiny static shapes sum to a large share of total table energy, forcing the 90% rule to include 52 noise shapes.</li><li><em>Why did the noise-floor cutoff cut error 3.1× (1.1388 down to 0.3632)?</em> Dropping every shape below the random static ceiling removed 52 noise shapes while preserving all 5 true shapes.</li><li><em>Why did one sliding pulse capture only 20.11% energy in the top fixed-grid shape?</em> Moving across different pixel addresses destroys pixel-to-pixel overlap between frames.</li><li><em>Why did shifting each frame jump 1-shape capture from 20.11% to 100.00%?</em> Aligning the pulse center makes every frame share the exact same spatial profile.</li><li><em>What bottom limit does this hit?</em> Hidden Information — simple structure stays hidden until you cut above the noise floor and align moving frames.</li></ol></section><section class="sec boundary"><h2>Exact Disproof Test for Moving-Wave Coordinate Collapse</h2><p>Add random static to a known 5-shape table and compare a 90% rule against the noise-floor cutoff. Next, slide one pulse across a fixed grid and compare fixed vs. aligned compression. If the 90% rule beats the noise-floor cutoff, or if a fixed grid captures the sliding pulse in 1 shape, this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Pinned Sources</h2><ul class="s2s-list"><li><strong>Transcript corpus:</strong> <code>raw-material/youtube-extended/transcripts/svd-chapter-1/clean/</code> (43 clean lectures).</li><li><strong>Validated lecture briefs:</strong> <code>analysis/why-ladder/svd-001-overview.md</code>, <code>analysis/why-ladder/svd-003-matrix-approximation.md</code>, <code>analysis/why-ladder/svd-004-dominant-correlations.md</code>, <code>analysis/why-ladder/svd-008-method-of-snapshots.md</code>, <code>analysis/why-ladder/svd-013-pseudoinverse-least-squares.md</code>, <code>analysis/why-ladder/svd-022-pca.md</code>, <code>analysis/why-ladder/svd-034-optimal-truncation.md</code>, <code>analysis/why-ladder/svd-037-alignment-cautionary-tale.md</code>, <code>analysis/why-ladder/svd-040-randomized-svd.md</code>.</li><li><strong>Verification scripts:</strong> <code>labs/lab01_svd_low_rank_coordinates.py</code>, <code>scripts/disproof_lab/exp_04_svd_optimal_truncation.py</code>, <code>scripts/disproof_lab/exp_05_svd_alignment_failure.py</code>.</li></ul>
+<blockquote class="s2s-quote"><strong>Paper names (optional reference):</strong> Singular Value Decomposition (SVD), Gavish-Donoho Optimal Hard Thresholding, Co-Moving Frame Alignment, Method of Snapshots, Randomized SVD.</blockquote></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/wp-svd-low-rank-coordinates.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="wp-weighted-residuals-pinns-neural-operators.html">Next: Why a Model Can Obey the Heat Law Inside… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/whitepapers/svd-low-rank-coordinates.md</code></p>
+  </article>
+</main>
+</body>
+</html>

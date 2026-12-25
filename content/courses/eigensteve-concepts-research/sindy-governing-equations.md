@@ -17,7 +17,7 @@ With even 5% camera jitter, that naive plan breaks completely. This raises two s
 
 ---
 
-## Why It Works
+## How Smooth Test Curves Cancel Camera Jitter Before Selecting the Physical Rule
 
 ### Why does subtracting neighboring frames blow up small camera jitter?
 
@@ -37,13 +37,13 @@ Keeping 30 candidate terms lets a rule bend to memorize random bumps in one vide
 
 ---
 
-## Where It Breaks
+## Where Smooth Bump Averaging Misses Sudden Step Breaks or Missing Terms
 
 Menu search fails if the true physical term is missing from your candidate list. Smooth averaging also blurs sudden shocks that happen faster than the averaging window. Finally, if a sensor has a steady one-sided bias rather than random zero-mean jitter, summing over a window will not cancel that bias.
 
 ---
 
-## What Happens When We Run the Numbers
+## Measured Rule Error Under Static: Neighbor Subtraction vs. Smooth Bump Curves
 
 | What Was Tested | Subtracting Neighboring Frames | Smooth Test-Curve Balance | Measured Result |
 | :--- | :--- | :--- | :--- |
@@ -52,7 +52,7 @@ Menu search fails if the true physical term is missing from your candidate list.
 
 ---
 
-## Tracing the Cause Step by Step
+## Five-Step Cause Chain: From Tiny Time Steps to Blown-Up Static
 
 1. *Why did 5% camera jitter produce a 1,006.67% error in the spring pull?* Dividing twice by a tiny frame step magnified random position jitter by thousands of times.
 2. *Why did smooth test curves cut that error 2,455× down to 0.41%?* Moving the rate-of-change step onto a known smooth curve avoided dividing noisy differences completely.
@@ -62,13 +62,13 @@ Menu search fails if the true physical term is missing from your candidate list.
 
 ---
 
-## How to Prove This Explanation Wrong
+## Exact Disproof Test for Smooth-Curve Static Cancellation
 
 Add 5% random jitter to a known spring recording or 10% jitter to a fluid wave. Compare neighboring frame subtraction against smooth test-curve balancing. If frame subtraction recovers a closer spring constant than smooth balancing, this explanation is wrong.
 
 ---
 
-## Source Files
+## Formal Names & Pinned Sources
 
 - **Transcript corpus:** `raw-material/youtube/transcripts/data-driven-science-and-engineering/clean/`.
 - **Validated lecture briefs:** `analysis/why-ladder/sindy.md`, `analysis/why-ladder/cs-022-parsimonious-models.md`, `analysis/why-ladder/ddse-002-anatomy-dynamical-system.md`.

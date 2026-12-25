@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Adding Tunable Safety Cushions to Simple Schedules Beats Giant Future Trees — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/princeton-warren-powell-sda--05-parametric-cost-function-approximations.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Princeton Warren Powell Sda</span>
+    <p class="eyebrow">Wrong Score vs. Real Goal</p>
+    <h1>Why Adding Tunable Safety Cushions to Simple Schedules Beats <em>Giant Future Trees</em></h1>
+    <p class="lead">Suppose a warehouse orders parts from suppliers every week while customer demand bounces up and down, or a freight dispatcher assigns hundreds of truck drivers to loads across a national highway network. Building a giant branching tree of every possible future demand spike or traffic jam explodes in size and cannot finish before dispatch deadlines.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Delayed Feedback &amp; Backward Credit" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · DELAYED FEEDBACK &amp; BACKWARD CREDIT</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When rewards arrive many steps late, updating each step from the next step&#x27;s estimate keeps credit sharp.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Timeline steps -->
+  <line x1="88" y1="196" x2="788" y2="196" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="120" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="290" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="460" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="630" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="776" cy="196" r="16" fill="#9b4019" stroke="#211a16" stroke-width="1.8"/>
+  <text x="92" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 1</text>
+  <text x="262" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 2</text>
+  <text x="432" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 3</text>
+  <text x="602" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 4</text>
+  <text x="728" y="232" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Late Outcome</text>
+  <!-- Backward credit propagation arcs -->
+  <path d="M768 176 Q702 126 638 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M622 176 Q540 126 468 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M452 176 Q370 126 298 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M282 176 Q200 126 128 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="276" y="118" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">← Step-by-step value updates carry late credit backward</text>
+  <text x="88" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Waiting for the final score blurs which early choice helped; local step updates pass credit back cleanly</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does adding a tunable safety cushion or delay fee to a fast schedule beat building a giant tree of every possible future?</h2><p>Suppose a warehouse orders parts from suppliers every week while customer demand bounces up and down, or a freight dispatcher assigns hundreds of truck drivers to loads across a national highway network. Building a giant branching tree of every possible future demand spike or traffic jam explodes in size and cannot finish before dispatch deadlines.</p>
+<p>Yet running a plain single-guess schedule using average forecasted demand fails just as badly: it orders right to the edge with zero spare stock and ignores already-delayed freight loads because immediate short-haul trips look cheaper today. Modifying that fast schedule with a small set of tunable safety cushions or delay fees bridges both worlds.</p></section><section class="sec boundary"><h2>Why plain average-guess schedules and giant scenario trees both break</h2><p>Week 9 of the Princeton course traces why operations teams in supply chains, freight, and power grids get stuck between two bad extremes:</p>
+<ol class="s2s-olist"><li><strong>Plain single-guess schedules run fragile at the edge:</strong> Ordering just enough stock to meet forecasted demand leaves zero safety cushion when a supplier ships late or customer orders jump. Assigning trucks purely by today&#x27;s lowest driving cost leaves older delayed loads stranded until customer service collapses.</li><li><strong>Full future branching trees choke on high-dimensional schedules:</strong> When a single step involves hundreds of linked trucks, power lines, or inventory items, enumerating every future branch makes the solver far too slow for live dispatch.</li><li><strong>Ad-hoc manual tweaks stay miscalibrated:</strong> Industrial teams already add manual safety stock or priority bonuses by hand, yet without testing those numbers in a realistic simulator, the hand-guessed cushions either waste cash on excess stock or still run dry during spikes.</li></ol></section><section class="sec"><h2>Why tuning cushions and penalties inside a fast solver fixes the wrong-score limit</h2><p>The root limit is <strong>Wrong Score vs. Real Goal</strong>: a fast single-guess schedule optimizes a <em>stand-in</em> score over <em>stand-in</em> single-number forecasts, which diverges from true long-run cost under real uncertainty. Injecting a small set of tunable knobs into that fast solver—and tuning them in an outer simulator—closes the gap without slowing down the solver:</p>
+<ol class="s2s-olist"><li><strong>Supplier ordering with reserve stock:</strong> Instead of requiring orders to meet forecasted demand exactly, require orders to meet forecasted demand <em>plus</em> a tunable safety cushion. The solver still runs at full single-guess speed while hedging against demand surges and transit delays.</li><li><strong>Truckload driver dispatch with delay bonuses:</strong> Instead of minimizing only today&#x27;s travel cost, add a tunable bonus or delay penalty for loads that have already waited. Drivers prioritize aging loads before service deadlines break.</li><li><strong>Rolling battery schedules with forecast multipliers:</strong> Inside a rolling-horizon battery schedule, multiply future horizon forecasts by tunable weights (one per lead time). As Week 9 notes on page 46, <strong>when forecasts are perfect, the optimal multiplier equals 1</strong>; when future forecasts grow noisier further out, tuning those multipliers in a simulator hedges against forecast error without building exponential future trees.</li></ol>
+<p>Because the outer simulator judges every candidate cushion setting by <em>true</em> realized shortages and total long-run cost—not the modified inner score—the tuned solver stays fast while matching real operational goals.</p></section><section class="sec boundary"><h2>Where this stops working — and how to disprove it</h2><p>This approach only hedges against uncertainties that actually have a knob inside the fast schedule. If a brand-new kind of disruption hits—such as a sudden demand shift in a neighborhood or product line that has no reserve cushion or penalty knob attached—tuning existing knobs cannot fix the blind spot. Performance also depends on human engineering judgment in deciding <em>where</em> to place the tunable cushions or penalties.</p>
+<p><strong>How to disprove this explanation:</strong> Compare a fast single-guess schedule using plain point forecasts against the same schedule equipped with simulator-tuned reserve cushions or delay penalties across fresh out-of-sample noisy runs. If the tuned cushions fail to lower true realized shortages and total cost across realistic noise levels, the knob setup failed.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Parametric Cost Function Approximation (CFA)</td><td>Keeping a fast deterministic optimization model intact while adding low-dimensional tunable buffers in constraints or penalties in the objective</td></tr><tr><td>Hybrid Lookahead-CFA</td><td>Injecting tunable forecast multipliers $\theta_\tau$ or reserve targets inside a rolling-horizon deterministic schedule</td></tr><tr><td>Outer-Loop Policy Search</td><td>Tuning $\theta$ in a stochastic simulator against true realized long-run cost rather than the modified inner proxy cost</td></tr><tr><td>Scenario-Tree Stochastic Programming</td><td>Explicitly branching over future random outcomes, which explodes computationally in high-dimensional dispatch</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Survey Source:</strong> <code>princeton-warren-powell-sda-concepts-research/research/deep-surveys/05-parametric-cost-function-approximations.md</code> (<code>sha256: 8136556a9fc1945b86f11b106393e83844bb7819e23e7f648359a009b838afae</code>, <code>selected_sections_read</code>)</li><li><strong>Primary Course Source:</strong> <code>raw-material/auto-ingested/orf-544-week-9-cfas-and-intro-to-mdp.txt</code> (<code>sha256: 0510fea80d95e33e19861d891db21f17b9d8a6e3d85b4a08bd65ed6c6d1b6e71</code>, Pages 1–15, 40–51)</li><li><strong>Frontier Source:</strong> <code>raw-material/frontier-sources/parametric-cost-function-approximations.md</code> (<code>sha256: c4289a8808952393ad6228158039c7c84b20566320d284b9da2ff6adcd128712</code>)</li><li><strong>Evidence Boundary:</strong> Does not prove that any single parameter placement is globally optimal; quality depends on placing buffers and penalties where real uncertainty enters.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/princeton-warren-powell-sda--05-parametric-cost-function-approximations.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="princeton-warren-powell-sda--06-value-function-approximations-and-adp.html">Next: Why Scoring the Landing Spot Right After… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/princeton-warren-powell-sda-concepts-research/05-parametric-cost-function-approximations.md</code></p>
+  </article>
+</main>
+</body>
+</html>

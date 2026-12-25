@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Clean Reconstruction Dictionaries Can Still Lose to Raw Units on Real Causal Tests — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/mechanistic-interpretability-unified--weight-space-interpretability-and-eval-benchmarks.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Mechanistic Interpretability Unified</span>
+    <p class="eyebrow">Wrong Score vs. Real Goal</p>
+    <h1>Why Clean Reconstruction Dictionaries Can Still Lose to Raw Units on <em>Real Causal Tests</em></h1>
+    <p class="lead">For years, researchers judged wide concept dictionaries by how neatly they rebuilt a layer&#x27;s live number snapshots using only a few active entries. A dictionary with low rebuild error and high selectivity appeared to win clearly on paper.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Causal Intervention vs. Bystander Correlation" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · CAUSAL INTERVENTION VS. BYSTANDER CORRELATION</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Only changing an internal step and measuring whether the answer flips separates real causes from coincidence.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Input -->
+  <rect x="54" y="160" width="132" height="68" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <text x="74" y="199" font-family="'Inter Tight',sans-serif" font-size="13.5" font-weight="500" fill="#211a16">Input Prompt</text>
+
+  <!-- Top path: True causal pathway -->
+  <line x1="186" y1="178" x2="296" y2="136" stroke="#9b4019" stroke-width="2.4"/>
+  <rect x="300" y="106" width="248" height="64" rx="6" fill="rgba(155,64,25,0.12)" stroke="#9b4019" stroke-width="1.8"/>
+  <text x="318" y="132" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">CAUSAL PATHWAY</text>
+  <text x="318" y="154" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Swapping this flips the output</text>
+  <line x1="548" y1="138" x2="664" y2="178" stroke="#9b4019" stroke-width="2.4"/>
+
+  <!-- Bottom path: Shortcut / bystander -->
+  <line x1="186" y1="210" x2="296" y2="252" stroke="#8f7d69" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <rect x="300" y="220" width="248" height="64" rx="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="318" y="246" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">BYSTANDER CORRELATION</text>
+  <text x="318" y="268" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Looks active · zero real effect</text>
+  <line x1="548" y1="252" x2="664" y2="210" stroke="#8f7d69" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+  <!-- Output -->
+  <rect x="668" y="160" width="156" height="68" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="688" y="199" font-family="'Inter Tight',sans-serif" font-size="13.5" font-weight="500" fill="#fbf8f2">Verified Output</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Can Tools That Score Well on Neat Reconstruction Charts Still Lose to Raw Units on Cause-and-Effect Tests?</h2><p>For years, researchers judged wide concept dictionaries by how neatly they rebuilt a layer&#x27;s live number snapshots using only a few active entries. A dictionary with low rebuild error and high selectivity appeared to win clearly on paper.</p>
+<p>When standardized cause-and-effect test suites compared those same dictionaries head-to-head in <code>2025</code> and <code>2026</code>, a stark gap appeared: unsupervised wide dictionaries failed to beat plain raw neurons on causal variable localization. Optimizing neat snapshot reconstruction does not guarantee you found the real working parts.</p></section><section class="sec boundary"><h2>Why Unsupervised Rebuild Scores and Small-Sample Circuit Masks Break Down</h2><p>Two structural flaws create illusory winners in interpretability research:</p>
+<ol class="s2s-olist"><li><strong>Broken evaluation stand-ins:</strong> Unsupervised rebuild error measures how tightly a dictionary compresses observed snapshots, not whether its directions line up with causal variables. Downstream tests show that better rebuild scores at fixed selectivity do not reliably improve real tasks like removing spurious shortcuts or unlearning, and can hide severe feature absorption where narrow labels swallow broader ones.</li><li><strong>Small-sample selection noise:</strong> Scanning thousands of candidate heads, neurons, or dictionary features on a small prompt sample creates heavy multiple-comparisons bias. A circuit mask evaluated on the exact same prompts used to discover it can look highly faithful purely by fitting random sample noise.</li></ol>
+<p>On top of that, methods that only read live number snapshots see only what happens to fire on the chosen dataset, leaving dormant circuits invisible inside the model&#x27;s weight tables.</p></section><section class="sec"><h2>Why Causal Test Suites, Held-Out Splits, and Weight-Space Factoring Close the Gap</h2><p>This failure is driven by a <strong>Wrong Score vs. Real Goal</strong> limit: optimizing a tidy compression score or grading a circuit on its own discovery prompts rewards statistical artifacts instead of a true causal match.</p>
+<p>Three shifts directly address the gap:</p>
+<ol class="s2s-olist"><li><strong>Head-to-head causal test suites:</strong> A standardized test suite spanning <code>2</code> tracks, <code>4</code> tasks, and <code>5</code> models showed that on circuit localization (Track 1), edge attribution and learned mask methods win faithfulness-versus-size trade-offs, while on causal variable localization (Track 2), supervised rotated-direction search wins decisively—whereas unsupervised wide dictionaries do not outperform raw neurons.</li><li><strong>Statistical discipline:</strong> Treating circuit discovery as statistical estimation requires held-out prompt splits, confidence intervals across samples and seeds, and simple baselines (raw neurons, supervised direction matching, random masks) to separate real mechanisms from selection noise.</li><li><strong>Direct weight-space factoring:</strong> Instead of only unpacking live number snapshots, direct weight factoring splits each weight table into a sum of simple single-rank pieces controlled by learned importance gates. Targeted factoring extracted a self-contained style-sheet submodel from a <code>4</code>-block, <code>28</code>-million-weight transformer running at only about <code>7%</code> of the full model&#x27;s math operations, and isolated single-rank memorized-sequence pieces in a <code>12</code>-block transformer for surgical removal.</li></ol></section><section class="sec boundary"><h2>Where These Tools Stop Working — and How to Disprove a Test-Suite Claim</h2><p>If a direction-finding tool is trained directly to match swap tests on held-out examples—like supervised rotated-direction search—it can beat raw units, unlike unsupervised rebuild dictionaries. Even so, passing <code>4</code> to <code>8</code> standard test tasks sets a necessary baseline rather than full safety coverage. Direct weight-space factoring is also verified up to <code>4</code>-block (<code>28</code>-million-weight) and <code>12</code>-block models; scaling turnkey weight decomposition to frontier <code>70</code>-billion-weight models remains open.</p>
+<p><strong>Disproof test:</strong> Compare an unsupervised wide dictionary, raw neurons, and supervised rotated-direction matching on counterfactual swap accuracy using held-out prompts with confidence intervals. If the unsupervised dictionary fails to beat raw neurons while supervised direction matching wins, then neat rebuild compression is disproven as a reliable stand-in for causal localization.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>MIB (Mechanistic Interpretability Benchmark)</strong></td><td>A standardized causal benchmark across <code>2</code> tracks, <code>4</code> tasks, and <code>5</code> models comparing circuit and variable localization</td></tr><tr><td><strong>SAEBench</strong></td><td>A downstream task suite showing neat reconstruction-sparsity curves do not guarantee unlearning or prevent feature absorption</td></tr><tr><td><strong>APD / SPD / tPD (Parameter Decomposition)</strong></td><td>Splitting weight matrices directly into minimal rank-1 pieces ($U_c V_c^\top$) that sum back to the original weights</td></tr><tr><td><strong>Supervised DAS (Distributed Alignment Search)</strong></td><td>Optimizing a rotated subspace directly on counterfactual swaps rather than unsupervised reconstruction</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Pinned Source:</strong> <code>mechanistic-interpretability-unified-concepts-research/research/deep-surveys/weight-space-interpretability-and-eval-benchmarks.md</code></li><li><strong>Source SHA-256:</strong> <code>cc72245cf289591415c6964a209b39e428eacdb56c08f64ad4021f9256d4f7ed</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/mechanistic-interpretability-unified--weight-space-interpretability-and-eval-benchmarks.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="mlsys-2026-systems--agentic-kernel-and-asic-optimization.html">Next: Why AI-Written Chip Routines Win Lab… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/mechanistic-interpretability-unified-concepts-research/weight-space-interpretability-and-eval-benchmarks.md</code></p>
+  </article>
+</main>
+</body>
+</html>

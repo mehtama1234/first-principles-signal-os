@@ -112,11 +112,11 @@
   var R = {};
   R.home = function (m) {
     m.innerHTML = '<section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">' + esc(P.eyebrow) + '</p><h1>' + esc(P.h1[0]) + ' <em>' + esc(P.h1[1]) + '</em></h1><p class="lead">' + esc(P.lead) + '</p>' +
-      '<div class="ctas"><a class="cta" href="how.html">See how it works</a><a class="cta ghost" href="app.html">' + esc(P.app.cta) + '</a></div>' + factsHTML(P.heroFacts) + '</div>' +
+      '<div class="ctas"><a class="cta" href="../papers/index.html">All white papers &amp; decks</a><a class="cta ghost" href="how.html">See how it works</a></div>' + factsHTML(P.heroFacts) + '</div>' +
       figure(1, { toggle: true, cap: P.figCap }) + '</div></section>' +
       '<section class="sec dk"><div class="wrap"><p class="eyebrow">Inside the model</p><h2>' + esc(P.inside[0]) + ' <em>' + esc(P.inside[1]) + '</em></h2><div class="grid g3" style="margin-top:32px">' +
-      P.stages.map(function (s, i) { return '<article class="card tilt' + (s.ghost ? ' stg ghostc' : '') + '" style="display:flex"><p class="eyebrow" style="color:#54493f">' + pad(i + 1) + (s.focus ? ' · focus' : '') + (s.ghost ? ' · unknown' : '') + '</p><h3>' + esc(s.name) + '</h3><p>' + esc(s.role) + '</p><a href="how.html#stage-' + (i + 1) + '">Read stage ' + (i + 1) + '</a></article>'; }).join('') +
-      '</div><div class="ctas" style="margin-top:40px"><a class="cta" href="test.html">Try the 5 test tasks</a><a class="cta ghost" href="deck.html">Open the deck</a></div></div></section>';
+      P.stages.map(function (s, i) { var wpSlug = s.path ? 'wp-' + s.path.split('/').pop().replace(/\.md$/, '') : ''; return '<article class="card tilt' + (s.ghost ? ' stg ghostc' : '') + '" style="display:flex"><p class="eyebrow" style="color:#54493f">' + (s.focus ? 'Core focus' : (s.ghost ? 'Hard blind spot' : 'Physical law')) + '</p><h3>' + esc(s.name) + '</h3><p>' + esc(s.role) + '</p><div style="display:flex;gap:12px;flex-wrap:wrap">' + (wpSlug ? '<a href="../papers/' + wpSlug + '.html">White Paper →</a><a href="../decks/md/' + wpSlug + '.html">Slide Deck ↗</a>' : '<a href="how.html#stage-' + (i + 1) + '">Read details</a>') + '</div></article>'; }).join('') +
+      '</div><div class="ctas" style="margin-top:40px"><a class="cta" href="../papers/index.html">Browse all white papers &amp; decks</a><a class="cta ghost" href="deck.html">Open overview deck</a></div></div></section>';
     var b = $('#ghostToggle'), fig = $('#fig1');
     b.addEventListener('click', function () { var off = fig.classList.toggle('no-ghosts'); b.setAttribute('aria-pressed', String(!off)); b.textContent = '[ unknowns : ' + (off ? 'off' : 'on') + ' ]'; if (off) done(1); });
   };

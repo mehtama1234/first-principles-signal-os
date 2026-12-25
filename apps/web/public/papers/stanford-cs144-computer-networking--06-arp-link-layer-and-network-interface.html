@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temporary Expiring Lookups and Rate-Limited Broadcasts Bridge Global Addresses to Local Network Cards — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/stanford-cs144-computer-networking--06-arp-link-layer-and-network-interface.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Stanford Cs144 Computer Networking</span>
+    <p class="eyebrow">Missing or Mixed Information</p>
+    <h1>Temporary Expiring Lookups and <em>Rate-Limited Broadcasts Bridge Global Addresses to Local Network Cards</em></h1>
+    <p class="lead">Every computer and router sits between two completely separate addressing worlds. Global network packets carry a 32-bit worldwide destination address that stays fixed across many hops. Local link frames carry a 48-bit hardware card address that travels only <strong>one single hop</strong> across a local wire.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Equal Step-Up, Half Cut-Down Sharing" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · EQUAL STEP-UP, HALF CUT-DOWN SHARING</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Adding equal small steps and cutting by half on congestion drives independent senders to an equal share.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="72" y1="278" x2="824" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="72" y1="104" x2="72" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Fair share line -->
+  <line x1="72" y1="186" x2="824" y2="186" stroke="#8f7d69" stroke-dasharray="5 4"/>
+  <text x="720" y="178" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Fair wire share</text>
+  <!-- Sender A sawtooth (starts high, drops by half, climbs +1) -->
+  <polyline points="84,124 220,108 220,192 380,152 380,214 540,174 540,224 700,180 700,226 810,186" fill="none" stroke="#9b4019" stroke-width="2.4"/>
+  <!-- Sender B sawtooth (starts low, climbs +1, converges) -->
+  <polyline points="84,264 220,240 220,258 380,218 380,248 540,206 540,238 700,194 700,232 810,190" fill="none" stroke="#211a16" stroke-width="2.2"/>
+  <text x="104" y="114" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">Busy sender (halves on drop)</text>
+  <text x="104" y="252" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">New sender (+1 steady climb)</text>
+  <text x="72" y="304" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Round trips → Both senders converge to equal share without a central boss</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does a computer have to broadcast once to find a neighbor&#x27;s local hardware card—and why must it forget that answer after thirty seconds?</h2><p>Every computer and router sits between two completely separate addressing worlds. Global network packets carry a 32-bit worldwide destination address that stays fixed across many hops. Local link frames carry a 48-bit hardware card address that travels only <strong>one single hop</strong> across a local wire.</p>
+<p>A global address is assigned hierarchically for worldwide path-finding and carries zero bits telling you which physical network card currently owns that address on your local wire. Even worse, when sending a packet to a far-away web server, the local link interface does not care about the final web server&#x27;s address—it cares <em>only</em> about the <strong>next-hop neighbor</strong> (such as the local default router) that will carry the packet one hop further. That is why, on a cold machine visiting a website, the very first packets on the wire are a local broadcast asking for the first-hop router&#x27;s hardware address and its reply—before name lookups or web requests can even leave the local cable.</p></section><section class="sec boundary"><h2>Why Broadcasting Every Packet or Caching Mappings Forever Breaks</h2><p>Two naive designs break on real local networks:</p>
+<ul class="s2s-list"><li><strong>Broadcasting a lookup for every outbound packet:</strong> If a burst of 10 packets arrives for an unknown neighbor within 1 second and the interface broadcasts 10 separate queries, traffic bursts instantly turn into local broadcast storms and waste round trips on every packet.</li><li><strong>Saving learned address pairs permanently:</strong> Local addresses are not permanent. Network cards get replaced, and local address leases get reassigned to different machines. A permanent table keeps sending frames to a dead or wrong hardware card, silently blackholing traffic until someone restarts the machine.</li></ul></section><section class="sec"><h2>Why Thirty-Second Expiring Tables, Five-Second Broadcast Limits, and Passive Learning Fix the Root Limit</h2><p>This bridge bottoms out in <strong>missing or mixed information</strong>: the interface lacks the local 48-bit hardware address for a known 32-bit next-hop address, and any learned mapping can grow stale over time.</p>
+<p>Four concrete rules in the network interface state machine resolve that missing information cleanly:</p>
+<ul class="s2s-list"><li><strong>Cache hits ship immediately; misses queue and rate-limit broadcasts:</strong> If the neighbor&#x27;s hardware address is in the local table and unexpired, wrap the packet in a local link frame and send it at once. On a miss, hold the packet in a waiting queue and broadcast a local query <em>only if</em> no query for that same next-hop address was sent in the last <strong>5 seconds</strong>—preventing bursty traffic from flooding the wire.</li><li><strong>Learn from both requests and replies, then flush the queue:</strong> Whenever a valid lookup frame arrives—whether a reply <em>or</em> an incoming request from another host—record the sender&#x27;s address pair for <strong>30 seconds</strong> and immediately send all queued packets waiting for that neighbor. Passive learning lets the first-hop router learn a client&#x27;s hardware address directly from the client&#x27;s request, cutting out a second round trip.</li><li><strong>Expire stale entries as soft state:</strong> Every tick evicts cached entries older than <strong>30 seconds</strong> and drops unresolvable queued packets past the <strong>5-second</strong> retry window, so hardware swaps or restarts heal automatically without breaking correctness.</li></ul></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Where it stops working:</strong> Local broadcast lookups only work inside a single local wire segment and carry no cryptographic authentication—meaning a malicious machine on the same local network can send forged replies and poison the table with its own hardware address.</p>
+<p><strong>How to disprove it:</strong> Send a burst of 10 packets to an unknown next-hop address within 1 second. If the interface sends 10 broadcasts instead of 1, fails to flush all 10 queued packets the instant the reply arrives, or keeps delivering frames to a stale hardware address after 30 seconds without asking again, this mechanism fails.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong><code>NetworkInterface</code></strong></td><td>Bridge sitting under both host stacks and router ports that wraps IP datagrams into single-hop Ethernet frames</td></tr><tr><td><strong>Address Resolution Protocol (<code>ARP</code>)</strong></td><td>Local broadcast-and-reply protocol mapping a 32-bit next-hop IP address to a 48-bit Ethernet MAC address</td></tr><tr><td><strong>Soft State (30-second TTL)</strong></td><td>Expiring cache entries that rebuild themselves automatically after hardware swaps or restarts</td></tr><tr><td><strong>5-Second ARP Rate Limit</strong></td><td>Per-IP cooldown preventing a burst of outbound packets from flooding the local wire with duplicate broadcasts</td></tr><tr><td><strong>Next-Hop IP vs. Ultimate Destination IP</strong></td><td>Local one-hop router address resolved by <code>ARP</code> versus final remote recipient inside the IP header</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>stanford-cs144-computer-networking-concepts-research/research/deep-surveys/06-arp-link-layer-and-network-interface.md</code></li><li><strong>Source SHA-256:</strong> <code>2c721cbf93337eb64f1628be5bce7bddfc327571b1f28cdca9d47ca705876967</code></li><li><strong>Inspection Scope:</strong> <code>complete_source_read</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/stanford-cs144-computer-networking--06-arp-link-layer-and-network-interface.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="stanford-cs144-computer-networking--07-ip-routing-lpm-and-bgp-internet.html">Next: Most-Specific Prefix Rules, Hop… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/stanford-cs144-computer-networking-concepts-research/06-arp-link-layer-and-network-interface.md</code></p>
+  </article>
+</main>
+</body>
+</html>

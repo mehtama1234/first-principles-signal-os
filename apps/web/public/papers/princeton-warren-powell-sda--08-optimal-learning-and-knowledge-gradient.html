@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why an Expensive Experiment Only Pays Off If Its Result Can Change Your Final Choice — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/princeton-warren-powell-sda--08-optimal-learning-and-knowledge-gradient.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Princeton Warren Powell Sda</span>
+    <p class="eyebrow">Missing or Mixed Information</p>
+    <h1>Why an Expensive Experiment Only Pays Off If Its Result Can Change <em>Your Final Choice</em></h1>
+    <p class="lead">Suppose a battery-materials lab has budget for only 20 expensive physical experiments across 50 candidate recipes. Unlike online ad clicks where millions of cheap trials let you tune exploration knobs by trial and error, each physical lab test costs thousands of dollars and days of bench time. You cannot afford to waste tests on recipes that already look weak, nor can you afford to guess a free exploration knob.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Delayed Feedback &amp; Backward Credit" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · DELAYED FEEDBACK &amp; BACKWARD CREDIT</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">When rewards arrive many steps late, updating each step from the next step&#x27;s estimate keeps credit sharp.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Timeline steps -->
+  <line x1="88" y1="196" x2="788" y2="196" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="120" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="290" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="460" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="630" cy="196" r="14" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <circle cx="776" cy="196" r="16" fill="#9b4019" stroke="#211a16" stroke-width="1.8"/>
+  <text x="92" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 1</text>
+  <text x="262" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 2</text>
+  <text x="432" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 3</text>
+  <text x="602" y="232" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Choice 4</text>
+  <text x="728" y="232" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">Late Outcome</text>
+  <!-- Backward credit propagation arcs -->
+  <path d="M768 176 Q702 126 638 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M622 176 Q540 126 468 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M452 176 Q370 126 298 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M282 176 Q200 126 128 176" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="276" y="118" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">← Step-by-step value updates carry late credit backward</text>
+  <text x="88" y="294" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Waiting for the final score blurs which early choice helped; local step updates pass credit back cleanly</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why should a materials lab with only twenty costly tests pick the candidate most likely to overturn the current leader?</h2><p>Suppose a battery-materials lab has budget for only 20 expensive physical experiments across 50 candidate recipes. Unlike online ad clicks where millions of cheap trials let you tune exploration knobs by trial and error, each physical lab test costs thousands of dollars and days of bench time. You cannot afford to waste tests on recipes that already look weak, nor can you afford to guess a free exploration knob.</p>
+<p>The core insight from Powell and Ryzhov&#x27;s <em>Optimal Learning</em> is simple: <strong>information has zero value unless it can actually change your final decision.</strong> Scoring every candidate by how much one single test is expected to lift your <em>best final choice</em> focuses your scarce budget directly on close runners-up and uncertain contenders—with zero free tuning knobs.</p></section><section class="sec boundary"><h2>Why naive testing rules and ad-click heuristics break under tight physical budgets</h2><p>Chapters 3 through 5 of <em>Optimal Learning</em> separate two distinct worlds:</p>
+<ul class="s2s-list"><li><strong>Offline selection:</strong> You only care about the quality of the <em>final</em> recipe chosen after all <code>N</code> tests finish (materials discovery, clinical trial design).</li><li><strong>Online earning:</strong> You earn or lose real money on <em>every</em> single trial along the way (ad ranking, live pricing).</li></ul>
+<p>Standard testing habits fail in offline physical labs for three reasons:</p>
+<ol class="s2s-olist"><li><strong>Testing weak options wastes scarce budget:</strong> Measuring a recipe whose average sits far below the current leader with narrow uncertainty will not overturn the leader even after a lucky reading.</li><li><strong>Always re-testing the current leader misses hidden winners:</strong> Re-running the current front-runner confirms what you already believe while leaving an uncertain runner-up untested.</li><li><strong>Ad-click optimism rules need problem-specific tuning knobs:</strong> Standard upper-bound exploration rules require a hand-tuned scaling constant that changes with noise level and budget size. When each physical test costs thousands of dollars, you cannot run thousands of offline tuning sweeps to pick that knob.</li></ol></section><section class="sec"><h2>Why scoring one-step decision change and sharing correlated updates fixes the information limit</h2><p>The root limit is <strong>Missing or Mixed Information</strong>: every physical test spends a permanent slice of a fixed budget to reduce uncertainty about unknown true averages. One-step value-of-information scoring extracts the highest decision-changing gain per trial:</p>
+<ol class="s2s-olist"><li><strong>Measure the expected jump in the winning choice:</strong> For every candidate option, compute the exact closed-form expected increase in the <em>maximum</em> estimated average across all options if you test that candidate next. The formula depends directly on the gap between that candidate and the best <em>other</em> option, divided by how much one test can move its estimate.</li><li><strong>Zero free exploration knobs:</strong> Because the score is computed directly from current averages, uncertainties, and measurement noise, it requires <strong>zero</strong> hand-tuned exploration constants.</li><li><strong>Extend cleanly to live earning:</strong> When intermediate trial payoffs also matter over <code>N - n</code> remaining steps, simply add the candidate&#x27;s current expected payoff to <code>N - n</code> times its offline information value.</li><li><strong>Learn across thousands of candidates from correlated beliefs:</strong> When similar chemical or material recipes share correlated beliefs, testing one recipe updates estimates across all related recipes at once—allowing the method to pinpoint top candidates in roughly <strong>50 experiments out of 10,000 choices</strong>.</li></ol></section><section class="sec boundary"><h2>Where this stops working — and how to disprove it</h2><p>This method relies on your starting beliefs, correlation structure, and measurement noise estimates being reasonably calibrated. If your starting uncertainty or correlation map is badly wrong, early tests can chase the wrong neighborhood. Also, when a single noisy measurement has very weak signal-to-noise (the S-curve effect), a one-step lookahead can underestimate the value of running a multi-test batch on one candidate.</p>
+<p><strong>How to disprove this explanation:</strong> Run a finite-budget offline selection test comparing one-step decision-change scoring against pure random testing and untuned exploration rules. If one-step decision-change scoring needs more trials to find the true best candidate, or yields lower final selection quality at equal test budgets, this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Knowledge Gradient (KG)</td><td>One-step expected jump $\nu_x^{\text{KG}, n}$ in the maximum posterior mean across all options if option $x$ is tested next, with zero tunable exploration hyperparameters</td></tr><tr><td>Offline Ranking &amp; Selection vs. Online Bandits</td><td>Maximizing the final chosen design after $N$ tests versus maximizing cumulative payoff across all $N$ trials ($\nu_x^{\text{online}} = \bar{\mu}_x^n + (N-n)\nu_x^{\text{offline}}$)</td></tr><tr><td>Normalized Influence ($\zeta_x^n$)</td><td>Distance between option $x$ and the best <em>other</em> option, scaled by how much one test can shift $x$&#x27;s mean</td></tr><tr><td>Correlated Beliefs (Section 4.5)</td><td>Covariance structure letting one test update beliefs across many related candidates (~50 tests out of 10,000 choices)</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Survey Source:</strong> <code>princeton-warren-powell-sda-concepts-research/research/deep-surveys/08-optimal-learning-and-knowledge-gradient.md</code> (<code>sha256: e2c37132a9c63e8a39e9800f925bd25b06453b244e60429ca58ab79db269d4e8</code>, <code>selected_sections_read</code>)</li><li><strong>Primary Book Source:</strong> <code>raw-material/auto-ingested/powell-optimallearningwileymarch112018.txt</code> (<code>sha256: 1a976164d0536fab3861c9ccc88c78318ef9ae97b30ca0edd755d9cd6458bba6</code>, Chapter 4 Sections 4.1–4.2.1, Pages 108–112)</li><li><strong>Frontier Source:</strong> <code>raw-material/frontier-sources/optimal-learning-and-knowledge-gradient.md</code> (<code>sha256: b26110b8618e5c665b1ce48e4dbc7ed21b3d03c65619fd40ff81c50ad7f67a00</code>)</li><li><strong>Evidence Boundary:</strong> One-step KG is not guaranteed globally optimal across multi-step correlated horizons when single-test signal-to-noise is tiny (the S-curve effect).</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/princeton-warren-powell-sda--08-optimal-learning-and-knowledge-gradient.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="princeton-warren-powell-sda--09-hybrid-policies-and-five-regime-benchmark.html">Next: Why No Single Decision Rule Wins Across… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/princeton-warren-powell-sda-concepts-research/08-optimal-learning-and-knowledge-gradient.md</code></p>
+  </article>
+</main>
+</body>
+</html>

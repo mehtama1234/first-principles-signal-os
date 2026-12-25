@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Patching One Wrong Fact Still Leaves Old Memorized Habits Alive — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/mechanistic-interpretability-unified--model-diffing-memorization-and-unlearning.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Mechanistic Interpretability Unified</span>
+    <p class="eyebrow">Few Measurements and Broken Readings</p>
+    <h1>Why Patching One Wrong Fact Still Leaves Old <em>Memorized Habits Alive</em></h1>
+    <p class="lead">When a developer edits a wrong fact inside a language model—or tries to erase a copyrighted passage after fine-tuning—testing the exact edited sentence often appears completely successful. Ask the model <em>&quot;The Eiffel Tower is in...&quot;</em> after a local weight edit, and it answers <em>&quot;Seattle&quot;</em>.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Causal Intervention vs. Bystander Correlation" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · CAUSAL INTERVENTION VS. BYSTANDER CORRELATION</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Only changing an internal step and measuring whether the answer flips separates real causes from coincidence.</text>
+  
+  <rect x="24" y="70" width="832" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Input -->
+  <rect x="54" y="160" width="132" height="68" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <text x="74" y="199" font-family="'Inter Tight',sans-serif" font-size="13.5" font-weight="500" fill="#211a16">Input Prompt</text>
+
+  <!-- Top path: True causal pathway -->
+  <line x1="186" y1="178" x2="296" y2="136" stroke="#9b4019" stroke-width="2.4"/>
+  <rect x="300" y="106" width="248" height="64" rx="6" fill="rgba(155,64,25,0.12)" stroke="#9b4019" stroke-width="1.8"/>
+  <text x="318" y="132" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">CAUSAL PATHWAY</text>
+  <text x="318" y="154" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Swapping this flips the output</text>
+  <line x1="548" y1="138" x2="664" y2="178" stroke="#9b4019" stroke-width="2.4"/>
+
+  <!-- Bottom path: Shortcut / bystander -->
+  <line x1="186" y1="210" x2="296" y2="252" stroke="#8f7d69" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <rect x="300" y="220" width="248" height="64" rx="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="318" y="246" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">BYSTANDER CORRELATION</text>
+  <text x="318" y="268" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Looks active · zero real effect</text>
+  <line x1="548" y1="252" x2="664" y2="210" stroke="#8f7d69" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+  <!-- Output -->
+  <rect x="668" y="160" width="156" height="68" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="688" y="199" font-family="'Inter Tight',sans-serif" font-size="13.5" font-weight="500" fill="#fbf8f2">Verified Output</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Does Erasing One Memorized Answer Still Leave the Old Habit Running on Other Prompts?</h2><p>When a developer edits a wrong fact inside a language model—or tries to erase a copyrighted passage after fine-tuning—testing the exact edited sentence often appears completely successful. Ask the model <em>&quot;The Eiffel Tower is in...&quot;</em> after a local weight edit, and it answers <em>&quot;Seattle&quot;</em>.</p>
+<p>Ask a slightly different follow-up question—such as <em>&quot;What country is the Eiffel Tower in?&quot;</em>—and the model still answers <em>&quot;France&quot;</em>. A single fact or memorized passage rarely lives in one isolated box. Related clues stay spread across other layers and wording triggers, so a local patch only changes the narrow phrasing you checked.</p></section><section class="sec boundary"><h2>Why Prompt-Only Audits, Local Edits, and Single-Layer Erasure Break Down</h2><p>Auditing what changed between a base model and a fine-tuned chat model through prompt tests alone misses hidden habits that only wake up on untested inputs. Training two separate wide dictionaries—one on the base model and one on the chat model—also fails because their learned feature lists do not line up with each other.</p>
+<p>Local weight edits and single-layer straight-line erasure hit a related wall:</p>
+<ul class="s2s-list"><li><strong>Local weight edits</strong> locate one middle-layer block that recalls a factual pair and apply a single-rank weight patch. That flips the exact edited sentence, yet leaves surrounding multi-hop facts and paraphrases untouched.</li><li><strong>Single-layer straight-line erasure</strong> removes every straight-line direction that a simple flat classifier could read at one layer. Even then, curved multi-step readouts or later layers can still recover or route around the erased signal.</li></ul></section><section class="sec"><h2>Why Shared Two-Model Dictionaries and Multi-Trigger Audits Fix the Blind Spot</h2><p>This problem hits a <strong>Few Measurements and Broken Readings</strong> limit: behavioral tests probe only a tiny slice of possible wording triggers, and local patches touch only one narrow association while leaving distributed pathways intact.</p>
+<p>Three concrete methods close this gap:</p>
+<ol class="s2s-olist"><li><strong>Joint two-model comparison:</strong> Instead of two separate translators, train one shared wide dictionary that keeps only a handful of entries active while reading and rebuilding both the base model and the fine-tuned model at the same time. Using a plain sum of each model&#x27;s column lengths—rather than a squared combination—lets shared habits keep balanced strength in both models while newly added chat habits (such as refusal or persona cues) concentrate almost entirely in the fine-tuned model.</li><li><strong>Paraphrase and multi-hop ripple checks:</strong> Test whether a memorized sequence relies on one narrow rare prefix or survives rewording, and verify every fact edit on related follow-up questions rather than only the exact patched sentence.</li><li><strong>Weight-space surgical removal:</strong> Instead of suppressing only surface scores, isolate and remove the specific single-rank weight subcomponents tied to memorized sequences—demonstrated in <code>12</code>-block transformers—while keeping general language ability intact.</li></ol></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove an Unlearning Claim</h2><p>If a memorized line truly depends on one narrow prefix trigger and you cut out its exact weight pathway, rephrasing will not bring it back. Whenever clues are spread across many layers and related facts, local edits fail. Even in a shared two-model dictionary, separating a chat-specific direction only flags a candidate; you still need a causal knockout to prove it drives refusal or persona behavior. Surgical weight-space unlearning is also demonstrated up to <code>12</code>-block models rather than frontier <code>70</code>-billion-weight models.</p>
+<p><strong>Disproof test:</strong> After applying a local fact edit or straight-line concept erasure, test paraphrased prompts, shifted prefixes, multi-hop follow-up questions, and curved multi-step readouts. If the exact edited prompt flips while related questions still recall the original fact or passage, the claim of complete unlearning is disproven.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><strong>Sparse Crosscoder Model Diffing</strong></td><td>Comparing a base model and a fine-tuned model through one shared dictionary to separate shared habits from newly added ones</td></tr><tr><td><strong>ROME (Rank-One Model Editing)</strong></td><td>A localized middle-layer weight patch that flips one fact phrasing without updating related multi-hop facts</td></tr><tr><td><strong>INLP / LEACE Concept Erasure</strong></td><td>Projecting out linear directions so linear classifiers stop firing, even when nonlinear paths still hold the signal</td></tr><tr><td><strong>Targeted Parameter Decomposition (tPD)</strong></td><td>Isolating and ablating rank-1 weight subcomponents tied to memorized sequences inside a <code>12</code>-block transformer</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Pinned Source:</strong> <code>mechanistic-interpretability-unified-concepts-research/research/deep-surveys/model-diffing-memorization-and-unlearning.md</code></li><li><strong>Source SHA-256:</strong> <code>a59c32a7f79c95fb87ec5313445e64eb2406e3cfa985bc65be1d3c9e222a03ed</code></li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/mechanistic-interpretability-unified--model-diffing-memorization-and-unlearning.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="mechanistic-interpretability-unified--probe-monitors-reliance-and-safety-limits.html">Next: Why Training Against an Internal Safety… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/mechanistic-interpretability-unified-concepts-research/model-diffing-memorization-and-unlearning.md</code></p>
+  </article>
+</main>
+</body>
+</html>

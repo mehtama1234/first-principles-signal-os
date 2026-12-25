@@ -19,7 +19,7 @@ When engineers train a neural network to obey that local bend rule, two puzzles 
 
 ---
 
-## Why It Works
+## How Pinning Both Ends and Choosing Smooth Weighting Stops Whole-Bar Drift and Stiff Training
 
 ### Why do classical physics solvers and physics neural networks share one core idea?
 
@@ -43,13 +43,13 @@ A single physics network solves for one fixed heater setting. Newer reusable map
 
 ---
 
-## Where It Breaks
+## Where Wall Pinning Fails If Edge Sensors Lie or Sharp Jumps Break Local Bends
 
 Squared local-mismatch training fails whenever boundary walls carry weak weight or sharp jumps make local bends ill-defined. Even strong wall enforcement fails when the measured wall readings themselves are wrong. Purely example-trained reusable maps also fail on brand-new heater patterns far outside their training examples unless checked by the physical rule.
 
 ---
 
-## What Happens When We Run the Numbers
+## Measured Heated-Bar Error: Weak Wall Weights vs. Pinned Ends
 
 | What Was Tested on the Heated Bar | Weak / Naive Setup | Fixed Setup | Measured Result |
 | :--- | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ Squared local-mismatch training fails whenever boundary walls carry weak weight 
 
 ---
 
-## Tracing the Cause Step by Step
+## Five-Step Cause Chain: From Tiny Inside Mismatch to Whole-Bar Temperature Drift
 
 1. *Why did a 0.000589 interior mismatch allow a 58.18% temperature error?* Local bend rules cannot see a constant shift or straight tilt across the whole bar.
 2. *Why did raising the end-clamp weight cut real error 877× down to 0.0663%?* Pinning both ends removes the free shift and tilt, forcing the unique true temperature curve.
@@ -69,13 +69,13 @@ Squared local-mismatch training fails whenever boundary walls carry weak weight 
 
 ---
 
-## How to Prove This Explanation Wrong
+## Exact Disproof Test for Weak Wall Weights and Stiff Squared Training
 
 Run the heated-bar verification comparing averaged smooth balance against squared local mismatch, and weak versus strong end-clamp weights. If squaring local bends keeps the same 64.0× pull ratio, or if a 0.000589 interior mismatch guarantees low real error under weak wall weights, this explanation is wrong.
 
 ---
 
-## Source Files
+## Formal Names & Pinned Sources
 
 - **Primary source:** Silva & Coutinho, *Physics-Based Machine Learning: Lecture Notes* (`arXiv:2612.17513v1`, 10 Dec 2026; verified abstract via `https://dimensionlab.org/papers/2612.17513`).
 - **Cross-links:** `research/deep-surveys/svd-low-rank-coordinates.md`, `research/deep-surveys/fourier-wavelets-multiscale.md`, `research/deep-surveys/sindy-governing-equations.md`, `research/deep-surveys/observability-kalman-validation.md`.

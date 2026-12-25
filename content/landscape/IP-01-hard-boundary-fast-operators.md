@@ -5,7 +5,7 @@
 
 ---
 
-## Why Does a Tiny Inside Score Still Hide a 58% Real Error in Fast Physics Models?
+## Why Can a Clean Inside Score Still Allow a Whole-Part Error in Fast Physics Models?
 
 Engineers build fast learned physics models to replace slow step-by-step grid runs that take hours. Most teams train these models by adding two soft penalty scores together: one score checks whether the inside of a metal part or airflow obeys the local physical rule, and a second score gently penalizes error along the outer walls.
 

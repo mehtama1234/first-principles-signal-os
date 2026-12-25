@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Combining Five Parallel Splitting Rules on One Cluster Fails Unless Every Axis Divides Cleanly and Matches Cable Speed — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/umar-jamil-distributed-training--09-device-meshes-and-5d-parallelism-composition.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Umar Jamil Distributed Training</span>
+    <p class="eyebrow">Hard Physical Boundary Law</p>
+    <h1>Why Combining Five Parallel Splitting Rules on One Cluster Fails Unless Every Axis Divides Cleanly and <em>Matches Cable Speed</em></h1>
+    <p class="lead">Frontier training runs split work along five directions at the exact same time: layers across stages, copies across data groups, weights across memory groups, long documents across sequence chunks, and single weight-grid multiplies across width slices—plus sending words to specialist groups. Every splitting count must multiply cleanly to the exact total number of chips, every sequence length and head count must divide with zero remainder, and the most frequent cross-chip splits must sit on fast internal server wires rather than slow inter-server cables. Violate even one boundary rule and the run either crashes on startup or slows down by five to ten times.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Must Five Simultaneous Model-Splitting Directions Obey Strict Whole-Number Divisibility and Cable Ordering on One Chip Grid?</h2><p>Frontier training runs split work along five directions at the exact same time: layers across stages, copies across data groups, weights across memory groups, long documents across sequence chunks, and single weight-grid multiplies across width slices—plus sending words to specialist groups. Every splitting count must multiply cleanly to the exact total number of chips, every sequence length and head count must divide with zero remainder, and the most frequent cross-chip splits must sit on fast internal server wires rather than slow inter-server cables. Violate even one boundary rule and the run either crashes on startup or slows down by five to ten times.</p></section><section class="sec boundary"><h2>Why Treating Each Splitting Method Separately Breaks Down</h2><p>Studying layer-splitting, weight-splitting, document-splitting, width-splitting, and expert-splitting in isolation hides how tightly they constrain one another on real hardware. Four exact divisibility walls govern every run:</p>
+<ol class="s2s-olist"><li><strong>Total chip product:</strong> The five dense splitting counts must multiply exactly to total cluster size (<code>dp_replicate <em> dp_shard </em> cp <em> tp </em> pp == world_size</code>). For example, on 64 chips: <code>2 <em> 2 </em> 2 <em> 4 </em> 2 = 64</code>.</li><li><strong>Document-length divisibility:</strong> Sequence length must divide evenly by <code>tp <em> cp </em> 2</code>. With <code>tp = 4</code> and <code>cp = 2</code>, every document length must be a multiple of <code>16</code>, because sequence-sliced norms split by <code>tp</code> and load-balanced causal document splitting divides each sequence into <code>2 * cp</code> chunks. Feeding a length of 24 leaves ragged leftovers and fails immediately.</li><li><strong>Comparison-head divisibility:</strong> Total comparison heads must divide evenly by <code>tp</code> so every chip holds an equal whole number of heads.</li><li><strong>Expert-borrowing conservation:</strong> Selective specialist layers borrow chips from the weight-split, document-split, and width-split axes while preserving the exact product <code>dp_shard <em> cp </em> tp == efsdp <em> ep </em> etp</code> (<code>2 <em> 2 </em> 4 = 16</code>). If expert width-splitting matches dense width-splitting (<code>4</code>), then 2-way expert splitting leaves 2-way expert weight splitting (<code>2 <em> 2 </em> 4 = 16</code>); if expert width-splitting is disabled (<code>1</code>), 16-way expert splitting leaves 1-way expert weight splitting (<code>1 <em> 16 </em> 1 = 16</code>).</li></ol>
+<p>Hardware topology adds an equally rigid rule: width-splitting fires synchronous network sums inside every single layer, so placing it across slow inter-server cables instead of fast internal server wires causes a five-to-ten-times slowdown.</p></section><section class="sec"><h2>Why One Synchronized Multi-View Chip Grid Applied in Strict Order Fixes the Root Limit</h2><p>The reference framework solves this by building one flat list of all chips and reshaping it into synchronized coordinate views rather than disconnected worker lists:</p>
+<ul class="s2s-list"><li><strong>Data-loading view:</strong> Groups chips working on the same document slice so they read the exact same text batch, while a paired loss view sums valid word-pieces globally.</li><li><strong>Dense-layer view:</strong> Merges the weight-split and document-split axes so dense layers split weights across both (<code>2 * 2 = 4</code> ways in the 64-chip example) while keeping width-splitting on the innermost fast-wire axis.</li><li><strong>Selective-expert view:</strong> Re-maps the exact same 64 chips so specialist layers trade width-split and document-split chips for extra expert chips without breaking global agreement.</li></ul>
+<p>Applying these splits also requires a strict four-step sequence:</p>
+<ol class="s2s-olist"><li>Apply width and sequence splitting on the innermost fast-wire group, leaving shared compact projections unsplit.</li><li>Apply specialist expert splitting on the selective-expert view.</li><li>Wrap each block with selective memory recomputation and per-block compilation (allowing changing word counts per specialist on expert blocks).</li><li>Apply weight splitting last—over the dense group for standard layers, and over the expert weight group for routed specialists (automatically switching from splitting along expert count to splitting along hidden width whenever the group exceeds local experts, so no chip gets an empty slice, and disabling post-forward weight release whenever layer pipelining is active).</li></ol>
+<p>This bottoms out in a <strong>Hard Physical Boundary Law</strong>: exact integer divisibility across cluster size, head counts, sequence chunks, and expert borrowing—combined with fast-inner versus slow-outer cable placement—forms a rigid structural boundary that every multi-axis training run must satisfy.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>This grid layout breaks whenever cluster size, head count, or sequence length violates exact divisibility, or when expert weight-splitting exceeds local expert count without switching its slicing dimension to avoid empty chips.</p>
+<p>To disprove this explanation, take a 64-chip grid (<code>pp = 2, dp_replicate = 2, dp_shard = 2, cp = 2, tp = 4</code>) and test (1) a sequence length not divisible by <code>tp <em> cp </em> 2 = 16</code> (such as 24), and (2) both expert-borrowing layouts (<code>etp = 4, ep = 2 -&gt; efsdp = 2</code> and <code>etp = 1, ep = 16 -&gt; efsdp = 1</code>). If sequence length 24 runs cleanly without a divisibility error, or if <code>efsdp <em> ep </em> etp</code> fails to match <code>dp_shard <em> cp </em> tp = 16</code>, this boundary explanation is false.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td><code>DeviceMesh</code> (<code>ParallelDims</code>)</td><td>Reshaping one flat world GPU list into synchronized <code>dataloading_mesh</code>, <code>dense_mesh</code>, and <code>sparse_mesh</code> coordinate views</td></tr><tr><td>5D Parallelism (<code>pp</code>, <code>dp_replicate</code>, <code>dp_shard</code>, <code>cp</code>, <code>tp</code>)</td><td>Splitting layers, data copies, sharded weights, sequence chunks, and intra-layer matrices simultaneously</td></tr><tr><td><code>seq_len_divisor</code> (<code>tp <em> cp </em> 2</code>)</td><td>Exact sequence-length divisibility rule preventing ragged slices across Sequence Parallelism and load-balanced Context Parallelism</td></tr><tr><td>Expert Borrowing Invariant (<code>dp_shard <em> cp </em> tp == efsdp <em> ep </em> etp</code>)</td><td>Re-indexing dense ranks into sparse expert meshes without changing total GPU count or breaking alignment</td></tr><tr><td><code>Shard(0)</code> -&gt; <code>Shard(1)</code> Fallback</td><td>Switching FSDP sharding of <code>GroupedExperts</code> from expert axis to hidden axis when <code>efsdp_degree &gt; num_local_experts</code></td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Verified Upstream Survey:</strong> <code>umar-jamil-distributed-training-concepts-research/research/deep-surveys/09-device-meshes-and-5d-parallelism-composition.md</code></li><li><strong>Pinned Source:</strong> <code>raw-material/torchfeather/torchfeather/distributed/parallel_dims.py</code> (SHA-256: <code>a8b0e849fd9c669ee2640f13d6f2c4407001d953b5bd5c8f5442b55f13ef4764</code>)</li><li><strong>Upstream MML Packet:</strong> <code>umar-jamil-distributed-training-concepts-research/mml/09-device-meshes-and-5d-parallelism-composition.json</code></li><li><strong>Evidence Boundary:</strong> <code>parallel_dims.py</code>, <code>parallelize.py</code>, and <code>model_parallel.py</code> establish exact mesh construction, borrowing invariants, and divisibility checks; live NVLink vs. InfiniBand wall-clock speeds require a physical multi-node cluster.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/umar-jamil-distributed-training--09-device-meshes-and-5d-parallelism-composition.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="umar-jamil-distributed-training--10-mixture-of-experts-and-aux-free-load-balancing.html">Next: Why Nudging Crowded Specialists Outside… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/umar-jamil-distributed-training-concepts-research/09-device-meshes-and-5d-parallelism-composition.md</code></p>
+  </article>
+</main>
+</body>
+</html>

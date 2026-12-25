@@ -134,22 +134,34 @@ def main() -> None:
     md_jargon_hits: list[str] = []
     md_cliche_hits: list[str] = []
     md_missing_why: list[str] = []
+    md_generic_h: list[str] = []
     for mp in content_mds:
-        j, c, w = audit_markdown(mp.read_text(encoding="utf-8"))
+        j, c, w, g = audit_markdown(mp.read_text(encoding="utf-8"))
         if j:
             md_jargon_hits.append(f"{mp.relative_to(ROOT)}: {j[:4]}")
         if c:
             md_cliche_hits.append(f"{mp.relative_to(ROOT)}: {c[:4]}")
         if not w:
             md_missing_why.append(str(mp.relative_to(ROOT)))
+        if g:
+            md_generic_h.append(f"{mp.relative_to(ROOT)}: {g[:4]}")
     assert not md_jargon_hits, f"Unanchored jargon before Formal Names in content/: {md_jargon_hits[:8]}"
     assert not md_cliche_hits, f"Clichés found in content/: {md_cliche_hits[:8]}"
     assert not md_missing_why, f"Missing deep Why? question in content/: {md_missing_why[:8]}"
+    assert not md_generic_h, f"Generic non-standalone headings found in content/: {md_generic_h[:8]}"
+
+    # 8. Verify every canonical .md file has a Sense-to-Silicon White Paper + 16:9 Slide Deck in dist
+    dist_papers = [p for p in (dist / "papers").glob("*.html") if p.name != "index.html"]
+    dist_md_decks = list((dist / "decks" / "md").glob("*.html"))
+    assert len(dist_papers) == len(content_mds), f"Expected {len(content_mds)} white papers in dist/papers, got {len(dist_papers)}"
+    assert len(dist_md_decks) == len(content_mds), f"Expected {len(content_mds)} slide decks in dist/decks/md, got {len(dist_md_decks)}"
+    assert (dist / "papers" / "index.html").exists(), "Missing dist/papers/index.html"
 
     print(
         f"E2E PASS: {courses['total_courses']} courses ({courses['total_mml']} MML, "
         f"{courses['total_surveys']} surveys, {courses['total_labs']} labs), "
-        f"{len(content_mds)} canonical .md files (0 jargon, 0 clichés, 100% Why? questions), "
+        f"{len(content_mds)} canonical .md files -> {len(dist_papers)} White Papers + {len(dist_md_decks)} Slide Decks "
+        f"(0 jargon, 0 clichés, 0 generic headings, 100% Why? questions), "
         f"{len(js_chunks)} code-split JS chunks, entry={max_entry:,} bytes, "
         f"guide + 16-slide Keynote bundled, 0 numbered headings, 0 private path leaks"
     )

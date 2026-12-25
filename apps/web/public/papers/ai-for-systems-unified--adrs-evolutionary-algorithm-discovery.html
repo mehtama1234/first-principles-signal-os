@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing Many Small Code Changes Beats Asking for One Perfect Rule — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/ai-for-systems-unified--adrs-evolutionary-algorithm-discovery.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Ai For Systems Unified</span>
+    <p class="eyebrow">Wrong Score vs. Real Goal</p>
+    <h1>Testing Many Small Code Changes Beats Asking for <em>One Perfect Rule</em></h1>
+    <p class="lead">Computer systems run on small decision rules. One rule decides which job runs next. Another decides which chip gets each piece of work. For decades, engineers wrote these rules by hand over weeks or months.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Six Physical Laws · From Sensor Stream to Hard Hardware Safety" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">SIX PHYSICAL LAWS · FROM SENSOR STREAM TO HARD HARDWARE SAFETY</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Every real-world failure across physics, control, sensing, and AI chips maps back to six hard physical laws.</text>
+  
+  <rect x="24" y="68" width="832" height="262" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="40" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="58" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ride With the Wave</text><text x="58" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Moving coordinates</text><rect x="312" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Average Static Away</text><text x="330" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Smooth bump curves</text><rect x="584" y="82" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="120" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Ignore Broken Spikes</text><text x="602" y="146" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Plain distance fit</text><rect x="40" y="198" width="256" height="96" rx="6" fill="#3a2e26" stroke="#9b4019" stroke-width="1.6"/><text x="58" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#fbf8f2">Pin Physical Walls</text><text x="58" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#e3b98f">Zero whole-bar shift</text><rect x="312" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="330" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Brake Before Limits</text><text x="330" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Hard safety margin</text><rect x="584" y="198" width="256" height="96" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/><text x="602" y="236" font-family="'Fraunces',Georgia,serif" font-size="17" fill="#211a16">Keep Trackers Honest</text><text x="602" y="262" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#54493f">Live doubt self-check</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why does keeping a collection of tested rules beat asking a program to write one scheduling rule from scratch?</h2><p>Computer systems run on small decision rules. One rule decides which job runs next. Another decides which chip gets each piece of work. For decades, engineers wrote these rules by hand over weeks or months.</p>
+<p>Asking a code-writing program for one complete rule almost always produces a textbook answer. That single guess misses rare traffic spikes, whole-number slot limits, and sudden machine take-backs. Keeping a saved collection of working rules lets every test run show which small edit cuts waiting time or dollar cost.</p></section><section class="sec boundary"><h2>Why Asking for One Complete Rule Breaks Down</h2><p>A system rule&#x27;s score does not rise smoothly when you edit the code. Many choices must be whole numbers, such as assigning three chip slots instead of two and a half. A tiny change can make waiting time jump sharply or break a hard rule.</p>
+<p>When you ask a code-writing program once, it draws from common patterns it saw during training. Usually it returns a short-sighted rule that picks whatever looks cheapest right now.</p>
+<p>Two real systems problems show how that shortcut fails:</p>
+<ul class="s2s-list"><li><strong>Spreading uneven work across chips:</strong> When a large AI model splits work into separate parts, some parts receive far more requests than others. Every chip must finish before the next step begins, so the busiest chip sets the pace. A quick rule hands out extra copies in fixed batches and leaves one chip overloaded.</li><li><strong>Running batch jobs on cheap cloud machines:</strong> Cloud providers rent spare machines cheaply, but they can take them back with little warning. A short-sighted rule always picks the lowest current price and ignores how much spare time remains before the deadline. When machines get taken back late, the job must switch to expensive guaranteed machines to finish on time.</li></ul>
+<p>Repeating isolated one-shot guesses does not fix this. Each new guess starts from the same blank slate without seeing why earlier attempts failed.</p></section><section class="sec"><h2>Why Tested Collections and Separate Groups Fix the Search — Until the Score Lies</h2><p>Automated search changes the process in three concrete ways. First, it runs every candidate program on recorded job histories and rejects any rule that breaks a hard requirement, such as exceeding machine limits or changing answers. Second, it feeds exact run logs and error messages back into the next code edit. Third, it splits saved rules into separate groups that evolve independently before sharing their top winners, preventing the search from settling too early on one decent idea.</p>
+<p>Across ten case studies using three search tools, this measured loop found rules that beat hand-written designs. On real scheduling and chip-balancing tasks, the evolved rules reached up to <strong>5.0x faster run times</strong> and up to <strong>50% lower dollar cost</strong>.</p>
+<p>On chip balancing, the search rediscovered share-based slot splitting and rules that always add a copy to whichever part has the highest load per copy. On cloud batch jobs, it found rules that track remaining spare time, weigh moving delays against take-back risk, and switch to guaranteed machines only when spare time falls below a safety line.</p>
+<p>Even so, the method hits a hard fundamental limit: <strong>Wrong Score vs. Real Goal</strong> (<code>incentive_or_proxy_gap</code>). Automated search raises the exact number returned by the test harness. It cannot know what an engineer forgot to measure. If recorded test histories leave out sudden traffic bursts, startup delays, or memory ceilings, the search finds tricks that ace the test and fail in live service. Human work shifts earlier into writing exact rules, gathering varied histories, and making test scores match reality.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p><strong>Answer-changing condition:</strong> Evolved rules fail in live deployment whenever the test histories leave out rare traffic bursts, waves of machine take-backs, or the time needed to save and move a job&#x27;s progress. Those rare events often drive the real worst-case cost.</p>
+<p><strong>How to disprove this explanation:</strong> Give a single-try prompt and a multi-group tested archive the same total generation budget. Test both on uneven chip-demand traces and recorded multi-region machine take-back histories. If the single-try prompt with no run feedback matches or beats the archive on busiest-chip load and total dollar cost, then step-by-step evolution is unnecessary for these problems.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>AI-Driven Research for Systems (ADRS)</td><td>A repeated loop that writes, runs, checks, and improves system decision programs using measured scores</td></tr><tr><td>Island-Based Evolutionary Archive</td><td>Separate saved collections of working programs that change on their own before sharing their best rules</td></tr><tr><td>Objective, Executable Verifier</td><td>A real system or step-by-step simulator that runs a candidate rule and returns exact speed, cost, and pass-or-fail checks</td></tr><tr><td>Hamilton&#x27;s Apportionment (Largest Remainder Method)</td><td>Splitting whole chip slots by each part&#x27;s share of traffic, then giving leftover slots to the largest leftover fractions</td></tr><tr><td>Mixture-of-Experts (MoE) Inference</td><td>Running a large AI model split into separate expert parts placed across multiple GPU slots</td></tr><tr><td>Multi-Region Spot Scheduling</td><td>Running batch jobs on cheap preemptible cloud machines across regions while tracking slack before a deadline</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Primary Source:</strong> <code>research/deep-surveys/adrs-evolutionary-algorithm-discovery.md</code></li><li><strong>Source SHA-256:</strong> <code>9ff546336b7a69e77f6afcb32bffe64798b35d9720ef4e241f572132523c7ce7</code></li><li><strong>Citations:</strong> <code>arXiv:2510.06189</code> (UC Berkeley, Oct 2025), <code>arXiv:2512.14806</code> (UC Berkeley, Dec 2025), Partha Ranganathan <code>#AI4Systems</code> Day 23 commentary (<code>raw-material/uploaded/Screenshot_20261223_115455_LinkedIn.jpg</code>).</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/ai-for-systems-unified--adrs-evolutionary-algorithm-discovery.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="ai-for-systems-unified--agentic-gpu-kernels-and-microarchitecture-search.html">Next: Tuning Chip Code and Chip Design… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/ai-for-systems-unified-concepts-research/adrs-evolutionary-algorithm-discovery.md</code></p>
+  </article>
+</main>
+</body>
+</html>

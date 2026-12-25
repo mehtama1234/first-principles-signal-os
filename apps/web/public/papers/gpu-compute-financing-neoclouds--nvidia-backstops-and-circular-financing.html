@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why a Chipmaker&#x27;s Promise to Rent Unsold Servers Still Fails to Protect Used Resale Prices — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/gpu-compute-financing-neoclouds--nvidia-backstops-and-circular-financing.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Gpu Compute Financing Neoclouds</span>
+    <p class="eyebrow">Wrong Score vs. Real Goal</p>
+    <h1>Why a Chipmaker&#x27;s Promise to Rent Unsold Servers Still Fails to Protect <em>Used Resale Prices</em></h1>
+    <p class="lead">A chipmaker may promise to rent unsold cloud hours, and a property insurance contract may cover fire or water leaks, yet neither agreement puts a cash floor under what used servers sell for in year four. Worse, the chipmaker&#x27;s own business depends on the exact same AI spending boom—so when demand slows, borrower cash flow, used hardware prices, and supplier strength all weaken at the same time.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Waiting on Memory Wires vs. On-Chip Block Reuse" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · WAITING ON MEMORY WIRES VS. ON-CHIP BLOCK REUSE</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">AI chips compute far faster than memory wires feed them; keeping small blocks on-chip removes the memory wall.</text>
+  
+  <!-- Left: Roofline chart -->
+  <rect x="24" y="70" width="420" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">CHIP SPEED WALL · MEMORY WIRES VS. MATH CEILING</text>
+  <line x1="60" y1="274" x2="416" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="60" y1="112" x2="60" y2="274" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Roofline knee -->
+  <polyline points="60,274 220,132 410,132" fill="none" stroke="#211a16" stroke-width="2.6"/>
+  <line x1="220" y1="132" x2="220" y2="274" stroke="#8f7d69" stroke-dasharray="4 4"/>
+  <!-- Naive dot (stuck on memory slope) -->
+  <circle cx="112" cy="228" r="6" fill="#8f7d69" stroke="#211a16" stroke-width="1.5"/>
+  <text x="124" y="232" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Naive: waiting on wires</text>
+  <!-- Fused/tiled dot (near math ceiling) -->
+  <circle cx="316" cy="132" r="6.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="236" y="122" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#9b4019">Block-tiled: hits math ceiling</text>
+  <text x="60" y="298" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#54493f">Math steps done per byte moved from main memory →</text>
+
+  <!-- Right: Fast on-chip vs slow main memory -->
+  <rect x="464" y="70" width="392" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="480" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">KEEP SMALL BLOCKS NEXT TO THE MATH UNITS</text>
+  <rect x="492" y="118" width="144" height="148" rx="6" fill="#ece4d5" stroke="#211a16" stroke-width="1.4"/>
+  <text x="510" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">MAIN MEMORY</text>
+  <text x="510" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Large · ~500 cycles</text>
+  <text x="510" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#54493f">Narrow wire</text>
+  <line x1="636" y1="192" x2="684" y2="192" stroke="#9b4019" stroke-width="2.2"/>
+  <polygon points="690,192 680,187 680,197" fill="#9b4019"/>
+  <rect x="692" y="118" width="140" height="148" rx="6" fill="#3a2e26" stroke="#211a16" stroke-width="1.5"/>
+  <text x="708" y="144" font-family="'JetBrains Mono',monospace" font-size="11" fill="#e3b98f">ON-CHIP FAST</text>
+  <text x="708" y="166" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Tiny · ~5 cycles</text>
+  <text x="708" y="186" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#fbf8f2">Reuse blocks here</text>
+  <text x="492" y="298" font-family="'Inter Tight',sans-serif" font-size="12.5" fill="#211a16">Repeating math on-chip beats slow main-memory round trips</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Can a Supplier&#x27;s Promise to Buy Unused Hours Still Leave Lenders Exposed to Falling Used-Server Prices?</h2><p>A chipmaker may promise to rent unsold cloud hours, and a property insurance contract may cover fire or water leaks, yet neither agreement puts a cash floor under what used servers sell for in year four. Worse, the chipmaker&#x27;s own business depends on the exact same AI spending boom—so when demand slows, borrower cash flow, used hardware prices, and supplier strength all weaken at the same time.</p></section><section class="sec boundary"><h2>Why Treating Vendor Support or Property Insurance as a Principal Guarantee Breaks Down</h2><p>A common shortcut in 2026 credit markets assumes that &quot;chipmaker-backed&quot; means a multi-trillion-dollar balance sheet guarantees the loan or the servers&#x27; future resale value. Public corporate filings through October 2026 show that NVIDIA backs AI infrastructure across three major signed dollar buckets—and zero signed agreements guarantee used server resale prices:</p>
+<ul class="s2s-list"><li><strong>Unsold capacity backstops (\$36 billion in commitments, typically six-year terms):</strong> For example, a \$6.3 billion commitment to CoreWeave running through April 13, 2032, under which NVIDIA buys cloud capacity the cloud firm cannot sell to outside buyers (and the firm can reclaim it to sell at higher rates while sharing revenue). This supports monthly operating cash flow during the term, not used-server liquidation value at default.</li><li><strong>Data-center rent guarantees (\$3.5 billion maximum):</strong> Covers select cloud firms&#x27; building rent to facility landlords—zero payout for falling chip prices.</li><li><strong>Ohio campus real-estate lease guarantees (capped at \$105 billion across roughly 4.25 gigawatts):</strong> If the tenant defaults on campus rent, NVIDIA covers the shortfall on real-estate lease and power value—explicitly excluding the computing servers inside.</li></ul>
+<p>Physical insurance leaves equally dangerous gaps. A data center&#x27;s building insurance covers only the building shell, never tenant servers. Every financed cluster therefore needs four separate layers, each with sharp exclusions:</p>
+<ol class="s2s-olist"><li><strong>All-risk computer property coverage:</strong> Covers physical perils such as fire, burst cooling pipes, sprinkler discharge, power surges, and theft, yet many insurers still place AI clusters on unregulated surplus-lines paper (with no state guaranty fund and roughly 3 percent state tax in California) under a crypto-mining class. Buying depreciated cash-value coverage instead of full replacement cost can slash a \$400,000 two-year-old server to \$150,000, and falling below an 80 percent replacement-value threshold during a memory price spike cuts every partial claim proportionally. Unscheduled switches, cables, or drives are completely uninsured. Internal electrical breakdown and terrorism require separate riders (certified terrorism cover adds roughly 4 percent), and catastrophe deductibles on a \$36 million cluster run 2 to 5 percent (\$720,000 to \$1.8 million out of pocket) for Florida windstorms and 10 to 15 percent (\$3.6 million to \$5.4 million) for California earthquakes.</li><li><strong>Transit coverage:</strong> Property cover starts only when racks arrive at the building. Per day, shipping risk on trucks and loading docks is four to six times higher than building risk, often costing roughly half of a full year&#x27;s property premium for one move.</li><li><strong>Maker warranty:</strong> Covers factory defects only for one to three years, with standard replacements taking seven to fourteen business days.</li><li><strong>Resale-floor insurance:</strong> The only contract that pays when market prices fall at a covered trigger date—distinct from vendor buyback promises that depend on the vendor staying solvent.</li></ol></section><section class="sec"><h2>Why Mapping Each Contract to Its Exact Trigger Event Fixes the Root Limit</h2><p>Credit teams fix this confusion by separating cash-flow support, physical damage cover, and independent resale-floor insurance into separate underwriting lines—and by refusing to count a vendor capacity promise toward liquidation value.</p>
+<p>That separation directly confronts circular financing and wrong-way risk. International Monetary Fund warnings in late 2026 flagged deals where the same dominant chipmaker acts at once as hardware seller, equity investor, and capacity backstop—recycling capital into demand for its own chips. Meanwhile, Moody&#x27;s warned in October 2026 of a concentrated 2027–2029 wall of maturing private-credit debt. Because a chipmaker&#x27;s core business is shipping faster next-generation chips every 18 to 24 months, its strongest commercial incentive directly pushes down the resale price of the older chips it helped finance. Counting a pledged capacity backstop only toward monthly debt-service coverage, while buying independent, A-rated, reinsured resale-floor coverage for liquidation value, moves tail risk outside the semiconductor cycle.</p>
+<p>This bottoms out in <strong>Wrong Score vs. Real Goal</strong>: a dominant chipmaker&#x27;s goal is selling new-generation silicon, not propping up older used hardware. Treating vendor rent promises or fire insurance as a stand-in for independent resale protection leaves lenders exposed to correlated wrong-way loss across the exact same spending downturn.</p></section><section class="sec boundary"><h2>Where This Stops Working — and How to Disprove It</h2><p>Wrong-way vendor risk is broken when an independent, A-rated third-party insurer with diversified capital outside the AI hardware supply chain writes an unconditional resale-floor contract—with no hidden clause voiding coverage if public chip prices crash—and when the borrower maintains strict equipment schedules and eligible-sale rules.</p>
+<p>To disprove this explanation, inspect NVIDIA&#x27;s public filings through October 2026 (including its August 2026 quarterly report and September 2025 capacity filing) alongside standard computer property policies. If signed vendor capacity backstops legally obligate the chipmaker to buy back used year-four servers at fixed cash prices regardless of market downturns, the claim that vendor backstops leave resale risk uncovered is false.</p></section><section class="sec ref"><h2>Formal Names &amp; Verified Sources</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>Formal Term</th><th>Plain-Language Meaning</th></tr></thead><tbody><tr><td>Unsold Capacity Backstop vs. Residual Value Insurance (RVI)</td><td>A chipmaker&#x27;s promise to rent unused cloud hours versus an independent contractual cash floor on used-server resale value</td></tr><tr><td>All-Risk EDP / Inland Marine Insurance</td><td>Physical server coverage (replacement cost vs. ACV, 80% coinsurance, TRIA rider, catastrophe deductibles) that pays nothing for market price drops</td></tr><tr><td>Transit (Shipper&#x27;s Interest) &amp; FOB Origin vs. Destination</td><td>Shipment insurance covering the 4–6x daily loading-dock and freight risk before racks reach the data center</td></tr><tr><td>Circular Financing &amp; Wrong-Way Credit Risk</td><td>Linked exposure where the chip seller is also investor and backstop, weakening in the exact same downturn as the borrower</td></tr><tr><td>PORTS Campus Residual Value Guaranty &amp; Lease Guarantees</td><td>NVIDIA&#x27;s SEC-filed real-estate and power-lease guarantees (\$105B campus cap; \$3.5B rent cap) that explicitly exclude GPU hardware</td></tr></tbody></table></div>
+<ul class="s2s-list"><li><strong>Verified Upstream Survey:</strong> <code>gpu-compute-financing-neoclouds-concepts-research/research/deep-surveys/nvidia-backstops-and-circular-financing.md</code></li><li><strong>Pinned Source SHA-256:</strong> <code>ad232f94a691ea0fde30eec0b5feba5a9195b5285eadce54c73bc417ade35564</code></li><li><strong>Upstream MML Packet:</strong> <code>gpu-compute-financing-neoclouds-concepts-research/mml/nvidia-backstops-and-circular-financing.json</code></li><li><strong>Evidence Boundary:</strong> Public filings through October 2026 document zero signed used-server resale guarantees, though they do not rule out future insurer-backed programs if early talks reported in September 2026 close.</li></ul></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/gpu-compute-financing-neoclouds--nvidia-backstops-and-circular-financing.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      <a class="btn btn-ghost" href="gpu-compute-financing-neoclouds--spv-debt-stack-and-offtake-underwriting.html">Next: Why One Company Can Borrow Cheaply… →</a>
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/courses/gpu-compute-financing-neoclouds-concepts-research/nvidia-backstops-and-circular-financing.md</code></p>
+  </article>
+</main>
+</body>
+</html>

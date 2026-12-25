@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why a Model Can Obey the Heat Law Inside and Still Get Every Temperature Wrong — White Paper</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(../guide/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../guide/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --page:#f4ede1;--paper:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--muted:#54493f;--seam:#8f7d69;
+  --espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font:400 17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--seam);text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.topbar{background:var(--espresso);color:var(--paper);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:40}
+.topbar-in{max-width:1040px;margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--paper);text-decoration:none;text-transform:uppercase}
+.brand:hover{color:var(--peach)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font:400 14px/1 var(--sans);color:var(--paper);text-decoration:none}
+.nav a:hover{color:var(--peach)}
+.nav .pill{background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:6px;font:500 13px/1 var(--mono);border:1.5px solid var(--peach)}
+.nav .pill:hover{background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:32px auto 64px;padding:0 20px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(58,46,38,.12);padding:44px 48px}
+@media (max-width:720px){.sheet{padding:26px 20px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 12px}
+.cat-tag{display:inline-block;font:500 11.5px/1 var(--mono);color:var(--muted);background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:5px 10px;margin-bottom:14px}
+h1{font:400 clamp(30px,4vw,46px)/1.12 var(--serif);margin:0 0 18px;letter-spacing:-.015em;color:var(--ink)}
+h1 em{font-style:italic;color:var(--rust)}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);margin:0 0 28px;max-width:74ch}
+.diagram-box{margin:0 0 34px}
+.s2s-diagram{display:block;width:100%;height:auto}
+.sec{padding-top:26px;margin-top:26px;border-top:1.5px solid var(--line)}
+.sec.boundary{background:var(--page);border:1.5px dashed var(--seam);border-radius:6px;padding:24px 28px;margin-top:30px}
+.sec.ref{background:var(--sand);border:1.5px solid var(--line);border-radius:6px;padding:24px 28px;margin-top:30px}
+h2{font:400 clamp(22px,2.4vw,29px)/1.22 var(--serif);margin:0 0 14px;color:var(--ink)}
+h3{font:500 18px/1.35 var(--sans);margin:20px 0 8px;color:var(--rust)}
+p{margin:0 0 14px;max-width:74ch}
+code{font:400 14px/1.4 var(--mono);background:var(--sand);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.s2s-list,.s2s-olist{margin:0 0 16px;padding-left:22px}
+.s2s-list li,.s2s-olist li{margin-bottom:9px;max-width:72ch}
+.s2s-quote{margin:16px 0;padding:14px 18px;background:var(--sand);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;color:var(--ink);font-size:15.5px}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.s2s-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line)}
+.s2s-table th{text-align:left;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:var(--sand);color:var(--ink);padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.s2s-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.foot-actions{margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--mono);padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sand);color:var(--ink)}
+.src-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">First-Principles Signal OS</a>
+    <nav class="nav">
+      <a href="../guide/index.html">Field Guide</a>
+      <a href="index.html">All Papers &amp; Decks</a>
+      <a href="../index.html">Interactive App</a>
+      <a class="pill" href="../decks/md/wp-weighted-residuals-pinns-neural-operators.html">Open Slide Deck ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="sheet">
+    <span class="cat-tag">Flagship White Papers</span>
+    <p class="eyebrow">Hard Boundary Law  &amp; Missing Data Coverage</p>
+    <h1>Why a Model Can Obey the Heat Law Inside and <em>Still Get Every Temperature Wrong</em></h1>
+    <p class="lead">Consider a straight metal bar with both ends clamped to ice blocks at zero degrees and a heater warming the middle. At every interior spot, heat obeys one local rule: if a spot is hotter than its left and right neighbors, heat flows out; if colder, heat flows in. That local rule checks only how sharply temperature bends.</p>
+    <figure class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Physical Mechanism · Local Bend vs. Pinned Walls" class="s2s-diagram">
+  <rect x="1" y="1" width="878" height="348" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="24" y1="54" x2="856" y2="54" stroke="#dccfba" stroke-width="1"/>
+  <text x="24" y="26" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019" letter-spacing="0.08em">PHYSICAL MECHANISM · LOCAL BEND VS. PINNED WALLS</text>
+  <text x="24" y="45" font-family="'Inter Tight',sans-serif" font-size="13.5" fill="#54493f">Adding a constant shift leaves every neighbor-to-neighbor bend unchanged until both physical ends are pinned.</text>
+  
+  <!-- Left panel: Unpinned bar -->
+  <rect x="24" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="40" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#54493f">WEAK WALL WEIGHT · LOCAL BEND LOOKS CLEAN</text>
+  <line x1="56" y1="278" x2="394" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="56" y1="112" x2="56" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Grid lines -->
+  <line x1="56" y1="168" x2="394" y2="168" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="56" y1="223" x2="394" y2="223" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- True curve (grounded at 0) -->
+  <path d="M56 278 Q225 142 394 278" fill="none" stroke="#211a16" stroke-width="2.2"/>
+  <!-- Shifted curve (+50 deg, identical curvature!) -->
+  <path d="M56 218 Q225 82 394 218" fill="none" stroke="#9b4019" stroke-width="2.4" stroke-dasharray="7 5"/>
+  <!-- Shift arrows -->
+  <line x1="120" y1="242" x2="120" y2="188" stroke="#9b4019" stroke-width="1.5"/>
+  <polygon points="120,183 116,191 124,191" fill="#9b4019"/>
+  <line x1="330" y1="242" x2="330" y2="188" stroke="#9b4019" stroke-width="1.5"/>
+  <polygon points="330,183 326,191 334,191" fill="#9b4019"/>
+  <text x="150" y="182" font-family="'JetBrains Mono',monospace" font-size="11" fill="#9b4019">+50° whole-bar shift</text>
+  <text x="150" y="197" font-family="'Inter Tight',sans-serif" font-size="12" fill="#54493f">Same inside bend everywhere</text>
+  <text x="64" y="298" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Left end (0°)</text>
+  <text x="310" y="298" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Right end (0°)</text>
+
+  <!-- Right panel: Pinned walls -->
+  <rect x="460" y="70" width="396" height="256" rx="6" fill="#f4ede1" stroke="#211a16" stroke-width="1.5"/>
+  <text x="476" y="94" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="500" fill="#9b4019">PINNED WALLS · SHIFT &amp; TILT LOCKED OUT</text>
+  <line x1="492" y1="278" x2="830" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="492" y1="112" x2="492" y2="278" stroke="#211a16" stroke-width="1.5"/>
+  <line x1="492" y1="168" x2="830" y2="168" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <line x1="492" y1="223" x2="830" y2="223" stroke="#dccfba" stroke-dasharray="3 4"/>
+  <!-- Locked curve -->
+  <path d="M492 278 Q661 142 830 278" fill="none" stroke="#9b4019" stroke-width="2.6"/>
+  <!-- Hard wall clamps -->
+  <rect x="484" y="266" width="16" height="24" rx="3" fill="#211a16"/>
+  <rect x="822" y="266" width="16" height="24" rx="3" fill="#211a16"/>
+  <circle cx="492" cy="278" r="5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <circle cx="830" cy="278" r="5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/>
+  <text x="580" y="148" font-family="'Inter Tight',sans-serif" font-size="13" font-weight="500" fill="#211a16">Unique true curve locked</text>
+  <text x="580" y="166" font-family="'JetBrains Mono',monospace" font-size="11" fill="#54493f">Both ends clamped hard at 0°</text>
+  <text x="502" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Pinned wall</text>
+  <text x="752" y="302" font-family="'JetBrains Mono',monospace" font-size="11" fill="#211a16">Pinned wall</text>
+
+</svg></figure>
+    <section class="sec"><h2>Why Local Neighbor Bends Cannot See a Whole-Bar Shift Until the Ends Are Pinned</h2><p>Consider a straight metal bar with both ends clamped to ice blocks at zero degrees and a heater warming the middle. At every interior spot, heat obeys one local rule: if a spot is hotter than its left and right neighbors, heat flows out; if colder, heat flows in. That local rule checks only how sharply temperature bends.</p>
+<p>When engineers train a neural network to obey that local bend rule, two puzzles appear:</p>
+<ol class="s2s-olist"><li>Why can the computer report a tiny 0.000589 interior physics mismatch while missing the true temperature by 58.18%?</li><li>Why does squaring local bend mismatch make training 64× stiffer than averaged smooth balance?</li></ol></section><section class="sec boundary"><h2>How Pinning Both Ends and Choosing Smooth Weighting Stops Whole-Bar Drift and Stiff Training</h2><h3>Why do classical physics solvers and physics neural networks share one core idea?</h3>
+<p>You cannot check infinitely many points along the metal bar one by one. Every solver plugs a candidate temperature curve into the local physical rule, measures where it fails to balance, and forces chosen weighted averages of that mismatch to zero.</p>
+<p>Changing only how you weight that mismatch yields four classical methods: cell-by-cell heat balance, isolated spot checking, smooth averaged balance, and squared local mismatch. Physics neural networks belong to the squared local mismatch family.</p>
+<h3>Why can a 0.000589 interior mismatch hide a 58.18% real temperature error?</h3>
+<p>Take the true temperature curve and add 50 degrees everywhere, or tilt it smoothly from left to right. Does the local bend between any spot and its two neighbors change? Not at all.</p>
+<p>Every interior spot still satisfies the local bend rule with 0.000589 mismatch. Yet the whole curve floats far away from the true temperature because the two clamped ice ends were given too little weight. Enforcing strong end-clamp weights pins the curve down and cuts true error 877× from 58.18% to 0.0663%.</p>
+<h3>Why does squaring the local bend make training 64× stiffer?</h3>
+<p>Squaring magnifies sharp, fast wiggles vastly more than slow, broad temperature curves. Across 8 wave shapes, averaged smooth balance gives a 64× pull ratio between the fastest wiggle and the slowest curve. Squaring the local bend squares that ratio to 4,096× (64× stiffer). Fast wiggles dominate every training step while broad boundary errors barely move.</p>
+<h3>How do reusable physics maps avoid retraining from scratch?</h3>
+<p>A single physics network solves for one fixed heater setting. Newer reusable maps learn a rule that converts any new heater pattern into its temperature curve in one pass. Some blend learned spatial shapes, others multiply repeating wave speeds directly, and hybrid versions check both examples and the physical balance rule.</p></section><section class="sec boundary"><h2>Where Wall Pinning Fails If Edge Sensors Lie or Sharp Jumps Break Local Bends</h2><p>Squared local-mismatch training fails whenever boundary walls carry weak weight or sharp jumps make local bends ill-defined. Even strong wall enforcement fails when the measured wall readings themselves are wrong. Purely example-trained reusable maps also fail on brand-new heater patterns far outside their training examples unless checked by the physical rule.</p></section><section class="sec"><h2>Measured Heated-Bar Error: Weak Wall Weights vs. Pinned Ends</h2><div class="tbl-wrap"><table class="s2s-table"><thead><tr><th>What Was Tested on the Heated Bar</th><th>Weak / Naive Setup</th><th>Fixed Setup</th><th>Measured Result</th></tr></thead><tbody><tr><td><strong>Fast-vs-Slow Pull Ratio (8 wave shapes)</strong></td><td>Averaged smooth balance <strong>64.0×</strong></td><td>Squared local bend <strong>4,096.0×</strong></td><td><strong>64.0×</strong> stiffer to train</td></tr><tr><td><strong>Weak End-Clamp Weight (0.005)</strong></td><td>Interior mismatch <strong>0.000589</strong></td><td>Real temperature error <strong>58.18%</strong></td><td>Tiny mismatch hides huge real error</td></tr><tr><td><strong>Strong End-Clamp Weight (100.0)</strong></td><td>Real error starts at <strong>58.18%</strong></td><td>Real error drops to <strong>0.0663%</strong></td><td><strong>877×</strong> lower real error</td></tr></tbody></table></div></section><section class="sec"><h2>Five-Step Cause Chain: From Tiny Inside Mismatch to Whole-Bar Temperature Drift</h2><ol class="s2s-olist"><li><em>Why did a 0.000589 interior mismatch allow a 58.18% temperature error?</em> Local bend rules cannot see a constant shift or straight tilt across the whole bar.</li><li><em>Why did raising the end-clamp weight cut real error 877× down to 0.0663%?</em> Pinning both ends removes the free shift and tilt, forcing the unique true temperature curve.</li><li><em>Why did squaring the local bend jump the pull ratio from 64.0× to 4,096.0×?</em> Squaring a second-difference rule squares its spread between fast wiggles and slow curves.</li><li><em>Why does 64.0× higher stiffness stall training on broad errors?</em> Updates spend almost all their effort chasing tiny fast wiggles while slow boundary errors barely budge.</li><li><em>What bottom limit does this hit?</em> Hard Boundary Law — local interior laws leave global solutions undetermined until boundary constraints are strictly enforced.</li></ol></section><section class="sec boundary"><h2>Exact Disproof Test for Weak Wall Weights and Stiff Squared Training</h2><p>Run the heated-bar verification comparing averaged smooth balance against squared local mismatch, and weak versus strong end-clamp weights. If squaring local bends keeps the same 64.0× pull ratio, or if a 0.000589 interior mismatch guarantees low real error under weak wall weights, this explanation is wrong.</p></section><section class="sec ref"><h2>Formal Names &amp; Pinned Sources</h2><ul class="s2s-list"><li><strong>Primary source:</strong> Silva &amp; Coutinho, <em>Physics-Based Machine Learning: Lecture Notes</em> (<code>arXiv:2612.17513v1</code>, 10 Dec 2026; verified abstract via <code>https://dimensionlab.org/papers/2612.17513</code>).</li><li><strong>Cross-links:</strong> <code>research/deep-surveys/svd-low-rank-coordinates.md</code>, <code>research/deep-surveys/fourier-wavelets-multiscale.md</code>, <code>research/deep-surveys/sindy-governing-equations.md</code>, <code>research/deep-surveys/observability-kalman-validation.md</code>.</li><li><strong>Verification script:</strong> <code>labs/lab09_weighted_residuals_pinn_residual_gap.py</code> and <code>analysis/signals/academia/silva-coutinho-weighted-residuals-pinns-operators.json</code>.</li></ul>
+<blockquote class="s2s-quote"><strong>Paper names (optional reference):</strong> Method of Weighted Residuals (MWR), Galerkin Method, Collocation, Subregion / Finite Volume, Physics-Informed Neural Network (PINN), Condition Number (κ), DeepONet, Fourier Neural Operator (FNO), Physics-Informed Neural Operator (PINO).</blockquote></section>
+    <div class="foot-actions">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../decks/md/wp-weighted-residuals-pinns-neural-operators.html">Open 16:9 Slide Deck →</a>
+        <a class="btn btn-ghost" href="index.html">← All Papers &amp; Decks</a>
+      </div>
+      
+    </div>
+    <p class="src-note">Canonical Markdown source: <code>content/whitepapers/weighted-residuals-pinns-neural-operators.md</code></p>
+  </article>
+</main>
+</body>
+</html>

@@ -17,7 +17,7 @@ Trying to compress that million-number table immediately raises two sharp questi
 
 ---
 
-## Why It Works
+## How Tracking the Moving Wave Center Collapses Fifteen Shapes Back Down to One
 
 ### Why does a noise-floor cutoff beat a fixed 90% energy rule?
 
@@ -37,13 +37,13 @@ A recording with 1,000,000 pixels and 200 frames has at most 200 independent pat
 
 ---
 
-## Where It Breaks
+## Where Co-Moving Coordinates Split When Two Waves Cross at Different Speeds
 
 The noise-floor cutoff assumes independent random static and a small number of real shapes. Shifting frames to follow one center breaks when two waves travel at different speeds or cross paths. One single shift cannot hold both waves still at the same time.
 
 ---
 
-## What Happens When We Run the Numbers
+## Measured Shape Count: Fixed Camera vs. Moving-Wave Coordinates
 
 | What Was Tested | Naive Baseline | First-Principles Fix | Measured Result |
 | :--- | :--- | :--- | :--- |
@@ -53,7 +53,7 @@ The noise-floor cutoff assumes independent random static and a small number of r
 
 ---
 
-## Tracing the Cause Step by Step
+## Five-Step Cause Chain: From Fixed Grids to Fifteen Blurry Shapes
 
 1. *Why did the 90% rule keep 57 shapes when only 5 were real?* Hundreds of tiny static shapes sum to a large share of total table energy, forcing the 90% rule to include 52 noise shapes.
 2. *Why did the noise-floor cutoff cut error 3.1× (1.1388 down to 0.3632)?* Dropping every shape below the random static ceiling removed 52 noise shapes while preserving all 5 true shapes.
@@ -63,13 +63,13 @@ The noise-floor cutoff assumes independent random static and a small number of r
 
 ---
 
-## How to Prove This Explanation Wrong
+## Exact Disproof Test for Moving-Wave Coordinate Collapse
 
 Add random static to a known 5-shape table and compare a 90% rule against the noise-floor cutoff. Next, slide one pulse across a fixed grid and compare fixed vs. aligned compression. If the 90% rule beats the noise-floor cutoff, or if a fixed grid captures the sliding pulse in 1 shape, this explanation is wrong.
 
 ---
 
-## Source Files
+## Formal Names & Pinned Sources
 
 - **Transcript corpus:** `raw-material/youtube-extended/transcripts/svd-chapter-1/clean/` (43 clean lectures).
 - **Validated lecture briefs:** `analysis/why-ladder/svd-001-overview.md`, `analysis/why-ladder/svd-003-matrix-approximation.md`, `analysis/why-ladder/svd-004-dominant-correlations.md`, `analysis/why-ladder/svd-008-method-of-snapshots.md`, `analysis/why-ladder/svd-013-pseudoinverse-least-squares.md`, `analysis/why-ladder/svd-022-pca.md`, `analysis/why-ladder/svd-034-optimal-truncation.md`, `analysis/why-ladder/svd-037-alignment-cautionary-tale.md`, `analysis/why-ladder/svd-040-randomized-svd.md`.
