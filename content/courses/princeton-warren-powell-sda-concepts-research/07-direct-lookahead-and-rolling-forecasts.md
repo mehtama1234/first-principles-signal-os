@@ -1,41 +1,48 @@
-# Deep Survey 07: Direct Lookahead Approximations & Rolling Forecasts
+# Why Rolling Schedules Keep Re-Planning Every Hour Instead of Trusting One Long Forecast
 
-> **Core Limit:** Hard Physical Boundary Law  
-> **Course:** `princeton-warren-powell-sda-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Hard Physical Boundary Law · **Course:** `princeton-warren-powell-sda-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why does a microgrid controller plan 24 hours ahead, run only the first hour, and throw the rest of the plan away?
 
-## A microgrid controller plans battery charging for the next 24 hours, executes only the first hour, and then throws away the rest of the plan to re-solve from scratch an hour later. Why do reusable mapping rules keep re-planning instead of trusting one long schedule?
+Suppose a microgrid manager schedules battery charging and power dispatch for the next 24 hours, locks in only the very first hour, and then discards hours 2 through 24 to re-solve from scratch an hour later. To an outsider, throwing away 23 hours of planned work every single hour looks wasteful.
 
-A forecast cannot predict every surprise, so a long plan quickly drifts off course. By planning over a short moving window and only taking the first step, the controller can adjust as fresh weather and price news arrive while respecting hard physical limits. However, if the window cutoff ignores what happens right after the horizon ends, the plan may drain the battery dry.
+In reality, no forecast stays right for 24 hours. Wind shifts, power prices jump, and equipment trips. Planning ahead over a moving window keeps the current hour from violating coupled physical limits later in the day, while taking only the first step lets the controller react the instant real weather and prices differ from the forecast.
 
----
+## Why one-shot long plans and exact full-future trees both break
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Week 12 of the Princeton course separates the **true base problem** from the **temporary lookahead model** built at time `t`. Both naive extremes fail:
+1. **Static long plans crash into physical limits:** Solving one 30-day schedule at the start of the month and following it blindly pushes batteries empty or leaves customer demand unmet as soon as real arrivals drift away from early guesses.
+2. **Exact multi-stage future models cannot finish on time:** Modeling every future random branch over the full horizon explodes computationally.
+3. **Blind end-of-window cutoffs drain reserves:** If a 24-hour planning window ends with zero value placed on leftover battery charge at hour 24, the solver happily empties the battery right before the cutoff, leaving hour 25 defenseless.
 
-**What changes:** Direct Lookahead Approximations solve a simplified, finite-horizon lookahead model (via horizon truncation, stage/outcome aggregation, or MCTS rollouts) at each step, implement only the immediate decision, and re-solve on a rolling horizon as new information arrives.
+## Why five structured simplifications and selective tree search fix the boundary limit
 
-**Why that mechanism works:** Solving an explicit multi-period model enforces coupled physical and operational boundary constraints across time, while rolling re-planning incorporates fresh observations without needing a full-horizon random-jitter tree.
+The root bottleneck is a **Hard Physical Boundary Law**: a planner must enforce coupled physical limits across time (battery capacity, grid lines, crew schedules) while keeping each hourly solve fast enough to run live. Rolling lookahead planning achieves this through five explicit simplifications of the future window:
 
-**Why this hits a hard limit (Hard Physical Boundary Law):** Prevents violating hard physical boundaries (battery capacity, grid limits, crew schedules) while keeping lookahead computation tractable over a truncated window.
+1. **Shorten the planning window:** Plan over a limited moving stretch (`t` to `t + H`) instead of the entire month or year.
+2. **Collapse future stages:** Simplify multi-stage future reactions into a two-stage "now versus later" plan.
+3. **Replace full branching with forecasts or small samples:** Use a single rolling point forecast or a small sampled set of scenarios instead of every possible branch.
+4. **Coarsen time or grid steps:** Group fine minutes into hourly blocks further out in the window.
+5. **Drop secondary tracking variables:** Ignore evolving forecast-update variables inside the temporary lookahead window while keeping them in the true base system.
 
----
+For discrete choices with huge uncertainty states—such as Powell's **Hurricane Sandy emergency storm response** example, where crews track both reported outages and unknown uncalled outages—selective forward tree search expands promising branches, uses a fast default rule to peek ahead, and updates upstream choices without enumerating the entire belief space.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Where this stops working — and how to disprove it
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** If a rolling-horizon lookahead with horizon truncation and point forecasts incurs fewer boundary violations and lower cost than both an open-loop static plan and a reserve-adjusted lookahead under forecast errors, the point-forecast warning is falsified.
+A plain rolling planner using single-number point forecasts still runs too close to physical limits whenever real outcomes swing asymmetrically or extreme spikes hit—unless paired with reserve buffers or end-of-window leftover value rules. Selective forward tree search handles huge hidden-state beliefs cleanly, yet as Week 12 notes on page 66, it breaks down when the number of discrete actions at each step is large.
 
----
+**How to disprove this explanation:** Simulate a 30-day microgrid or inventory schedule under real forecast errors. Compare a single static 30-day plan, a plain rolling point-forecast window, and a reserve-guarded rolling window. If the static plan avoids empty-battery boundary violations as well as rolling re-planning, or if an unguarded point-forecast window matches a reserve-guarded window under asymmetric forecast errors, this explanation is wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Direct Lookahead Approximation (DLA)** | Solving a simplified model of a future window and taking only the first step |
-| **Horizon Truncation** | Cutting off the planning window after a fixed number of hours |
-| **Monte Carlo Tree Search (MCTS)** | Sampling promising branches of a discrete future tree using fast default rollouts |
+| Formal Term | Plain-Language Meaning |
+|---|---|
+| Direct Lookahead Approximation (DLA) | Solving a simplified temporary future model (tilde variables $\tilde{S}_{t,t'}, \tilde{x}_{t,t'}, \tilde{W}_{t,t'}$), executing only $x_t$, and re-solving next step |
+| Deterministic Lookahead / Model Predictive Control (Det-DLA / MPC) | Rolling-horizon lookahead replacing future uncertainty with point forecasts |
+| Five Lookahead Approximations | Horizon truncation, stage aggregation, outcome aggregation/sampling, discretization, and dimensionality reduction |
+| Monte Carlo Tree Search (MCTS) | Selective discrete-action tree expansion with UCB branching, fast rollout simulation, and backpropagation (illustrated on Hurricane Sandy storm response) |
 
-- **Original Course Title:** Deep Survey 07: Direct Lookahead Approximations (DLAs) & Rolling Forecasts
-- **Pinned Primary Source:** `research/deep-surveys/07-direct-lookahead-and-rolling-forecasts.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab07_direct_lookahead_and_rolling_forecasts.py`
+- **Survey Source:** `princeton-warren-powell-sda-concepts-research/research/deep-surveys/07-direct-lookahead-and-rolling-forecasts.md` (`sha256: 4356bb96f7bc4f73f6a27bcd5b843cc51005a3173fb90eaf028ae6ff32c0c481`, `selected_sections_read`)
+- **Primary Course Source:** `raw-material/auto-ingested/orf-544-week-12-lookahead-policies.txt` (`sha256: 7ff3b7f0437f153880589fc908e9e59c6c36ae9e4e0af62f73e71380c92301fb`, Pages 1–13, 62–77)
+- **Frontier Source:** `raw-material/frontier-sources/industrial-production-milp-mpc-vs-rl.md` (`sha256: ca6634b64da3722b1ce70a70b6e43fa4caeab2921f28c456a4b28e2568f400a6`)
+- **Evidence Boundary:** Does not establish that deterministic rolling lookahead is optimal when forecast errors are asymmetric or extreme tail events dominate.

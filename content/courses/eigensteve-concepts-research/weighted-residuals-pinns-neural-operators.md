@@ -1,40 +1,84 @@
 # Why a Near-Zero Interior Physics Score Can Still Hide a 58% Real Temperature Error
 
-> **Core Limit:** Hard Physical Boundary Law  
-> **Course:** `eigensteve-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+- **Primary Source:** Romulo M. Silva & Alvaro L. G. A. Coutinho, *Physics-Based Machine Learning: Lecture Notes* (`arXiv:2612.17513v1`, submitted 10 Dec 2026; verified metadata mirror: `https://dimensionlab.org/papers/2612.17513`).
+- **Fundamental Limit:** Hard Boundary Law (`boundary_constraint`) & Missing Data Coverage (`sample_support`)
+- **Verification Scripts:** `labs/lab09_weighted_residuals_pinn_residual_gap.py`
+- **Inspection Scope:** `selected_sections_read` (verified abstract and metadata, paired with repeatable local verification).
+- **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
 ---
 
-## Why does this matter? How can a physics-trained neural network report an almost-zero equation error inside a domain while giving the wrong answer everywhere, and how do neural reusable mapping rules avoid retraining for each new input?
+## Why a Tiny Interior Score (0.000589) Can Still Hide a 58.18% Real Error
 
-Every physics solver checks a guess by measuring its equation mismatch and forcing weighted averages of that mismatch to zero. A physics-trained network squares that mismatch at sample spots, which makes training stiff and lets the whole curve tilt away if the wall anchors carry too little weight. Learning a reusable map instead of one curve avoids retraining for every new heat pattern, because it blends learned basis shapes the way classical expansions do.
+Consider a straight metal bar with both ends clamped to ice blocks at zero degrees and a heater warming the middle. At every interior spot, heat obeys one local rule: if a spot is hotter than its left and right neighbors, heat flows out; if colder, heat flows in. That local rule checks only how sharply temperature bends.
 
----
+When engineers train a neural network to obey that local bend rule, two puzzles appear:
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
-
-**What changes:** Silva & Coutinho (arXiv:2612.17513) derive soft-penalty physics models and neural reusable mapping rules (DeepONet, FNO, PINO) from one classical root—the method of weighted mismatch errors—showing soft-penalty physics models as discrete least squares with a neural trial space and neural reusable mapping rules as learned basis expansions.
-
-**Why that mechanism works:** Tracing soft-penalty physics models failures to classical least squares explains why squaring a differential reusable mapping rules squares its condition number (64 to 4096 in Lab 09) and why a tiny interior mismatch errors (0.000589) can hide a 58.18% true error when boundary weights are weak, guiding engineers toward weak forms, hard boundary anchoring, or reusable mapping rules maps.
-
-**Why this hits a hard limit (Hard Physical Boundary Law):** It exposes a hard boundary_constraint limit: interior differential equations ignore constant or linear boundary shifts, so minimizing an unweighted mismatch errors norm does not control the true physical solution norm without anchored boundaries.
+1. Why can the computer report a tiny 0.000589 interior physics mismatch while missing the true temperature by 58.18%?
+2. Why does squaring local bend mismatch make training 64× stiffer than averaged smooth balance?
 
 ---
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Why It Works
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Solve -u''(x) = pi^2 sin(pi*x) with u(0)=u(1)=0 via discrete least squares under weak vs. strong boundary weights (lab09); if strong-form least squares kept the same condition number as smooth-average smooth-average or weak boundary weights prevented large true squared-distance error despite tiny interior mismatch errors, this explanation would fail.
+### Why do classical physics solvers and physics neural networks share one core idea?
+
+You cannot check infinitely many points along the metal bar one by one. Every solver plugs a candidate temperature curve into the local physical rule, measures where it fails to balance, and forces chosen weighted averages of that mismatch to zero.
+
+Changing only how you weight that mismatch yields four classical methods: cell-by-cell heat balance, isolated spot checking, smooth averaged balance, and squared local mismatch. Physics neural networks belong to the squared local mismatch family.
+
+### Why can a 0.000589 interior mismatch hide a 58.18% real temperature error?
+
+Take the true temperature curve and add 50 degrees everywhere, or tilt it smoothly from left to right. Does the local bend between any spot and its two neighbors change? Not at all.
+
+Every interior spot still satisfies the local bend rule with 0.000589 mismatch. Yet the whole curve floats far away from the true temperature because the two clamped ice ends were given too little weight. Enforcing strong end-clamp weights pins the curve down and cuts true error 877× from 58.18% to 0.0663%.
+
+### Why does squaring the local bend make training 64× stiffer?
+
+Squaring magnifies sharp, fast wiggles vastly more than slow, broad temperature curves. Across 8 wave shapes, averaged smooth balance gives a 64× pull ratio between the fastest wiggle and the slowest curve. Squaring the local bend squares that ratio to 4,096× (64× stiffer). Fast wiggles dominate every training step while broad boundary errors barely move.
+
+### How do reusable physics maps avoid retraining from scratch?
+
+A single physics network solves for one fixed heater setting. Newer reusable maps learn a rule that converts any new heater pattern into its temperature curve in one pass. Some blend learned spatial shapes, others multiply repeating wave speeds directly, and hybrid versions check both examples and the physical balance rule.
 
 ---
 
-## Formal Names & Verified Sources
+## Where It Breaks
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Method of Weighted Residuals (MWR)** | forcing weighted averages of an equation mismatch to zero across a domain |
-| **Physics-Informed Neural Network (PINN)** | discrete least squares using a nonlinear neural network as the trial guess |
-| **DeepONet / Fourier Neural Operator (FNO)** | learned reusable maps mirroring classical basis and frequency expansions |
+Squared local-mismatch training fails whenever boundary walls carry weak weight or sharp jumps make local bends ill-defined. Even strong wall enforcement fails when the measured wall readings themselves are wrong. Purely example-trained reusable maps also fail on brand-new heater patterns far outside their training examples unless checked by the physical rule.
 
-- **Original Course Title:** Why a Near-Zero Interior Physics Score Can Still Hide a 58% Real Temperature Error
-- **Pinned Primary Source:** `research/deep-surveys/weighted-residuals-pinns-neural-operators.md` (`sha256: pinned-in-course...`)
+---
+
+## What Happens When We Run the Numbers
+
+| What Was Tested on the Heated Bar | Weak / Naive Setup | Fixed Setup | Measured Result |
+| :--- | :--- | :--- | :--- |
+| **Fast-vs-Slow Pull Ratio (8 wave shapes)** | Averaged smooth balance **64.0×** | Squared local bend **4,096.0×** | **64.0×** stiffer to train |
+| **Weak End-Clamp Weight (0.005)** | Interior mismatch **0.000589** | Real temperature error **58.18%** | Tiny mismatch hides huge real error |
+| **Strong End-Clamp Weight (100.0)** | Real error starts at **58.18%** | Real error drops to **0.0663%** | **877×** lower real error |
+
+---
+
+## Tracing the Cause Step by Step
+
+1. *Why did a 0.000589 interior mismatch allow a 58.18% temperature error?* Local bend rules cannot see a constant shift or straight tilt across the whole bar.
+2. *Why did raising the end-clamp weight cut real error 877× down to 0.0663%?* Pinning both ends removes the free shift and tilt, forcing the unique true temperature curve.
+3. *Why did squaring the local bend jump the pull ratio from 64.0× to 4,096.0×?* Squaring a second-difference rule squares its spread between fast wiggles and slow curves.
+4. *Why does 64.0× higher stiffness stall training on broad errors?* Updates spend almost all their effort chasing tiny fast wiggles while slow boundary errors barely budge.
+5. *What bottom limit does this hit?* Hard Boundary Law — local interior laws leave global solutions undetermined until boundary constraints are strictly enforced.
+
+---
+
+## How to Prove This Explanation Wrong
+
+Run the heated-bar verification comparing averaged smooth balance against squared local mismatch, and weak versus strong end-clamp weights. If squaring local bends keeps the same 64.0× pull ratio, or if a 0.000589 interior mismatch guarantees low real error under weak wall weights, this explanation is wrong.
+
+---
+
+## Source Files
+
+- **Primary source:** Silva & Coutinho, *Physics-Based Machine Learning: Lecture Notes* (`arXiv:2612.17513v1`, 10 Dec 2026; verified abstract via `https://dimensionlab.org/papers/2612.17513`).
+- **Cross-links:** `research/deep-surveys/svd-low-rank-coordinates.md`, `research/deep-surveys/fourier-wavelets-multiscale.md`, `research/deep-surveys/sindy-governing-equations.md`, `research/deep-surveys/observability-kalman-validation.md`.
+- **Verification script:** `labs/lab09_weighted_residuals_pinn_residual_gap.py` and `analysis/signals/academia/silva-coutinho-weighted-residuals-pinns-operators.json`.
+
+> **Paper names (optional reference):** Method of Weighted Residuals (MWR), Galerkin Method, Collocation, Subregion / Finite Volume, Physics-Informed Neural Network (PINN), Condition Number (κ), DeepONet, Fourier Neural Operator (FNO), Physics-Informed Neural Operator (PINO).

@@ -1,42 +1,42 @@
-# Deep Survey: Asymmetric Hardware Scaling, Kernel Pipelining & Cross-Vendor AI chips Kernels
+# Why Doubling a Chip's Fastest Math Engines Still Leaves AI Workloads Waiting
 
-> **Core Limit:** Waiting and Moving Data  
-> **Course:** `mlsys-2026-systems-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Waiting and Moving Data · **Course:** `mlsys-2026-systems-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Does Doubling a Chip's Main Multiply Engines Leave Attention Steps Sitting Idle?
 
-## Why does doubling a chip's main multiply engines leave an attention step waiting unless slower helper steps and chip-to-chip links are reshaped too?
+For a decade, each new generation of AI chips sped up its main matrix-multiply engines at roughly the same rate as its on-chip memory and helper math units. On newer flagship chips and multi-chip clusters, that balance broke.
 
-A fast assembly line only moves as fast as its slowest station. When main multiply units double in speed, slower helper units and cable links become the new bottleneck. Workers on the main line sit in a wait unless you shift helper work onto idle lanes and overlap travel with math. This changes if the workload is small enough that the helper station and cable links never fall behind.
+The main multiply engines doubled or tripled in speed, while the special helper units that compute exponential scaling, on-chip memory links, and chip-to-chip cables scaled much more slowly. As a result, the fast multiply engines finish their tiles early and sit idle waiting for the slower helper units and cables to catch up.
 
----
+## Why Treating Every Hardware Stage as Balanced Breaks Down
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+In an attention layer, every data block must run an exponential scaling step between two matrix multiplications. On earlier chips, that helper math could hide behind the multiply work. On newer flagship chips (`B200`), the multiply engines finish so fast that the dedicated exponential units become the slowest link in the chain, stalling the entire chip.
 
-**What changes:** FlashAttention-4 offloads part of softmax exp2 from Blackwell MUFU units onto idle FMA units via Cody-Waite range reduction and Horner polynomials with TMEM pipelining, while HipKittens and ParallelKittens expose explicit tile and intra- vs inter-SM overlap primitives.
+The exact same imbalance appears across multiple chips: chip-to-chip data transfers can consume more than half of total run time when math speed outpaces cable bandwidth. Worse, trying to overlap math and data movement with a one-size-fits-all layout can backfire sharply. On an `8`-chip cluster running large `32,768`-wide matrix multiplies paired with a full all-to-all sum, forcing every compute block to share its registers with communication drops throughput from `450.9` down to `172.3` trillion math operations per second due to severe resource crowding.
 
-**Why that mechanism works:** Splitting exponential math onto unused FMA lanes removes the MUFU stall between matrix multiplies, and choosing intra-SM vs inter-SM overlap per collective avoids both idle SMs and shared-SM contention.
+## Why Offloading Helper Math and Matching Overlap Layout to Each Transfer Pattern Fix the Stall
 
-**Why this hits a hard limit (Waiting and Moving Data):** Eliminates idle number grids Core wait cycles caused by asymmetric scaling between matrix-multiply throughput, non-matmul functional units, and inter-AI chips links, reaching 1,605 TFLOPs/s on B200 (71% utilization).
+This bottleneck is a direct **Waiting and Moving Data** limit: fast multiply engines stall whenever slower helper math units or chip-to-chip cables set the step time.
 
----
+Three targeted hardware-software changes remove the idle wait:
+1. **Sharing exponential work across idle math lanes:** Split exponential calculations between the dedicated special-function units and underused general multiply-add lanes using range splitting and a degree-`3` polynomial (`p0 = 1.0`, `p1 ≈ 0.6951`, `p2 ≈ 0.2276`, `p3 ≈ 0.0771`), paired with deep asynchronous on-chip memory pipelining. On `B200`, this reaches up to `1,605` trillion math operations per second (`71%` hardware utilization), running `1.3x` faster than the vendor library (`cuDNN 9.13`) and `2.7x` faster than standard compiler lowering.
+2. **Explicit tile primitives across chip vendors:** Expressing register and shared-memory data blocks explicitly lets high-speed attention forward routines be written in roughly `500` lines of code on AMD chips while matching or beating hand-written vendor assembly.
+3. **Choosing the right overlap layout per communication pattern:** On `8×H100`, sharing each compute block between math and transfer wins for scatter-reduce (`743.7` versus `510.1` without overlap and `618.1` with dedicated transfer blocks), while dedicating separate compute blocks strictly to communication wins decisively for all-reduce (`623.9` versus `450.9` without overlap and `172.3` when shared).
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Where These Optimizations Stop Working — and How to Disprove Them
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** If an accelerator scaled MUFU exponential throughput, shared-memory bandwidth, and NVLink bandwidth linearly with number grids Core math operations per second, software FMA exp2 emulation and inter-SM overlap partitioning would yield zero wall-clock speedup.
+If a workload is short enough that helper units and chip-to-chip cables never fall behind, offloading exponential math or partitioning compute blocks adds unnecessary complexity. Offloading exponential math onto general lanes also introduces tiny polynomial rounding differences and uses registers that can shrink active thread counts, while hand-tuned tile code carries maintenance cost across chip revisions.
 
----
+**Disproof test:** Run the same attention and multi-chip workloads on a chip whose exponential units, shared memory, and interconnect bandwidth scale linearly with its multiply engines. If software-emulated exponential math and dedicated communication-block partitioning still speed up wall-clock time on that balanced chip, the asymmetric-scaling explanation is disproven.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
+| Formal Term | Plain-Language Meaning |
 | :--- | :--- |
-| **Asymmetric Hardware Scaling** | main multiply engines speeding up faster than helper units and cables |
-| **MUFU Software exp2 Emulation (FlashAttention-4)** | borrowing idle general math lanes to share exponential helper work |
-| **Intra-SM vs Inter-SM Overlap (ParallelKittens)** | sharing each worker vs dedicating separate workers to move data between chips |
-| **Tile Primitives (HipKittens / ThunderKittens)** | small reusable data-block building blocks that map cleanly onto both NVIDIA and AMD chips |
+| **Asymmetric Hardware Scaling** | Matrix-multiply engines speeding up far faster than helper exponential units, on-chip memory, and interconnects |
+| **MUFU Software `exp2` Emulation (`FlashAttention-4`)** | Splitting softmax exponential math across idle FMA lanes using Cody-Waite range reduction and Horner polynomials |
+| **Intra-SM vs. Inter-SM Overlap (`ParallelKittens`)** | Sharing each Streaming Multiprocessor versus dedicating separate SMs to overlap compute and multi-GPU communication |
+| **Tile Primitives (`HipKittens` / `ThunderKittens`)** | Reusable register and shared-memory tile abstractions compiling cleanly across NVIDIA and AMD GPUs |
 
-- **Original Course Title:** Deep Survey: Asymmetric Hardware Scaling, Kernel Pipelining & Cross-Vendor GPU Kernels
-- **Pinned Primary Source:** `research/deep-surveys/asymmetric-hardware-attention-kernels.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab01_asymmetric_hardware_attention_kernels.py`
+- **Pinned Source:** `mlsys-2026-systems-concepts-research/research/deep-surveys/asymmetric-hardware-attention-kernels.md`
+- **Source SHA-256:** `9c91fe82098c68cdbe32b4e79ea0b1fca1ae9626de2547349705559db6e1cc02`

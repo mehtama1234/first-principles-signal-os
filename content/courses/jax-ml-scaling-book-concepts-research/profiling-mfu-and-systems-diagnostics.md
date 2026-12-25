@@ -1,41 +1,49 @@
-# Profiling, Model math operations per second Utilization & Bottleneck-First Performance Debugging
+# Raw Hardware Counters Reward Wasted Rework While Useful Speed Drops
 
-> **Core Limit:** Wrong Score vs. Real Goal  
-> **Course:** `jax-ml-scaling-book-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
-
----
+> **Core Limit:** Wrong Score vs. Real Goal · **Course:** `jax-ml-scaling-book-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
 ## Why does optimizing raw hardware busyness or speeding up tiny kernels often leave real training speed flat unless you measure useful work against the hardware speed limit?
 
-A raw hardware counter counts wasted rework like recomputing discarded activations and padding, so a chip can look busier while shipping fewer useful words. Reading a real execution timeline against the theoretical speed limit exposes the biggest gap—often an idle data stall or exposed network wait. Fixing the single largest bottleneck beats polishing tiny kernels, unless every big gap is already gone.
+A raw hardware math counter counts *every* multiplication executed on the silicon—including discarded activations recomputed during the backward pass and empty padding words added to square off uneven batches. Because full activation recomputation adds roughly 33 percent extra math (raising 6 operations per weight-word to 8), a chip's raw hardware math counter can actually climb while real training speed in useful words per second drops.
 
----
+Meanwhile, engineers who skip step-level timelines often spend weeks speeding up a small normalization or attention kernel that accounts for only 3 to 5 percent of step time. Making a 3-percent step 10 times faster saves only 2.7 percent overall, while a 35-percent exposed network wait or 30-percent data-loading stall sits untouched.
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+## Proxy Metrics Hide Four Concrete Cluster Stalls
 
-**What changes:** Bottleneck-first profiling measures Model math operations per second Utilization (MFU = useful 6ND math operations per second / peak step math operations per second) against analytical speed-vs-memory ceiling bounds and XProf/Nsight traces instead of raw Hardware math operations per second Utilization (HFU).
+Chasing raw hardware counters or isolated kernel benchmarks creates a structural mismatch between what looks busy and what actually trains the model. A real millisecond-by-millisecond cluster trace immediately exposes four concrete stalls that proxy counters conceal:
 
-**Why that mechanism works:** Separating useful model math operations per second (MFU) from total silicon math operations per second (HFU) exposes hidden activation-recomputation and padding overhead, while trace timelines pinpoint the largest wall-clock stall (input starvation, exposed collectives, or host syncs) under Amdahl's Law.
+1. **Input-pipeline starvation:** AI chips finish a step and sit completely idle waiting on host processors to load and preprocess the next batch.
+2. **Un-overlapped cross-chip transfers:** Large gather or sum blocks execute sequentially, pausing all matrix circuits until network cables finish.
+3. **Unfused element-by-element chains and memory fragmentation:** Hundreds of tiny memory-bound passes round-trip through main chip memory instead of running together on chip.
+4. **Padding and load-imbalance stragglers:** Every chip in the cluster pauses at synchronization barriers waiting on the single slowest slice or overloaded expert.
 
-**Why this hits a hard limit (Wrong Score vs. Real Goal):** It closes the incentive/proxy gap where engineers optimize local microbenchmarks or HFU while leaving 30-50% full cluster waste untouched.
+## Bottleneck-First Budgeting Anchored to Useful Math Closes the Gap
 
----
+Frontier training teams replace raw hardware busyness with a strict four-step diagnostic loop targeting 40 to 60 percent+ useful math utilization on dense models:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+1. **Compute the physical lower bound first.** Calculate the theoretical step floor from the larger of required math time, memory-wire time, and network-wire time before touching any code.
+2. **Track useful model math utilization, not raw hardware counters.** Divide strictly useful training math (6 operations per parameter per real training word) by measured step time times peak cluster math speed.
+3. **Capture a real execution timeline and rank every gap.** Partition the difference between measured step time and the physical floor into data stalls, exposed network waits, unfused ops, and stragglers.
+4. **Fix the single largest bar first, then re-measure.** By Amdahl's Law, hiding 80 percent of a 35-percent exposed network wait saves far more wall-clock time than making a 5-percent kernel 5x faster.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Compare two plans on a profiled step (50% matmul, 35% exposed collective, 10% dataloader stall, 5% norm kernel): Plan A speeds up the norm kernel 5x and adds remat raising HFU; Plan B overlaps 80% of the collective and prefetches data; if Plan A yielded higher full MFU than Plan B, this explanation would be falsified.
+This directly fixes **Wrong Score vs. Real Goal**: anchoring engineering work to useful words per second against the physical speed floor eliminates wasted optimization effort.
 
----
+## Where This Stops Working — and How to Disprove It
+
+Once useful math utilization reaches roughly 55 to 65 percent on dense models (accounting for real clock throttling and unavoidable software overhead), further low-level kernel tuning hits diminishing returns compared to precision or architectural improvements. High useful hardware utilization also does not prove that a model architecture or training data mixture achieves the lowest loss per dollar—and activation recomputation can occasionally be an intentional win when freeing memory allows a much larger batch size.
+
+**Disproof test:** Take a profiled training step spending 50 percent on matrix math, 35 percent on an exposed cross-chip transfer, 10 percent on a data-loader stall, and 5 percent on a normalization kernel. Compare Plan A (speeding up the normalization kernel 5x while adding activation recomputation that lifts raw hardware counters) against Plan B (overlapping 80 percent of the network transfer and prefetching data). If Plan A delivers higher useful model math utilization or faster words per second than Plan B, then the bottleneck-first explanation is wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Model FLOPs Utilization (MFU)** | ratio of useful forward-backward model math operations per second (6ND) to peak cluster capacity |
-| **Hardware FLOPs Utilization (HFU)** | raw silicon counter that includes activation rework and padded tokens |
-| **XProf / Nsight Trace Timeline** | millisecond-level visual timeline exposing idle gaps, input stalls, and exposed collectives |
-| **Amdahl's Law Bottleneck Budgeting** | measuring how much total step time each bar owns before choosing what to optimize |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| Model FLOPs Utilization (MFU) | Useful model training FLOPs ($6ND$) divided by `measured_step_time * peak_cluster_FLOPs_per_sec` |
+| Hardware FLOPs Utilization (HFU) | Total silicon FLOPs executed, including activation rematerialization ($8ND$) and dummy padding |
+| XProf / Nsight Trace Timeline | Millisecond-level cluster trace exposing input starvation, exposed collectives, unfused ops, and stragglers |
+| Amdahl's Law Bottleneck Budgeting | Ranking the largest wall-clock gaps between $T_{\text{measured}}$ and $T_{\text{roof}}$ before optimizing |
 
-- **Original Course Title:** Profiling, Model FLOPs Utilization (MFU) & Bottleneck-First Performance Debugging
-- **Pinned Primary Source:** `research/deep-surveys/profiling-mfu-and-systems-diagnostics.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `research/deep-surveys/profiling-mfu-and-systems-diagnostics.md`
+- **Source SHA-256:** `3aaaa420d0dc8a05cfbe880bf9e394493016833f283ac8fdb47da557aa7ffe55`
+- **Inspection Scope:** `complete_source_read`
+- **Verification Lab:** `labs/lab08_profiling_mfu_diagnostics.py`

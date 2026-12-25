@@ -1,41 +1,43 @@
-# Deep Survey 12: Stepsize Policies & Nonconvex random-jitter Policy Tuning
+# Why a Steadily Shrinking Learning Step Freezes Up When the World Shifts
 
-> **Core Limit:** Feedback and Delay  
-> **Course:** `princeton-warren-powell-sda-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Feedback and Delay · **Course:** `princeton-warren-powell-sda-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why does an estimator that weights new data by `1/n` freeze in place when customer demand suddenly jumps?
 
-## A pricing system updates its estimate every day using a shrinking step size 1/n. After a year, customer demand jumps, yet the estimate barely budges—why did it stall, and how can a smart step size adapt?
+Suppose an airport ride-sharing app estimates average pickup wait time by blending every new reading with weight `1/n`, where `n` is the total number of rides so far. After 10,000 rides, a brand-new terminal opens and true wait times double. On ride 10,001, the weight on the new reading is only `0.0001`. The estimate barely moves, leaving dispatchers stuck on outdated numbers for thousands of rides.
 
-A fixed shrinking step treats every new clue as weaker than all past clues combined. After many days, the step becomes so tiny that the system will stall right through a real shift in demand. An adaptive rule watches whether errors keep pointing the same way or flip back and forth. It keeps the step large during a steady shift and shrinks it only when errors flip around noisy equilibrium. However, if random noise looks like a brief streak, the adaptive step can temporarily overreact.
+Choosing how much weight to give each new observation is not a throwaway detail—it is its own ongoing decision problem. Shrinking the step too fast freezes you in the past during a real shift; keeping the step too large makes your estimate bounce wildly around random daily noise.
 
----
+## Why textbook `1/n` schedules and single-valley bounds break in live policy tuning
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Week 3 of the Princeton course and Ghadimi's non-single-valley optimization lecture pinpoint two reasons why textbook step-size rules break in real operations:
+1. **`1/n` and harmonic schedules assume a frozen world:** Weighting new readings by `1/n` or `a / (a + n)` is ideal only when estimating one fixed, unchanging average. In value-function updates (where the target itself moves as the decision rule improves) and live markets (pricing, ad bidding, seasonal demand), data is *inherently shifting*. Once `n` grows large, a fixed shrinking schedule stalls completely.
+2. **Bumpy policy landscapes have no global speed guarantee:** When tuning rule thresholds, safety buffers, or neural policies through simulation, the payoff surface has multiple hills and valleys. Unlike smooth single-valley problems—where reaching within `epsilon` of the best score takes `O(1 / epsilon^2)` steps—no general rate can guarantee finding the single global peak on a bumpy noisy surface.
 
-**What changes:** Powell treats the stepsize alpha_n as a sequential decision policy—contrasting deterministic harmonic rules a/(a+n) with state-dependent adaptive rules (Kesten's sign-flip rule and the Bias-Adjusted sensor-blending Filter BAKF)—while Ghadimi analyzes O(1/epsilon^4) stationary-point complexity and 2-RSG selection for nonconvex policy tuning.
+## Why feedback-driven step sizes and multi-run flat-spot selection fix the delay limit
 
-**Why that mechanism works:** Harmonic stepsizes decay monotonically with iteration count n regardless of error structure, whereas Kesten and BAKF measure gradient sign persistence or bias-to-variance ratio so alpha_n stays near 1 during transient shifts and decays toward 1/n only under stationary noise.
+The root bottleneck is **Feedback and Delay**: every update trades slow reaction to real shifts against overreacting to random noise. Two verified mechanisms manage that tradeoff directly from observed feedback:
 
-**Why this hits a hard limit (Feedback and Delay):** Resolves the tension between delayed adaptation to new regime feedback and excessive noise amplification during stationary averaging.
+1. **Shrink the step only when errors flip direction:** Instead of shrinking the step on every clock tick, watch consecutive update directions. When errors keep pointing in the same direction (all positive after the new airport terminal opens), the system is in a real shift—keep the step large to catch up quickly. Only when consecutive updates flip back and forth between positive and negative (signaling oscillation around a steady target) shrink the step size.
+2. **Track bias versus noise automatically:** A single-parameter adaptive filter estimates how much of the current error comes from real drift versus random jitter. It stays near `1` during rapid shifts or low noise and naturally drops toward `1/n` (never below `1/n`) once the target settles into noisy balance. Per-coordinate adaptive scaling also adjusts each knob by its own history of squared updates.
+3. **Stop at a random step and pick the flattest candidate across runs:** On bumpy noisy policy landscapes, Ghadimi's randomized gradient method stops at a randomly chosen step and reaches an `epsilon`-flat spot in `O(1 / epsilon^4)` noisy slope calls. Running multiple independent or warm-started trajectories and picking the candidate with the smallest measured slope delivers high-probability flat-spot reliability in `O(log(1 / failure_chance) / epsilon^4)` calls.
 
----
+## Where this stops working — and how to disprove it
 
-## Where Does This Stop Working — and How Could You Disprove It?
+Adaptive step sizes still face a fundamental tradeoff when a real shift is smaller than daily observation noise, or when a freak streak of random noise mimics a brief shift and causes temporary overreaction. On bumpy policy landscapes, multi-run randomized tuning guarantees reaching a *local flat spot* rather than proving you found the single best global peak.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** If a deterministic harmonic stepsize a/(a+n) tracks a mid-run regime shift with lower mean-squared error than Kesten or BAKF adaptive stepsizes without manual resets, the adaptive tracking advantage is falsified.
-
----
+**How to disprove this explanation:** Run a mid-stream regime shift (such as doubling true wait times after 10,000 observations) and compare a fixed shrinking schedule `a / (a + n)` against a sign-flip or bias-variance adaptive step size with zero manual resets. If the fixed shrinking schedule tracks the shift with lower squared error than the adaptive rules, this explanation is wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Harmonic Stepsize a/(a+n)** | A fixed schedule that shrinks strictly with time n, guaranteeing settling to the right answer on stationary targets but stalling on shifts |
-| **Kesten / BAKF Adaptive Stepsize** | State-dependent stepsize rules that stay large during consistent drift and shrink only when updates flip back and forth |
-| **Randomized Stochastic Gradient (RSG / 2-RSG)** | Ghadimi's nonconvex tuning method that stops at a random step and picks the flattest candidate across runs |
+| Formal Term | Plain-Language Meaning |
+|---|---|
+| Harmonic Stepsize $\alpha_n = a/(a+n)$ & Robbins–Monro | Fixed time-decaying weight optimal for stationary averages, but stalls on nonstationary ADP targets and regime shifts |
+| Kesten's Rule | Adaptive stepsize that shrinks only when consecutive stochastic gradients flip sign, staying large during persistent drift |
+| Bias-Adjusted Kalman Filter (BAKF) & AdaGrad | State-dependent adaptive stepsizes balancing estimated drift bias against noise variance (BAKF stays between $1/n$ and $1$) |
+| Randomized Stochastic Gradient (RSG / 2-RSG / 2-RSPG-V) | Ghadimi's nonconvex tuning methods achieving $\epsilon$-stationarity in $O(1/\epsilon^4)$ and high-probability $(\epsilon, \Lambda)$-stationarity in $O(\log(1/\Lambda)/\epsilon^4)$ calls |
 
-- **Original Course Title:** Deep Survey 12: Stepsize Policies & Nonconvex Stochastic Policy Tuning
-- **Pinned Primary Source:** `research/deep-surveys/12-stepsizes-and-nonconvex-policy-tuning.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab12_stepsizes_and_nonconvex_policy_tuning.py`
+- **Survey Source:** `princeton-warren-powell-sda-concepts-research/research/deep-surveys/12-stepsizes-and-nonconvex-policy-tuning.md` (`sha256: 3f424cbc5ac1283c33e52d534797122b0a24a4cfb460d22222f33c0acd36d2e6`, `selected_sections_read`)
+- **Primary Course Notes:** `raw-material/auto-ingested/orf-544-week-3-derivative-based-stochastic-optimization.txt` (`sha256: beec5b421a1992d0a91a9c9f09fa29911888cae6273414de067fa619174abcfd`, Pages 53–54, 87–114) and `ghadimi-stochastic-optimization-for-nonconvex-problems-feb-25.txt` (`sha256: 822082e0863f78ef367a1871c746811fbf8fca22abd52318a3e98310f3fbc3b8`, Pages 1–15)
+- **Frontier Source:** `raw-material/frontier-sources/rlso-20-chapter-architecture-and-convex-adp.md` (`sha256: 199b073eb66072e137a278a1ead41df0cb6f047e2c8feaada73751fff9130ae4`)
+- **Evidence Boundary:** Nonconvex RSG/2-RSG establishes local stationary-point complexity, not a finite-time global optimality rate; heavy-tailed outliers can still trigger adaptive stepsizes briefly.

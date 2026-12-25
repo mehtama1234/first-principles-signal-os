@@ -1,41 +1,49 @@
-# The Feedback Loop Crisis and Two-Stage fast stand-in models Verifiers
+# Why Fast Idea Generators Still Stall Behind Hour-Long Hardware Tests
 
-> **Core Limit:** Feedback and Delay  
-> **Course:** `ai-for-systems-unified-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Feedback and Delay · **Course:** `ai-for-systems-unified-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why does making an AI design writer ten times faster barely speed up system design?
 
-## Why does speeding up an AI design writer barely help when each hardware test takes an hour? How does a two-step filter cut the wait?
+Modern software can propose a new code change, compiler rule, or chip layout in a few seconds. Checking whether that proposal truly works takes far longer. Full builds, tick-by-tick chip simulators, wire placement, and signal-timing sign-off take minutes, hours, or days.
 
-A computer program can write a design in seconds. The full check can take an hour. So the wait for the check sets the pace. A fast first screen drops weak ideas in seconds. Only designs that pass it reach the slow check. Keeping the final check required stops any screen mistake from shipping. If the fast screen guesses poorly, good ideas fail to pass early.
+When checking takes a thousand times longer than writing, speeding up the writer changes almost nothing. The total search pace is pinned by the slow check. Cutting that wait requires a fast early screen that throws away weak ideas in seconds, while keeping the slow exact check required before anything ships.
 
----
+## Why Slow Exact Checks Stall Automated Search
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+A cross-stack survey of **more than 275 papers** across **11 application areas** and **3 layers** of computing found the same bottleneck everywhere: idea creation has outrun exact verification.
 
-**What changes:** Teams added a fast first step before the slow exact check. Before, every generated candidate went through the full check. Step one is a quick, approximate pre-screen. Step two is the slow exact hardware simulator or the sign-off toolchain. Sign-off is the final set of checks a chip design must pass before it is built.
+In a simple propose-and-check loop, every candidate pays the writing time plus the full verification time. Whenever verification takes an hour and writing takes a few seconds, verification consumes nearly the entire clock budget. Making the writer ten times faster frees almost zero time, because the slowest step sets the pace of the whole loop.
 
-**Why that mechanism works:** The pre-screen rejects the bottom 90 to 95 percent (Assumed) of candidates in seconds. So far fewer ideas use up hour-long exact runs. Many more candidates get evaluated per hour of real time. The exact final sign-off still runs on every design that moves forward.
+Trying to escape that wait by replacing the exact check with a fast guess creates a worse failure. No fast predictor is perfect. If a team skips final sign-off, wrong passes escape directly into live hardware or software, causing late chip signals, damaged memory, or broken service promises.
 
-**Why this hits a hard limit (Feedback and Delay):** Physical simulation and chip timing sign-off take a fixed minimum time. That wait stalls any search that repeats many rounds. Cheap early filtering removes obvious losers before they join the slow line.
+## Why a Two-Step Pre-Screen Plus Required Final Sign-Off Fixes the Root Limit
 
----
+To break the stall without shipping defects, teams split checking into two ordered stages:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+1. **Fast early screen:** A quick stand-in model, trained on past exact results or built from a simple formula, scores every candidate in seconds. Any design below a chosen cutoff is dropped immediately.
+2. **Required exact sign-off:** Only the small share of designs passing the early screen enters the slow simulator or chip sign-off toolchain.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Replace the trained pre-screen with a random filter. The random filter's ranking has no link to the exact simulator's ranking. Count true passing designs found per hour by each setup. If the random filter finds as many as the trained two-step setup, then the pre-screen's accuracy does not cause the speedup.
+This directly addresses the root limit: **Feedback and Delay** (`feedback_or_delay`). Physical checks cannot shrink to zero time, because simulators must trace signal travel, memory contention, and circuit switching. Filtering out obvious losers cheaply lets the search inspect far more candidates per hour while spending slow verification slots only on strong contenders.
 
----
+Keeping Stage 2 mandatory changes the cost of a screening mistake. When the fast screen wrongly passes a bad design, the team wastes one verification slot, not a factory run or a live outage. Meanwhile, every new exact result from Stage 2 feeds back to retrain the early screen, keeping its predictions aligned as the search explores new designs.
+
+## Where This Stops Working — and How to Disprove It
+
+**Answer-changing condition:** Two-step screening breaks down in two ways. First, if a team treats the fast screen as a replacement for exact sign-off, bad designs slip directly into production. Second, if evolutionary search moves into unfamiliar designs without regular retraining, the fast screen's rankings drift away from truth and wrongly discard winning designs early.
+
+**How to disprove this explanation:** Replace the trained early screen with a random filter whose rankings have zero link to the exact checker. Count how many truly passing designs each setup finds per hour of clock time. If the random filter finds as many verified winners as the trained two-step pipeline, then the early screen's predictive skill does not cause the speedup.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Feedback Loop Crisis** | the gap where fast AI idea writing stalls behind slow simulators, compilers, and chip sign-off |
-| **Surrogate Model** | a fast approximate screen trained to predict the slow exact check's result in seconds |
-| **Multi-Fidelity Verification** | a two-step process that combines a cheap early screen with a required slow exact check |
-| **False-Accept Escape** | a broken design that reaches real use because the exact check was skipped |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| Feedback Loop Crisis | Fast AI candidate generation stalling behind slow compilers, cycle-accurate simulators, and RTL silicon sign-off (`arXiv:2602.15241`) |
+| Surrogate Model | A fast stand-in predictor trained on past exact checks to score candidate designs in seconds |
+| Multi-Fidelity Verification | Pairing a cheap early pre-screen with a mandatory slow exact sign-off check |
+| False-Accept Escape | A faulty design reaching live use because the mandatory exact sign-off was skipped |
+| Surrogate Drift | Loss of pre-screen accuracy as evolutionary search explores designs outside its training history |
+| Amdahl's Law | The rule that the slowest unreduced step caps the total speedup of the whole pipeline |
 
-- **Original Course Title:** The Feedback Loop Crisis and Two-Stage Surrogate Verifiers
-- **Pinned Primary Source:** `research/deep-surveys/feedback-loop-crisis-and-surrogate-verifiers.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `research/deep-surveys/feedback-loop-crisis-and-surrogate-verifiers.md`
+- **Source SHA-256:** `265a8553cbddc636f1d2e48c1384664b608c7343f1e5ac4b3774713c86cd1ffe`
+- **Citations:** `arXiv:2602.15241` (Harvard, Feb 2026), `arXiv:2512.14806` (UC Berkeley, Dec 2025), Partha Ranganathan `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`).

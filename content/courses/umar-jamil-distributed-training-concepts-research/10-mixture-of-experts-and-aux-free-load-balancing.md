@@ -1,41 +1,51 @@
-# Deep Survey 10: Routing Tokens to Specialists Without Hurting Learning
+# Why Nudging Crowded Specialists Outside the Learning Penalty Balances Load Without Hurting Text Quality
 
-> **Core Limit:** Wrong Score vs. Real Goal  
-> **Course:** `umar-jamil-distributed-training-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Wrong Score vs. Real Goal · **Course:** `umar-jamil-distributed-training-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Does Adding a Load-Balance Penalty to a Specialist Router Hurt Language Quality — and How Does an Out-of-Graph Nudge Fix Both?
 
-## Why does this matter? How do you stop everyone from crowding the same popular specialist without bribing the scorekeeper in a way that ruins the main goal?
+Sparse specialist layers keep per-word math small by routing each word-piece to only a few small sub-networks instead of running every weight. Left unchecked, routing collapses: a handful of popular specialists grab almost every word while others receive zero words and stop learning. Adding a balance penalty directly into the training loss forces the router to serve two conflicting goals—hurting text prediction just to keep queues even. Moving load control into a separate per-specialist offset updated outside gradient learning balances the crowd while keeping every blending weight tied strictly to the true prediction score.
 
-Instead of punishing the router's main goal with an extra balance penalty, you keep a separate nudge for each specialist. The nudge shifts who gets picked when a crowd forms, while the final blend still uses the true score. This keeps everyone busy only when the nudge stays outside the learning gradient.
+## Why No Balancing Collapses Specialists — and Why Penalty Losses Corrupt Routing
 
----
+In the reference specialist layer, always-active shared blocks handle common patterns (running alongside network transfers), while a router scores all routed specialists in 32-bit precision and sends each word-piece to only the top `k` specialists, executed together in one batched matrix multiply.
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Without any balancing rule, early small advantages snowball: in the verified lab simulation, the busiest specialist grabs 4.0 times the average word count while the least-used specialist receives 0.0 words and never updates.
 
-**What changes:** DeepSeek-V3 and torchfeather's split-expert router add a non-differentiable expert_bias buffer only during top-K selection while gathering gating weights from unshifted router scores, updating the bias via torch.sign outside the loss graph.
+Classical systems try to stop collapse by adding a balance penalty straight into the main training loss. That creates a direct conflict inside the router's weight updates:
+- If the penalty weight is too small, popular specialists still crowd out quiet ones.
+- If the penalty weight is too large, learning updates push the router to send word-pieces to poorly matched specialists purely to satisfy the balance score, raising text-prediction error.
 
-**Why that mechanism works:** Decoupling discrete expert selection from differentiable gating weights prevents balance-correction gradients from fighting the next-token prediction objective while still steering overloaded experts toward equal token counts.
+Simply dropping excess word-pieces when a specialist's buffer fills up is equally damaging, because dropped words lose rare-domain information.
 
-**Why this hits a hard limit (Wrong Score vs. Real Goal):** Resolves the incentive or proxy gap where auxiliary load-balancing losses act as a competing proxy objective that degrades language-modeling perplexity.
+## Why Separating Shifted Selection From Unshifted Weighting Outside Gradient Learning Fixes the Root Limit
 
----
+The DeepSeek-V3 and reference implementation design breaks this conflict by splitting "which specialists get picked" from "how strongly their answers count," and keeping the load nudge completely outside gradient updates:
+1. **Compute clean scores:** The router scores every specialist from the input word-piece in 32-bit precision.
+2. **Pick with a nudge, blend with the truth:** To pick the top `k` specialists, the router adds a non-learned per-specialist bias (`scores + expert_bias`). Once those top `k` indices are chosen, the actual blending weights are gathered strictly from the **original unshifted scores**—so the bias never distorts how strongly each specialist's output counts.
+3. **Update the nudge outside gradient descent:** Because the bias buffer disables gradient tracking, normal learning never touches it. Once per weight-update step (working cleanly across multi-micro-batch accumulation), a pre-step hook sums word counts per specialist across the global loss group (halving counts if activation recomputation ran forward twice), nudges overloaded specialists downward and underloaded specialists upward by a fixed step times the sign of `(mean_count - expert_count)`, re-centers the bias around zero, and resets the counters.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+In the verified lab simulation, this out-of-graph nudge cuts the busiest-to-average specialist ratio from 4.0 down to 1.688, lifts the quietest specialist from 0.0 words up to 19.0 words, and leaves the router's unshifted blending weights completely untouched.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** If replacing auxiliary loss with non-differentiable expert_bias caused higher perplexity at equal token balance, or failed to equalize expert token counts across training steps, the mechanism would be disproved.
+This bottoms out in **Wrong Score vs. Real Goal**: folding load balance into the main training loss creates a competing proxy score that pulls router weights away from accurate text prediction. Keeping load control in a separate out-of-graph selection offset aligns both goals without interference.
 
----
+## Where This Stops Working — and How to Disprove It
+
+If the bias update step size is set too large, specialist biases overshoot and oscillate from step to step, destabilizing routing. In addition, if activation recomputation is turned on without halving the counted word totals—or if counts are not summed globally across all data and document-split chips—local biases drift apart across chips.
+
+To disprove this explanation, run an unbalanced router against an out-of-graph bias router on skewed word preferences, checking the max-to-mean specialist ratio, the minimum word count per specialist, and whether the chosen blending weights match the unshifted router scores exactly. If the out-of-graph nudge fails to eliminate zero-word dead specialists, alters the unshifted blending scores, or yields worse text prediction than an auxiliary balance penalty at equal load balance, this explanation is false.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Auxiliary-Loss-Free Load Balancing** | Balancing specialist crowds using an out-of-graph nudge instead of an extra loss penalty. |
-| **TokenChoiceTopKRouter** | The gate that picks top-K specialists using shifted scores but weights them using true scores. |
-| **GroupedExperts (torch._grouped_mm)** | Batched matrix multiplication that runs all local specialists on their sorted token slices. |
+| Formal Term | Plain-Language Meaning |
+|---|---|
+| Mixture of Experts (MoE) | Sparse layers routing each token to only `top_k` specialist sub-networks plus always-active `shared_experts` |
+| Auxiliary-Loss-Free Load Balancing | Steering overloaded specialists via a non-differentiable `expert_bias` updated outside autograd instead of a competing loss penalty |
+| `TokenChoiceTopKRouter` | Router choosing `top_k` indices from `scores + expert_bias` while gathering blending weights from unshifted `scores` |
+| `_update_expert_bias` Pre-Hook | Optimizer pre-step hook summing `tokens_per_expert` over `dp_cp_mesh` and applying `load_balance_coeff * sign(mean - count)` |
+| `GroupedExperts` (`torch._grouped_mm`) | Packing all routed specialist weights into 3D tables executed in one batched `bfloat16` kernel |
 
-- **Original Course Title:** Deep Survey 10: Routing Tokens to Specialists Without Hurting Learning (MoE and Aux-Free Balancing)
-- **Pinned Primary Source:** `raw-material/torchfeather/torchfeather/model/moe/moe.py` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab10_mixture_of_experts_and_aux_free_load_balancing.py`
+- **Verified Upstream Survey:** `umar-jamil-distributed-training-concepts-research/research/deep-surveys/10-mixture-of-experts-and-aux-free-load-balancing.md`
+- **Pinned Source:** `raw-material/torchfeather/torchfeather/model/moe/moe.py` (SHA-256: `93fef83221e2d70fbbbd7c28ec6ec70ac8bcec8dcc3a2482077cf504a3ea4192`)
+- **Upstream MML Packet:** `umar-jamil-distributed-training-concepts-research/mml/10-mixture-of-experts-and-aux-free-load-balancing.json`
+- **Evidence Boundary:** Local `moe.py`, `optimizer.py`, and the lab simulation verify exact routing, bias updates, and load-ratio reduction (4.0 -> 1.688); multi-billion-token perplexity curves come from DeepSeek-V3 (`arXiv:2412.19437`).

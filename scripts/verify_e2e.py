@@ -127,7 +127,7 @@ def main() -> None:
 
     # 7. Canonical Markdown corpus audit (`content/`): 0 jargon before Formal Names, 0 clichés, 100% why-questions
     sys.path.insert(0, str(ROOT / "scripts"))
-    from build_markdown_corpus import audit_markdown  # noqa: E402
+    from audit_markdown_corpus import audit_markdown  # noqa: E402
 
     content_mds = sorted((ROOT / "content").rglob("*.md"))
     assert len(content_mds) >= 170, f"Expected >=170 canonical .md files in content/, got {len(content_mds)}"

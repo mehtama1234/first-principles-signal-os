@@ -1,41 +1,47 @@
-# Deep Survey: Serving Pareto Frontier — time to first word/time per word on-time completed work & prompt-reading-word-by-word writing splitting into separate pools
+# Sharing One Chip Pool Between Prompt Reading and Reply Writing Spikes Tail Delay
 
-> **Core Limit:** Feedback and Delay  
-> **Course:** `google-deepmind-scaling-book-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
-
----
+> **Core Limit:** Feedback and Delay · **Course:** `google-deepmind-scaling-book-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
 ## Why can a single long prompt make replies stutter for every other user on the same server even when average load looks moderate?
 
-When giant carts and one-item shoppers share a single checkout lane, one full cart blocks everyone behind it and causes long delays. Splitting giant carts into a bulk lane and quick items into an express lane lets both groups meet their promise. When the mix of shoppers swings wildly without moving cashiers, however, one lane backs up while the other sits empty.
+Interactive text serving enforces two separate speed promises at once: how fast the first word appears after a user hits send, and how steadily each following word streams onto the screen. The first promise is controlled by math-heavy prompt reading; the second is controlled by memory-bandwidth-heavy word-by-word writing.
 
----
+When both jobs share the same pool of chips, a single 8,000-word prompt locks the math circuits for hundreds of milliseconds. Every other user currently receiving words on those chips freezes mid-sentence until that long prompt finishes.
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+## Optimizing Average Output Speed Hides Severe User Stutter
 
-**What changes:** Disaggregate compute-bound prompt-reading and bandwidth-bound word-by-word writing onto separate hardware pools with phase-specific parallelism and optimize on-time completed work (joint time to first word + time per word SLA compliance) instead of raw throughput.
+Serving systems face a sharp tradeoff between per-user speed and total chip output:
+- **Fastest per-user reply speed** comes from small batches (down to 1 user) and splitting weights across more chips to multiply combined memory bandwidth—until cross-chip wire syncs overtake memory reads.
+- **Highest total words per chip** comes from large batches past the chip's balance point and minimal weight splitting, so every weight read serves many users without cross-chip sync overhead.
 
-**Why that mechanism works:** Isolating long prompt-reading bursts from active word-by-word writing loops prevents prompt processing from stalling per-token word-by-word writing steps and lets each pool pick its own optimal number grids-parallel and batch configuration.
+When a shared pool runs both prompt reading and reply writing together, teams often celebrate 60 percent average chip activity while worst-case wait times for the first word spike past 4 seconds and active replies stutter. Even breaking long prompts into smaller chunks only bounds each individual stall; it still forces both stages onto one shared chip-splitting layout and steals memory and compute from active reply batches whenever prompt bursts arrive.
 
-**Why this hits a hard limit (Feedback and Delay):** It eliminates cross-phase queuing interference and tail-latency spikes in interactive user feedback loops.
+## Splitting Prompt Reading and Reply Writing Into Dedicated Pools Protects Both Speed Targets
 
----
+The fix is to judge serving systems by **on-time completed work**—the highest request rate where more than 90 percent of users meet BOTH the first-word target and the per-word target—and to separate the two stages onto dedicated chip pools:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+1. **Match each pool's chip layout to its physical bottleneck.** Prompt-reading pools use low cross-chip splitting and high batching to saturate math circuits. Reply-writing pools use wider weight or expert splitting to maximize memory bandwidth per generated word. For example, production deployments of a 671-billion-parameter split-expert model split clusters into 32-chip (4-server) prompt-reading units and 320-chip (40-server) reply-writing units so each reply chip can host one routed expert at low per-word delay.
+2. **Hand off saved prompt history over fast links—or pool it across cluster memory.** Benchmarks show that separating prompt reading from reply writing and transferring saved prompt history over fast inter-chip links lets a cluster serve up to 7.4x more requests—or meet 12.6x tighter speed targets—than shared-pool baselines. Pooling idle host memory and solid-state drives as a shared saved-history tier also avoids recomputing shared system prefixes across multi-turn sessions.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** If collocating 4K-token prefills with active word-by-word writing batches on the same AI chips pool achieves equal or higher on-time completed work at 500 ms time to first word and 50 ms time per word SLAs than a split-pool pool with matched total chips, then prompt-reading-word-by-word writing interference is not limiting on-time completed work.
+This directly controls **Feedback and Delay**: isolating heavy prompt bursts prevents cross-stage queuing interference from breaking live user feedback loops.
 
----
+## Where This Stops Working — and How to Disprove It
+
+Separating pools introduces two real failure modes. First, the prompt-reading pool must physically copy the finished saved history over the network to the reply-writing pool; on small clusters with slow cross-server links or very short prompts, that handoff delay can erase the gain. Second, if traffic shifts sharply between prompt-heavy search jobs and long reasoning replies, a fixed chip split strands one pool idle while the other builds a queue, requiring elastic pool rebalancing.
+
+**Disproof test:** Run a mixed workload containing 4,000-word prompts alongside active reply streams under strict targets (500 milliseconds to first word and 50 milliseconds per word) on both a shared pool and a split pool with the exact same total chip count. If the shared pool achieves equal or higher on-time request rate than the split pool, then cross-stage interference is not limiting live serving.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **TTFT & TPOT** | wait for the first word versus steady gap between each generated word |
-| **Goodput** | shoppers served who actually beat both wait-time promises |
-| **Prefill-Decode Disaggregation** | separating bulk checkout lanes from express lanes and handing off the receipt |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| TTFT & TPOT | Time to First Token (prefill latency) and Time Per Output Token (decode step latency) |
+| Goodput (DistServe, OSDI 2024) | Maximum request rate where >90% of requests simultaneously satisfy both TTFT and TPOT SLAs (up to 7.4x requests or 12.6x tighter SLOs) |
+| Prefill-Decode Disaggregation | Assigning separate chip pools and parallelism layouts to prefill and decode with fast KV-cache transfer |
+| Mooncake KVCache-Centric Tier | Pooling underutilized cluster CPU DRAM and SSDs as a shared KV-cache prefix store |
+| DeepSeek-V3 Disaggregated Units | Minimum 4-node (32-GPU) prefill units paired with 40-node (320-GPU) decode units |
 
-- **Original Course Title:** Deep Survey: Serving Pareto Frontier — TTFT/TPOT Goodput & Prefill-Decode Disaggregation
-- **Pinned Primary Source:** `research/deep-surveys/serving-latency-throughput-disaggregation.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `research/deep-surveys/serving-latency-throughput-disaggregation.md`
+- **Source SHA-256:** `4dd731e358b30450549fce05567e4406f9c17642cad1a6608e8653dea0d91ea6`
+- **Inspection Scope:** `complete_source_read`
 - **Verification Lab:** `labs/lab07_serving_latency_throughput_disaggregation.py`

@@ -1,41 +1,47 @@
-# Rooflines, Arithmetic Intensity & Compute-vs-Memory Bounds
+# Faster Math Chips Give Zero Speedup Below the Weight-Reuse Threshold
 
-> **Core Limit:** Waiting and Moving Data  
-> **Course:** `jax-ml-scaling-book-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
-
----
+> **Core Limit:** Waiting and Moving Data · **Course:** `jax-ml-scaling-book-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
 ## Why does upgrading to a faster math chip leave runtime unchanged until enough items reuse the same loaded weights?
 
-A chip can only multiply numbers as fast as a delivery truck hauls weight crates from memory into the factory. With a tiny batch, the factory finishes early and sits idle waiting on the next crate, so a faster factory gives zero speedup. Once batch reuse passes the hardware threshold, math time beats hauling time and faster chips pay off.
+Every operation on an AI chip runs against three physical limits: how fast the chip multiplies numbers, how fast memory wires deliver bytes from main chip memory, and how many total bytes that memory can hold. For any job doing a fixed amount of math while moving a fixed number of bytes, total runtime can never beat the slower of math time and memory transfer time.
 
----
+Dividing math operations by bytes moved gives the workload's math-per-byte ratio. Dividing the chip's peak math speed by its memory wire bandwidth gives the chip's hardware balance point. Whenever a workload sits below that balance point, the math circuits finish early and sit idle waiting for the next batch of weights to cross the wires—so buying a chip with twice the peak math speed gives zero speedup.
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+## Counting Only Math Operations Misses the True Hardware Bottleneck
 
-**What changes:** speed-vs-memory ceiling modeling compares arithmetic intensity (math operations per second per byte moved) against the hardware ridge point (peak math operations per second/s divided by memory bandwidth bytes/s).
+Engineers often judge model cost purely by counting multiplications. On real chips, moving bytes out of main memory governs almost every small-batch, element-by-element, or unfused operation.
 
-**Why that mechanism works:** Computing math operations per second/byte directly reveals whether an operation is waiting on fast chip memory byte transfers (intensity below the ridge point, ~240 tokens for BF16 matmuls) or saturating matrix-multiply units, guiding whether to raise batch size, quantize weights, or fuse kernels.
+Take a standard 16-bit matrix multiplication between a batch of input words and a large weight table. Every weight requires 2 bytes from main memory and performs 2 math operations per word in the batch. When the table width is large compared to the batch size, reading the weights dominates memory traffic, so the workload's math-per-byte ratio simplifies directly to the batch size in words.
 
-**Why this hits a hard limit (Waiting and Moving Data):** It prevents wasted hardware upgrades and targets the true waiting/movement bottleneck before writing optimization code.
+On modern AI chips whose 16-bit balance point sits around 240 to 287 math operations per byte, any batch smaller than roughly 240 words leaves the matrix-multiply circuits starved. Meanwhile, newer chip generations keep raising peak math speed faster than memory bandwidth, pushing that balance point higher every cycle.
 
----
+## Crossing the Hardware Balance Point Shifts Work From Wires to Math Circuits
 
-## Where Does This Stop Working — and How Could You Disprove It?
+Comparing a job's math-per-byte ratio directly against the chip's balance point tells engineers which physical lever will actually cut runtime:
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Sweep batch size from 1 to 1024 on a BF16 (B, 4096) x (4096, 4096) matmul under fixed peak TFLOPs and fast chip memory bandwidth (ridge point ~287); if step latency grew linearly with B for B << 287 instead of staying flat at the fast chip memory-read floor until crossing the ridge point, the speed-vs-memory ceiling explanation would be falsified.
+1. **Below the balance point, shrink bytes or raise reuse.** Do not waste money upgrading math circuits. Instead, bundle more words into the batch so every weight load feeds more multiplications, store weights in fewer bits (halving bytes moved doubles math per byte immediately), or fuse consecutive element-by-element steps so intermediate results stay in fast local chip memory instead of making extra round trips.
+2. **Above the balance point, speed up math.** Once batch reuse crosses roughly 240 to 287 words in 16-bit, math time exceeds wire transfer time. Only in this regime do faster matrix circuits or lower-math algorithms cut step latency directly.
 
----
+This directly resolves **Waiting and Moving Data**: it targets the exact wire-delivery wall before writing optimization code or buying new hardware.
+
+## Where This Stops Working — and How to Disprove It
+
+The clean balance-point model assumes steady-state streaming with smooth overlap between memory transfers and matrix math. For very tiny kernels, host launch delay, unaligned memory blocks, memory-bank conflicts, or un-overlapped host sync barriers can slow execution below both the wire ceiling and the math ceiling.
+
+**Disproof test:** Sweep batch size from 1 to 1,024 words on a 16-bit linear layer of width 4,096 by 4,096 running on a chip rated at 459 trillion math operations per second and 1.6 trillion bytes per second of memory bandwidth (balance point near 287). If step latency grows linearly with batch size while the batch is well below 287 instead of staying nearly flat at the memory-read floor until crossing 287, then the memory-wire ceiling explanation is wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Arithmetic Intensity (FLOPs/byte)** | how much factory math reuses each byte hauled off the memory truck |
-| **Hardware Ridge Point (Critical Batch Size)** | the reuse threshold where memory hauling time equals factory math time |
-| **Memory-Bandwidth Bound vs. Compute Bound** | waiting on the delivery truck versus running the factory at full speed |
-| **Kernel Fusion** | doing multiple steps inside the factory before shipping crates back to memory |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| Roofline Model (Williams-Waterman-Patterson) | Runtime lower bound $T_{\text{roof}} = \max(F / C, \; B / W)$ separating memory-bound and compute-bound regimes |
+| Arithmetic Intensity ($I = F / B$) | Floating-point operations performed per byte moved from HBM |
+| Hardware Ridge Point ($I^* = C / W$) | Critical intensity (~240–287 FLOPs/byte in BF16 on TPU v5e/v5p and H100) where math time equals memory time |
+| Kernel / Operator Fusion | Combining adjacent elementwise passes in fast on-chip memory so intermediate tensors skip HBM round trips |
+| Double Buffering | Overlapping asynchronous HBM fetches with active matrix math to approach $\max(T_{\text{math}}, T_{\text{comms}})$ |
 
-- **Original Course Title:** Rooflines, Arithmetic Intensity & Compute-vs-Memory Bounds
-- **Pinned Primary Source:** `research/deep-surveys/rooflines-and-arithmetic-intensity.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `research/deep-surveys/rooflines-and-arithmetic-intensity.md`
+- **Source SHA-256:** `1628beefa02360602a446d4a6d13089219f460e0fc23bedcae248c3cadf6dfcf`
+- **Inspection Scope:** `complete_source_read`
+- **Verification Lab:** `labs/lab01_roofline_and_arithmetic_intensity.py`

@@ -1,41 +1,75 @@
 # Why Checking Eight Smart Anchor Spots Cuts Giant Flow Simulation Work by 25 Times
 
-> **Core Limit:** Waiting and Moving Data  
-> **Course:** `eigensteve-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+- **Fundamental Limit:** Waiting & Movement (`waiting_or_movement`)
+- **Verification Scripts:** `labs/lab06_reduced_order_models_fluids.py`, `scripts/disproof_lab/exp_08_deim_hyper_reduction.py`
+- **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
 ---
 
-## Why does this matter? How can a reduced fluid simulation stay fast when nonlinear eddies normally force you to recompute every single cell on the full grid?
+## Why Shrinking Variables Still Leaves You Waiting on Every Grid Cell
 
-Even a huge fluid grid often swirls through just a dozen repeating eddy shapes blended together. Linear rules shrink cleanly onto those few blend weights, but nonlinear swirls normally force you to rebuild the whole grid at every step, killing the speed gain. Picking a tiny handful of anchor spots lets you compute the nonlinear twist only at those spots and reconstruct the rest. This fails if a shock or eddy moves into an unmeasured region outside the training patterns.
+A detailed airflow simulation divides space into 400,000 tiny cells. It recalculates temperature and speed in every cell thousands of times per second.
 
----
+An engineer compresses the airflow into 15 repeating shapes and stores only 15 blending weights. Yet when they hit Run, the 15-number model runs almost as slowly as the 400,000-cell original.
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+This raises two practical questions:
 
-**What changes:** Paired Proper non-overlapping Decomposition (main-shape compression) smooth-average projection with Discrete Empirical Interpolation (smart anchor spots) hyper-reduction, evaluating nonlinear field terms only at m << N greedily selected spatial points rather than lifting back to the full N-point mesh.
-
-**Why that mechanism works:** Evaluating the nonlinear reusable mapping rules exclusively at m smart anchor spots points eliminates the O(N) full-grid bottleneck inside every time step while oblique projection preserves the dominant nonlinear spatial modes.
-
-**Why this hits a hard limit (Waiting and Moving Data):** It breaks a severe waiting-or-movement computational bottleneck: without hyper-reduction, a reduced model still pays full-mesh nonlinear evaluation cost and cannot run fast enough for real-time flow control or design sweeps.
+1. Why does shrinking 400,000 numbers to 15 still force 400,000-cell work at every step?
+2. How can checking only 8 anchor spots rebuild a full 200-cell curved field accurately?
 
 ---
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Why It Works
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Reconstruct held-out parametric nonlinear fields on a 400-point grid using 12 smart anchor spots interpolation points (33x fewer nonlinear evaluations); if held-out full-field relative error exceeds 1% or requires evaluating all 400 points, hyper-reduction fails.
+### Why do curved physics rules force a tiny model back onto the full grid?
+
+For simple straight-line steps, you can pre-calculate how 15 shapes interact once ahead of time. That leaves a tiny 15 × 15 table that runs in microseconds.
+
+Curved rules such as temperature cubed or chemical burning do not split that way. Cubing a sum differs completely from adding individual cubes. Every step therefore gets stuck rebuilding all 400,000 cells, running the curved formula on every cell, and compressing the result back to 15 numbers. Memory shrank, yet the 400,000-cell traffic jam stayed.
+
+### How do 8 chosen anchor spots eliminate full-grid work?
+
+The output map of the curved burning formula also lives inside a small set of repeating shapes. If 8 shapes span that output map, you do not need all 200 cells to solve for 8 weights.
+
+You only evaluate the curved rule at 8 anchor spots chosen where the remaining shapes disagree most. From those 8 values alone, a tiny 8-number solve rebuilds the entire field. Online work drops from every grid cell down to just those 8 spots.
 
 ---
 
-## Formal Names & Verified Sources
+## Where It Breaks
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Proper Orthogonal Decomposition (POD)** | extracting the few dominant repeating eddy shapes from flow snapshots |
-| **Discrete Empirical Interpolation Method (DEIM)** | evaluating nonlinear forces only at a tiny set of greedy anchor spots |
-| **Galerkin Projection** | rewriting the governing flow equations directly in terms of the few blend weights |
+Fixed anchor spots assume new flows stay inside the repeating shapes seen during offline training. If a shock wave moves to a brand-new location or a flame ignites in an unseen zone, those 8 fixed spots miss it and accuracy drops.
 
-- **Original Course Title:** Why Checking Eight Smart Anchor Spots Cuts Giant Flow Simulation Work by 25 Times
-- **Pinned Primary Source:** `research/deep-surveys/reduced-order-models-fluids.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab06_reduced_order_models_fluids.py`
+---
+
+## What Happens When We Run the Numbers
+
+| What Was Tested | Full-Grid Baseline | 8-Anchor Shortcut | Measured Result |
+| :--- | :--- | :--- | :--- |
+| **Curved Physics Cost (200 grid cells)** | Evaluates curved rule at all **200** cells | Evaluates curved rule at only **8** anchor spots | **25.0×** less work, **0.6273%** held-out error |
+| **Hyper-Reduction Speedup Check** | Rebuilds full grid at every step | Evaluates only greedy anchor spots | Large speedup while preserving field shape |
+
+---
+
+## Tracing the Cause Step by Step
+
+1. *Why did shrinking 400,000 cells to 15 weights fail to speed up curved physics?* Curved terms cannot be pre-multiplied on the 15 shapes, forcing full-grid rebuilds at every step.
+2. *Why can 8 anchor spots stand in for all 200 cells?* The curved output map itself blends only a few repeating spatial shapes.
+3. *Why pick anchor spots where remaining shapes disagree most?* Choosing maximally distinct spots prevents near-duplicate readings and keeps the 8-number solve stable.
+4. *Why did held-out error stay at 0.6273% while work dropped 25.0×?* Eight shapes captured nearly all field variation while cutting formula evaluations from 200 down to 8.
+5. *What bottom limit does this hit?* Waiting & Movement — skipping redundant grid cells breaks the full-grid compute bottleneck.
+
+---
+
+## How to Prove This Explanation Wrong
+
+Evaluate a curved field across 200 grid cells using all 200 cells versus 8 greedy anchor spots. If 8 anchor spots fail to rebuild held-out fields within 2% error, or fail to cut evaluations by 25×, this explanation is wrong.
+
+---
+
+## Source Files
+
+- **Transcript corpus:** `raw-material/youtube-extended/transcripts/reduced-order-models-chapters-11-12/clean/` (15 lectures) and `raw-material/youtube/transcripts/machine-learning-for-fluid-dynamics/clean/` (13 lectures).
+- **Validated lecture briefs:** `analysis/why-ladder/rom-005-pod-for-pdes.md`, `analysis/why-ladder/rom-006-optimal-pod-expansion.md`, `analysis/why-ladder/rom-008-pod-with-symmetries.md`, `analysis/why-ladder/rom-010-ml-roms.md`, `analysis/why-ladder/rom-011-roms-with-deim.md`, `analysis/why-ladder/rom-012-pod-and-deim.md`.
+- **Verification scripts:** `labs/lab06_reduced_order_models_fluids.py`, `scripts/disproof_lab/exp_08_deim_hyper_reduction.py`.
+
+> **Paper names (optional reference):** Proper Orthogonal Decomposition Reduced-Order Model (POD-ROM), Discrete Empirical Interpolation Method (DEIM), Hyper-Reduction, Gappy POD.

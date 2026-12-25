@@ -1,41 +1,47 @@
-# Deep Survey 03: Continuous Batching, Prefix Sharing & RadixAttention
+# Step-by-Step Refilling and Shared Prefix Trees Cut Server Waiting
 
-> **Core Limit:** Waiting and Moving Data  
-> **Course:** `cmu-11868-llm-systems-inference-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Waiting and Moving Data · **Course:** `cmu-11868-llm-systems-inference-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Does One Long Reply Stall Everyone Else in an AI Server Line?
 
-## Why do short user requests sit idle waiting for one long reply, and why do servers keep re-reading the same opening instructions?
+Older AI servers group incoming user requests into fixed batches and run the entire batch until the single longest reply finishes. Every short reply finishes early yet stays trapped inside its active slot, doing empty padding work while new users wait outside in the queue.
 
-Static batching locks every user in a group until the longest reply ends, leaving finished seats empty while new users wait outside. Checking seats after every single word turn lets finished replies leave immediately and new requests enter right away. Keeping finished opening notes in a shared prefix tree also skips re-reading repeated prompts, unless every user sends a brand-new unique prompt with identical reply length.
+At the same time, chat sessions, coding tools, and document-reading prompts repeat the exact same opening instructions thousands of times. Throwing away saved opening states after each request forces the chips to re-read identical text over and over. Checking slots after every single generated word and keeping finished opening states in a shared branching lookup tree eliminates both forms of waiting.
 
----
+## Why Fixed Batches and Discarded Prompts Waste Chip Time
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Large serving clusters handle tens of thousands of concurrent requests per second (for example, 30,000 requests per second across 2.5 billion daily prompts). Under static request-level batching, two structural delays compound each other:
 
-**What changes:** Orca replaces request-level batching with iteration-level continuous batching plus selective batching, and SGLang's RadixAttention retains finished KV blocks in a CPU radix tree with LRU leaf eviction, cache-aware scheduling, and overlapped CPU-AI chips execution.
+1. **Straggler bubbles:** Because user replies vary wildly in length, a batch of 16 requests cannot release any finished user or admit any waiting user until the single slowest request emits its stop marker. Active chip slots sit idle on padding steps while queued users wait.
+2. **Repeated opening work:** Multi-turn conversations, tool instructions, and shared-document questions reuse long identical openings. Freeing every saved word state the instant a request finishes forces the server to re-run full prompt reading from scratch on the next turn.
 
-**Why that mechanism works:** Evicting completed requests and admitting queued requests after every single token iteration eliminates straggler padding bubbles, while matching incoming prompts against the radix tree skips redundant prompt-reading compute and KV writes for shared prefixes.
+## Why Per-Word Scheduling and Prefix Trees Remove Both Delays
 
-**Why this hits a hard limit (Waiting and Moving Data):** Serving workloads have wide output-length variance and heavy prefix overlap (multi-turn chat, coding agents, few-shot prompts), so eliminating idle straggler waiting and repeated prefix recomputation removes major wasted compute and queueing delay (36.9x throughput in Orca vs. FasterTransformer; 20% to 75% cache hit rate with cache-aware load balancing in SGLang).
+Two coupled changes directly attack the fundamental limit of **Waiting and Moving Data**:
 
----
+1. **Step-by-step slot refilling with selective grouping:** Instead of scheduling whole requests, the server schedules **one single generated word at a time**. The instant any user's reply ends, that slot empties and a waiting request enters on the very next word step. Mixing requests at different word positions breaks naive grouped attention, so the engine splits only the parameter-free word-comparison step per request while still grouping all weight-heavy linear and transformation layers across the whole batch. That way, the chip still reads model weights from main memory only once per step. On a 175-billion-parameter model, this delivered **36.9× higher completion rate** at the same response speed compared to static batching, and typically delivers roughly **10×** higher throughput in production.
+2. **Persistent branching prefix index:** Instead of erasing saved opening states when a request exits, the host computer indexes those chip memory blocks inside a compressed branching prefix tree. When a new prompt arrives, the host walks the tree to find the longest already-saved opening, pins those chip blocks with a reference count, and reads only the new unmatched tail. When chip memory fills up, unreferenced outer branches are dropped in least-recently-used order, so saved prefixes consume only otherwise-idle chip space.
+3. **Cache-aware ordering, routing, and overlap:** Sorting waiting requests by matched opening length raises reuse before cold branches get dropped. Across multiple servers, routing each prompt to the server that already holds its opening—instead of blind round-robin spreading—lifted cache hit rate from **20% to 75%** and raised total speed from **82,665 to 158,596 words per second** (+91.9%). Overlapping host tree lookups with active chip execution via asynchronous queues added another **1.3×** speedup by removing host stalls.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Where Per-Word Refilling and Prefix Trees Stop Working — and How to Disprove It
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Run a synthetic workload where every request generates the exact same number of output tokens and shares zero prompt prefix tokens; if continuous batching and RadixAttention still beat static batching in throughput or prompt-reading time, the straggler-waiting and prefix-reuse explanation is wrong.
+Both gains depend on **reply-length spread** and **shared opening text**:
 
----
+- **Zero shared openings:** If every incoming request is a one-off unique prompt with no shared opening text, the prefix hit rate drops toward 0% and the branching tree adds pure host bookkeeping overhead with no saved reading work.
+- **Fairness and hot spots:** Always running the longest matched opening first can starve unique prompts under heavy traffic unless bounded by fairness rules. Likewise, always routing a viral system prompt to one server can overload that server unless balanced against live queue depth.
+
+**How to disprove this explanation:** Run a workload where every request produces the exact same number of output words and shares zero opening words. If step-by-step refilling and prefix trees still beat fixed batching in total speed or prompt-reading time, the straggler-waiting and opening-reuse explanation is wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
+| Formal Technical Term | Plain-Language Meaning |
 | :--- | :--- |
-| **Iteration-Level Continuous Batching (Orca)** | swapping finished and waiting requests in and out of batch seats after every single token turn |
-| **Selective Batching** | combining weight-heavy layers across mixed-length requests while running attention separately per request |
-| **RadixAttention & LRU Leaf Eviction** | storing saved opening notes in a branching prefix tree and dropping the least-used leaves when memory fills |
-| **Cache-Aware Load Balancing & Overlapped Scheduling** | sending prompts to the server that already holds their prefix while planning the next batch during AI chips work |
+| **Iteration-Level Continuous Batching (Orca)** | Evicting finished requests and admitting queued requests after every single generated token instead of waiting for the whole batch. |
+| **Selective Batching** | Grouping parameter-heavy linear, LayerNorm, and GeLU layers across mixed-length requests while running attention separately per request. |
+| **RadixAttention & CPU Radix Tree (SGLang)** | Indexing retained GPU KV-cache blocks in a host-side compressed prefix trie to skip redundant prefill on shared prompt prefixes. |
+| **LRU Leaf Eviction** | Keeping unreferenced prefix KV blocks in idle GPU memory and evicting the least-recently-used tree leaves only when memory overflows. |
+| **Cache-Aware Load Balancing & Overlapped Scheduler** | Routing prompts to replicas with the longest cached prefix and overlapping CPU scheduling with GPU execution via CUDA streams. |
 
-- **Original Course Title:** Deep Survey 03: Continuous Batching, Prefix Sharing & RadixAttention
-- **Pinned Primary Source:** `research/deep-surveys/03-continuous-batching-and-radixattention.md` (`sha256: pinned-in-course...`)
+- **Pinned Source:** `cmu-11868-llm-systems-inference-concepts-research/research/deep-surveys/03-continuous-batching-and-radixattention.md`
+- **Source SHA-256:** `2ffe3f65af3a067d426f234f7ba1afd2f1b7192e7d307cf724bd367d9d91b7a2`
+- **Verification Lab:** `cmu-11868-llm-systems-inference-concepts-research/labs/lab03_continuous_batching_radix.py`

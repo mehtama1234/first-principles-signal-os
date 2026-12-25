@@ -1,41 +1,45 @@
-# Deep Survey 04: Speculative Drafting with SLMs & EAGLE-3
+# Multi-Layer Clues and Rollout-Matched Training Let a Tiny Helper Guess Several Words Ahead Without Changing One Answer
 
-> **Core Limit:** Feedback and Delay  
-> **Course:** `small-language-models-production-serving-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Feedback and Delay · **Course:** `small-language-models-production-serving-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why can a tiny helper guess several words ahead so a giant model writes up to six times faster without changing a single final answer?
 
-## Why does this matter? How can a tiny helper guess several words ahead so a giant model writes up to six times faster without changing a single final answer?
+Normally, a large text model must read its entire set of weights out of chip memory just to pick one next word, then wait for that word before reading all its weights again for the word after that. The chip's math units sit mostly idle during that serial wait.
 
-Normally a big model must wait to read all its weights just to pick one next word. A fast helper writes several words as a guess using deep clues from the big model, and the big model runs one parallel check to keep every exact match. Speed gains vanish whenever the helper stops matching the big model's choices.
+Speculative drafting breaks that serial loop. A tiny, fast helper proposes a short tree of several upcoming words, and the large model checks all of those guesses together in one parallel pass. An exact acceptance rule keeps every guess that matches the large model's own odds and fixes the first mismatch on the spot—mathematically guaranteeing the exact same output distribution as running the large model alone.
 
----
+## Why Older Feature-Predicting Helpers Hit a Data Ceiling
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Earlier fast helpers reused only the large model's final hidden layer right before word selection and forced the helper to predict the next final-layer vector alongside the next word. That design hit two walls:
 
-**What changes:** EAGLE-3 drops the feature-prediction loss constraint used in EAGLE/EAGLE-2, fuses low-, mid-, and high-layer target hidden states into the drafter, and runs multi-step rollout during training ('training-time test') so the draft head predicts tokens directly.
+- **Forced feature matching choked learning:** Even when engineers gave the earlier helper 8 times more training data, the average number of accepted guessed words barely budged. The extra feature-matching rule constrained what the helper could express.
+- **Deleting the feature rule without matching multi-step rollouts broke step two:** Simply removing the feature-matching penalty boosted the helper's first guessed word, yet caused its second guessed word to collapse. During training, the helper only ever saw clean ground-truth features; during live generation, step two received the helper's own unconstrained step-one output, which drifted far from what it trained on. Worse, the final hidden layer mostly holds clues for the single next word and discards deeper meaning needed two or three words ahead.
 
-**Why that mechanism works:** Removing the feature-matching constraint stops choking draft expressiveness as training data grows, multi-layer clues give the drafter context beyond the immediate next token, and feeding the drafter's own step-1 outputs back during training eliminates train-to-test rollout drift.
+## Why Fusing Multi-Depth Clues and Simulating Multi-Step Rollouts During Training Fixes the Root Limit
 
-**Why this hits a hard limit (Feedback and Delay):** Serial autoregressive decoding pays a full target-model weight-read delay per token; raising multi-step draft acceptance length amortizes one target-model verification pass across multiple accepted tokens, cutting feedback_or_delay up to 6.5x at batch 1 and raising throughput 1.38x at batch 64.
+This bottleneck bottoms out in **feedback and delay**: paying a full weight-read wait for every single output word caps generation speed unless one parallel check approves multiple words at once.
 
----
+Two structural changes restore steady data scaling and long accepted chains:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+- **Fuse low, middle, and high internal clues:** Concatenating hidden states from low, middle, and high layers of the large model and projecting them down gives the single-layer helper rich meaning for multiple upcoming words, not just the immediate next word.
+- **Train on the helper's own multi-step rollouts:** Removing the feature-matching penalty completely and feeding the helper's own step-one and step-two outputs back into itself during training eliminates the mismatch between training and live use.
+- **Verified production gains:** With these two fixes, scaling training data steadily increases accepted guess length, delivering up to 6.5 times overall speedup (and roughly 1.4 times over the prior version at single-user batch size 1: 5.6x on a 13-billion chat model, 5.0x on an 8-billion reasoning model, 4.4x on an 8-billion instruction model, and 4.1x on a 70-billion model). Even at high production load (batch size 64), dynamic branch pruning still delivers a 1.38x (40%) throughput gain.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Scale training data 8x for EAGLE-2 (with feature loss), EAGLE without feature loss (no training-time test), and EAGLE-3; if EAGLE-3 fails to increase step-2 acceptance rate (1-alpha) or fails to beat EAGLE-2's accept length as data scales, the explanation fails.
+## Where This Stops Working — and How to Disprove It
 
----
+**Where it stops working:** If the prompt shifts into an unfamiliar domain or high randomness lowers the helper's match rate toward zero, accepted words per check fall toward 1 and the helper becomes pure wasted work. At very large batches where the chip's math units are already saturated, checking wide draft trees wastes math capacity unless confidence-based pruning narrows the tree. Finally, this helper depends on access to the target model's internal hidden layers and needs target-specific training, unlike standalone small-model drafters.
+
+**How to disprove it:** Scale training data 8x across three setups—the older feature-constrained helper, a helper with the feature penalty removed but no multi-step rollout training, and the multi-layer rollout-trained helper. If the rollout-trained helper failed to raise step-two acceptance rates or failed to outpace the older helper's accepted chain length as data grew, this explanation would be proved wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Lossless Speculative Sampling** | letting a small helper guess ahead and running one parallel check that guarantees an exact match to the target distribution |
-| **Training-Time Test** | feeding the drafter's own multi-step guesses back into itself during training so step-2 inputs match live live answering |
-| **Multi-Layer Feature Fusion** | combining low, middle, and high internal clues from the target model instead of only its final layer |
-| **Dynamic Draft Tree & Tree Attention** | pruning low-confidence guess branches and checking surviving branches together in one target pass |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| **Lossless Speculative Sampling** | Letting a small helper guess ahead and running one parallel target check that preserves the exact output distribution |
+| **EAGLE-3 Training-Time Test** | Feeding the drafter's own multi-step outputs back into itself during training so step-2 inputs match live generation |
+| **Multi-Layer Feature Fusion** | Combining low, middle, and high internal hidden states from the target model instead of only its final layer |
+| **Dynamic Draft Tree & Tree Attention** | Pruning low-confidence guess branches and verifying surviving branches together in one target forward pass |
 
-- **Original Course Title:** Deep Survey 04: Speculative Drafting with SLMs & EAGLE-3
-- **Pinned Primary Source:** `raw-material/auto-ingested/eagle3-speculative-decoding-2503-01840.txt` (`sha256: pinned-in-course...`)
+- **Primary Source:** `small-language-models-production-serving-concepts-research/raw-material/auto-ingested/eagle3-speculative-decoding-2503-01840.txt`
+- **Source SHA-256:** `a60df2c2155c02208525083d702da9e4dabe484835e90aec4c454a215ce57a5e`
+- **Inspection Scope:** `selected_sections_read`

@@ -75,4 +75,4 @@ Measure wind leakage plus static leakage across speeds, and compare total error 
 - **Validated lecture briefs:** `analysis/why-ladder/cb-002-linear-systems.md`, `analysis/why-ladder/cb-005-controllability.md`, `analysis/why-ladder/cb-013-pole-placement-pendulum.md`, `analysis/why-ladder/cb-031-sensitivity-complementary-1.md`, `analysis/why-ladder/cb-032-sensitivity-complementary-2.md`, `analysis/why-ladder/cb-035-sensitivity-robustness.md`.
 - **Verification scripts:** `labs/lab07_feedback_control_waterbed_limits.py`, `scripts/disproof_lab/exp_10_bode_waterbed.py`, `scripts/disproof_lab/exp_12_cbf_safety_filter.py`.
 
-> **Paper names (optional reference):** Sensitivity (S) and Complementary Sensitivity (T), tradeoff Sensitivity Integral (Waterbed Effect), Unstable Poles, Control Barrier Function Quadratic Program (hard safety-brake).
+> **Paper names (optional reference):** Sensitivity (S) and Complementary Sensitivity (T), Bode Sensitivity Integral (Waterbed Effect), Unstable Poles, Control Barrier Function Quadratic Program (CBF-QP).

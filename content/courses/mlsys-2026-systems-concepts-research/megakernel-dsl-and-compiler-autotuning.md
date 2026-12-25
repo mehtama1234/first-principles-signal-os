@@ -1,41 +1,42 @@
-# Deep Survey: Dynamic Megakernel Compilation, Symbolic ML DSLs & Fleet Compiler Autotuning
+# Why Launching Many Tiny Chip Steps Is Slower Than One Persistent Worker
 
-> **Core Limit:** Waiting and Moving Data  
-> **Course:** `mlsys-2026-systems-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Waiting and Moving Data · **Course:** `mlsys-2026-systems-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Can Splitting a Model Into Dozens of Separate Fast Steps Waste Time in Pauses?
 
-## Why can splitting a model into dozens of tiny separate AI chips steps waste time in pauses, and when does merging them into one steady worker win?
+Traditional machine-learning compilers break a single language-model layer into a chain of separate chip programs: normalization, projection, position rotation, attention, output projection, and feed-forward math. Each separate program finishes quickly on small live batches, yet the total wait time adds up fast.
 
-Stopping a whole team between every tiny chore creates a pause at every handoff. Even if each chore is quick, waiting for a fresh ticket from the manager and clearing the workbench wastes time. Merging chores into one steady worker lets each piece move forward the moment it is ready, while testing real timings beats a rough guess. This flips when each chore is already huge enough to keep every worker busy for a long stretch.
+Between every two programs, the chip hits a full stop. The whole array of compute cores must finish, flush intermediate numbers back out to slower off-chip memory, and wait for the next launch boundary before the following step can begin reading those same numbers back in.
 
----
+## Why Separate Launches, Hand-Written Addressing, and Static Compiler Guesses Break Down
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Executing a model as discrete sequential steps hits three concrete hardware walls:
+1. **Launch pauses and global drains:** Every separate program boundary requires host command submission and a full chip-wide synchronization barrier. Even recorded command graphs—which cut host submission jitter—still enforce chip-wide barriers and force intermediate values out to slower memory tiers between steps.
+2. **Brittle manual memory indexing:** Modern matrix engines require intricate thread-to-data swizzling and conflict-free on-chip memory layouts. Writing those index formulas by hand in low-level code is slow, error-prone, and breaks when moving to another chip vendor.
+3. **Static compiler cost guesses:** Fleet compilers rely on fixed mathematical cost formulas to pick tile sizes, fusion plans, and memory layouts. Those static guesses miss complex nonlinear interactions across real production workloads and leave substantial cluster capacity stranded.
 
-**What changes:** Event number grids compiles multi-reusable mapping rules graphs into a single persistent dynamic megakernel with tile-level producer-consumer events, Wave automates matrix-core addressing via a symbolic Python DSL, and CATWILD replaces static TPU compiler cost guesses with fleet autotuning.
+## Why Tile-Level Handoff Signals, Symbolic Layouts, and Real-Hardware Autotuning Fix the Wait
 
-**Why that mechanism works:** Tile-level events remove host dispatch gaps and grid-wide barriers between reusable mapping rules, while empirical autotuning measures real hardware timing instead of relying on inaccurate analytical models.
+This bottleneck is a **Waiting and Moving Data** limit: chip-wide launch barriers, off-chip memory round-trips, and mis-tuned memory layouts stall fast compute cores during low-latency word-by-word generation.
 
-**Why this hits a hard limit (Waiting and Moving Data):** Removes idle wait time from kernel launch overhead, global barrier drains, and off-chip memory round-trips during low-latency word-by-word writing while reclaiming stranded fleet cycles across diverse TPU shapes.
+Three compiler advances remove those waits:
+1. **Persistent single-worker compilation with tile events:** Compile an entire multi-step subgraph into one persistent chip program where every intermediate data tile carries a fine-grained producer-consumer signal. The moment a producer block finishes writing one small tile, the consumer block starts working on it immediately on-chip—eliminating host launch queues, global grid drains, and off-chip writebacks.
+2. **Symbolic tile programming:** Let authors write high-level symbolic tile math, index spaces, and memory scopes in Python while the compiler automatically synthesizes complex matrix-core address math and conflict-free shared-memory layouts.
+3. **Empirical fleet autotuning:** Replace one-size-fits-all static compiler guesses with real hardware timing feedback across live workloads, capturing nonlinear interactions among tiling, fusion, layout, and recomputation.
 
----
+## Where Persistent Megakernels and Autotuning Stop Working — and How to Disprove Them
 
-## Where Does This Stop Working — and How Could You Disprove It?
+At very large prompt-reading batch sizes where each individual matrix multiply already keeps every compute core saturated for milliseconds, launch pauses are tiny compared to math time. In that regime, packing too many steps into one persistent program raises register and on-chip memory pressure, which can cut active thread count and hurt speed or cold-start compile time. Likewise, empirical fleet autotuning only pays off when a workload runs long enough to earn back the search time.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** If host launch latency and global barrier drain time were zero and intermediate activations stayed resident in squared-distance across launches, compiling an Event number grids megakernel would show no latency gain over discrete kernels.
-
----
+**Disproof test:** Measure a multi-step layer on small-batch word generation where host launch time and global barrier drain time are zero and intermediate values stay in fast on-chip cache across launches. If compiling a single persistent tile-event program still beats separate launches under those ideal conditions, the barrier-and-memory-round-trip explanation is disproven.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
+| Formal Term | Plain-Language Meaning |
 | :--- | :--- |
-| **Event Tensor Dynamic Megakernel** | one persistent AI chips worker using local tile handoff signals instead of global launch pauses |
-| **Symbolic ML DSL (Wave)** | high-level tile math where the compiler writes hardware memory addresses automatically |
-| **Fleet Compiler Autotuning (CATWILD)** | measuring real chip timings in production instead of trusting a static compiler guess |
+| **Event Tensor Dynamic Megakernel** | Compiling multi-operator graphs into one persistent GPU kernel using tile-level producer-consumer signals |
+| **Symbolic ML DSL (`Wave`)** | A Python-embedded symbolic tile language whose compiler synthesizes hardware matrix-core addressing automatically |
+| **Fleet Compiler Autotuning (`CATWILD`)** | Replacing static TPU compiler cost heuristics with empirical real-hardware timing feedback in production |
 
-- **Original Course Title:** Deep Survey: Dynamic Megakernel Compilation, Symbolic ML DSLs & Fleet Compiler Autotuning
-- **Pinned Primary Source:** `research/deep-surveys/megakernel-dsl-and-compiler-autotuning.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab02_megakernel_dsl_and_compiler_autotuning.py`
+- **Pinned Source:** `mlsys-2026-systems-concepts-research/research/deep-surveys/megakernel-dsl-and-compiler-autotuning.md`
+- **Source SHA-256:** `e0ddf8f4451598f2a2f439f9ad36bffc64699cf04a61f19b1a581e13a108cfd4`

@@ -1,31 +1,44 @@
-# Invention Disclosure IP-04: Noise-Immune Online Rule Discovery via Smooth Weighted-Average Integration
+# Noise-Proof Live Rule Finding via Smooth Weighted Averages
 
-> **Why does this matter from first principles?** Software that predicts text can retry a mistake for free, while software that steers heat, power, flight, or factory machines breaks real hardware on a 1% slip.
-
-
-> **Notice:** Technical invention disclosure and prior-art engineering analysis for patent counsel review; not legal advice. Every performance figure is reproduced by `labs/lab04_sindy_governing_equations.py` and `labs/lab02_fourier_wavelets_multiscale.py`.
+> **Core Limit:** Missing or Mixed Information (`information`) & Few Measurements and Broken Readings (`sample_support`)  
+> **Notice:** Technical invention brief and prior-art engineering analysis for patent counsel review; not legal advice. Every measured figure below is reproduced by `labs/lab04_sindy_governing_equations.py` and `labs/lab02_fourier_wavelets_multiscale.py`.
 
 ---
 
-## Plain-Language Summary of the Problem
-Engineers and industrial reusable mapping rules want to discover compact, human-readable operating equations directly from live sensor streams (turbines, batteries, chemical reactors, robotic joints) so they can diagnose wear and predict failures without unexplained networks. However, computing rates of change by subtracting adjacent noisy sensor readings amplifies high-frequency static by orders of magnitude: under realistic `5%` measurement noise, standard pointwise subtraction blows up discovered equation coefficients by **1,006.7%** (`lab04`), rendering online rule discovery unusable on real factory floors.
+## Why Does Just 5% Sensor Static Blow Up Live Rule Finding by Over 1,000%?
 
-## Core Technical Invention (What Changed)
-A **noise-immune online equation-discovery pipeline** that never differentiates raw noisy sensor data:
-1. **Shifts all time-change operations onto smooth, compactly supported bump test functions** (integration by parts / smooth-average weighted averages), averaging out zero-mean sensor shaking before sparse regression ever runs.
-2. **Pairs smooth fade-in windowing** (`lab02`: hits the exact `0.500` time-frequency sharpness floor vs. `6.882` for sharp box cuts — **13.7×** less wave-speed splatter) with sparse thresholding to isolate only the true physical terms.
-3. **Runs continuously in sliding windows** on edge hardware to detect when a machine's underlying physical coefficients (friction, damping, heat-transfer rate) drift due to wear or fouling.
+Factory operators want short, human-readable physical rules pulled directly from live turbine, battery, pump, and robot readings so they can spot wear early without trusting unexplained software. To find a physical rule, you need to know how fast a quantity is changing from moment to moment.
 
-## Verified Working Embodiment (Deterministic Proof)
-- **`labs/lab04_sindy_governing_equations.py`:** Under `5%` measurement noise on a second-order oscillator, shifting derivatives onto smooth bump test curves cuts equation coefficient error **2,455×** — from `1,006.67%` (pointwise finite differences) down to `0.41%` (smooth-average weighted averages).
-- **`labs/lab02_fourier_wavelets_multiscale.py`:** Proves smooth Gaussian windows cut time-frequency splatter **13.7×** (`6.882 → 0.500` theoretical floor).
+The naive shortcut is subtracting each sensor reading from the one right before it and dividing by the tiny time step. That single division amplifies rapid random static enormously: because the time step is tiny, dividing noisy differences by a tiny number turns harmless `5%` factory jitter into massive fake spikes. In `lab04`, that neighbor-subtraction shortcut blows up the discovered rule's numbers by **`1,006.67%`**, making live rule finding useless on real noisy machines.
 
-## Target CPC Classes & Prior-Art Separation
-- **Target CPC Classes:** `G06F 17/18` (statistical/sparse regression), `G05B 13/04` (model-based adaptive system identification), `G05B 23/02` (predictive maintenance diagnostics).
-- **Prior Art Reviewed:** Classical system identification and early sparse equation discovery require clean simulation trajectories or aggressive low-pass pre-filtering (which distorts phase and introduces lag). Almost zero patent filings cover sliding-window smooth-average sparse discovery running on noisy industrial telemetry for live wear-coefficient tracking.
-- **Claimable Differentiators:**
-  1. Edge-deployable sliding-window smooth-average sparse regression that outputs live human-readable physical wear parameters with `< 1%` error under `5%` raw sensor noise.
-  2. Automatic disproof check comparing predicted vs. measured smooth integral balances to flag structural regime changes (e.g., sudden bearing crack or valve stiction).
+---
 
-## Commercial Applicability
-Predictive maintenance for turbines, pumps, and HVAC/chiller loops; battery state-of-health (SOH) estimation; and online robot payload/friction recalibration.
+## Why Moving Rate-of-Change Checks Onto Smooth Bump Averages Cuts Error 2,455×
+
+Instead of subtracting raw noisy readings at single instants, this design shifts the rate-of-change calculation onto smooth, gentle curves:
+
+1. **Average against smooth bump curves that fade to zero at both ends.** Using an exact math identity, you multiply the noisy sensor stream by the *slope of a smooth test curve* and add it up over a short window. Because the smooth curve has zero noise of its own, adding across the window cancels out random up-and-down static before rule selection ever begins. In `lab04`, this cuts rule error **`2,455×`** — from `1,006.67%` down to **`0.41%`** under the exact same `5%` static.
+2. **Use smooth fade-in windows instead of sharp cliff cuts.** Slicing a signal with a sharp on/off window splatters fake ripples across tones (`6.882` blur). Smooth bell-shaped windows hit the exact **`0.500`** sharpness floor (**`13.7×`** cleaner in `lab02`).
+3. **Run in sliding windows on edge hardware.** By checking successive windows continuously, the system tracks real physical wear — such as rising friction, pump fouling, or battery aging — as plain readable numbers.
+
+---
+
+## Where Does This Stop Working — and How Could You Disprove It?
+
+- **When the answer flips:** Smooth-window averaging cancels random jitter, not systematic sensor bias or sudden step-change breaks (such as a snapped shaft) that happen faster than the window width. If a true wear term is missing from the candidate rule list, no averaging can discover it.
+- **Exact break test:** Run `labs/lab04_sindy_governing_equations.py` and `labs/lab02_fourier_wavelets_multiscale.py`. If subtracting noisy neighbors achieved under `1%` error under `5%` static, or if sharp box cuts matched smooth bell windows in time-tone sharpness, this explanation would be disproved.
+
+---
+
+## Formal Names & Verified Sources
+
+| Formal Term | Plain-Language Meaning You Just Learned |
+| :--- | :--- |
+| **Weak-Form SINDy** | Finding sparse physical equations by multiplying noisy data against smooth test curves instead of differentiating raw data. |
+| **Integration by Parts** | Exact math rule that moves a rate-of-change calculation off noisy sensor data and onto a known smooth curve. |
+| **Gabor Uncertainty Floor (`0.500`)** | Hard physical limit on how sharply you can pin down both *when* a tone happens and *what pitch* it has; achieved by smooth Gaussian windows. |
+| **Sliding-Window Online System Identification** | Repeating sparse rule discovery over moving time windows to measure physical wear coefficients live. |
+
+- **Target Patent Classes:** `G06F 17/18` (statistical/sparse regression), `G05B 13/04` (model-based adaptive system identification), `G05B 23/02` (predictive maintenance diagnostics).
+- **Prior Art Reviewed:** Classical equation discovery relies on clean simulation data or heavy pre-filtering that introduces lag and distorts timing. Almost no filings cover sliding-window smooth-average sparse discovery running live on noisy factory sensors for wear tracking.
+- **Commercial Fit:** Predictive maintenance for turbines, pumps, and cooling loops; battery health tracking; and live robot friction and load recalibration.

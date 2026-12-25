@@ -1,41 +1,47 @@
-# Attention Mechanisms, Transformers, KV-Cache Compression & Mixture of Experts
+# Compressing Saved Word States Breaks the Memory-Wire Wall
 
-> **Core Limit:** Waiting and Moving Data  
-> **Course:** `d2l-dive-into-deep-learning-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Waiting and Moving Data · **Course:** `d2l-dive-into-deep-learning-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Do Large Language Models Spend More Time Moving Past Notes Than Doing Math?
 
-## Why does generating each new word in a long conversation bottleneck on hauling saved notes from memory rather than multiplying numbers?
+Every time a language model writes one new word in a long conversation, it must look back at the saved states of every earlier word. On modern AI chips, multiplying numbers is hundreds of times faster than hauling bytes from main chip memory across the memory wires to the math units.
 
-Every time a model writes one new word, it must re-read its saved notes for every earlier word from a distant shelf. Hauling those notes down a narrow hallway takes far longer than doing the math on the desk. Shrinking notes into a compact bundle or keeping work on the desk speeds up replies, unless the conversation is tiny and math dominates.
+Because each new word only produces one small query vector, the math circuits finish their work almost instantly and then sit idle waiting for the memory wires to stream gigabytes of model weights and saved past-word states. Compressing those saved states into a compact shared summary, keeping block math inside fast on-chip memory, and activating only a small slice of model weights per word directly cut the bytes moved on every step.
 
----
+## Why Counting Only Math Steps Misleads Engineers on Real Chips
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Word-to-word attention gives every word direct one-hop access to every earlier word in a sequence, avoiding older step-by-step memory bottlenecks. That flexibility creates two distinct data-movement walls on real silicon:
 
-**What changes:** FlashAttention-3/4 tiles attention inside fast on-chip SRAM with asynchronous pipelining, while Multi-head hidden Attention (MLA) and sparse split-expert shrink saved prompt memory bytes and active weights per token.
+1. **Quadratic score tables during training and prompt reading:** For a sequence of length $L$, naive attention writes the full $L \times L$ table of word-pair scores out to slow main chip memory and reads it back. Even though multiplying numbers is fast, moving $L \times L$ temporary tables clogs the memory wires.
+2. **Linearly growing saved states during word-by-word writing:** Generating word $t$ requires reading the saved key and value states for all $t - 1$ earlier words out of main chip memory. As conversations stretch to tens of thousands of words and user batches grow, those saved-state bytes swamp both main-memory space and wire bandwidth.
 
-**Why that mechanism works:** Keeping score tiles on-chip eliminates writing and re-reading quadratic attention matrices from slow fast chip memory, while compressing keys and values into a low-rank hidden vector and activating only a small subset of experts (37B of 671B in DeepSeek-V3) cuts the bytes moved per generated token.
+Naive math-step counting predicts that small-batch word generation should be fast because it performs very few multiplications. On real hardware, the opposite happens: the chip spends most of its clock cycles waiting on main-memory reads.
 
-**Why this hits a hard limit (Waiting and Moving Data):** It directly relieves the memory-bandwidth waiting wall that leaves AI chips number grids cores idle during long-context training and autoregressive decoding.
+## Why On-Chip Tiling, Compact State Summaries, and Sparse Weights Cut Wire Traffic
 
----
+Modern designs attack the **Waiting and Moving Data** wall on two fronts simultaneously:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+1. **Hardware-pipelined on-chip blocks during reading and training:** Splitting sequences into small blocks that stay inside tiny fast on-chip memory keeps main-memory traffic linear in $L$ instead of quadratic. Newer asynchronous designs overlap memory copies with matrix math and special-function exponentials: on H100 chips, this lifts hardware use from 35% to **75%** (**740 trillion half-precision math steps per second**, a **1.5× to 2.0×** speedup) and reaches roughly **1.2 quadrillion 8-bit math steps per second** with **2.6× lower rounding error** than baseline 8-bit attention. On newer B200 chips—where math speed doubled faster than on-chip memory bandwidth and exponential units—larger tiles and software-emulated exponentials reach **1,613 trillion 16-bit math steps per second** (**71% utilization**), up to **1.3×** faster than vendor libraries and **2.7×** faster than standard compiled code.
+2. **Compact low-rank saved states and sparse specialist layers during writing:** Instead of saving separate full key and value vectors for every attention head, compressing them into one compact shared summary shrinks the bytes hauled per word. Pairing that compact state with sparse specialist layers—where a **671-billion-parameter** model activates only **37 billion parameters per word**—slashes both saved-state reads and active weight reads. Trained on **14.8 trillion words** with balance rules that avoid unstable loss penalties, that full run finished in **2.788 million H800 chip-hours** with zero irrecoverable training spikes or rollbacks.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Profile autoregressive word-by-word writing latency across context lengths from 512 to 32768 tokens under MHA, GQA, and MLA on fixed fast chip memory bandwidth; if cutting saved prompt memory bytes moved per token did not raise word-by-word writing tokens/sec proportionally in the memory-bound regime, this explanation would be falsified.
+## Where Shrinking Memory Traffic Stops Working — and How to Disprove It
 
----
+Compressing saved word states and active weights only speeds up word generation while **memory-wire bandwidth is the active ceiling**:
+
+- **Crossing into the math-bound regime:** If state compression and large user batches push the ratio of math steps per byte moved above the chip's hardware balance point, the math circuits themselves become the new ceiling and further byte compression stops adding speed.
+- **Short contexts:** On very short conversations, saved-state bytes are tiny compared to model weights, so compressing saved states barely changes total wire traffic.
+
+**How to disprove this explanation:** Measure bytes moved from main chip memory per generated word across context lengths from 512 to 32,768 words for standard multi-head attention, grouped-query attention, and compact low-rank attention under a fixed memory-bandwidth ceiling. If shrinking saved-state bytes per word does *not* raise word-generation speed proportionally in the memory-bound regime, the data-movement explanation is wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
+| Formal Technical Term | Plain-Language Meaning |
 | :--- | :--- |
-| **KV Cache (Key-Value Cache)** | saved notes of past tokens stored on the main memory shelf so they are not recomputed |
-| **IO-Aware Tiled Attention (FlashAttention-3/4)** | doing attention in small chunks on the fast desk so full score tables never cross the hallway |
-| **Multi-head Latent Attention (MLA)** | compressing all heads' past notes into one compact bundle before storing them on the shelf |
-| **Sparse Mixture of Experts (MoE)** | keeping many specialist sub-networks on the shelf but loading only a small active slice per token |
+| **Scaled Dot-Product Attention & KV Cache** | Comparing each token against all prior tokens and saving past Key/Value tensors in HBM to avoid recomputation during decode. |
+| **FlashAttention-3 (`arXiv:2407.08608`)** | Hopper H100 tiled attention using warp specialization, overlapped matmul/softmax, and FP8 incoherent processing (740 TFLOPs/s FP16, ~1.2 PFLOPs/s FP8). |
+| **FlashAttention-4 (`arXiv:2603.05451`)** | Blackwell B200 tiled attention using async MMA, larger tiles, software exponentials, and 2-CTA MMA (1,613 TFLOPs/s BF16, 71% utilization). |
+| **Multi-head Latent Attention (MLA) & GQA** | Compressing keys and values into a compact low-rank latent vector (MLA) or sharing KV heads across query groups (GQA) to cut HBM decode traffic. |
+| **DeepSeek-V3 & DeepSeekMoE (`arXiv:2412.19437`)** | 671B-parameter sparse MoE activating 37B params/token with auxiliary-loss-free load balancing and multi-token prediction (14.8T tokens, 2.788M H800 GPU hours). |
 
-- **Original Course Title:** Attention Mechanisms, Transformers, KV-Cache Compression & Mixture of Experts
-- **Pinned Primary Source:** `research/deep-surveys/attention-kv-cache-and-transformers.md` (`sha256: pinned-in-course...`)
+- **Pinned Source:** `d2l-dive-into-deep-learning-concepts-research/research/deep-surveys/attention-kv-cache-and-transformers.md`
+- **Source SHA-256:** `b4aab3a1992ed6be4f83027450b747f6d853afcac17e51eed3017881819f73ea`

@@ -1,42 +1,77 @@
 # Why No Window Can Pinpoint Exact Timing and Exact Pitch at the Same Instant
 
-> **Core Limit:** Hard Physical Boundary Law  
-> **Course:** `eigensteve-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+- **Fundamental Limit:** Hard Boundary Law (`boundary_constraint`)
+- **Verification Scripts:** `labs/lab02_fourier_wavelets_multiscale.py`, `scripts/disproof_lab/exp_09_uncertainty_time_freq.py`
+- **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
 ---
 
-## Why can no listening window pin down both the exact instant a sound strikes and its exact pitch at the same time?
+## Why Sharp Time Cuts Splatter False Tones Across Every Frequency
 
-To measure pitch cleanly, you must count several full cycles of a wave, which requires a wide listening window. If you narrow the window to catch the exact timing of a sharp click, too few cycles fit inside, so the pitch blurs out. This tradeoff is a hard law of waves, not a flaw in your microphone. Adaptive multi-scale windows use short boxes for fast notes and wide boxes for low hums.
+A microphone records a spinning motor for ten seconds. A slow, steady hum runs the whole time. At second 4.20, a tiny crack makes a sharp, high-pitched click lasting one millisecond.
 
----
+Measuring pitches across all ten seconds pins down the hum's exact pitch, yet loses when the click happened. Slicing one millisecond around second 4.20 catches the click, yet blurs the hum completely.
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+This raises two sharp questions:
 
-**What changes:** Replaced global infinite-duration sine transforms and fixed-width spectrograms with smooth Gaussian time-frequency windows and multiresolution short local waves tilings that adapt window width to frequency.
-
-**Why that mechanism works:** A smooth Gaussian window achieves the tightest mathematically possible time-frequency area (0.500) without boxcar edge ringing, while short local waves give high-frequency bursts narrow time boxes and low-frequency drifts wide frequency precision.
-
-**Why this hits a hard limit (Hard Physical Boundary Law):** It respects an inescapable boundary constraint of wave representation: because time spread times frequency spread cannot fall below 1/2, fixed windows always mis-resolve either sharp transients or slow tones.
+1. Why can no algorithm pinpoint exact timing and exact pitch at the exact same instant?
+2. How do adaptive signal tools capture both slow hums and brief clicks cleanly?
 
 ---
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Why It Works
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Compute time spread Delta_t and angular frequency spread Delta_omega for Gaussian windows spanning 16x in width and for a boxcar window; if any window achieves Delta_t * Delta_omega < 0.500 or shrinking Delta_t by 16x fails to expand Delta_omega by 16x, the uncertainty bound is disproved.
+### Why does checking pitch across the whole recording erase timing?
+
+To measure a pure pitch, the computer multiplies the recording by a steady repeating wave and sums every instant into one number. Because every instant blends into one sum, a click at second 4.20 gives the same total as a click at second 8.90. The sum itself erases timing.
+
+### Why does narrowing a time window automatically widen pitch blur?
+
+Pitch counts how many full cycles happen in one second. Inside a tiny 0.01-second window, a slow wave cannot finish even one cycle. Many nearby slow pitches look identical over 0.01 seconds, so no tool can separate them.
+
+This creates a hard physical floor: Time Blur times Pitch Blur is always at least 0.500. Squeezing a smooth window 4.00× narrower in time forces pitch blur 4.00× wider. Chopping with a sharp square edge injects fake high-pitched splatter and jumps the blur product to 6.882 (13.7× worse than 0.500).
+
+### How do adaptive windows catch both slow hums and brief clicks?
+
+One fixed window width is always a bad compromise. Adaptive tools keep the 0.500 area floor fixed while changing the box shape for each pitch. High-pitched clicks use short windows for sharp timing. Low-pitched hums use long windows for sharp pitch.
 
 ---
 
-## Formal Names & Verified Sources
+## Where It Breaks
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Fast Fourier Transform (FFT)** | fast O(N log N) algorithm turning a time signal into its wave strengths |
-| **Gabor Transform / Spectrogram** | sliding smooth bell window tracking how pitch changes over time |
-| **Heisenberg-Gabor Uncertainty Principle** | hard floor requiring time spread times frequency spread to be at least 1/2 |
-| **Wavelet Multiresolution Analysis** | adaptive boxes that stay narrow in time for fast spikes and wide for slow waves |
+Smooth repeating waves ring near sudden cliffs or sharp jumps. Small overshoots appear right next to any abrupt step and never vanish completely. Adaptive windows can reshape the time-versus-pitch box, yet no window can ever beat the 0.500 product floor.
 
-- **Original Course Title:** Why No Window Can Pinpoint Exact Timing and Exact Pitch at the Same Instant
-- **Pinned Primary Source:** `research/deep-surveys/fourier-wavelets-multiscale.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab02_fourier_wavelets_multiscale.py`
+---
+
+## What Happens When We Run the Numbers
+
+| What Was Tested | Baseline | First-Principles Check | Measured Result |
+| :--- | :--- | :--- | :--- |
+| **Narrowing Time Window** | Smooth bell window narrowed **4.00×** in time | Pitch blur widens by exact **4.00×** | Product stays pinned at **0.5000** (floor ≥ 0.500) |
+| **Window Edge Shape** | Sharp square-cut window | Smooth fade-in bell window | Square cut pays **6.882** vs. **0.500** (**13.7×** blurrier) |
+
+---
+
+## Tracing the Cause Step by Step
+
+1. *Why did whole-recording pitch sums lose the click's timestamp?* Adding every instant into one total removes all information about when each burst occurred.
+2. *Why did narrowing the time window 4.00× widen pitch blur by exact 4.00×?* Shorter slices contain fewer wave cycles, making neighboring pitches harder to tell apart.
+3. *Why did the blur product stay pinned at 0.5000?* A smooth bell window already sits at the hard mathematical floor of time-versus-pitch sharpness.
+4. *Why did a sharp square cut jump the blur product 13.7× to 6.882?* Abrupt cliff edges contain fake high-frequency energy that splatters across neighboring pitches.
+5. *What bottom limit does this hit?* Hard Boundary Law — time sharpness and pitch sharpness trade off against an unbreakable 0.500 floor.
+
+---
+
+## How to Prove This Explanation Wrong
+
+Narrow a smooth bell window by 4.00× in time and measure both time blur and pitch blur. Compare that product against a sharp square-cut window. If the smooth product ever drops below 0.500, or if a square cut matches the smooth window, this explanation is wrong.
+
+---
+
+## Source Files
+
+- **Transcript corpus:** `raw-material/youtube-extended/transcripts/fourier-wavelets-chapter-2/clean/` (37 clean lectures).
+- **Validated lecture briefs:** `analysis/why-ladder/fw-001-fourier-overview.md`, `analysis/why-ladder/fw-004-inner-products-hilbert-space.md`, `analysis/why-ladder/fw-010-fourier-transform.md`, `analysis/why-ladder/fw-011-fourier-derivatives.md`, `analysis/why-ladder/fw-012-fourier-convolution.md`, `analysis/why-ladder/fw-014-heat-equation-fourier.md`, `analysis/why-ladder/fw-017-fast-fourier-transform.md`.
+- **Verification scripts:** `labs/lab02_fourier_wavelets_multiscale.py`, `scripts/disproof_lab/exp_09_uncertainty_time_freq.py`.
+
+> **Paper names (optional reference):** Fourier Transform, Fast Fourier Transform (FFT), Gabor Spectrogram, Heisenberg-Gabor Uncertainty Bound, Wavelets (Multiresolution Analysis).

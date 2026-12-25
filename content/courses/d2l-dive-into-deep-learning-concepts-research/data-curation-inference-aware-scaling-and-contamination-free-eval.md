@@ -1,41 +1,46 @@
-# Pretraining Data Curation, live answering-Aware Scaling Laws, RAG & Contamination-Free Evaluation
+# Training-Only Sizing Rules and Static Tests Optimize the Wrong Goal
 
-> **Core Limit:** Wrong Score vs. Real Goal  
-> **Course:** `d2l-dive-into-deep-learning-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Wrong Score vs. Real Goal · **Course:** `d2l-dive-into-deep-learning-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Do Real Teams Overtrain Smaller Models and Discard Static Leaderboards?
 
-## Why does optimizing for one-time training cost and static public tests produce models that are too expensive to run and fail on fresh real-world problems?
+Classic model-sizing rules minimize one-time training math alone—recommending roughly 20 training words per model parameter. That formula ignores the massive ongoing bill paid every time millions of users query the model or run repeated test-time tries to find a right answer.
 
-Training-only sizing rules ignore the ongoing rent you pay every time millions of users query the model or sample extra tries. Overtraining a smaller model costs more upfront yet slashes lifetime rent, provided the training textbook is clean and deduplicated. Meanwhile, static public exams leak into web textbooks, so only fresh, unseen tests tell real skill from a memorized shortcut.
+At the same time, static public benchmarks quickly leak into web training dumps. Models score high by memorizing leaked test questions instead of solving fresh problems. Both failures stem from optimizing an easy proxy—one-time training cost and static leaderboard scores—instead of real deployment economics and unseen real-world skill.
 
----
+## Why Ignoring Serving Costs and Static Test Leakage Distorts Real Performance
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Building and grading modern language models hits two compounding proxy traps:
 
-**What changes:** live answering-aware and Train-to-Test (T^2) scaling laws optimize joint train-plus-serving/sampling budgets (pushing into heavy overtraining), paired with deduplication/decontamination and timestamped dynamic evals (LiveCodeBench).
+1. **Training-only sizing picks models that are too expensive to run:** Minimizing only training math ($6 N D$ operations for $N$ parameters and $D$ training words) treats running the model in production ($2 N$ operations per served word) as free. When a model serves a billion user requests—or draws $k$ repeated candidate answers per hard question at test time—oversized parameter counts turn ongoing serving math into the dominant lifetime cost.
+2. **Dirty duplicates and leaked tests corrupt both training and grading:** Training longer on sloppy web crawls wastes compute on near-duplicate pages and causes verbatim memorization. Meanwhile, static public coding tests (like HumanEval and MBPP) end up inside training scrapes, turning public scores into memorization checks. Even automated AI judges introduce position bias unless answer choices are rotated and graded with paired error bars, while document-search pipelines fail silently whenever the search step misses the right passage.
 
-**Why that mechanism works:** Accounting for serving demand and repeated test-time sampling (pass@k) penalizes oversized parameter counts whose per-token live answering cost dwarfs training savings, while continuous timestamped benchmarks block web-crawl leakage from inflating scores.
+## Why Lifecycle Scaling, Clean Deduplication, and Fresh Timestamped Tests Close the Gap
 
-**Why this hits a hard limit (Wrong Score vs. Real Goal):** It closes two major incentive/proxy gaps: training-only math operations per second laws misallocate compute away from deployment economics (arXiv:2401.00448, arXiv:2604.01411), and static benchmarks measure memorization instead of generalization (arXiv:2403.07974).
+Modern data and evaluation practice directly fixes the **Wrong Score vs. Real Goal** limit:
 
----
+1. **Size models for lifetime training plus serving and test-time sampling:** In a verified study training **47 models**, including realistic serving demand (around **1 billion requests**) shifts the lowest-cost design sharply toward **smaller models trained on far more data**—with quality continuing to climb up to **10,000 training words per parameter** instead of 20. Extending this to repeated test-time sampling across **8 downstream tasks** shows the same shift: when you account for drawing $k$ candidate answers at test time, heavily overtraining smaller models becomes compute-optimal, and those gains survive post-training. Frontier labs routinely train smaller active models on **5.7 trillion to 14.8 trillion** carefully filtered words.
+2. **Filter, deduplicate, and decontaminate before overtraining:** Overtraining only pays off when extra training words carry fresh information rather than repeated web boilerplate. Aggressive deduplication, quality filtering, decontamination against test sets, and synthetic rephrasing keep extra training steps productive.
+3. **Grade on continuously updated timestamped problems and separate search from writing:** To expose memorization, dynamic coding benchmarks continuously pull newly published contest problems with release dates (for example, **400 problems** collected from May 2023 to May 2024 across code writing, self-repair, execution, and output prediction, testing **18 base** and **34 instruction-tuned** models). Comparing pre-cutoff and post-cutoff dates exposes clear contamination on static tests. Pairing fresh tests with rotated judge options, paired confidence intervals, and separate checks for document retrieval versus answer writing ensures scores reflect real capability.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Where Heavy Overtraining Stops Working — and How to Disprove It
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Compute total lifecycle math operations per second (training 6*N*D plus serving 2*N*T_infer) for a Chinchilla-balanced model versus a 3x smaller overtrained model matching the same validation loss across serving volumes from 0 to 10^15 tokens; if heavy serving demand did not flip total cost strongly in favor of the smaller overtrained model, this explanation would be falsified.
+Overtraining smaller models depends on two answer-changing conditions: **high serving or sampling volume** and **clean, non-repeating training data**:
 
----
+- **Low serving demand:** If a model is only run a few times after training (near-zero serving volume), training-only sizing is already close to optimal and extreme overtraining wastes upfront compute.
+- **Data exhaustion and capacity floors:** Once unique clean data runs out—or when a tiny model hits its hard capacity ceiling on complex reasoning—feeding more repeated words stops improving quality.
+
+**How to disprove this explanation:** Compute total lifecycle math—training ($6 N D$) plus serving ($2 N T_{\text{served}}$) across served volumes from $0$ to $10^{13}$ and $10^{15}$ words—for a classic 20-words-per-parameter model versus a 3× smaller overtrained model matching the exact same validation loss. If rising serving volume or repeated test-time sampling $k$ does *not* flip total lifecycle cost sharply in favor of the smaller overtrained model, the lifecycle-proxy explanation is wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
+| Formal Technical Term | Plain-Language Meaning |
 | :--- | :--- |
-| **Inference-Aware / T^2 Scaling Laws** | sizing a model for upfront training plus lifetime serving and test-time sampling rent |
-| **Data Deduplication & Decontamination** | cleaning duplicate pages and leaked exam answers out of the pretraining textbook |
-| **Dynamic Contamination-Free Evaluation (LiveCodeBench)** | grading models on fresh timestamped problems published after training |
-| **RAG Retrieval vs. Generation Failure Separation** | checking whether a wrong answer came from missing source notes or misreading them |
+| **Chinchilla vs. Inference-Aware Scaling (`arXiv:2401.00448`)** | Training-only compute optimum (~20 tokens/param) versus joint train+serving optimum (smaller models overtrained up to 10,000 tokens/param). |
+| **Train-to-Test ($T^2$) Scaling Laws (`arXiv:2604.01411`)** | Jointly optimizing model size $N$, training tokens $D$, and test-time pass@$k$ sampling across 8 tasks, shifting optimum into overtraining. |
+| **Deduplication & Decontamination** | Removing near-duplicate web scrapes and leaked benchmark items before pretraining so extra tokens add real signal. |
+| **LiveCodeBench (`arXiv:2403.07974`)** | Continuously updated, timestamped benchmark (400 problems from LeetCode, AtCoder, CodeForces) exposing contamination on static tests. |
+| **Judge Position Bias & RAG Retrieval Diagnostics** | Rotating options with paired confidence intervals for LLM judges, and separating retrieval recall failures from generator errors in RAG. |
 
-- **Original Course Title:** Pretraining Data Curation, Inference-Aware Scaling Laws, RAG & Contamination-Free Evaluation
-- **Pinned Primary Source:** `research/deep-surveys/data-curation-inference-aware-scaling-and-contamination-free-eval.md` (`sha256: pinned-in-course...`)
+- **Pinned Source:** `d2l-dive-into-deep-learning-concepts-research/research/deep-surveys/data-curation-inference-aware-scaling-and-contamination-free-eval.md`
+- **Source SHA-256:** `d2a3c31a74fd6057e8f9e4ee9d553a5120861815fc5326cb4e6bfb0e360db409`

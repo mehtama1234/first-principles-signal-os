@@ -63,7 +63,7 @@ Squared local-mismatch training fails whenever boundary walls carry weak weight 
 
 1. *Why did a 0.000589 interior mismatch allow a 58.18% temperature error?* Local bend rules cannot see a constant shift or straight tilt across the whole bar.
 2. *Why did raising the end-clamp weight cut real error 877× down to 0.0663%?* Pinning both ends removes the free shift and tilt, forcing the unique true temperature curve.
-3. *Why did squaring the local bend jump the pull ratio from 64.0× to 4,096.0×?* Squaring a second-difference reusable mapping rules squares its spread between fast wiggles and slow curves.
+3. *Why did squaring the local bend jump the pull ratio from 64.0× to 4,096.0×?* Squaring a second-difference rule squares its spread between fast wiggles and slow curves.
 4. *Why does 64.0× higher stiffness stall training on broad errors?* Updates spend almost all their effort chasing tiny fast wiggles while slow boundary errors barely budge.
 5. *What bottom limit does this hit?* Hard Boundary Law — local interior laws leave global solutions undetermined until boundary constraints are strictly enforced.
 
@@ -81,4 +81,4 @@ Run the heated-bar verification comparing averaged smooth balance against square
 - **Cross-links:** `research/deep-surveys/svd-low-rank-coordinates.md`, `research/deep-surveys/fourier-wavelets-multiscale.md`, `research/deep-surveys/sindy-governing-equations.md`, `research/deep-surveys/observability-kalman-validation.md`.
 - **Verification script:** `labs/lab09_weighted_residuals_pinn_residual_gap.py` and `analysis/signals/academia/silva-coutinho-weighted-residuals-pinns-operators.json`.
 
-> **Paper names (optional reference):** Method of Weighted mismatch errors (MWR), smooth-average Method, spot-checking, Subregion / Finite Volume, Physics-Informed Neural Network (soft-penalty physics models), Condition Number (κ), DeepONet, repeating-wave Neural reusable mapping rules (FNO), Physics-Informed Neural reusable mapping rules (PINO).
+> **Paper names (optional reference):** Method of Weighted Residuals (MWR), Galerkin Method, Collocation, Subregion / Finite Volume, Physics-Informed Neural Network (PINN), Condition Number (κ), DeepONet, Fourier Neural Operator (FNO), Physics-Informed Neural Operator (PINO).

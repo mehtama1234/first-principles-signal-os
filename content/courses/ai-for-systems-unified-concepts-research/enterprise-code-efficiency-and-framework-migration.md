@@ -1,41 +1,46 @@
-# Enterprise Code Efficiency and Framework Migration
+# Why Faster Automatic Code Writing Slows Teams Without Pre-Review Filters
 
-> **Core Limit:** Waiting and Moving Data  
-> **Course:** `ai-for-systems-unified-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Waiting and Moving Data · **Course:** `ai-for-systems-unified-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why can faster automatic code writing still slow down a software engineering team?
 
-## Why can faster automatic code writing still slow down a software team? What change keeps human reviewers from being buried in broken drafts?
+Large software companies run hundreds of millions of lines of code across thousands of machines. Two jobs consume huge amounts of human and machine time: speeding up heavily used code paths, and moving old services onto newer shared code libraries.
 
-Fast code writers fill the review queue when most drafts break hidden rules. An automatic check placed before any person looks acts as a filter. It blocks broken edits early. Working on costly code first keeps each change worth the review. A clear written guide keeps each edit small and safe. This answer changes if the automatic check misses real errors. Then faulty edits come straight back to the human reviewers.
+Pointing an unguided code-writing program straight at the codebase makes drafts arrive much faster, yet fewer good changes ship. Human code review has a fixed daily capacity. Flooding that line with unchecked drafts buries senior engineers in rejections instead of verified gains.
 
----
+## Why Unguided Code Generation Floods Review and Wastes Work
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Three mathematical realities cause unguided code writing to stall:
 
-**What changes:** Engineering teams stopped letting one AI agent rewrite code with no guidance. An agent is an AI program that takes actions on its own. Google ECO (arXiv:2605.16517) uses a profiler to pick what to change. A profiler is a tool that measures where machines spend their time. Another system (arXiv:2603.27296) uses several agents, static analysis, and a playbook for migration. Static analysis reads code structure without running it. A playbook is a written set of checked translation steps. Migration means moving code from an old framework to a new one. Both systems add automatic build, test, and speed checks before a person reviews the code.
+- **Fixed review capacity:** Engineers can only inspect a fixed number of proposed changes per day. When an unguided tool generates drafts faster than engineers can read them, the waiting line grows endlessly. Even at lower arrival rates, if most drafts violate hidden build rules or break subtle behavior, engineers waste most of their hours saying no.
+- **Uneven machine usage:** Across a huge codebase, a tiny handful of functions consume most of the fleet's processor cores. Most functions barely run. An unguided scan edits random, rarely run code, saving almost zero computing across the fleet even when a patch looks clever.
+- **Compounding multi-file errors:** Migrating a module often touches many linked files at once. Every file edit must succeed for the whole migration to build and pass tests. Even a modest per-file mistake rate causes the chance of a clean multi-file change to collapse rapidly as file count grows.
 
-**Why that mechanism works:** Automatic compiling, unit tests, and profiler measurements reject broken changes before they reach human reviewers. They also reject changes that save no time. So fewer drafts arrive per hour, and a larger share of them are valid. Static call graphs list exactly which code calls which. Together with written playbooks, they lower the error rate for each file. So changes that touch many files pass without manual rework.
+## Why Profiling, Static Maps, Playbooks, and Automatic Filters Fix the Root Limit
 
-**Why this hits a hard limit (Waiting and Moving Data):** Human review time is a fixed limit, and drafts wait in line for it. Filtering bad drafts before review removes wasted waiting and reading. The cited results include savings in normalized CPU cores, meaning machine capacity freed across the fleet. The migration paper reports 87% (Measured) of JUnit migration commits landed with no changes. It reports 6.4x-8x (Measured) speedups for TensorFlow-to-JAX migrations.
+Two production-grade architectures break the bottleneck by keeping the code writer strictly separate from independent measurement and checking tools:
 
----
+- **Fleet-wide measurement before drafting:** Continuous measurement across live servers ranks functions by how many processor cores they actually consume. The code writer targets only the busiest functions. Every draft is compiled, tested for identical behavior, and timed before any human sees it. Broken or zero-gain drafts are thrown away automatically.
+- **Exact structure maps plus written guides for migrations:** Instead of letting an AI guess how files connect from raw text, ordinary code-analysis tools extract exact links between functions and every place an old library is called. Checked written guides specify how each old pattern maps to the new library, keeping edits narrow and repeatable.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+This removes wasted waiting at the core limit: **Waiting and Moving Data** (`waiting_or_movement`). Human reviewers stop waiting on and reading broken drafts, and machines stop testing edits to code that rarely runs. In reported library migrations using this split pipeline, **87%** of generated test-suite updates were accepted with no human edits, and migrated machine-learning programs ran **6.4x to 8x faster** than the old versions.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Give both setups the same number of human reviewer hours. One is an unguided single agent with no build, test, or profiler checks before review. The other is the checked ECO and playbook pipeline. Measure merged CPU core savings and the share of commits that land unchanged. If the unguided agent matches or beats the checked pipeline, this explanation is wrong.
+## Where This Stops Working — and How to Disprove It
 
----
+**Answer-changing condition:** Pre-review filters fail whenever existing tests cover only part of the code, allowing quiet logic bugs to slip through. They also fail when small timed tests use inputs unlike real fleet traffic, making a change look faster in testing while burning more cores in production, or when old libraries rely on hidden side effects missing from written guides.
+
+**How to disprove this explanation:** Give two teams the same number of human reviewer hours: one running an unguided single code writer with no pre-review build, test, or timing filter, and one running the measured and filtered pipeline. Track total processor cores saved across the fleet and the share of commits accepted unchanged. If the unguided writer matches or beats the filtered pipeline, then pre-review filters and static guides are unnecessary.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Google ECO (Warehouse-Scale Code Optimizer)** | choosing costly code from fleet measurements, then filtering changes with build, test, and speed checks before review (arXiv:2605.16517) |
-| **Generator-Verifier Separation** | the rule that the program writing a draft never approves its own check (arXiv:2602.15241) |
-| **Static-Analysis + Playbook Migration** | reading exact code structure and applying checked translation rules before testing (arXiv:2603.27296) |
-| **Normalized CPU Core Savings** | machine capacity freed across the whole fleet by speeding up a checked piece of costly code |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| Google ECO (Warehouse-Scale Code Optimizer) | Picking costly hot code from continuous fleet profiling, then filtering drafts with build, test, and timing checks before human review (`arXiv:2605.16517`) |
+| Static-Analysis + Playbook Migration | Extracting exact call graphs with classical tools and applying checked translation rules before automated testing (`arXiv:2603.27296`) |
+| Generator-Verifier Separation | The rule that the software drafting a patch never approves its own check (`arXiv:2602.15241`) |
+| Normalized CPU Core Savings | Standard processor capacity freed across an entire data-center fleet by speeding up a hot function |
+| TensorFlow-to-JAX & JUnit Migrations | Reported framework upgrades achieving 6.4x–8x speedups and 87% unchanged commit acceptance (`arXiv:2603.27296`) |
 
-- **Original Course Title:** Enterprise Code Efficiency and Framework Migration
-- **Pinned Primary Source:** `research/deep-surveys/enterprise-code-efficiency-and-framework-migration.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `research/deep-surveys/enterprise-code-efficiency-and-framework-migration.md`
+- **Source SHA-256:** `ddb04e0240b66d3c2f79eab5c55c5f6da8873965eefe6f1215ce2cc59ad9a74e`
+- **Citations:** `arXiv:2605.16517` (Google ECO), `arXiv:2603.27296` (multi-agent framework migration), `arXiv:2602.15241`, `raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`.

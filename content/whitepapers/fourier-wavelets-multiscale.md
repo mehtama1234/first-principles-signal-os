@@ -74,4 +74,4 @@ Narrow a smooth bell window by 4.00× in time and measure both time blur and pit
 - **Validated lecture briefs:** `analysis/why-ladder/fw-001-fourier-overview.md`, `analysis/why-ladder/fw-004-inner-products-hilbert-space.md`, `analysis/why-ladder/fw-010-fourier-transform.md`, `analysis/why-ladder/fw-011-fourier-derivatives.md`, `analysis/why-ladder/fw-012-fourier-convolution.md`, `analysis/why-ladder/fw-014-heat-equation-fourier.md`, `analysis/why-ladder/fw-017-fast-fourier-transform.md`.
 - **Verification scripts:** `labs/lab02_fourier_wavelets_multiscale.py`, `scripts/disproof_lab/exp_09_uncertainty_time_freq.py`.
 
-> **Paper names (optional reference):** repeating-wave Transform, Fast repeating-wave Transform (fast wave-splitting), Gabor Spectrogram, Heisenberg-Gabor Uncertainty Bound, short local waves (Multiresolution Analysis).
+> **Paper names (optional reference):** Fourier Transform, Fast Fourier Transform (FFT), Gabor Spectrogram, Heisenberg-Gabor Uncertainty Bound, Wavelets (Multiresolution Analysis).

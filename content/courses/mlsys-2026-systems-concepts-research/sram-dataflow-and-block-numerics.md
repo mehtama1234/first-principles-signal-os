@@ -1,42 +1,44 @@
-# Deep Survey: SRAM Dataflow live answering Pipelines & Casting-Free Block-Scaled Numerics
+# Why On-Chip Memory Streaming and Smart Small Numbers Beat Huge Off-Chip Memory
 
-> **Core Limit:** Waiting and Moving Data  
-> **Course:** `mlsys-2026-systems-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Waiting and Moving Data · **Course:** `mlsys-2026-systems-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Can Streaming Weights Through Tiny On-Chip Memory and Compact Numbers Beat Loading From Huge Off-Chip Memory?
 
-## Why can streaming weights through fast on-chip memory and carefully scaled small numbers beat loading big numbers from off-chip AI chips memory?
+When a language model writes one word at a time, every single word requires reading all active model weights and the entire saved prompt memory while doing very little math per byte loaded. Adding larger off-chip memory chips does not fix how slowly bytes trickle into the math cores.
 
-Generating one word at a time forces a chip to read huge weight tables for very little math. Every trip to a distant off-chip shelf leaves math units waiting, so keeping active weights on the fast desk cuts delay. When you shrink numbers to fewer bits, picking a smart shared scale avoids rounding damage without wasting trips converting back and forth. This breaks down if the model is too large for the desk or if shrinking hurts delicate task accuracy.
+Keeping active weights directly in ultra-fast on-chip memory—or shrinking every number to `8` or `4` bits with carefully chosen shared scales—slashes the bytes moved per word and removes the idle wait stalling the math units.
 
----
+## Why Off-Chip Memory Starvation, Format Conversions, and Naive Block Scales Break Down
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Standard word-by-word serving hits two compounding data-movement walls:
+1. **Off-chip memory starvation:** Popular accelerator chips can extract as little as `21%` of their available off-chip memory bandwidth during word-by-word generation because of host scheduling overhead, global synchronization barriers, and weak compute-transfer overlap.
+2. **Format-conversion traffic and outlier distortion:** Shrinking weights and intermediate numbers to `8`-bit or microscaled `4`-bit formats cuts bytes moved by `2` to `4` times. Yet conventional `8`-bit split-expert pipelines repeatedly convert numbers back and forth to `16`-bit formats, burning bandwidth and erasing theoretical speedups. Naively skipping those conversions triggers double-rounding drift. Meanwhile, standard block floating-point formats set each small group's shared scale strictly from its single largest value—so one extreme outlier blows up the scale and crushes every normal number in the block to zero.
 
-**What changes:** SHIP and Dataflow keep weights streaming through on-chip SRAM without CPU launch barriers, ScaleSearch searches optimal block scales instead of max-magnitude defaults, and FP8-Flow-split-expert removes BF16 Q/DQ casts without triggering double-rounding drift.
+## Why On-Chip Dataflow Streaming, Searched Block Scales, and Casting-Free 8-Bit Flow Fix the Wall
 
-**Why that mechanism works:** Keeping weights in on-chip SRAM bypasses the off-chip fast chip memory bandwidth wall where AI chips extract as little as 21% bandwidth during word-by-word writing, while searched block scales and casting-free FP8 cut bytes moved per token without outlier distortion.
+This bottleneck is a pure **Waiting and Moving Data** limit: off-chip memory-bandwidth starvation and redundant number-format conversions set per-word latency and energy.
 
-**Why this hits a hard limit (Waiting and Moving Data):** Directly removes off-chip memory-bandwidth starvation and redundant format-conversion traffic that set per-token word-by-word writing latency and energy.
+Four hardware-and-numerics advances cut that movement directly:
+1. **Multi-chip on-chip memory pipelines:** Pin model weights entirely inside ultra-fast on-chip memory spread across a compiler-scheduled multi-chip pipeline, serving hundreds of billions of words daily with deterministic sub-millisecond spacing between words and zero off-chip weight loads.
+2. **Spatial dataflow streaming:** Stream weights and intermediate values straight between on-chip math stations and tiered memory without host-mediated step launches or global barriers, bypassing the `21%` effective bandwidth ceiling.
+3. **Searched block scales:** Instead of setting a `4`-bit block's shared scale from its single maximum value, search candidate scales directly to trade slight clipping of one extreme outlier against much finer precision for all remaining numbers. On `Blackwell` (`B200`), hardware microscaled `4`-bit formats fit a `70`-billion-weight model in roughly `35` gigabytes of weights plus `50` gigabytes of `128`-thousand-word saved memory on a single `192`-gigabyte chip at roughly `2x` the `8`-bit throughput of an `H100`.
+4. **Casting-free 8-bit numerical flow:** Redesign the numerical flow across split-expert stages so numbers stay in `8`-bit throughout without redundant `16`-bit round-trip conversions and without accumulating double-rounding drift.
 
----
+## Where On-Chip Streaming and 4-Bit Formats Stop Working — and How to Disprove Them
 
-## Where Does This Stop Working — and How Could You Disprove It?
+Pure on-chip memory pipelines excel at ultra-low-latency interactive generation, yet hit strict chip-count and dollar-per-gigabyte ceilings for trillion-weight models and huge concurrent saved-memory pools. On standard accelerator chips, microscaled `4`-bit formats work smoothly for calibration-friendly chat serving, yet delicate domain fine-tunes can lose quality and still require quality-gated `8`-bit fallback.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** If word-by-word writing batches were large enough to become purely compute-bound and off-chip fast chip memory bandwidth were never saturated, SRAM-only pipelines and casting-free FP8 would not reduce per-token latency.
-
----
+**Disproof test:** Run word-by-word generation at batches large enough to saturate chip math engines while off-chip memory bandwidth stays well below saturation. If on-chip streaming pipelines and casting-free `8`-bit formats still cut per-word latency under purely math-bound load, the memory-movement explanation is disproven.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
+| Formal Term | Plain-Language Meaning |
 | :--- | :--- |
-| **SRAM-Based Huge Inference Pipelines (SHIP / Groq)** | keeping the whole model on fast on-chip desks across linked chips |
-| **Spatial Dataflow Architecture** | streaming weights straight through math stations without CPU launch pauses |
-| **Block Floating Point Scale Search (ScaleSearch)** | choosing each small number group's shared scale to minimize rounding damage |
-| **Casting-Free FP8 (FP8-Flow-MoE)** | avoiding wasted format-conversion trips between 8-bit and 16-bit numbers |
+| **SRAM-Based Huge Inference Pipelines (`SHIP` / Groq)** | Pinning weights in on-chip SRAM across deterministic multi-chip pipelines to eliminate HBM loads |
+| **Spatial Dataflow Architecture (`Dataflow Is All You Need`)** | Streaming weights directly across on-chip compute units without CPU launch barriers |
+| **Block Floating Point Scale Search (`ScaleSearch`)** | Searching each block's shared scale to balance outlier clipping against bulk rounding error |
+| **Casting-Free FP8 (`FP8-Flow-MoE`)** | Keeping MoE activations in FP8 end-to-end without redundant BF16 Q/DQ casts or double-quantization drift |
+| **Microscaled FP4 (`NVFP4` / `MXFP4`)** | Hardware `4`-bit block-scaled formats fitting `70B` weights (`~35 GB`) + `128K` KV cache (`~50 GB`) on one `192 GB` B200 |
 
-- **Original Course Title:** Deep Survey: SRAM Dataflow Inference Pipelines & Casting-Free Block-Scaled Numerics
-- **Pinned Primary Source:** `research/deep-surveys/sram-dataflow-and-block-numerics.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab04_sram_dataflow_and_block_numerics.py`
+- **Pinned Source:** `mlsys-2026-systems-concepts-research/research/deep-surveys/sram-dataflow-and-block-numerics.md`
+- **Source SHA-256:** `03177f0d8c983b985d6f5d780941c76c213a43cf94ed62c9c9f932f8df7ee346`

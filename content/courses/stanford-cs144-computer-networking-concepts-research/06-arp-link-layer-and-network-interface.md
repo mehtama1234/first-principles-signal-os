@@ -1,42 +1,46 @@
-# Deep Survey 06: ARP, the Link Layer, and the Network Interface
+# Temporary Expiring Lookups and Rate-Limited Broadcasts Bridge Global Addresses to Local Network Cards
 
-> **Core Limit:** Missing or Mixed Information  
-> **Course:** `stanford-cs144-computer-networking-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Missing or Mixed Information · **Course:** `stanford-cs144-computer-networking-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why does a computer have to broadcast once to find a neighbor's local hardware card—and why must it forget that answer after thirty seconds?
 
-## Why does this matter? How does a machine send a message one hop across a local wire when it only knows the next neighbor's global address, without shouting on every message?
+Every computer and router sits between two completely separate addressing worlds. Global network packets carry a 32-bit worldwide destination address that stays fixed across many hops. Local link frames carry a 48-bit hardware card address that travels only **one single hop** across a local wire.
 
-When a machine does not know which local door matches a neighbor's address, it sends one shout to the room and makes outbound messages wait. Once the neighbor answers, the machine writes a short note linking that address to the door and sends the waiting messages. That note must expire after a brief time, or messages will go to the wrong door if the neighbor moves.
+A global address is assigned hierarchically for worldwide routing and carries zero bits telling you which physical network card currently owns that address on your local wire. Even worse, when sending a packet to a far-away web server, the local link interface does not care about the final web server's address—it cares *only* about the **next-hop neighbor** (such as the local default router) that will carry the packet one hop further. That is why, on a cold machine visiting a website, the very first packets on the wire are a local broadcast asking for the first-hop router's hardware address and its reply—before name lookups or web requests can even leave the local cable.
 
----
+## Why Broadcasting Every Packet or Caching Mappings Forever Breaks
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Two naive designs break on real local networks:
 
-**What changes:** The NetworkInterface separates global IP datagrams from single-hop Ethernet frames using an on-demand ARP lookup table with a 30-second soft-state TTL, a 5-second per-IP request rate limit, passive learning from both requests and replies, and a pending datagram queue.
+- **Broadcasting a lookup for every outbound packet:** If a burst of 10 packets arrives for an unknown neighbor within 1 second and the interface broadcasts 10 separate queries, traffic bursts instantly turn into local broadcast storms and waste round trips on every packet.
+- **Saving learned address pairs permanently:** Local addresses are not permanent. Network cards get replaced, and local address leases get reassigned to different machines. A permanent table keeps sending frames to a dead or wrong hardware card, silently blackholing traffic until someone restarts the machine.
 
-**Why that mechanism works:** Caching learned IP-to-Ethernet mappings eliminates repeated broadcast lookups on subsequent packets, while the 5-second throttle prevents bursty traffic from flooding the local wire with duplicate ARP requests before the first reply returns.
+## Why Thirty-Second Expiring Tables, Five-Second Broadcast Limits, and Passive Learning Fix the Root Limit
 
-**Why this hits a hard limit (Missing or Mixed Information):** It resolves the information limit because a 32-bit IP address carries zero bits telling which physical 48-bit Ethernet card currently owns that address on the local link, yet permanent static tables would break whenever hardware or leases change.
+This bridge bottoms out in **missing or mixed information**: the interface lacks the local 48-bit hardware address for a known 32-bit next-hop address, and any learned mapping can grow stale over time.
 
----
+Four concrete rules in the network interface state machine resolve that missing information cleanly:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+- **Cache hits ship immediately; misses queue and rate-limit broadcasts:** If the neighbor's hardware address is in the local table and unexpired, wrap the packet in a local link frame and send it at once. On a miss, hold the packet in a waiting queue and broadcast a local query *only if* no query for that same next-hop address was sent in the last **5 seconds**—preventing bursty traffic from flooding the wire.
+- **Learn from both requests and replies, then flush the queue:** Whenever a valid lookup frame arrives—whether a reply *or* an incoming request from another host—record the sender's address pair for **30 seconds** and immediately send all queued packets waiting for that neighbor. Passive learning lets the first-hop router learn a client's hardware address directly from the client's request, cutting out a second round trip.
+- **Expire stale entries as soft state:** Every tick evicts cached entries older than **30 seconds** and drops unresolvable queued packets past the **5-second** retry window, so hardware swaps or restarts heal automatically without breaking correctness.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Send a burst of 10 datagrams to an unknown next-hop IP within 1 second: if the interface emits 10 ARP broadcasts instead of 1, or fails to flush all 10 queued datagrams upon receiving the ARP reply, or still delivers frames using a stale MAC after 30 seconds without re-querying, this model is falsified.
+## Where This Stops Working — and How to Disprove It
 
----
+**Where it stops working:** Local broadcast lookups only work inside a single local wire segment and carry no cryptographic authentication—meaning a malicious machine on the same local network can send forged replies and poison the table with its own hardware address.
+
+**How to disprove it:** Send a burst of 10 packets to an unknown next-hop address within 1 second. If the interface sends 10 broadcasts instead of 1, fails to flush all 10 queued packets the instant the reply arrives, or keeps delivering frames to a stale hardware address after 30 seconds without asking again, this mechanism fails.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **NetworkInterface** | the bridge that wraps global Internet datagrams into single-hop local frames |
-| **Address Resolution Protocol (ARP)** | the local shout-and-reply protocol that maps a next-hop IP address to a hardware door |
-| **Soft State (30-second TTL)** | temporary notes that expire automatically and rebuild themselves after a restart |
-| **ARP Request Rate Limit (5 seconds)** | the pause rule that stops a burst of packets from repeating the same shout |
-| **Next-Hop IP vs. Ultimate Destination IP** | the local neighbor receiving the next hop versus the far-away final recipient |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| **`NetworkInterface`** | Bridge sitting under both host stacks and router ports that wraps IP datagrams into single-hop Ethernet frames |
+| **Address Resolution Protocol (`ARP`)** | Local broadcast-and-reply protocol mapping a 32-bit next-hop IP address to a 48-bit Ethernet MAC address |
+| **Soft State (30-second TTL)** | Expiring cache entries that rebuild themselves automatically after hardware swaps or restarts |
+| **5-Second ARP Rate Limit** | Per-IP cooldown preventing a burst of outbound packets from flooding the local wire with duplicate broadcasts |
+| **Next-Hop IP vs. Ultimate Destination IP** | Local one-hop router address resolved by `ARP` versus final remote recipient inside the IP header |
 
-- **Original Course Title:** Deep Survey 06: ARP, the Link Layer, and the Network Interface
-- **Pinned Primary Source:** `research/deep-surveys/06-arp-link-layer-and-network-interface.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `stanford-cs144-computer-networking-concepts-research/research/deep-surveys/06-arp-link-layer-and-network-interface.md`
+- **Source SHA-256:** `2c721cbf93337eb64f1628be5bce7bddfc327571b1f28cdca9d47ca705876967`
+- **Inspection Scope:** `complete_source_read`

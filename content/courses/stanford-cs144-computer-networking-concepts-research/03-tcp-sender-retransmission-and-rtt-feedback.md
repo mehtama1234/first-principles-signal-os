@@ -1,42 +1,48 @@
-# Deep Survey: TCP Sender, Retransmission Timers, Exponential Backoff, and RTT Feedback
+# Doubling Wait Timers and Zero-Room Probes Recover Lost Packets Without Flooding Delayed Paths
 
-> **Core Limit:** Feedback and Delay  
-> **Course:** `stanford-cs144-computer-networking-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Feedback and Delay · **Course:** `stanford-cs144-computer-networking-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why must a sender double its waiting timer on missed replies and send tiny probes when a receiver reports zero room?
 
-## Why does this matter? When a sender gets no reply for a mailed packet, how should it decide when to resend without flooding a slow path or stalling on a lost packet?
+When a sender slices a byte stream into chunks of up to about 1,460 payload bytes and sends them over an unreliable network, the network never sends back a drop notice. The sender learns what arrived only through delayed cumulative confirmations returning from the receiver.
 
-Set a timer for the oldest unconfirmed packet and mail another copy only when the timer runs out. Double your wait after each missed reply so you do not flood a clogged road, and send a tiny probe if the receiver reports zero room. This breaks if you measure round-trip time from a resent copy, because you cannot tell which copy triggered the reply.
+Real internet paths make that feedback noisy. Hour-long live network measurements show both bursty packet drops (losses clustered together in time) and wide swings between minimum and maximum round-trip times. That creates an unavoidable trade-off: resend too early and you flood a merely slow path with wasted duplicate traffic; wait too long and one genuinely lost chunk stalls the receiver's ordered stream for the entire timeout.
 
----
+## Why Fixed-Interval Resending, Stopping on Zero Room, or Timing Resent Copies Breaks
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Three naive sender shortcuts fail under real delayed feedback:
 
-**What changes:** Tracked all unacknowledged nonzero-length segments in an outstanding queue guarded by a single deterministic retransmission timer that doubles RTO on each consecutive timeout (when window_size > 0), resets on new ackno progress, and probes zero-size windows with a 1-byte push.
+- **Resending at a fixed short interval during loss bursts:** When a path is overloaded or temporarily down, hammering it with repeated copies at the original timeout piles up traffic and worsens congestion collapse.
+- **Going completely silent when the receiver reports zero free room:** If the receiver's buffer fills up and it advertises zero window space, stopping all transmissions permanently risks deadlock—if the receiver's later "space is open again" message gets dropped, the sender waits forever.
+- **Measuring round-trip delay from a retransmitted chunk:** Once a chunk has been sent twice and a confirmation finally returns, the sender cannot tell whether the confirmation came from the first transmission (meaning the path is slow) or the second copy (meaning the path is fast). Updating the round-trip timer from that ambiguous reply corrupts future timeouts and triggers storms of premature resends.
 
-**Why that mechanism works:** Resending only the earliest unacknowledged segment on timeout guarantees eventual delivery despite silent packet drops, doubling RTO backs off load during sustained loss bursts, and zero-window probing elicits fresh receiver feedback to prevent permanent deadlock.
+## Why Exponential Backoff, Zero-Room Probing, and Unambiguous Timing Fix the Root Limit
 
-**Why this hits a hard limit (Feedback and Delay):** Prevents both indefinite stalling from lost packets and self-inflicted congestion storms when network feedback is delayed or missing.
+Every sender rule bottoms out in **feedback and delay**: because replies take at least one round trip and can be delayed or lost, the sender must distinguish missing feedback from receiver fullness without guessing wrong.
 
----
+Four concrete rules keep delivery reliable and stable:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+- **One countdown timer on the oldest unconfirmed chunk:** Every transmitted chunk with nonzero length (start marker, payload bytes, or end marker) joins an outstanding queue, while empty reply-only packets are never tracked or resent. When the timer expires, the sender resends only the earliest unconfirmed chunk.
+- **Double the wait on consecutive timeouts when the receiver has room:** If the receiver advertised positive room, each consecutive timeout doubles the waiting duration ($2^k$ times the initial timeout), backing off load during loss bursts. The instant a reply confirms new bytes, the sender clears confirmed chunks, resets the timeout to its initial value, resets consecutive timeouts to zero, and restarts or stops the timer.
+- **Probe zero room without doubling the wait:** When the receiver advertises zero room, the sender temporarily acts as if room is 1 byte to send a tiny probe—provoking a fresh room update—without doubling the timeout, because the receiver is simply full rather than the network being clogged.
+- **Skip round-trip samples on resent chunks and linger at shutdown:** Ignoring replies to retransmitted chunks avoids timing corruption, and lingering briefly after sending the final close confirmation handles the case where that final confirmation is lost.
 
-- **When the answer flips:** If a sender updates its round-trip timer estimate using an acknowledgment for a retransmitted packet, it cannot tell whether the reply came from the original or the resend, corrupting future timeouts.
-- **Exact break test:** Inject a sudden RTT spike exceeding initial_RTO followed by a burst of drops; if a sender fails to double RTO on consecutive timeouts or samples RTT from ambiguous retransmissions, spurious retransmissions surge and throughput collapses.
+## Where This Stops Working — and How to Disprove It
 
----
+**Where it stops working:** A single fixed initial timeout with doubling backoff handles basic loss recovery, yet on high-speed long-distance paths it recovers slowly without dynamic round-trip tracking, fast resending after three duplicate replies, or selective gap reporting. Also, measuring round-trip times via diagnostic echo packets does not always match how routers queue or rate-limit real data traffic.
+
+**How to disprove it:** Inject a sudden round-trip delay spike longer than the initial timeout followed by a burst of packet drops. If a sender that fails to double its timeout—or that updates its round-trip estimate from ambiguous resent copies—avoided surging duplicate traffic and throughput collapse, this explanation would be proved wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Automatic Repeat Request (ARQ)** | keep resending unacknowledged segments until cumulative replies confirm every byte |
-| **Retransmission Timeout (RTO)** | the countdown wait before resending the oldest unconfirmed segment |
-| **Exponential backoff** | doubling RTO (2^k * initial_RTO) after each consecutive timeout under a nonzero window |
-| **Zero-window probe** | 1-byte segment sent when window_size is 0 so the receiver replies with updated room |
-| **Karn's algorithm** | rule forbidding RTT updates from replies to retransmitted copies to avoid timing ambiguity |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| **Automatic Repeat Request (`ARQ`)** | Resending unconfirmed segments until cumulative replies confirm every byte |
+| **Retransmission Timeout (`RTO`) & Exponential Backoff** | Countdown timer on the oldest unconfirmed segment that doubles (`2^k * initial_RTO`) on consecutive timeouts |
+| **Zero-Window Probe** | 1-byte segment sent when `window_size == 0` to provoke a fresh receiver room update without congestion backoff |
+| **Karn's Algorithm** | Rule forbidding RTT updates from replies to retransmitted segments to prevent timing ambiguity |
+| **Two Generals' Problem / `TIME_WAIT`** | Lingering after closing so a lost final `ACK` does not leave the peer stuck or corrupt a new connection |
 
-- **Original Course Title:** Deep Survey: TCP Sender, Retransmission Timers, Exponential Backoff, and RTT Feedback
-- **Pinned Primary Source:** `research/deep-surveys/03-tcp-sender-retransmission-and-rtt-feedback.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `stanford-cs144-computer-networking-concepts-research/research/deep-surveys/03-tcp-sender-retransmission-and-rtt-feedback.md`
+- **Source SHA-256:** `c7b747734c8209d2a8fd9081724ecd3921765139dbd53f9fd53d9c6e1b710be3`
+- **Inspection Scope:** `complete_source_read`

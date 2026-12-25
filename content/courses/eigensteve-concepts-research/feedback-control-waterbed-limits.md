@@ -1,41 +1,78 @@
 # Why Pushing a Feedback Controller Harder Forces Extra Shaking Elsewhere
 
-> **Core Limit:** Feedback and Delay  
-> **Course:** `eigensteve-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+- **Fundamental Limit:** Feedback Delay (`feedback_or_delay`)
+- **Verification Scripts:** `labs/lab07_feedback_control_waterbed_limits.py`, `scripts/disproof_lab/exp_10_bode_waterbed.py`, `scripts/disproof_lab/exp_12_cbf_safety_filter.py`
+- **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
 ---
 
-## Why can no feedback controller crush disturbances at every speed at once, and how do safety filters keep hard limits intact?
+## Why Quieting Slow Shaking Always Pushes Extra Shaking Into Another Speed
 
-A feedback loop constantly compares where a machine is to where it should be, then pushes back against errors. Crushing slow disturbances requires strong reactions, which automatically lets fast sensor noise sneak through. Even worse, squashing wobbles in one band of speeds forces sensitivity to bulge upward at higher speeds, like pressing down on a waterbed. Unstable systems make that bulge strictly bigger, so safety filters must guard hard walls directly.
+Suppose you tune a drone autopilot to fight slow wind gusts. You turn up the correction strength, and slow drifting vanishes. Suddenly, mid-speed vibrations from the drone's own gyro sensors blow up violently.
 
----
+This raises two sharp questions:
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
-
-**What changes:** Framed feedback design around exact conservation laws (S + T = 1 and tradeoff's sensitivity integral) paired with optimal LQR cost balancing and Control Barrier Function (hard safety-brake) safety filters at hard physical boundaries.
-
-**Why that mechanism works:** Respecting S + T = 1 and tradeoff's integral prevents engineers from chasing impossible zero-sensitivity loops that explode at high frequency, while hard safety-brake intercepts unsafe commands with minimal override right before a boundary violation.
-
-**Why this hits a hard limit (Feedback and Delay):** It exposes an inescapable feedback-or-delay limit: every causal linear feedback loop trades low-frequency disturbance rejection against high-frequency noise and sensitivity peaks, and tipping instability strictly raises the integral floor.
+1. Why can no autopilot block wind gusts and sensor static at the exact same speed?
+2. How can you guarantee a robot never crosses a safety wall even if the autopilot asks it to?
 
 ---
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Why It Works
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Integrate ln|S(jw)| over frequency for a stable relative-degree-2 loop and an unstable-pole loop (p=1), and test a reckless nominal controller against a hard safety-brake wall filter; if S+T deviates from 1, the unstable integral falls below pi*p, or hard safety-brake crosses the feasible safety wall, the laws fail.
+### Why can you never block wind and sensor static at the same speed?
+
+A feedback controller reads one combined number: real position plus sensor static. It cannot tell whether a sudden wiggle came from a wind gust or from noisy electronics.
+
+At every vibration speed, two fractions lock together by exact arithmetic: wind fraction leaking through plus sensor static fraction leaking through equals 1.00. Blocking 100% of wind at one speed forces 100% of sensor static at that same speed straight into the motors. Real autopilots work only because wind gusts are slow while sensor static is fast.
+
+### Why does crushing slow errors force a vibration bulge at medium speeds?
+
+Real motors take time to spin up, and sensors arrive after a delay. Because reaction speed is finite, pushing errors below 1× in one speed band forces a compensating bulge above 1× in another band.
+
+Worse, if the craft tips over on its own without active balancing, the upward error bulge is strictly forced to grow even larger than the suppressed area.
+
+### How does a fast safety gate enforce a hard physical wall?
+
+Place a fast safety filter directly before the motors. Measure the remaining distance to the wall at every step. If the requested motor push moves the craft toward the wall too fast for that remaining distance, adjust the command by the smallest amount needed to keep the wall margin above zero.
 
 ---
 
-## Formal Names & Verified Sources
+## Where It Breaks
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Sensitivity & Complementary Sensitivity (S + T = 1)** | exact conservation balancing disturbance rejection against sensor noise blocking |
-| **Bode Sensitivity Integral (Waterbed Effect)** | law forcing error suppression in one band to bulge up elsewhere, worsened by unstable poles |
-| **Control Barrier Function (CBF-QP)** | minimal-override safety filter keeping trajectories inside hard walls |
+No controller tuning can break the sum-to-one rule or erase the mandatory error bulge. Only faster motors, shorter sensor delays, or measuring wind before it hits can widen the budget. Safety gates also fail if motors hit maximum force before braking or if the position sensor itself lies.
 
-- **Original Course Title:** Why Pushing a Feedback Controller Harder Forces Extra Shaking Elsewhere
-- **Pinned Primary Source:** `research/deep-surveys/feedback-control-waterbed-limits.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab07_feedback_control_waterbed_limits.py`
+---
+
+## What Happens When We Run the Numbers
+
+| What Was Tested | Physical Law / Baseline | Measured Result | Plain Takeaway |
+| :--- | :--- | :--- | :--- |
+| **Wind + Static Fractions** | Exact sum equals **1.00** at every speed | Max deviation **3.33 × 10⁻¹⁶** | Exact identity at every speed |
+| **Mandatory Error Bulge** | Stable craft vs. naturally tipping craft (theory **3.142**) | Bulge jumps **0.013** to **3.0811** (peak **2.286**) | Tipping crafts pay a mandatory extra vibration tax |
+| **Hard Safety Gate** | Unfiltered command crosses wall | Wall margin stays **≥ 5.11 × 10⁻⁶** | Zero wall crossings while tracking target |
+
+---
+
+## Tracing the Cause Step by Step
+
+1. *Why do wind leakage and sensor static leakage always add to 1.00?* Both disturbances enter the same feedback reading, so shrinking one fraction automatically raises the other.
+2. *Why did pushing slow errors down create a 2.286 peak bulge at higher speeds?* Finite motor and sensor response time conserves total log-sensitivity area across all speeds.
+3. *Why did a naturally tipping craft jump the error bulge from 0.013 to 3.0811?* Fighting inherent instability adds a fixed extra sensitivity penalty equal to pi times the tipping rate.
+4. *Why did the safety gate hold wall margin at 5.11 × 10⁻⁶ or better?* Checking the distance margin before every motor command clips unsafe pushes before impact.
+5. *What bottom limit does this hit?* Feedback Delay — finite reaction speed creates unbreakable tradeoffs across frequencies.
+
+---
+
+## How to Prove This Explanation Wrong
+
+Measure wind leakage plus static leakage across speeds, and compare total error bulge for a stable craft versus a naturally tipping craft. If the two fractions fail to sum to 1.00, or if a tipping craft avoids the extra bulge without saturating motors, this explanation is wrong.
+
+---
+
+## Source Files
+
+- **Transcript corpus:** `raw-material/youtube/transcripts/control-bootcamp/clean/` (36 lectures) and `raw-material/youtube-extended/transcripts/missing-from-initial-4/clean/` (2 recovered lectures).
+- **Validated lecture briefs:** `analysis/why-ladder/cb-002-linear-systems.md`, `analysis/why-ladder/cb-005-controllability.md`, `analysis/why-ladder/cb-013-pole-placement-pendulum.md`, `analysis/why-ladder/cb-031-sensitivity-complementary-1.md`, `analysis/why-ladder/cb-032-sensitivity-complementary-2.md`, `analysis/why-ladder/cb-035-sensitivity-robustness.md`.
+- **Verification scripts:** `labs/lab07_feedback_control_waterbed_limits.py`, `scripts/disproof_lab/exp_10_bode_waterbed.py`, `scripts/disproof_lab/exp_12_cbf_safety_filter.py`.
+
+> **Paper names (optional reference):** Sensitivity (S) and Complementary Sensitivity (T), Bode Sensitivity Integral (Waterbed Effect), Unstable Poles, Control Barrier Function Quadratic Program (CBF-QP).

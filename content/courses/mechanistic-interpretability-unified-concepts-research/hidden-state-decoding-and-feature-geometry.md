@@ -1,42 +1,41 @@
-# Hidden-State Decoding and Feature Geometry
+# Why Single-Word Readouts Miss Rich and Circular Internal States
 
-> **Core Limit:** Missing or Mixed Information  
-> **Course:** `mechanistic-interpretability-unified-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Missing or Mixed Information · **Course:** `mechanistic-interpretability-unified-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Does Forcing a Middle Layer to Guess One Next Word Hide What the Model Knows?
 
-## Why can forcing a middle state to guess one next word hide rich ideas and circular patterns stored inside?
+When researchers want to see what a language model is thinking at a middle layer, the classic shortcut is to pass that middle list of numbers straight into the final word-picking table. That forces the entire internal state through a single next-word guess.
 
-Checking only the next predicted word is like looking through a tiny peephole. Rich ideas and multi-word facts get squeezed into a single word guess, and ideas arranged in a circle cast a flat shadow that merges opposite points. Letting a model translate the hidden state into full sentences reveals far more, if we test against blind guessing.
+That shortcut throws away most of what the layer is holding. A middle layer often stores multi-word facts, intermediate reasoning steps, or repeating cycles like days of the week and months of the year. Squeezing all of that into one single word—or onto one straight measurement line—either garbles the reading or merges distinct states together.
 
----
+## Why Fixed Word Projections and Straight-Line Readouts Break Down
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Fixed word-table readouts fail for two concrete reasons. First, a single next-word guess has too narrow an output channel to express a multi-word description, a hidden goal, or an intermediate step in a multi-hop question. Second, early and middle layers store their numbers in rotated internal coordinate systems that do not line up with the final word-picking table yet. Because of that rotation, a direct word-table check safely shows *where* an answer starts to appear, not *how strong* the internal signal truly is.
 
-**What changes:** Replaced fixed single-token unembedding readouts (Logit Lens / Tuned Lens) with model-as-decoder contextual patching (Patchscopes, LatentQA, Activation Oracles, PatchLens) and multi-dimensional subspace readouts for circular curved surfaces.
+Straight-line one-dimensional readouts hit a second failure on cyclic concepts. Models often arrange repeating concepts—such as days of the week, months of the year, or clock-like remainder numbers—around a two-dimensional circle inside their middle layers. Projecting a circle onto one straight axis folds opposite points on the ring onto the exact same number, erasing half of the cycle.
 
-**Why that mechanism works:** Using the model itself (or a trained activation decoder) to verbalize patched hidden states expands readout bandwidth from one vocabulary token to full natural-language descriptions, while 2D subspace readouts preserve cyclic angles that 1D linear projections collapse.
+## Why Model-Based Decoding and Two-Dimensional Readouts Recover the Hidden Structure
 
-**Why this hits a hard limit (Missing or Mixed Information):** Hidden-state inspection faces an information limit: projecting high-dimensional intermediate states through a fixed 1D linear axis or single-token vocabulary readout discards multi-token structure, coordinate-frame rotations, and 2D circular geometry.
+This problem is governed by a **Missing or Mixed Information** limit: a narrow one-word projection or one-axis measurement discards multi-word structure, rotated coordinates, and two-dimensional ring geometry.
 
----
+Two changes widen the readout channel:
+1. **Using a full language model as the translator:** Instead of multiplying a middle state by a fixed word table, researchers copy that internal state into a placeholder spot inside a target inspection prompt—or pass it into a dedicated trained translator model—so full nonlinear layers can describe the state in multi-word plain English.
+2. **Reading cyclic concepts with two axes instead of one:** Decoding both horizontal and vertical coordinates on a two-dimensional plane recovers the exact angle around the ring, separating opposite months or days that a one-dimensional straight line collapses together.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Where Natural-Language Translators Stop Working — and How to Disprove a Reading
 
-- **When the answer flips:** If an idea is already lined up as one simple next word, the peephole works; when ideas span many words or sit on a circle, richer translation is needed.
-- **Exact break test:** Patch a random or null vector into the exact same inspection prompt and compare decoder outputs against the real activation: if the decoder still produces confident descriptions from the prompt template alone, the reading is decoder hallucination rather than genuine internal information.
+If a concept is already lined up as a single next word, a fixed word-table readout still tells you which layer brings it forward. Once you switch to a full language-model translator to read rich multi-word states, a new danger enters: the translator has strong language habits of its own. It can produce fluent, confident descriptions driven by the wording of the inspection prompt rather than by the copied internal numbers.
 
----
+**Disproof test:** Copy a random or zeroed-out number list into the exact same inspection prompt and compare the translator's output against the real internal state. If the translator still generates confident, specific descriptions from the prompt wording alone, the reading is translator guesswork rather than real stored information. Every decoded claim also requires a causal edit in the source model to confirm the model actually uses it.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
+| Formal Term | Plain-Language Meaning |
 | :--- | :--- |
-| **Logit Lens / Tuned Lens** | a single-word peephole that projects middle states onto the output vocabulary, optionally after a learned linear alignment |
-| **Patchscopes** | patching a hidden state into a target inspection prompt so the model translates it into multi-word plain language |
-| **LatentQA / Activation Oracles / PatchLens** | trained natural-language decoders and contextual patching checks that answer open questions about hidden states |
-| **2D Circular Feature Manifold** | a ring-shaped arrangement of cyclic concepts whose full angle is lost if squashed into a 1D linear shadow |
+| **Logit Lens / Tuned Lens** | Projecting middle-layer numbers onto the final word table, optionally after a learned linear alignment |
+| **Patchscopes** | Copying a hidden state into a target inspection prompt so a language model translates it into multi-word text |
+| **LatentQA / Activation Oracles / PatchLens** | Trained natural-language decoders and contextual patching checks that answer open questions about hidden states |
+| **2D Circular Feature Manifold** | A ring-shaped arrangement of cyclic concepts whose full angle is lost if squashed onto one straight line |
 
-- **Original Course Title:** Hidden-State Decoding and Feature Geometry
-- **Pinned Primary Source:** `research/deep-surveys/hidden-state-decoding-and-feature-geometry.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab11_hidden_state_decoding_and_feature_geometry.py`
+- **Pinned Source:** `mechanistic-interpretability-unified-concepts-research/research/deep-surveys/hidden-state-decoding-and-feature-geometry.md`
+- **Source SHA-256:** `1821990ed21bfef8a365227ba3c85628ef8a4aea578adaaba5b4ab0cf2efa5d9`

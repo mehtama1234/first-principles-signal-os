@@ -1,42 +1,47 @@
-# Deep Survey 07: IP Routing, Longest-Prefix Match, and the BGP Internet
+# Most-Specific Prefix Rules, Hop Counters, and Payment Borders Steer Global Traffic Without a Central Boss
 
-> **Core Limit:** Hard Physical Boundary Law  
-> **Course:** `stanford-cs144-computer-networking-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Hard Physical Boundary Law · **Course:** `stanford-cs144-computer-networking-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why can thousands of independent networks steer packets across the globe without storing every address or obeying one central boss?
 
-## Why does this matter? How can thousands of separate networks steer packets across the globe without storing every address or obeying one central boss?
+No single router can store a flat list of all $2^{32}$ (over four billion) individual addresses on the internet, and no single authority owns the global network. Instead, the internet is a federation of thousands of independently managed commercial networks—with hyperscaler consolidation concentrating 65% of global traffic among six major companies by 2022.
 
-Each router groups addresses into short prefix rules and always picks the most specific rule that matches, dropping any packet that stays in a loop too long. Between independent networks, border routers share full paths and filter them by who will pay whom. That works until competing business rules hide a shorter path or a broken link sends bad distance rumors.
+To move packets across those hard memory and ownership boundaries, routers split their job into two layers: fast per-packet forwarding using compact prefix rules, and background route exchange governed by who pays whom.
 
----
+## Why Flat Tables, Hop-Free Loops, and Shortest-Path-Only Routing Break
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Three naive routing shortcuts collapse at global scale:
 
-**What changes:** Routers combine hierarchical Longest-Prefix Match (LPM) forwarding and TTL hop limits in the data plane with policy-filtered path-vector advertisements (BGP) across Autonomous Systems in the control plane.
+- **Storing individual addresses or ignoring loop counters:** Flat per-host tables blow past router memory limits. Meanwhile, transient routing disagreements can bounce a packet back and forth between two routers forever unless every packet carries a strict hop counter that drops it at zero.
+- **Sharing only bare distances when links break:** Simple distance-sharing tables settle quickly when everything works (4 rounds on an 8-router graph), yet when a link fails, neighbors only share a bare number without listing which routers are on the path—allowing two neighbors to route through each other while counting upward toward infinity.
+- **Assuming networks always pick the shortest physical path:** Global routing is shaped by money. In a customer-provider relationship, the customer pays the provider for full global reach. A network will never pay one provider to carry a second provider's traffic just because the path is shorter—so global routes routinely skip shorter physical links to respect commercial borders.
 
-**Why that mechanism works:** Aggregating addresses into prefixes lets routers summarize millions of hosts in one rule while still overriding exceptions with longer prefixes, and advertising full AS paths lets each network detect loops and enforce customer-provider-peer export filters locally.
+## Why Longest-Prefix Forwarding, Hop Decrements, and Policy-Filtered Full Paths Fix the Root Limit
 
-**Why this hits a hard limit (Hard Physical Boundary Law):** It addresses the boundary_constraint limit because no router can hold flat routes for all four billion IPv4 addresses and no single authority controls all Autonomous Systems, so every packet and route must respect finite table boundaries, TTL limits, and commercial AS borders.
+This architecture bottoms out in a **hard physical boundary law**: finite router memory tables, strict packet lifetime limits, and independent administrative and commercial borders constrain every forwarding decision.
 
----
+Three coordinated mechanisms make global delivery work within those boundaries:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+- **Most-specific prefix matching plus hop countdown:** Addresses are grouped into leading-bit blocks (such as 8 fixed bits covering $2^{24}$ addresses, or 17 fixed bits covering $2^{15}$ addresses, plus a 0-bit default fallback). On every arriving packet, the router checks all matching rules and picks the one matching the most leading bits—letting one broad rule cover millions of hosts while a longer rule overrides a specific subnetwork. It then subtracts 1 from the packet's hop counter, dropping the packet if it starts at or reaches 0, and hands it to the chosen outgoing link interface without needing to know anything about higher-layer streams or payloads.
+- **Full-path announcements stop loops structurally:** Across network borders, border routers advertise the *entire list of traversed networks* for each address block. Any router immediately spots and rejects a route containing its own network ID, preventing multi-network loops.
+- **Commercial export filters enforce payment borders:** Providers announce customer routes to everyone, but announce provider and free-peering routes only to paying customers. When choosing among valid paths, border routers apply a strict preference ladder: highest local policy preference first, then shortest network-hop count, then neighbor tiebreakers, and finally "hot-potato" handoff to push traffic out of their own network at the nearest exit.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Feed a router overlapping /0, /16, and /24 prefixes plus a packet with TTL=1: if the router picks the shorter /16 rule over /24, forwards the TTL=1 packet instead of dropping it, or if naive distance-vector avoids count-to-infinity on a link cut without split-horizon or full path vectors, this explanation is falsified.
+## Where This Stops Working — and How to Disprove It
 
----
+**Where it stops working:** Policy-first border routing prioritizes business agreements over shortest physical latency, small internal link-weight tweaks can abruptly shift huge traffic volumes under hot-potato routing, and standard border announcements lack built-in cryptographic proof that an announcing network actually owns the address block.
+
+**How to disprove it:** Feed a router overlapping 0-bit, 16-bit, and 24-bit prefix rules plus a packet with a remaining hop count of 1. If the router picks the shorter 16-bit rule over the 24-bit rule, forwards the hop-1 packet instead of dropping it, or if bare distance-only routing avoids counting upward on a broken link without loop suppression or full path lists, this explanation fails.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Longest-Prefix Match (LPM)** | picking the most specific matching address rule out of overlapping prefix entries |
-| **Time-to-Live (TTL)** | the hop counter decremented at each router that kills packets trapped in a loop |
-| **Autonomous System (AS)** | an independently managed network behind its own administrative border |
-| **Border Gateway Protocol (BGP) Path-Vector** | sharing the full list of traversed networks across borders to enforce pay policies and stop loops |
-| **Transit vs. Settlement-Free Peering** | paying a provider for full reachability versus swapping customer routes for free between peers |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| **Longest-Prefix Match (`LPM`) & `CIDR`** | Grouping addresses into leading-bit prefix blocks and picking the most specific matching rule |
+| **Time-to-Live (`TTL`)** | Hop counter decremented by 1 at every router that drops packets trapped in a forwarding loop |
+| **Autonomous System (`AS`) & `BGP` Path-Vector** | Independently managed networks exchanging full `AS` paths to detect loops and apply local policy |
+| **Transit vs. Settlement-Free Peering** | Customer-pays-provider reachability versus free mutual exchange of customer routes between peers |
+| **Bellman-Ford Count-to-Infinity & Split-Horizon** | Scalar distance-vector looping on link failure versus hiding learned paths back to their source |
 
-- **Original Course Title:** Deep Survey 07: IP Routing, Longest-Prefix Match, and the BGP Internet
-- **Pinned Primary Source:** `research/deep-surveys/07-ip-routing-lpm-and-bgp-internet.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `stanford-cs144-computer-networking-concepts-research/research/deep-surveys/07-ip-routing-lpm-and-bgp-internet.md`
+- **Source SHA-256:** `e3473f9bddc6f38ee8489da00b7206c41bd372ad5a22bd7fc1d76023b6e1c3c3`
+- **Inspection Scope:** `complete_source_read`

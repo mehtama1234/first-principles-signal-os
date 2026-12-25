@@ -1,41 +1,50 @@
-# Deep Survey: 4D/5D Distributed Training — DP, FSDP, number grids & Pipeline Parallelism
+# Every Way of Splitting Training Work Hits a Coupled Hardware Wall
 
-> **Core Limit:** Hard Physical Boundary Law  
-> **Course:** `google-deepmind-scaling-book-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Hard Physical Boundary Law · **Course:** `google-deepmind-scaling-book-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why does a cluster layout that ran smoothly on one machine crash out of memory or stall on another?
 
-## Why does a team layout that ran smoothly on one cluster crash out of memory or stall on another?
+Training a large model across hundreds or thousands of chips means balancing four separate ways of splitting the work: splitting training examples across copies of the model, splitting model weights across chips, splitting each layer's inner math across chips, and splitting layers into sequential stages. Each split relieves one physical wall only by pushing closer to another.
 
-Splitting work across desks saves space in each worker's folders, yet adds handoffs between them. Push one way of splitting too far and workers sit idle waiting on messages or run past desk limits. When you balance all splits inside every room limit together, however, the whole floor stays busy.
+Copying a winning split from a blog post onto a cluster with a different total batch size, prompt length, or cable speed routinely causes immediate memory crashes or drops useful chip speed below 25 percent. The layout has to sit inside every physical limit at once.
 
----
+## Pushing Any Single Split Too Far Triggers Memory Crashes or Stalls
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Each of the four splits runs into its own hard ceiling:
 
-**What changes:** Solve the coupled feasibility inequalities across Data, Fully-Sharded Data, number grids, and Pipeline parallelism simultaneously instead of tuning one axis in isolation.
+- **Copying the full model onto every chip:** Works only when the model weights and update tracking state fit in one chip's memory. At roughly 16 bytes per parameter, a 70-billion-parameter model needs about 1.1 trillion bytes—far past a single chip holding 80 to 192 billion bytes.
+- **Splitting weights across chips and fetching them per layer:** Cuts per-chip memory linearly, but forces every chip to pull weights across the wires before each layer. If splitting across too many chips shrinks each chip's local batch of words below the wire-speed balance point, every layer stalls waiting for weights to arrive.
+- **Splitting each layer's inner math across chips:** Shrinks activation memory and cuts per-chip batch size, but triggers two cross-chip sums per layer. Past roughly 8 chips on standard switched servers (or 8 to 16 chips on direct-wired grids), layer-by-layer wire traffic exceeds layer math.
+- **Splitting layers into sequential stages:** Moves only small activation handoffs between stages, making it fit slower cross-rack cables. However, while the first and last micro-batches fill and drain the chain, chips sit idle for a bubble share equal to `(stages - 1) / (stages - 1 + micro_batches)`.
 
-**Why that mechanism works:** Sizing FSDP above the per-chip token speed-vs-memory ceiling, capping TP inside fast intra-node links, and giving PP enough micro-batches keeps fast chip memory usage under capacity while preventing any single collective from exceeding layer compute.
+## Solving All Four Boundaries Together Keeps Every Chip Fed
 
-**Why this hits a hard limit (Hard Physical Boundary Law):** It places the training layout inside the feasible operating region defined by memory capacity, global batch size, and link bandwidth boundaries.
+Over 4,100 empirical experiments across up to 512 AI chips confirm there is no single universal split. Instead, engineers solve all four inequalities together:
 
----
+1. **Meet the memory floor first.** Ensure the product of weight splits, layer-math splits, and sequential stages brings per-chip weights plus activations safely under fast chip memory capacity.
+2. **Keep high-frequency splits inside fast links.** Keep per-layer math splits strictly inside the fast local server domain (at most 8 chips on standard 8-chip servers), and cap weight-splitting so each chip's local batch of words stays above the wire-transfer balance point.
+3. **Use outer links for low-frequency handoffs.** Place sequential layer stages or pure data copies across slower cross-server links, and supply far more micro-batches than stages (or use bidirectional stage schedules) to shrink startup and drain bubbles. For example, a 671-billion-parameter split-expert model trained across 2,048 chips used zero per-layer math splitting, combining 16 bidirectional pipeline stages, 64-way expert splitting capped at 4 servers per word, and data splitting to stay inside every wire boundary at once.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+This directly obeys a **Hard Physical Boundary Law**: memory capacity, global batch size, wire speed, and stage count form a tight feasible zone where violating any single inequality stalls the entire cluster.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** If doubling FSDP splits across chips past the point where per-chip tokens drop below the hardware communication critical batch size maintains constant step-time scaling with no drop in MFU, then the coupled speed-vs-memory ceiling boundary is not binding.
+## Where This Stops Working — and How to Disprove It
 
----
+Global batch size cannot be raised without limit just to keep weight-splitting fed, because past the statistical batch limit, larger batches waste total training math per unit of learning progress. If the allowed global batch size is too small for the total chip count, no static layout can keep every chip math-bound at once. Analytical bounds also do not capture slow outlier chips, network congestion jitter, or uneven expert loads.
+
+**Disproof test:** Double the number of chips sharing split weights past the point where each chip's local word count drops below the wire-speed balance point. If step-time scaling stays flat with no drop in useful math rate, then the coupled wire-speed boundary is not binding.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **FSDP Critical Batch Size** | the minimum tokens per desk needed to hide folder handoffs |
-| **Pipeline Bubble Fraction** | the share of time desks sit idle while the first and last orders drain |
-| **5D Parallelism Feasible Region** | the narrow zone where memory, handoff speed, and batch limits all hold at once |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| Pure Data Parallelism (DP) | Copying full weights onto every chip and averaging gradients once per step |
+| Fully-Sharded Data Parallelism (FSDP / ZeRO-3) | Splitting weights and optimizer state across chips, fetching weights per layer via `AllGather` |
+| FSDP Critical Batch Size | Minimum per-chip tokens ($B_{\text{local}} \ge \frac{C_{\text{peak}}}{W_{\text{ICI}}} \cdot \text{bytes/weight}$) needed to hide weight fetches |
+| Tensor Parallelism (TP / Megatron) | Splitting hidden layer dimensions across fast intra-node links ($Y \le 8$ on Hopper) |
+| Pipeline Parallelism (PP) & Bubble Fraction | Splitting layers into $P$ stages with idle bubble $\frac{P - 1}{P - 1 + M}$ across $M$ micro-batches (shrunk by DualPipe) |
+| 4D/5D Parallelism Feasible Polytope | The coupled memory, batch-size, bandwidth, and bubble inequalities across DP, FSDP, TP, PP, and EP |
 
-- **Original Course Title:** Deep Survey: 4D/5D Distributed Training — DP, FSDP, Tensor & Pipeline Parallelism
-- **Pinned Primary Source:** `research/deep-surveys/distributed-training-parallelism-tradeoffs.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `research/deep-surveys/distributed-training-parallelism-tradeoffs.md`
+- **Source SHA-256:** `af2bbb522f19275f527572fdab0d5bf8455fa4980062770c83c8890398a3c45b`
+- **Inspection Scope:** `complete_source_read`
 - **Verification Lab:** `labs/lab05_distributed_training_parallelism_tradeoffs.py`

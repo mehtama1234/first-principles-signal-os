@@ -1,41 +1,46 @@
-# AI chips speed-vs-memory ceiling, Distributed State splitting across chips & split-pool prompt-reading-word-by-word writing Serving
+# Splitting Chip State and Separating Reading from Writing Cuts Hardware Stalls
 
-> **Core Limit:** Waiting and Moving Data  
-> **Course:** `d2l-dive-into-deep-learning-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Waiting and Moving Data · **Course:** `d2l-dive-into-deep-learning-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Does Treating Chip Speed as One Fungible Pool Stall Both Training and Serving?
 
-## Why does putting long prompt reading and word-by-word reply writing on the same chip stall everyone's replies unless you split them onto separate pools?
+Peak chip math speed rarely tells you how fast an AI system actually runs. What governs real speed is how many math steps the chip completes for every byte hauled across memory wires and network cables.
 
-Reading a long prompt is heavy batch prep, while writing one word at a time is quick plating that waits on memory fetches. Sharing one kitchen lets a big prep order freeze the entire plating queue. Splitting prep and plating onto separate rooms speeds up service, provided the handoff between rooms stays fast.
+In training, duplicating full copies of weights, gradients, and update tables across every chip wastes scarce chip memory and blocks larger models. In live serving, mixing heavy prompt-reading jobs with word-by-word writing jobs on the same chips causes incoming prompts to freeze every active writer. Splitting training states cleanly across chips and placing prompt reading and word writing onto separate chip pools directly removes those movement and queueing stalls.
 
----
+## Why Unfused Operations, Duplicated Training States, and Shared Serving Pools Waste Silicon
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Modern AI workloads run into three distinct data-movement walls:
 
-**What changes:** split-pool serving (DistServe) places compute-bound prompt-reading and memory-bandwidth-bound word-by-word writing on separate AI chips pools with phase-specific parallelism, while training splits across chips weight-update states across AI chips.
+1. **Unfused chip steps:** Running simple element-by-element math as separate steps reads and writes full number tables to slow main chip memory on every tiny step. Worse, on newer chips like B200, raw matrix-multiply speed doubled faster than on-chip memory bandwidth and special exponential circuits, turning non-multiply stalls into major bottlenecks.
+2. **Duplicated training memory:** Standard data-parallel training keeps a full copy of model weights, gradients, and update-rule tables on every chip, multiplying memory waste by the number of chips in the cluster.
+3. **Cross-stage serving interference:** Live serving splits into two opposite hardware regimes. Reading an entire prompt in parallel does heavy matrix math and sets the first-word wait time. Writing one word at a time per user does tiny vector math while waiting on memory wires, setting the between-word pace. Sharing one chip pool lets every incoming long prompt freeze active writers and locks both stages into the exact same chip-splitting layout.
 
-**Why that mechanism works:** Separating prompt-reading from word-by-word writing stops long-prompt compute bursts from stalling memory-bound word-by-word writing batches, lets each pool pick its own parallelism plan for time to first word or time per word targets, and keeps fast chip memory utilization high without phase interference.
+## Why Fused On-Chip Steps, Partitioned Training State, and Separate Serving Pools Lift Real Output
 
-**Why this hits a hard limit (Waiting and Moving Data):** It removes the cross-phase queueing and memory-movement bottleneck, letting DistServe handle up to 7.4x more requests or 12.6x tighter speed targets (>90% compliant, arXiv:2401.09670).
+Three coordinated system changes directly attack the **Waiting and Moving Data** wall:
 
----
+1. **Fuse operations inside fast on-chip memory:** Combining adjacent steps into fused on-chip routines keeps intermediate numbers next to the math units instead of bouncing them to main chip memory, while co-designing chip routines for newer hardware minimizes stalls on slower special-function units.
+2. **Partition training state across chips:** Instead of duplicating weights, gradients, and update tables on every chip, partitioning those three tables evenly across $N$ chips cuts per-chip memory by up to $N\times$. Overlapping cross-chip gather and scatter steps with forward and backward math hides the network traffic behind active computation.
+3. **Split prompt reading and word writing onto separate pools:** Assigning prompt reading and word writing to dedicated chip pools lets each pool pick its own chip-splitting layout for its exact time target—eliminating cross-stage freezes while placing matching layers close together so saved word states move over fast links. In verified OSDI benchmarks, splitting the two pools served up to **7.4× more requests** or met **12.6× tighter speed targets** while keeping **over 90% of requests** within latency limits.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Where Partitioning and Pool Splitting Stop Working — and How to Disprove It
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Simulate mixed prompt-reading and word-by-word writing traffic under joint time to first word and time per word speed targets, comparing shared on the same chips batching against split-pool pools with explicit saved-memory handoff time; if splitting into separate pools did not cut tail time per word stalls and lift speed targets-compliant on-time completed work when saved-memory handoff is faster than shared on the same chips interference, this mechanism would be falsified.
+Separating states and pools trades local stalls for cross-chip data transfer, which sets a clear boundary:
 
----
+- **Slow cross-chip links:** If sending saved word states between reading chips and writing chips—or gathering partitioned training weights across nodes—takes longer than the local stalls it removes, splitting adds delay instead of cutting it.
+- **Very short prompts:** When incoming prompts are tiny, reading a prompt barely pauses active writers, so separate pools pay transfer overhead without removing meaningful freezes.
+
+**How to disprove this explanation:** Simulate mixed prompt-reading and word-writing traffic under strict first-word and between-word targets, comparing shared chips against split pools while counting exact state-transfer time. If separating math-heavy reading from memory-wire-heavy writing does *not* cut tail between-word stalls and raise on-time completed work when transfer time is shorter than shared-chip freezes, the waiting-and-movement explanation is wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
+| Formal Technical Term | Plain-Language Meaning |
 | :--- | :--- |
-| **Roofline Arithmetic Intensity** | how much math happens per byte hauled between memory and compute cores |
-| **Prefill-Decode Disaggregation (DistServe)** | splitting heavy prompt prep and word-by-word plating onto separate AI chips pools |
-| **TTFT / TPOT SLO Goodput** | rate of user requests meeting both first-word wait and steady typing-speed promises |
-| **ZeRO / FSDP State Sharding** | splitting training weights and weight-update tables across AI chips instead of duplicating them |
+| **Roofline Model & Kernel Fusion (`arXiv:2603.05451`)** | Comparing FLOPs per byte moved against peak compute and HBM bandwidth; fusing ops in SRAM to hide asymmetric B200 scaling. |
+| **ZeRO / FSDP State Sharding** | Partitioning optimizer moments, gradients, and weights across $N$ GPUs and overlapping all-gather / reduce-scatter with compute. |
+| **Prefill vs. Decode Phase Conflict** | Compute-bound parallel prompt reading (TTFT) colliding with memory-bandwidth-bound single-token generation (TPOT). |
+| **DistServe Disaggregated Serving (`arXiv:2401.09670`)** | Separate prefill and decode GPU pools with phase-specific parallelism serving up to 7.4× more requests or 12.6× tighter SLOs (>90% compliant). |
 
-- **Original Course Title:** GPU Roofline, Distributed State Sharding & Disaggregated Prefill-Decode Serving
-- **Pinned Primary Source:** `research/deep-surveys/hardware-roofline-sharding-and-disaggregated-serving.md` (`sha256: pinned-in-course...`)
+- **Pinned Source:** `d2l-dive-into-deep-learning-concepts-research/research/deep-surveys/hardware-roofline-sharding-and-disaggregated-serving.md`
+- **Source SHA-256:** `b1e7ebf3c1c07715dc276a679b40a4a2a1fea1b15de68ec0356acf096fa451ae`

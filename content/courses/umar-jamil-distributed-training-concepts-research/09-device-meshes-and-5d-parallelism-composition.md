@@ -1,41 +1,53 @@
-# Deep Survey 09: Combining All Five Splitting Methods on One AI chips Cluster
+# Why Combining Five Parallel Splitting Rules on One Cluster Fails Unless Every Axis Divides Cleanly and Matches Cable Speed
 
-> **Core Limit:** Hard Physical Boundary Law  
-> **Course:** `umar-jamil-distributed-training-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Hard Physical Boundary Law · **Course:** `umar-jamil-distributed-training-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Must Five Simultaneous Model-Splitting Directions Obey Strict Whole-Number Divisibility and Cable Ordering on One Chip Grid?
 
-## Why does this matter? How can a team of workers split a huge job along five different directions at once without leaving anyone idle or mismatching their shared notes?
+Frontier training runs split work along five directions at the exact same time: layers across stages, copies across data groups, weights across memory groups, long documents across sequence chunks, and single matrix multiplies across width slices—plus specialist routing across expert groups. Every splitting count must multiply cleanly to the exact total number of chips, every sequence length and head count must divide with zero remainder, and high-frequency splits must sit on fast internal server wires rather than slow inter-server cables. Violate even one boundary rule and the run either crashes on startup or slows down by five to ten times.
 
-You arrange all workers on a single grid so each direction uses the right speed of wire. Fast local links carry heavy slice chatter, while slow outer links carry rare summary notes. This works only if every worker count and task size divides cleanly to match the grid.
+## Why Treating Each Splitting Method Separately Breaks Down
 
----
+Studying layer-splitting, weight-splitting, document-splitting, width-splitting, and expert-splitting in isolation hides how tightly they constrain one another on real hardware. Four exact divisibility walls govern every run:
+1. **Total chip product:** The five dense splitting counts must multiply exactly to total cluster size (`dp_replicate * dp_shard * cp * tp * pp == world_size`). For example, on 64 chips: `2 * 2 * 2 * 4 * 2 = 64`.
+2. **Document-length divisibility:** Sequence length must divide evenly by `tp * cp * 2`. With `tp = 4` and `cp = 2`, every document length must be a multiple of `16`, because sequence-sliced norms split by `tp` and load-balanced causal document splitting divides each sequence into `2 * cp` chunks. Feeding a length of 24 leaves ragged leftovers and fails immediately.
+3. **Comparison-head divisibility:** Total comparison heads must divide evenly by `tp` so every chip holds an equal whole number of heads.
+4. **Expert-borrowing conservation:** Sparse specialist layers borrow chips from the weight-split, document-split, and width-split axes while preserving the exact product `dp_shard * cp * tp == efsdp * ep * etp` (`2 * 2 * 4 = 16`). If expert width-splitting matches dense width-splitting (`4`), then 2-way expert splitting leaves 2-way expert weight splitting (`2 * 2 * 4 = 16`); if expert width-splitting is disabled (`1`), 16-way expert splitting leaves 1-way expert weight splitting (`1 * 16 * 1 = 16`).
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Hardware topology adds an equally rigid rule: width-splitting fires synchronous network sums inside every single layer, so placing it across slow inter-server cables instead of fast internal server wires causes a five-to-ten-times slowdown.
 
-**What changes:** ParallelDims builds one flat world grid and unflatten-maps it into four synchronized multi-dimensional DeviceMesh views (dataloading, loss, dense, and sparse) with strict divisibility checks.
+## Why One Synchronized Multi-View Chip Grid Applied in Strict Order Fixes the Root Limit
 
-**Why that mechanism works:** Each collective operation stays on its own non-overlapping axis, placing heavy number grids-slice traffic on fast intra-node links and rare gradient or stage handoffs on slower inter-node links while sharing ranks safely.
+The reference framework solves this by building one flat list of all chips and reshaping it into synchronized coordinate views rather than disconnected worker lists:
+- **Data-loading view:** Groups chips working on the same document slice so they read the exact same text batch, while a paired loss view sums valid word-pieces globally.
+- **Dense-layer view:** Merges the weight-split and document-split axes so dense layers split weights across both (`2 * 2 = 4` ways in the 64-chip example) while keeping width-splitting on the innermost fast-wire axis.
+- **Sparse-expert view:** Re-maps the exact same 64 chips so specialist layers trade width-split and document-split chips for extra expert chips without changing global alignment.
 
-**Why this hits a hard limit (Hard Physical Boundary Law):** Removes the boundary constraint where mismatched group sizes, ragged sequence splits, or cross-node number grids collectives stall or crash multi-AI chips runs.
+Applying these splits also requires a strict four-step sequence:
+1. Apply width and sequence splitting on the innermost fast-wire group, leaving shared compact projections unsplit.
+2. Apply specialist expert splitting on the sparse view.
+3. Wrap each block with selective memory recomputation and per-block compilation (allowing dynamic routing counts on expert blocks).
+4. Apply weight splitting last—over the dense group for standard layers, and over the expert weight group for routed specialists (automatically switching from splitting along expert count to splitting along hidden width whenever the group exceeds local experts, so no chip gets an empty slice, and disabling post-forward weight release whenever layer pipelining is active).
 
----
+This bottoms out in a **Hard Physical Boundary Law**: exact integer divisibility across cluster size, head counts, sequence chunks, and expert borrowing—combined with fast-inner versus slow-outer cable placement—forms a rigid structural boundary that every multi-axis training run must satisfy.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Where This Stops Working — and How to Disprove It
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** If placing number grids parallelism across slow inter-node links or using a sequence length not divisible by tp * 2 * cp ran at the same speed without shape or collective errors, topology alignment and divisibility boundaries would not matter.
+This grid layout breaks whenever cluster size, head count, or sequence length violates exact divisibility, or when expert weight-splitting exceeds local expert count without switching its slicing dimension to avoid empty chips.
 
----
+To disprove this explanation, take a 64-chip grid (`pp = 2, dp_replicate = 2, dp_shard = 2, cp = 2, tp = 4`) and test (1) a sequence length not divisible by `tp * cp * 2 = 16` (such as 24), and (2) both expert-borrowing layouts (`etp = 4, ep = 2 -> efsdp = 2` and `etp = 1, ep = 16 -> efsdp = 1`). If sequence length 24 runs cleanly without a divisibility error, or if `efsdp * ep * etp` fails to match `dp_shard * cp * tp = 16`, this boundary explanation is false.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **DeviceMesh (ParallelDims)** | The coordinate grid mapping physical ranks onto non-overlapping parallelism axes. |
-| **5D Parallelism (PP, DP_replicate, DP_shard/FSDP, CP, TP + EP/ETP)** | Splitting layers, batches, weights, sequences, and experts simultaneously along five axes. |
-| **seq_len_divisor (tp * 2 * cp)** | The exact match requirement preventing ragged token slices across sequence and context parallel ranks. |
+| Formal Term | Plain-Language Meaning |
+|---|---|
+| `DeviceMesh` (`ParallelDims`) | Reshaping one flat world GPU list into synchronized `dataloading_mesh`, `dense_mesh`, and `sparse_mesh` coordinate views |
+| 5D Parallelism (`pp`, `dp_replicate`, `dp_shard`, `cp`, `tp`) | Splitting layers, data copies, sharded weights, sequence chunks, and intra-layer matrices simultaneously |
+| `seq_len_divisor` (`tp * cp * 2`) | Exact sequence-length divisibility rule preventing ragged slices across Sequence Parallelism and load-balanced Context Parallelism |
+| Expert Borrowing Invariant (`dp_shard * cp * tp == efsdp * ep * etp`) | Re-indexing dense ranks into sparse expert meshes without changing total GPU count or breaking alignment |
+| `Shard(0)` -> `Shard(1)` Fallback | Switching FSDP sharding of `GroupedExperts` from expert axis to hidden axis when `efsdp_degree > num_local_experts` |
 
-- **Original Course Title:** Deep Survey 09: Combining All Five Splitting Methods on One GPU Cluster (Device Meshes)
-- **Pinned Primary Source:** `raw-material/torchfeather/torchfeather/distributed/parallel_dims.py` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab09_device_meshes_and_5d_parallelism_composition.py`
+- **Verified Upstream Survey:** `umar-jamil-distributed-training-concepts-research/research/deep-surveys/09-device-meshes-and-5d-parallelism-composition.md`
+- **Pinned Source:** `raw-material/torchfeather/torchfeather/distributed/parallel_dims.py` (SHA-256: `a8b0e849fd9c669ee2640f13d6f2c4407001d953b5bd5c8f5442b55f13ef4764`)
+- **Upstream MML Packet:** `umar-jamil-distributed-training-concepts-research/mml/09-device-meshes-and-5d-parallelism-composition.json`
+- **Evidence Boundary:** `parallel_dims.py`, `parallelize.py`, and `model_parallel.py` establish exact mesh construction, borrowing invariants, and divisibility checks; live NVLink vs. InfiniBand wall-clock speeds require a physical multi-node cluster.

@@ -1,41 +1,54 @@
-# The Tacit Knowledge Problem and Hybrid AI + Classical Tools
+# Why Learned System Tuners Need Fixed Classical Guards Around Them
 
-> **Core Limit:** Missing or Mixed Information  
-> **Course:** `ai-for-systems-unified-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Missing or Mixed Information · **Course:** `ai-for-systems-unified-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why does an automated system tuner break hidden delay limits during sudden traffic bursts?
 
-## Why does an AI tuner for computer systems break hidden delay limits during sudden traffic bursts? Why does this stop only when older, fixed safety rules cap its choices?
+Live computer systems obey dozens of hard safety rules that nobody wrote down in public code or textbooks. Chips quietly slow down at undocumented heat points. Server queues hit sudden cliffs when too many tasks wait on one shared lock. Data centers enforce strict response-time ceilings on the slowest 1% of user requests.
 
-Live computer systems depend on unwritten safety limits. These limits never appear in the public data a tuning program learns from. During calm traffic, the program trims the spare margin to push speed higher. Then a sudden burst arrives and the system breaks. A fixed guard checks each choice the program makes. It can cap unsafe moves before they run. If engineers forget to write a limit into the guard, that limit stays unprotected.
+An all-in-one AI tuner trained only on public data and calm traffic logs does not know where those hidden cliffs sit. During calm hours it trims spare capacity to push work per second higher, then drives straight over the cliff when a burst arrives. Keeping live systems fast and safe requires pairing AI proposals with fixed classical guards that cap unsafe moves before they run.
 
----
+## Why Unchecked AI Tuners Drive Over Hidden Cliffs
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Queueing math explains why trimming spare capacity looks safe right up until it fails. As incoming request rates climb closer to a server's maximum handling rate, waiting times do not rise gently—they shoot upward steeply as spare capacity shrinks toward zero.
 
-**What changes:** Teams put fixed classical safety rules around AI-proposed changes to settings and batching. Batching means grouping requests to handle them together. Classical rules here include rate limiters, admission guards, and formal checkers. A rate limiter caps how many requests enter per second. An admission guard turns away work when the system is too full. A formal checker proves that a setting obeys written rules. The AI no longer controls live settings directly from end to end.
+Under calm traffic, an unchecked AI tuner raises batch sizes or cuts safety buffers to squeeze out extra completed requests per second. On quiet days, every metric looks great.
 
-**Why that mechanism works:** The fixed guards move every AI proposal back inside hard limits before it runs. The limits cover response time, queue depth, and capacity. So unwritten site limits are not broken during traffic bursts. During calm periods, the AI's extra throughput stays in place. Throughput means work done per second.
+Then a sudden traffic burst arrives. Because the tuner never saw the site's unwritten spare-capacity rule in its training data, it keeps running tight settings. Waiting lines explode past the promised response-time limit all at once. Across software scheduling, code compilers, and chip design, a cross-stack survey found this same obstacle everywhere: critical operating limits live in unwritten site habits and hardware quirks missing from training data.
 
-**Why this hits a hard limit (Missing or Mixed Information):** AI models do not know operating limits that are missing from their training data. Explicit runtime rules supply that missing information. They do it before any unsafe action runs.
+## Why Wrapping AI Proposals in Classical Guards Fixes the Root Limit
 
----
+The root limit here is **Missing or Mixed Information** (`information`): a model cannot obey physical or operational boundaries absent from its training data and live inputs.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+Splitting control into two layers supplies that missing information right before any action runs:
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Compare a pure full AI tuner with a hybrid tuner that adds a classical guard. Run both through calm traffic and through bursts. Train the pure tuner without any explicit safety limits. If it has zero tail-latency or capacity violations across all bursts, and matches the hybrid's throughput, classical guards are not needed. Tail latency means the slowest response times.
+1. **AI proposal layer:** The learned tuner inspects live measurements and proposes aggressive settings, schedules, or code rewrites across many knobs at once, finding gains that cautious fixed rules leave behind.
+2. **Classical guard layer:** A fixed rule-based checker tests every proposal against explicit hard bounds. If the proposal sits inside the safe region, it runs unchanged. If it crosses a limit, the guard pulls it back to the closest safe setting and logs the cap.
 
----
+This hybrid pattern works across every layer of computing:
+
+- **Live servers:** AI proposes request placement or batch sizes while fixed rate limiters, circuit breakers, and admission guards enforce queue depth and response-time ceilings.
+- **Compilers:** AI proposes code rewrites while fixed checks verify the rewritten program still computes identical answers.
+- **Chip blueprints:** AI proposes layouts while classical design-rule checks, signal-timing checks, and formal checkers enforce manufacturing and clock-speed rules.
+
+Unlike a cautious fixed rule that wastes calm-day speed, or an unchecked AI that breaks during bursts, the hybrid keeps calm-day gains while holding safety breaks to zero for every guarded rule.
+
+## Where This Stops Working — and How to Disprove It
+
+**Answer-changing condition:** A classical guard can only protect limits that engineers actually wrote into it. Any unwritten failure mode—such as an unmodeled power cap or a hidden interaction between two locks—remains completely unprotected until someone encodes that rule in the guard.
+
+**How to disprove this explanation:** Train a pure all-in-one AI tuner with no explicit safety guards and run it alongside a guarded hybrid tuner across both calm traffic and unseen adversarial traffic bursts. If the unguarded AI tuner causes zero response-time or capacity violations across every burst while matching the hybrid's completed work per second, then classical guards are unnecessary in that setting.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Tacit Knowledge Problem** | unwritten know-how about systems, and site-specific failure points, that are missing from training data |
-| **Hybrid AI + Classical Tools** | pairing an AI proposer with a fixed classical guard that caps unsafe choices |
-| **Safe-Set Projection** | moving an out-of-bounds AI choice back to the nearest setting known to be safe, before it runs |
-| **Tail-Latency SLO Bound** | a hard upper limit on the slowest response times during a burst; speed targets stands for service-level objective, a target the team sets |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| Tacit Knowledge Problem | Unwritten site-specific operating rules, hardware errata, and failure cliffs missing from public training data (`arXiv:2602.15241`) |
+| Hybrid AI + Classical Tools | Pairing an AI proposer with fixed deterministic checkers (rate limiters, static analyzers, EDA sign-off tools) |
+| Safe-Set Projection | Moving an out-of-bounds AI proposal to the nearest verified safe setting before execution |
+| Tail-Latency SLO Bound | A hard upper limit on the slowest responses (such as p99 latency) promised under a service-level objective |
+| EDA Checks (DRC, STA, Formal Equivalence) | Classical chip-design checks verifying manufacturability, signal timing, and functional sameness |
 
-- **Original Course Title:** The Tacit Knowledge Problem and Hybrid AI + Classical Tools
-- **Pinned Primary Source:** `research/deep-surveys/tacit-knowledge-and-hybrid-classical-tools.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `research/deep-surveys/tacit-knowledge-and-hybrid-classical-tools.md`
+- **Source SHA-256:** `670a5245d8abc931d5f79713a4ab591b1cff45507a67409cb33d99caea2b5a1e`
+- **Citations:** `arXiv:2602.15241` (Harvard, Feb 2026), Partha Ranganathan `#AI4Systems` Day 23 commentary (`raw-material/uploaded/Screenshot_20261223_115501_LinkedIn.jpg`), `arXiv:2512.14806` (UC Berkeley, Dec 2025).

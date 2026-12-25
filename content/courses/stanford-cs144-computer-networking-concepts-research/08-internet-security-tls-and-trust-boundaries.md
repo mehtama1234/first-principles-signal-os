@@ -1,42 +1,48 @@
-# Deep Survey 08: Internet Security, TLS, and Trust Boundaries
+# Unbroken Encryption Still Fails When Trusted Identity Vouchers or Open Route Signs Can Be Forged
 
-> **Core Limit:** Wrong Score vs. Real Goal  
-> **Course:** `stanford-cs144-computer-networking-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Wrong Score vs. Real Goal · **Course:** `stanford-cs144-computer-networking-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why can a locked web session or global internet route still be hijacked even when the math of encryption is unbroken?
 
-## Why can an encrypted web session or global route still be hijacked even when the math of encryption is unbroken?
+Ordinary packet checksums catch accidental wire glitches, yet provide zero defense against an active attacker sitting on the network path: anyone can alter a packet and recompute a matching checksum. Stopping intentional tampering requires a shared secret session key that lets only the real sender and receiver compute an unforgeable authentication tag.
 
-A lock protects your message only when you share a secret key with the real receiver, not an imposter. Because you cannot meet every website in person, you trust outside voucher issuers and open route signs. If any trusted issuer signs a fake voucher or a rogue network announces a shorter detour, an attacker can intercept traffic without breaking the lock.
+Yet sharing a secret key only protects you if you actually establish it with the real destination, not an imposter. Because you cannot meet every website in person, internet security delegates identity and routing checks to outside proxies: roughly 173 root certificate issuers trusted by browsers, browser warning rules, unauthenticated global route announcements, and vendor auto-updaters. Whenever any trusted proxy is compromised—or has commercial incentives that diverge from strict user protection—attackers intercept traffic without ever breaking the encryption math.
 
----
+## Why Bloated Protocols, Weak Certificate Trust, and Unchecked Route Announcements Break
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Real-world internet breaches expose four structural proxy failures:
 
-**What changes:** Internet security layers authenticated encryption (MAC/AEAD with shared session keys) and CA-signed certificates (TLS) over unauthenticated IP/BGP routing, while operational defenses add RPKI route origin validation and minimal-surface protocols like Mosh.
+- **Anyone of 173 trusted issuers can forge any site:** Stealing a server's public certificate does nothing because it is public; stealing a server's private key lets an attacker impersonate the site and decrypt traffic (and deleting only the session key without replacing the server's key pair fails to stop them). Worse, stealing the private key of *any single one* of roughly 173 trusted root certificate authorities lets an attacker mint a valid fake certificate for *any* website on earth. And even when sites try to pin their keys, browsers silently allow locally installed corporate root certificates to inspect traffic without a persistent warning—because breaking corporate firewalls costs browser market share.
+- **Protocol bloat causes logic bugs far more often than memory bugs:** Out of 17 major transport-security and remote-login vulnerabilities audited over several years, only 3 would have been stopped by memory-safe programming languages; the rest were verification logic flaws driven by committee feature bloat.
+- **Unauthenticated global route announcements divert traffic before encryption even starts:** Any network can announce a more-specific address block without proving ownership. In April 2018, an external network announced a more-specific 24-bit block overriding a cloud provider's 23-bit block hosting name servers for a cryptocurrency wallet site; routers dutifully followed longest-prefix matching, diverted users to a fake endpoint, and attackers stole \$17 million.
+- **Unverified key deletion and unpatched cheap devices:** Clients have no cryptographic proof that a server truly deleted old session keys for forward secrecy, silent vendor auto-updates make the vendor itself an attack surface, and unpatched \$10 connected devices that encrypt straight to their makers block owners from auditing or firewalling their own networks.
 
-**Why that mechanism works:** A shared secret key prevents an on-path attacker from forging valid MAC tags (unlike plain checksums that anyone can recompute), and cryptographic origin validation rejects unauthorized more-specific BGP prefix announcements before routers divert traffic.
+## Why Keyed Authentication, Cryptographic Route Origin Checks, and Minimal Attack Surfaces Fix the Root Limit
 
-**Why this hits a hard limit (Wrong Score vs. Real Goal):** It exposes the incentive_or_proxy_gap limit because users delegate identity and routing trust to proxies—173 root CAs, browser warning UIs, unauthenticated BGP neighbors, and vendor auto-updaters—whose commercial incentives often diverge from strict user security.
+These breaches bottom out in a **wrong score versus real goal** limit: padlock icons, unauthenticated route announcements, and broad root-authority lists act as weak proxies whose commercial or operational incentives do not match strict user security.
 
----
+Closing the gap requires authenticating both the route and the channel while shrinking delegated trust:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+- **Use keyed authenticated encryption and rotate compromised keys:** Replace unkeyed checksums with shared-secret authenticated encryption so on-path tampering fails verification immediately, and rotate compromised server key pairs to protect future sessions.
+- **Validate route origin cryptographically:** Check border route announcements against cryptographic origin authorizations so routers reject an unauthorized 24-bit hijack overriding a legitimate 23-bit allocation.
+- **Strip unnecessary protocol complexity and trust proxies:** Minimal designs (such as a compact remote shell using only a single authenticated cipher without negotiation bloat, public-key ceremony, replay caches, or root privileges) and delegated logins that avoid storing user passwords cut out entire classes of verification bugs.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Simulate an on-path attacker against plaintext checksums vs. AEAD-authenticated TLS and against unauthenticated BGP vs. RPKI ROA filtering: if checksums blocked tampering, or if a compromised CA failed to impersonate a site, or if unvalidated BGP blocked a more-specific /24 hijack, this explanation would be falsified.
+## Where This Stops Working — and How to Disprove It
 
----
+**Where it stops working:** Even strong transport encryption cannot protect users when a trusted root issuer or local corporate middlebox is compromised, when unvalidated global routing hijacks unencrypted name lookups, or when bloated handshake logic contains a verification bug.
+
+**How to disprove it:** Simulate an active on-path attacker against (a) unkeyed checksums versus shared-secret authenticated encryption, and (b) unvalidated border routing versus cryptographic origin filtering during a more-specific 24-bit hijack. If unkeyed checksums blocked tampering, if a compromised root issuer failed to impersonate a site, or if unvalidated routing blocked the 24-bit hijack, this explanation would be proved wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **MAC / AEAD Cipher** | a keyed lock that binds integrity to a shared secret so attackers cannot forge tags |
-| **Certification Authority (CA)** | one of roughly 173 outside voucher issuers that browsers trust to vouch for site keys |
-| **Forward Secrecy (PFS)** | deleting old session keys after time u so stealing a later key cannot enable past messages |
-| **BGP Prefix Hijack & RPKI ROA** | diverting traffic with a fake more-specific detour versus checking cryptographic route ownership |
-| **Trust Boundary / Attack Surface** | every middleman, feature, or silent updater whose failure can bypass the user's lock |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| **`MAC` / `AEAD` Cipher (e.g., `AES-OCB`)** | Keyed authenticated encryption tying integrity to a shared secret so on-path attackers cannot forge tags |
+| **Certification Authority (`CA`) & `TLS`** | One of ~173 outside voucher issuers browsers trust to bind website names to public keys during `TLS` handshakes |
+| **Perfect Forward Secrecy (`PFS`)** | Deleting old session keys so stealing a server's later private key cannot decrypt past recorded traffic |
+| **`BGP` Prefix Hijack & `RPKI` `ROA`** | Diverting traffic via a rogue more-specific `/24` announcement versus checking cryptographic origin ownership |
+| **Trust Boundary & Attack Surface (Mosh vs. `TLS`/`SSH`)** | Every delegated middleman, bloated feature, or silent auto-updater whose failure bypasses the user's lock |
 
-- **Original Course Title:** Deep Survey 08: Internet Security, TLS, and Trust Boundaries
-- **Pinned Primary Source:** `research/deep-surveys/08-internet-security-tls-and-trust-boundaries.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `stanford-cs144-computer-networking-concepts-research/research/deep-surveys/08-internet-security-tls-and-trust-boundaries.md`
+- **Source SHA-256:** `ee7d5e1eef3cb8839b3e91ea2ffcf1cf878e4a01dac119e9c915bc21b8926c8d`
+- **Inspection Scope:** `complete_source_read`

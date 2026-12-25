@@ -75,4 +75,4 @@ Train a mixed predictor and a separated drift-plus-push predictor on forced data
 - **Validated lecture briefs:** `analysis/why-ladder/dmd.md`, `analysis/why-ladder/koopman.md`, `analysis/why-ladder/ddse-007-dmd-examples.md`, `analysis/why-ladder/ddse-013-koopman-representations.md`, `analysis/why-ladder/ddse-017-koopman-observable-subspaces.md`, `analysis/why-ladder/ddse-021-havok-short.md`, `analysis/why-ladder/ddse-022-havok-chaos-examples.md`.
 - **Verification scripts:** `labs/lab05_dmd_koopman_linear_lifting.py`, `scripts/disproof_lab/exp_02_dmdc_control_disambiguation.py`, `scripts/disproof_lab/exp_03_koopman_lifted_linearization.py`.
 
-> **Paper names (optional reference):** Dynamic Mode Decomposition (step-by-step pattern tracking), step-by-step pattern tracking with Control (step-by-step pattern tracking), lifted straight-line reusable mapping rules Theory, lifted straight-line Observable Subspaces, Time-Delay Embedding (HAVOK).
+> **Paper names (optional reference):** Dynamic Mode Decomposition (DMD), DMD with Control (DMDc), Koopman Operator Theory, Koopman Observable Subspaces, Time-Delay Embedding (HAVOK).

@@ -1,43 +1,45 @@
-# Deep Survey: Zero-Overhead eBPF/Stack Profiling, ML Productivity on-time completed work, Determinism & Resilient Serving
+# Why Eighty-Percent Busy AI Chips Still Waste Half Their Useful Fleet Work
 
-> **Core Limit:** Missing or Mixed Information  
-> **Course:** `mlsys-2026-systems-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Missing or Mixed Information · **Course:** `mlsys-2026-systems-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why Can a Data Center Dashboard Report Eighty Percent Busy Chips While Useful Output Lags Far Behind?
 
-## Why can fleet dashboards report high chip activity while real useful output lags, and how do low-overhead tracing, exact math checks, and fault-tolerant serving close the blind spot?
+Large AI clusters are commonly graded by chip utilization—the share of time accelerator circuits are switched on and active. That single number can read `80%` or higher while real completed tokens or valid training steps collapse.
 
-A busy chip is not the same as useful progress. Chips stay busy spinning on wait loops, redoing lost work after one bad card crashes, or stalling on slow data feeds. Without a lightweight trace that sees both host and chip, teams chase fake busyness while silent rounding drift breaks repeatability. This changes when you measure useful output end to end, keep spare fault paths ready, and verify exact math order.
+A busy chip is not automatically doing useful work. Chips burn clock cycles waiting on slow straggler nodes, repeating work lost to a single failed card, stalling behind host data pipelines, or recompiling execution graphs. Without fine-grained visibility across both host servers and accelerator chips, teams optimize fake busyness while real output lags.
 
----
+## Why Raw Utilization Scores, Heavyweight Tracers, and Tight Multi-Chip Coupling Break Down
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Operating thousands of AI chips runs into three intertwined blind spots:
+1. **Deceptive busyness metrics:** Raw duty-cycle scores count wasted retries, wait loops, and recomputed prompt memory right alongside valid completed answers.
+2. **Measurement distortion:** Turning on heavyweight software profilers slows down the exact sub-millisecond serving latencies they are trying to measure, so operators switch them off in production and fly blind.
+3. **Silent math drift and fragile multi-chip splits:** Because computer floating-point addition depends on grouping order, changing which user requests sit together in a dynamic batch subtly changes addition order and causes even zero-randomness word picking to drift. Meanwhile, tightly coupled multi-chip serving halts an entire model replica and wipes its saved prompt memory whenever a single chip fails.
 
-**What changes:** ML Fleet Efficiency replaces hardware utilization with ML Productivity on-time completed work; ProfInfer (eBPF) and XProf give low-overhead full-stack host+device visibility; RaidServe keeps number grids-parallel serving alive across AI chips failures; Hawkeye reproduces AI chips number grids Core arithmetic bit-for-bit on CPUs.
+## Why Useful-Work Accounting, Zero-Drag Tracing, Bit-Exact Replay, and Fault-Tolerant Serving Close the Blind Spot
 
-**Why that mechanism works:** Direct eBPF and OpenXLA tracing exposes hidden host/compiler/straggler stalls without perturbing serving latency, RaidServe avoids full replica halts and KV recomputation on single-AI chips loss, and Hawkeye pins exact rounding and accumulation order.
+This fleet failure hits a **Missing or Mixed Information** limit: operators lack accurate, low-overhead measurements linking host code, chip execution, math rounding order, and actual completed work.
 
-**Why this hits a hard limit (Missing or Mixed Information):** Closes the ability to tell what is happening inside from outside readings blind spot between deceptive hardware busyness and true useful fleet progress, while turning silent AI chips non-determinism and TP fragility into measurable, controllable engineering properties.
+Four systems tools turn those blind spots into measurable, controllable quantities:
+1. **Useful-work fleet accounting:** Replace raw chip busyness with a full-stack measure of completed valid work that explicitly attributes every lost cycle across hardware, model layout, input pipelines, frameworks, compilers, and cluster schedulers.
+2. **Low-overhead host-to-chip tracing:** Attach lightweight operating-system probes across host runtime and chip boundaries without changing application code or disturbing tail latency, paired with unified host-and-accelerator timelines that flag bottlenecks automatically across thousands of chips.
+3. **Bit-exact arithmetic replay:** Characterize a chip's exact rounding direction, tiny-number handling, and matrix-multiply sum order so any chip matrix multiply can be re-executed bit-for-bit identically on a standard processor for verifiable auditing and training-versus-serving alignment.
+4. **Fault-tolerant multi-chip serving:** Keep multi-chip replicas running through irregular chip availability and single-card failures without halting service, redoing all saved prompt memory, or leaving permanent load imbalance.
 
----
+## Where Strict Controls Stop Working — and How to Disprove the Blind-Spot Claim
 
-## Where Does This Stop Working — and How Could You Disprove It?
+Enforcing strict batch-invariant math across every live user request carries a real cost: it gives up dynamic batch-packing throughput. Operators should therefore keep low-overhead tracing and useful-work accounting on across the whole fleet, while turning on strict bit-exact invariance selectively for reinforcement-learning rollouts, regulated audits, and debugging.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** If raw AI chips duty cycle correlated 1-to-1 with useful tokens per dollar across stragglers, faults, and recompilations, and greedy decoding never drifted across batch sizes, ML Productivity on-time completed work, ProfInfer, and Hawkeye would reveal no hidden losses.
-
----
+**Disproof test:** Measure raw chip duty cycle alongside completed valid tokens per dollar across stragglers, recompiles, and single-chip faults, and compare greedy word outputs across varying batch sizes. If raw busyness tracks useful output one-to-one and greedy outputs never drift when batch neighbors change, then useful-work accounting, lightweight tracing, and bit-exact replay add no value.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
+| Formal Term | Plain-Language Meaning |
 | :--- | :--- |
-| **ML Productivity Goodput (ML Fleet Efficiency)** | true useful ML progress after subtracting stragglers, stalls, and fault losses |
-| **eBPF Inference Profiling (ProfInfer)** | lightweight OS-level tracing across host and AI chips boundaries without slowing traffic |
-| **Full-Stack OpenXLA Profiling (XProf)** | unified host and accelerator timeline with automated bottleneck diagnosis |
-| **Bit-Exact GPU-to-CPU Arithmetic Reproduction (Hawkeye)** | measuring exact chip rounding and sum order to replay AI chips math identically on CPUs |
-| **Fault-Tolerant TP Serving (RaidServe)** | keeping multi-AI chips serving alive across a card failure without redoing all KV notes |
+| **ML Productivity Goodput (`ML Fleet Efficiency`)** | True useful completed ML work after subtracting stragglers, stalls, recompiles, and fault losses |
+| **eBPF Inference Profiling (`ProfInfer`)** | Lightweight OS-level tracing across host CPU and GPU boundaries without distorting tail latency |
+| **Full-Stack OpenXLA Profiling (`XProf`)** | Unified host and accelerator timeline with automated bottleneck diagnosis at fleet scale |
+| **Bit-Exact GPU-to-CPU Replay (`Hawkeye`)** | Measuring exact Tensor Core rounding and accumulation order to replay GPU math bit-for-bit on CPUs |
+| **Fault-Tolerant Tensor-Parallel Serving (`RaidServe`)** | Keeping tensor-parallel serving alive across single-GPU failures without full KV-cache recomputation |
 
-- **Original Course Title:** Deep Survey: Zero-Overhead eBPF/Stack Profiling, ML Productivity Goodput, Determinism & Resilient Serving
-- **Pinned Primary Source:** `research/deep-surveys/fleet-profiling-goodput-and-resilient-serving.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab08_fleet_profiling_goodput_and_resilient_serving.py`
+- **Pinned Source:** `mlsys-2026-systems-concepts-research/research/deep-surveys/fleet-profiling-goodput-and-resilient-serving.md`
+- **Source SHA-256:** `99cb938597188cc1f78826a5b3422c04a175c9645a05db841022cab1d1ceb20a`

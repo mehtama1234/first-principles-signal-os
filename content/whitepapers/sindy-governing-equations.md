@@ -74,4 +74,4 @@ Add 5% random jitter to a known spring recording or 10% jitter to a fluid wave. 
 - **Validated lecture briefs:** `analysis/why-ladder/sindy.md`, `analysis/why-ladder/cs-022-parsimonious-models.md`, `analysis/why-ladder/ddse-002-anatomy-dynamical-system.md`.
 - **Verification scripts:** `labs/lab04_sindy_governing_equations.py`, `scripts/disproof_lab/exp_01_weak_sindy_noise.py`.
 
-> **Paper names (optional reference):** Finite Differences, Sparse Identification of Nonlinear Dynamics (sparse rule finding), smooth-average Integration by Parts (Weak sparse rule finding), Sequential Thresholded Least Squares (STLSQ).
+> **Paper names (optional reference):** Finite Differences, Sparse Identification of Nonlinear Dynamics (SINDy), Weak-Form Integration by Parts (Weak SINDy), Sequential Thresholded Least Squares (STLSQ).

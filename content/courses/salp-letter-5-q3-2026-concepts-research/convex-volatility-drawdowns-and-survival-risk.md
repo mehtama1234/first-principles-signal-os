@@ -1,41 +1,44 @@
-# Path Dependence, 67% Drawdowns & Non-Ergodic Survival Risk
+# Borrowed Money Turns Wild Swings into Permanent Ruin Even When Your Long-Term Bet Is Right
 
-> **Core Limit:** Hard Physical Boundary Law  
-> **Course:** `salp-letter-5-q3-2026-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Hard Physical Boundary Law · **Course:** `salp-letter-5-q3-2026-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why can being completely right about the future still wipe out a fund along the way?
 
-## Why does borrowing too much on a winning, high-volatility bet turn positive average returns into single-path ruin?
+Wealth compounds along one real timeline, not across a thousand parallel worlds. If a portfolio drops by 67%, it needs a 200% gain just to get back to where it started.
 
-Compounding wealth happens along one real path, not across a thousand parallel universes. On a wild ride, using borrowed money creates heavy volatility drag and puts a hard cliff right underneath you—one sudden drop wipes you out before the winning trend returns. Sizing without borrowed money lets you survive brutal swings, unless the underlying bet itself has negative value.
+When you use borrowed money on a wildly swinging asset, two traps spring shut at once. First, up-and-down percentage math eats away your compound growth faster and faster as your bet size grows. Second, lenders and redemption rules put a hard floor underneath you. One sudden, sharp drop forces you to sell everything at the bottom. Even if your long-term prediction later turns out 100% right, you are already out of the game and cannot collect the recovery.
 
----
+## Why Chasing Average Expected Return with Borrowed Money Breaks
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+The standard shortcut is to maximize average expected return across many imaginary copies of the world. On paper, doubling your borrowed money doubles your expected return. That linear math tempts investors with high conviction to borrow heavily on a winning thesis.
 
-**What changes:** Non-ergodic Kelly sizing (arXiv:0902.2965) and fully-paid-for portfolio governance replace ensemble-return maximization and leveraged concentration after a 67% drawdown.
+In one real timeline, that shortcut fails catastrophically. A real fund grew from \$100 million in November 2024 to over \$4 billion by January 2026, climbed nearly tenfold again through June 2026, and then suffered a 67% net drop in July 2026 during a correlated selloff. Because compound growth subtracts a penalty that grows with the square of both your borrowing and the asset's price swings, pushing borrowing past a strict mathematical ceiling turns a positive-return bet into guaranteed long-run decay. Worse, real markets have margin calls and investor withdrawals: a single 40% to 60% correlated drop forces liquidation at the trough, ending compounding permanently.
 
-**Why that mechanism works:** Maximizing single-path time-average growth (l*mu - 0.5*l^2*sigma^2) caps using below the Kelly peak l* = mu/sigma^2 and eliminates forced-liquidation margin cliffs, turning violent volatility from an existential killer into a survivable detour.
+## Why Fully-Paid-For Sizing Below the Growth Ceiling Fixes the Root Limit
 
-**Why this hits a hard limit (Hard Physical Boundary Law):** It removes the absorbing solvency boundary constraint that destroys directionally correct investors during correlated market shocks ('to finish first, you must first finish').
+This failure bottoms out in a **hard physical boundary law**: crossing a forced-liquidation or solvency wall is an absorbing boundary from which a single timeline can never recover.
 
----
+Switching from average-return chasing to single-path growth sizing removes that cliff in two concrete steps:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+- **Cap position size below the single-path peak:** Real compound growth along one path equals your borrowing multiple times the average growth rate, minus half of the squared borrowing multiple times the squared price swing. Growth peaks at the exact ratio of drift to squared volatility. Staying well below that peak—and avoiding borrowed money altogether—keeps the quadratic drag small.
+- **Hold a fully-paid-for portfolio with independent risk controls:** Removing borrowed money and adding a separate second-line risk team (as the fund did after July 2026 alongside a roughly 28-person operational staff) eliminates forced margin sales. You give up some peak paper upside during calm stretches so that brutal swings become survivable detours rather than permanent wipeouts.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Simulate 200 paths of a winning high-volatility asset (drift 35%, vol 65%) over 10 years at using 0.5x, 0.83x (Kelly), 2.0x, and 3.0x with an 80% drawdown liquidation cliff; if 3.0x using achieved higher median terminal wealth and survival than unlevered/fractional Kelly, this explanation would be falsified.
+## Where This Stops Working — and How to Disprove It
 
----
+**Where it stops working:** Removing borrowed money prevents forced liquidation, yet it cannot save capital if the underlying asset has zero or negative long-term growth. Conversely, on a nearly steady asset with guaranteed cash flows like short-term government bills, swing drag vanishes.
+
+**How to disprove it:** Simulate 200 timelines of a winning, wild asset (35% annual drift, 65% annual price swing, peak growth multiple near 0.83) over 10 years at borrowing multiples of 0.5, 0.83, 2.0, and 3.0 with a forced-sale wall at an 80% drop. If paths using 2.5 to 3.0 times borrowing finished with higher median ending wealth and higher survival rates than unborrowed or half-sized paths, this explanation would be proved wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Non-Ergodicity (Ensemble vs. Time Average, arXiv:0902.2965)** | why average outcomes across parallel worlds diverge sharply from one real compounding path |
-| **Kelly Criterion & Volatility Drag (-0.5 l^2 sigma^2)** | the exact using limit beyond which extra borrowed money shrinks real long-term growth |
-| **Absorbing Ruin / Forced-Liquidation Boundary** | a margin-call cliff that ends compounding permanently at the trough |
-| **Second-Line Risk Governance & Fully-Paid-For Book** | removing borrowed money and adding independent risk checks to survive brutal swings |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| **Non-Ergodicity (Ensemble vs. Time Average, arXiv:0902.2965)** | Why average outcomes across parallel worlds diverge sharply from one real compounding path |
+| **Kelly Criterion & Volatility Drag (`-0.5 l^2 sigma^2`)** | The exact borrowing limit beyond which extra borrowed money shrinks real long-term growth |
+| **Absorbing Ruin / Forced-Liquidation Boundary** | A margin-call cliff that ends compounding permanently at the trough |
+| **Second-Line Risk Governance & Fully-Paid-For Book** | Removing borrowed money and adding independent risk checks to survive brutal swings |
+| **Return Autocorrelation (arXiv:2504.20116)** | Multi-day streaks of correlated drops that deepen real drawdowns beyond simple independent-flip models |
 
-- **Original Course Title:** Path Dependence, 67% Drawdowns & Non-Ergodic Survival Risk (Kelly Criterion)
-- **Pinned Primary Source:** `research/deep-surveys/convex-volatility-drawdowns-and-survival-risk.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `salp-letter-5-q3-2026-concepts-research/research/deep-surveys/convex-volatility-drawdowns-and-survival-risk.md`
+- **Source SHA-256:** `b333537ea93f88e10c724e12c754c8206d3f10d21ad5aa0a72fe91f21ef47662`
+- **Inspection Scope:** `complete_source_read`

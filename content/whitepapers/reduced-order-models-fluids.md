@@ -72,4 +72,4 @@ Evaluate a curved field across 200 grid cells using all 200 cells versus 8 greed
 - **Validated lecture briefs:** `analysis/why-ladder/rom-005-pod-for-pdes.md`, `analysis/why-ladder/rom-006-optimal-pod-expansion.md`, `analysis/why-ladder/rom-008-pod-with-symmetries.md`, `analysis/why-ladder/rom-010-ml-roms.md`, `analysis/why-ladder/rom-011-roms-with-deim.md`, `analysis/why-ladder/rom-012-pod-and-deim.md`.
 - **Verification scripts:** `labs/lab06_reduced_order_models_fluids.py`, `scripts/disproof_lab/exp_08_deim_hyper_reduction.py`.
 
-> **Paper names (optional reference):** Proper non-overlapping Decomposition Reduced-Order Model (main-shape compression-ROM), Discrete Empirical Interpolation Method (smart anchor spots), Hyper-Reduction, Gappy main-shape compression.
+> **Paper names (optional reference):** Proper Orthogonal Decomposition Reduced-Order Model (POD-ROM), Discrete Empirical Interpolation Method (DEIM), Hyper-Reduction, Gappy POD.

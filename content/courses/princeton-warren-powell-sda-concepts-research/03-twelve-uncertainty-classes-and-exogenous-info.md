@@ -1,41 +1,55 @@
-# Deep Survey 03: Twelve Uncertainty Classes and Exogenous Information
+# Why Past Records Mislead You When Your Own Choices Change What Happens Next
 
-> **Core Limit:** Few Measurements and Broken Readings  
-> **Course:** `princeton-warren-powell-sda-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Few Measurements and Broken Readings · **Course:** `princeton-warren-powell-sda-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why does a pricing or dispatch rule that looks profitable on last year's logs flop when launched live?
 
-## A store tests a new discount rule using last year's sales log and sees huge profits on paper, so why does the rule flop when launched live?
+Suppose a retail chain tests a new discount rule by replaying last year's sales log and sees higher profit on paper. The week it launches live, profits drop and shelves empty out. Or suppose a ride-share team tests a new driver bonus on last month's trip logs, assuming drivers accept every dispatch, and live wait times spike.
 
-A past record only shows what happened under old choices, not how customers or rare shocks react to a new guess. When your own choice shifts demand or when rare spikes matter, a replay test lacks real examples of those new outcomes. If outside events never reacted to your choices and never held rare spikes, then a plain past record test would be enough.
+A past log only records what happened under *old* choices. Treating all randomness as one generic error term hides how outside events actually enter a system—especially when your own choice changes customer demand, when suppliers only deliver 8 of the 10 items you ordered, or when rare shocks never appeared in a quiet historical year.
 
----
+## Why static log replay and single-noise models break
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Weeks 3 and 7 of the Princeton course show that "randomness" is not one thing. Replaying a fixed historical log silently assumes three things that fail in live operations:
+1. **Your choice does not change what arrives next:** In real pricing, traffic, and clinical trials, customer demand, congestion, and enrollment react directly to your choice. Historical logs have zero records of what would have happened at prices or dispatch rates you never tried.
+2. **Orders always execute cleanly:** Asking for 10 units and receiving 8 due to a supplier stockout—or sending a ride request that a driver declines—creates implementation gaps that static logs of completed transactions completely hide.
+3. **Point forecasts and averages cover rare shocks:** Replacing full uncertainty with a single average forecast, or clipping rare heavy-tailed spikes out of a backtest, hides the exact extreme events that cause supply-chain and power-grid failures.
 
-**What changes:** Classifying uncertainty into twelve distinct mechanisms (including observation noise, forecast evolution, control errors, rare tails, and decision-dependent arrivals) rather than treating randomness as one static historical trace.
+## Why sorting uncertainty into twelve distinct classes fixes the sample-support limit
 
-**Why that mechanism works:** Separating purely passive shocks from state-dependent arrivals and rare tails forces evaluation simulators to generate missing live feedback outcomes and tail scenarios instead of replaying fixed logs.
+The root bottleneck is **Few Measurements and Broken Readings**: finite historical records lack real examples of how the system reacts to new choices, partial fulfillment, shifting forecasts, and rare extreme shocks. Powell's framework splits uncertainty into **12 distinct classes** so teams build realistic testbeds instead of replaying stale logs:
 
-**Why this hits a hard limit (Few Measurements and Broken Readings):** Exposes where finite historical records lack sample support for new policies, preventing over-optimistic backtests from shipping into live operations.
+1. **Measurement errors** in reading the current state (noisy sensors, uncertain counts).
+2. **External arrivals** spanning base trends, fast jitter, and slow regime shifts.
+3. **Forecast drift** as predictions of future events evolve step by step.
+4. **Hidden-state diagnosis** uncertainty (equipment wear, patient health).
+5. **Repeated trial noise** across lab or field experiments.
+6. **Unknown parameter values** inside the initial system model.
+7. **Model-equation mismatch** (such as using a straight line for a curved physical law).
+8. **Transition shocks** that perturb known physical equations.
+9. **Execution gaps** between what you asked for and what actually happened (ordering 10, receiving 8; driver declines).
+10. **Solver variation** from compute cutoffs or approximate search.
+11. **Goal ambiguity** in how operators weigh cost against risk and service.
+12. **Training-versus-live gap** between the finite samples used to tune a rule and the fresh paths seen after launch.
 
----
+Separating purely passive events (like rainfall) from choice-dependent arrivals and deliberate experiments forces teams to replace static log replay with structural simulators and test every rule on fresh out-of-sample live paths.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+## Where this stops working — and how to disprove it
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Run a policy tuned on static historical replay in a live feedback simulator where demand responds to price or where rare tail shocks occur; if static replay predicts the same live payoff within sampling error, sample support gaps did not matter.
+When outside arrivals truly never depend on your state or choice, stay steady over time, and are densely recorded in past logs (including extreme spikes), plain historical replay gives valid test coverage. Cataloging the 12 classes also tells you *what* your simulator must capture, yet it cannot by itself measure the exact probability of a rare shock that has never occurred yet.
 
----
+**How to disprove this explanation:** Tune a pricing or dispatch rule strictly on static historical log replay, then deploy it in a live or simulated market where demand reacts to price, orders suffer partial stockouts, or rare demand spikes occur. If static log replay predicts the live payoff within ordinary sampling error, the missing sample-support classes did not matter.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Exogenous information W_{t+1}(S_t, x_t)** | new outside events that can still depend on your current state and choice |
-| **Control (implementation) uncertainty** | the gap between the amount you ordered and what actually arrived |
-| **Prognostic uncertainty** | how much a guess about tomorrow shifts as new facts come in |
+| Formal Term | Plain-Language Meaning |
+|---|---|
+| Exogenous Information $W_{t+1}(S_t, x_t)$ | Outside arrivals that may still depend on the current state and your chosen action |
+| Prognostic Uncertainty | How a forecast $W_{t,t'}$ of a future event shifts as new information arrives |
+| Control (Implementation) Uncertainty | The gap between requested action $x_t$ and realized action $x_t + \varepsilon_t$ (such as stockouts or declined dispatches) |
+| Learning vs. Implementation Uncertainty | Variance from finite training samples $W_1, \dots, W_N$ versus fresh deployment draws $\widehat{W}$ |
+| Passive vs. Active Information | Outside events that arrive on their own versus data gathered deliberately by running an experiment |
 
-- **Original Course Title:** Deep Survey 03: Twelve Uncertainty Classes and Exogenous Information
-- **Pinned Primary Source:** `research/deep-surveys/03-twelve-uncertainty-classes-and-exogenous-info.md` (`sha256: pinned-in-course...`)
-- **Verification Lab:** `labs/lab03_twelve_uncertainty_classes_and_exogenous_info.py`
+- **Survey Source:** `princeton-warren-powell-sda-concepts-research/research/deep-surveys/03-twelve-uncertainty-classes-and-exogenous-info.md` (`sha256: 0dd5cda391ec0e8095318fdcc3aaec993dc95f6710d3942f4bc0b014bfbd74b6`, `complete_source_read`)
+- **Primary Course Notes:** `raw-material/auto-ingested/orf-544-week-7-uncertainty-and-designing-policies.txt` (Pages 4–17), `orf-544-week-3-derivative-based-stochastic-optimization.txt` (Pages 28–38), `orf-411-2018-syllabus.txt` (Page 3)
+- **Evidence Boundary:** Cataloging the 12 classes diagnoses simulator and backtest blind spots, but does not specify exact tail parameters for unmeasured rare events.

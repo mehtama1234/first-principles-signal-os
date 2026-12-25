@@ -1,41 +1,46 @@
-# Planet-Scale Weather, Biology, and Data-Center Co-Design
+# Fresh Local Readings and Precomputed Tables Cut Waste Without Risking Extremes
 
-> **Core Limit:** Few Measurements and Broken Readings  
-> **Course:** `ai-for-systems-unified-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Few Measurements and Broken Readings · **Course:** `ai-for-systems-unified-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why does reading fresh raw measurements every hour let builders cut cooling waste without risking heat outages?
 
-## Why does reading fresh raw measurements every hour let builders cut wasted data-center cooling cost without risking heat outages?
+Three huge fields—global weather forecasting, data-center cooling design, and gene-control biology—face the same underlying wall. Each studies a vast physical system using measurements that arrive late, sit far apart, or leave rare combinations unmeasured.
 
-A weather forecast that waits six hours for blurry, widely spaced data misses fast local heat. Without fresh local data, builders must add a large safety margin. That margin covers rare, extreme heat waves. Sharp local forecasts shrink the doubt about how hot it will get. A table of answers worked out once also saves cost. People look up the answer instead of repeating costly runs. This answer changes if the climate shifts faster than past records show. Then tight margins leave the building under-protected.
+When local data is blurry or six hours stale, engineers cannot tell how hot a specific building site truly gets during rare heat waves. To stay safe, they overbuild expensive cooling plants. Reading raw sensors every hour on a tight local grid shrinks that uncertainty, while precomputing massive lookup tables in biology turns repeated heavy runs into instant lookups.
 
----
+## Why Stale, Coarse Readings Force Costly Overbuilding
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+Weather is chaotic: tiny errors in the starting state of the air double over and over as time passes. Traditional supercomputer weather systems run in **6-hour cycles**, waiting to fold new observations into a coarse grid before launching a forecast. During those six hours of waiting, small starting errors grow rapidly, and coarse grid spacing blurs fast local storms and local hot spots.
 
-**What changes:** WeatherNext 3 is a weather forecasting model. Older forecasts started from a supercomputer physics run every 6 hours (Measured). WeatherNext 3 instead reads raw satellite data directly every hour. Its satellite input system is called SatWeave. The source reports these figures (Measured): 5 geostationary satellites, 17 wave-speed channels, and a 60-minute combined image. wave-speed channels are bands of light the satellites record. Resolution is 5x sharper (Measured), at ~5 km for temperature and humidity. These forecasts feed Prometheus, a plan for sizing data-center cooling over 15-year (Assumed) lifetimes. Separately, AlphaGenome Atlas worked out in advance a 1-petabyte (Measured) table of all 9 billion (Measured) human DNA variants. A variant is a one-letter change in DNA.
+That blur carries a direct dollar cost when sizing a data center's cooling plant. Water-based cooling weakens when outdoor air is both hot and humid. Because engineers must keep the building safe during the rarest extreme heat hours over its multi-decade life, wide uncertainty forces them to add a large safety margin on top of their heat estimate. Coarse readings hide hot spots at some sites while forcing unnecessary upfront cooling spending at cooler sites.
 
-**Why that mechanism works:** Cutting the data delay from 6 hours to 1 hour removes five hours of error growth before the forecast starts. Weather errors grow fast, so this matters. A 5 km local grid narrows the likely range of extreme wet-bulb temperatures. Wet-bulb temperature combines heat and humidity, and it limits how well water-based cooling works. A narrower range lets engineers buy less extra cooling equipment. They still stay inside their heat-outage limits. The 9-billion-variant table turns repeated model runs into fast lookups.
+In biology, a related measurement bottleneck appears. Roughly **98% of human DNA** does not build proteins; instead, it controls when and where genes turn on. Checking how one single-letter change affects gene control requires reading a **1-million-letter** stretch of DNA. Re-running that heavy model from scratch for every researcher question multiplies computing cost with every query.
 
-**Why this hits a hard limit (Few Measurements and Broken Readings):** Delayed, coarse, or sparse measurements force builders to plan for the worst case and overbuild. They also leave rare DNA switches unmeasured. Dense, fresh measurements add data exactly where decisions about rare extremes are made. This is called better sample support.
+## Why Hourly Direct Sensing and Precomputed Atlases Fix the Root Limit
 
----
+Both domains attack the root limit—**Few Measurements and Broken Readings** (`sample_support`)—by placing dense, fresh evidence directly where rare-event decisions happen:
 
-## Where Does This Stop Working — and How Could You Disprove It?
+- **Direct hourly weather sensing:** Instead of waiting **6 hours** for smoothed physics grids, newer weather systems ingest raw images every **60 minutes** from **5 geostationary satellites** across **17 light bands**, alongside ground stations. Cutting the delay from **6 hours to 1 hour** eliminates five hours of chaotic error growth before the forecast even starts. Training directly on raw observations avoids grid-smoothing bias and cut global rain forecast errors by **up to 50%**.
+- **Sharp local cooling sizing:** Forecasts become **5x sharper**, reaching **~5 km** for temperature and humidity and **~10 km** for surface wind and sunlight. Tighter local spacing narrows the uncertainty around extreme heat and humidity, letting data-center builders trim excess cooling margins while keeping heat-outage risk below target.
+- **Compute-once biological tables:** In protein science, an open database of **over 200 million** 3D shapes now serves **3+ million researchers across 190+ countries**. Extending that compute-once pattern to gene control, a single massive run precomputed all **9 billion** possible single-letter human DNA changes into a **1-petabyte** lookup table, alongside a cell-behavior model trained on **107+ million single-cell profiles across 68 tissues**. Once global queries pass the one-time build cost, each lookup costs a tiny fraction of a fresh model run.
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Compare two sets of 15-year cooling designs. One set is sized from 5 km hourly forecasts driven by direct measurements. The other is sized from coarse 6-hour physics grids. If the first set has more heat outages than its target, this explanation is wrong. It is also wrong if the first set saves no equipment cost.
+## Where This Stops Working — and How to Disprove It
 
----
+**Answer-changing condition:** Tighter cooling margins sized from past satellite records fail if climate warming pushes future heat extremes past historical bounds faster than the records reflect. Direct satellite models also weaken near the poles or when sensor channels drift. In biology, a single-letter lookup table cannot predict cases where multiple DNA changes act together, nor cell states outside the **68** measured tissues.
+
+**How to disprove this explanation:** Compare multi-year data-center cooling designs sized from **~5 km** hourly direct-observation forecasts against designs sized from coarse **6-hour** physics grids. If the finer designs suffer more heat outages than allowed, or fail to lower upfront cooling equipment cost, then sharper hourly data does not deliver the claimed benefit.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **WeatherNext 3 & SatWeave** | reading 5 (Measured) geostationary satellites and 17 (Measured) wave-speed channels directly every hour at ~5 km (Measured) resolution (Partha Ranganathan Day 21) |
-| **Prometheus Data-Center Cooling Co-Design** | using sharp local weather forecasts to shrink extra cooling capacity over a 15-year (Assumed) horizon (OCP 2026 / Day 21) |
-| **AlphaFold & AlphaGenome Atlas** | 200M+ (Measured) 3D protein structures, and a 1-petabyte (Measured) table, worked out in advance, of 9 billion (Measured) DNA switch variants (Day 22) |
-| **Brier Score & CRPS Error** | error scores for forecasts that give chances, cut by up to 50% (Measured) for global rain and snow by training directly on observations |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| Numerical Weather Prediction (NWP) | Traditional supercomputer weather forecasting solving partial differential equations on 6-hour assimilation cycles |
+| WeatherNext 3 & SatWeave | Direct hourly ingestion of 5 geostationary satellites (17 spectral channels) at ~5 km temperature/humidity resolution, cutting rain Brier and CRPS errors by up to 50% |
+| Prometheus Data-Center Co-Design | Using ~5 km local wet-bulb temperature forecasts to right-size cooling margins over a data center's lifetime |
+| Wet-Bulb Temperature | Combined heat and humidity measurement setting the physical limit of evaporative cooling |
+| AlphaFold & AlphaGenome Atlas | Precomputed biological tables: 200M+ 3D protein structures and a 1-petabyte index of all 9 billion human single-nucleotide variants |
+| Epistatic Interactions | Combined biological effects of multiple simultaneous DNA changes not captured by single-variant lookup tables |
 
-- **Original Course Title:** Planet-Scale Weather, Biology, and Data-Center Co-Design
-- **Pinned Primary Source:** `research/deep-surveys/planet-scale-weather-biology-and-datacenter-codesign.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `research/deep-surveys/planet-scale-weather-biology-and-datacenter-codesign.md`
+- **Source SHA-256:** `e1fc06bf543cb0c34e7bd4b9d96a93ca5d8a1534e99908bb30fad6cffce77ec6`
+- **Citations:** Partha Ranganathan Days 21–22 `#AI4Systems` posts (`raw-material/uploaded/Screenshot_20261223_115801_LinkedIn.jpg` through `Screenshot_20261223_115828_LinkedIn.jpg`), OCP 2026 Prometheus case context, `arXiv:2602.15241`.

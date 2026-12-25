@@ -75,4 +75,4 @@ Add random static to a known 5-shape table and compare a 90% rule against the no
 - **Validated lecture briefs:** `analysis/why-ladder/svd-001-overview.md`, `analysis/why-ladder/svd-003-matrix-approximation.md`, `analysis/why-ladder/svd-004-dominant-correlations.md`, `analysis/why-ladder/svd-008-method-of-snapshots.md`, `analysis/why-ladder/svd-013-pseudoinverse-least-squares.md`, `analysis/why-ladder/svd-022-pca.md`, `analysis/why-ladder/svd-034-optimal-truncation.md`, `analysis/why-ladder/svd-037-alignment-cautionary-tale.md`, `analysis/why-ladder/svd-040-randomized-svd.md`.
 - **Verification scripts:** `labs/lab01_svd_low_rank_coordinates.py`, `scripts/disproof_lab/exp_04_svd_optimal_truncation.py`, `scripts/disproof_lab/exp_05_svd_alignment_failure.py`.
 
-> **Paper names (optional reference):** pattern strength scores Decomposition (main-shape splitting), Gavish-Donoho Optimal Hard Thresholding, Co-Moving Frame Alignment, Method of Snapshots, Randomized main-shape splitting.
+> **Paper names (optional reference):** Singular Value Decomposition (SVD), Gavish-Donoho Optimal Hard Thresholding, Co-Moving Frame Alignment, Method of Snapshots, Randomized SVD.

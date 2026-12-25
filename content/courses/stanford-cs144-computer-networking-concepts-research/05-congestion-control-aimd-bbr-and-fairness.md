@@ -1,42 +1,48 @@
-# Deep Survey 05: Congestion Control, AIMD, Rate/Delay Probing, and Fairness
+# Polite Senders Share a Crowded Link Through Equal Steps and Half-Cuts Until One Sender Refuses to Back Off
 
-> **Core Limit:** Wrong Score vs. Real Goal  
-> **Course:** `stanford-cs144-computer-networking-concepts-research` · **Review Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
+> **Core Limit:** Wrong Score vs. Real Goal · **Course:** `stanford-cs144-computer-networking-concepts-research` · **Status:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
----
+## Why can independent senders share a narrow network wire without a central traffic controller, and what breaks when one sender cheats?
 
-## Why does this matter? How can independent senders share a narrow data pipe without a central traffic cop, and what breaks when one sender refuses to slow down?
+Protecting the receiver's memory is not enough to protect the network in between. If a receiver advertises a huge free buffer, a fast sender can pour packets onto the wire faster than an intermediate bottleneck router can drain them. Router queues overflow, packets drop, senders resend the exact same bytes over and over, and useful delivery collapses while aggressive flows starve polite ones.
 
-Each sender tests the shared pipe by raising its pace slowly and cutting it in half at the first drop. Because every polite sender adds one small step and cuts by half, their shares move toward an even split. This balance breaks if one sender decides to cheat and ignores drops, or if the pipe drops messages from noise instead of crowding.
+No sending computer knows the bottleneck wire's speed, the queue-free round-trip time, or how many other senders are sharing that exact link. Instead, each sender keeps a self-imposed flight cap—how many unconfirmed bytes it allows in the network at once—and obeys whichever is smaller: the receiver's open room or its own flight cap.
 
----
+Because a new byte only leaves when an earlier byte is confirmed, the flight cap naturally paces transmissions to the bottleneck's returning confirmations. Starting at 3 segments, the sender doubles its cap each round trip until the first drop, then enters a steady sharing rule: add 1 segment per round trip while packets arrive cleanly, and cut the cap in half whenever a drop signals crowding.
 
-## Why Does the Usual Shortcut Fail — and What Actually Changes?
+## Why Fixed Sending Rates, Multiplicative Growth, and Unenforced Shared Queues Break
 
-**What changes:** Senders enforce a second self-clocked congestion window (cwnd) alongside the receiver window, growing linearly by one segment per round trip (additive increase) and halving on inferred packet loss (multiplicative decrease) after an initial slow-start phase.
+Three shortcuts fail on shared network links:
 
-**Why that mechanism works:** Adding a fixed step moves both flows up equally while halving shrinks the larger flow's window by more bytes than the smaller flow's, narrowing their absolute gap on every congestion cycle without requiring senders to know the link rate or flow count.
+- **Fixed open-loop sending rates:** Even a 1% rate overestimate causes router queues to grow without bound, while a slight underestimate leaves the wire underused.
+- **Doubling on success and halving on loss:** Multiplying both up and down preserves the exact ratio between a big flow and a small flow, so an uneven 80/20 split never moves toward equal shares.
+- **Relying on voluntary politeness on a single shared queue:** Because ordinary first-in-first-out routers do not separate flows, packet loss is both a noisy signal (wireless noise drops packets even when no queue is full, and queue-overflow drops only appear *after* the buffer is already packed) and purely voluntary. An uncooperative sender that ignores drops grabs the capacity released every time polite senders cut their caps in half. Even with full knowledge on a two-link path (link speeds 20 and 10, or 6 and 6), maximizing total throughput gives `(20, 10, 0)` and starves the two-hop flow completely, whereas fair allocations trade total volume for balance—`(15, 5, 5)` for helping the worst-off flow or `(16, 6, 4)` for proportional balance.
 
-**Why this hits a hard limit (Wrong Score vs. Real Goal):** It addresses the incentive_or_proxy_gap limit because end hosts cannot directly observe router queues or other flows; they must rely on packet loss as a noisy proxy and on voluntary mutual compliance unless routers enforce per-flow queueing.
+## Why Additive Increase Paired with Multiplicative Decrease—and Per-Flow Router Isolation—Fixes the Root Limit
 
----
+This problem bottoms out in a **wrong score versus real goal** limit: senders cannot read router queues directly, so they rely on packet drops as an indirect proxy and on voluntary mutual restraint unless routers isolate flows.
 
-## Where Does This Stop Working — and How Could You Disprove It?
+Two mechanisms restore balance:
 
-- **When the answer flips:** The answer flips whenever the underlying noise, delay, or physical boundary shifts outside what the measurements can see.
-- **Exact break test:** Run two flows through a shared FIFO bottleneck: if replacing AIMD with multiplicative increase and multiplicative decrease (MIMD) still drove an unequal 80/20 split to Jain fairness near 1.0, or if an uncooperative non-backing-off flow failed to starve an AIMD peer, this explanation would be falsified.
+- **Equal additions plus half-cuts shrink the gap every cycle:** When two polite senders share a bottleneck, adding 1 segment per round trip moves both upward by the exact same amount, while halving on loss cuts more bytes from the larger flow than from the smaller flow. Every congestion cycle shrinks the gap between them toward an even 50/50 split without needing to know the link rate or flow count. On a 5-megabit-per-second link with a 100-millisecond round trip (62.5 kilobytes in flight for one flow, or `62.5 / N` kilobytes for `N` flows), newer rate-and-delay designs try to hover right near that zero-queue point rather than filling the buffer to overflow.
+- **Per-flow router queues enforce fairness even against uncooperative senders:** When a router maintains separate fair queues per flow, steady-state shares lock cleanly onto fair limits (such as 15, 5, and 5 megabits per second) even if senders ignore loss completely.
 
----
+## Where This Stops Working — and How to Disprove It
+
+**Where it stops working:** Equal-step-up, half-cut-down sharing relies on synchronized drops at a shared bottleneck, voluntary compliance on unisolated queues, and drops caused by crowding rather than random wireless bit errors. Rate-and-delay schemes also struggle when sharing queues with aggressive loss-driven flows.
+
+**How to disprove it:** Run two flows across a shared first-in-first-out bottleneck. If replacing equal-step increase with multiplicative increase still drove an uneven 80/20 split toward equal shares (fairness score near 1.0), or if an uncooperative sender that refuses to halve on loss failed to starve a polite peer on a shared queue, this explanation would be proved wrong.
 
 ## Formal Names & Verified Sources
 
-| Formal Term | Plain-Language Meaning You Just Learned |
-| :--- | :--- |
-| **Congestion Window (cwnd)** | the sender's self-imposed cap on how many unacknowledged bytes stay in flight |
-| **Bandwidth-Delay Product (BDP)** | the exact amount of data needed to keep the pipe full with an empty waiting queue |
-| **AIMD (Additive Increase, Multiplicative Decrease)** | raising the pace by one fixed step per round trip and cutting it in half on a drop |
-| **Jain's Fairness Index** | a score from 0 to 1 showing how evenly competing flows divide the shared pipe |
-| **Max-Min vs. Proportional Fairness** | different rules for dividing a multi-link pie between single-hop and multi-hop flows |
+| Formal Term | Plain-Language Meaning |
+| --- | --- |
+| **Congestion Window (`cwnd`)** | Sender's self-imposed cap on unacknowledged bytes in flight, self-clocked by returning acknowledgments |
+| **AIMD (Additive Increase, Multiplicative Decrease)** | Adding 1 segment per RTT and halving `cwnd` on loss so competing flows settle to equal shares |
+| **Bandwidth-Delay Product (`BDP`)** | Exact bytes in flight (`5 Mbit/s × 100 ms = 62.5 KB`) keeping the link full with zero standing queue |
+| **Jain's Fairness Index & Max-Min / Proportional Fairness** | Metrics and rules dividing multi-link capacity between single-hop and multi-hop flows without starvation |
+| **BBR & Per-Flow Fair Queueing** | Rate/delay probing toward BDP and router-level queue isolation that blocks uncooperative flows from cheating |
 
-- **Original Course Title:** Deep Survey 05: Congestion Control, AIMD, Rate/Delay Probing, and Fairness
-- **Pinned Primary Source:** `research/deep-surveys/05-congestion-control-aimd-bbr-and-fairness.md` (`sha256: pinned-in-course...`)
+- **Primary Source:** `stanford-cs144-computer-networking-concepts-research/research/deep-surveys/05-congestion-control-aimd-bbr-and-fairness.md`
+- **Source SHA-256:** `ef77852fcfaaaa5a1279bf5f1706eae1a7560a4b887cf92215fd6501c18217d5`
+- **Inspection Scope:** `complete_source_read`

@@ -48,7 +48,7 @@ Plain-distance fitting breaks when too many readings fail together in the same d
 
 | What Was Tested | Naive Baseline | First-Principles Fix | Measured Result |
 | :--- | :--- | :--- | :--- |
-| **10% Broken Sensor Readings** | Squared-error slope error **75.02%** (true slope **2.5**) | Plain absolute-error slope error **0.50%** (median mismatch errors **0.0699**) | **150×** lower slope error |
+| **10% Broken Sensor Readings** | Squared-error slope error **75.02%** (true slope **2.5**) | Plain absolute-error slope error **0.50%** (median gap **0.0699**) | **150×** lower slope error |
 | **Rebuilding 128 Points from 32** | Squared-strength guess error **0.840** | Plain absolute-strength guess error **1.75 × 10⁻¹⁵** | Exact sparse recovery |
 | **Choosing Sensor Spots** | Poorly placed sensors error amplification **2.97 × 10¹¹** | Tailored sensor spots error amplification **1.47** | **200-billion×** cleaner solve |
 
@@ -76,4 +76,4 @@ Corrupt 10% of readings in a line fit and compare squared error against plain ab
 - **Validated lecture briefs:** `analysis/why-ladder/cs-002-vastness-of-image-space.md`, `analysis/why-ladder/cs-004-compressed-sensing-overview.md`, `analysis/why-ladder/cs-008-beating-nyquist.md`, `analysis/why-ladder/cs-012-sparsity-l1-norm.md`, `analysis/why-ladder/cs-013-when-compressed-sensing-works.md`, `analysis/why-ladder/cs-014-robust-regression-l1.md`, `analysis/why-ladder/cs-019-robust-pca.md`.
 - **Verification scripts:** `labs/lab03_sparsity_compressed_sensing.py`, `scripts/disproof_lab/exp_06_qr_sensor_placement.py`, `scripts/disproof_lab/exp_07_compressed_sensing_l1.py`.
 
-> **Paper names (optional reference):** plain-distance Norm, Basis Pursuit, squared-distance Norm, Least Squares, Compressed Sensing, QR-Pivoted Sensor Placement.
+> **Paper names (optional reference):** L1 Norm, Basis Pursuit, L2 Norm, Least Squares, Compressed Sensing, QR-Pivoted Sensor Placement.

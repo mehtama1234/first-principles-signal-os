@@ -74,4 +74,4 @@ Run a tracker with zero unknown-push allowance versus realistic push allowance o
 - **Validated lecture briefs:** `analysis/why-ladder/cb-016-observability.md`, `analysis/why-ladder/cb-018-kalman-filter.md`, `analysis/why-ladder/cb-021-kalman-filter-matlab.md`, `analysis/why-ladder/ids-001-overview.md`, `analysis/why-ladder/ids-011-cross-validation.md`, `analysis/why-ladder/ids-015-neural-networks-caveats.md`.
 - **Verification scripts:** `labs/lab08_observability_kalman_validation.py`, `scripts/disproof_lab/exp_11_kalman_q_divergence.py`.
 
-> **Paper names (optional reference):** ability to tell what is happening inside from outside readings, sensor-blending Filter, Process Noise Covariance (Q), Normalized Estimation Error Squared (self-check score), Cross-Validation.
+> **Paper names (optional reference):** Observability, Kalman Filter, Process Noise Covariance (Q), Normalized Estimation Error Squared (NEES), Cross-Validation.
