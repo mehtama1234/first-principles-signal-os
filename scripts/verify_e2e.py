@@ -82,11 +82,20 @@ def main() -> None:
             violations.append(f"{f.relative_to(ROOT)}: {hits}")
     assert not violations, f"Plain-language cliché violations found: {violations}"
 
+    # 5. Privacy regression gate: ensure no local machine home paths leak into public artifacts
+    machine_path_re = re.compile(r"(?:/home/|/Users/)")
+    privacy_targets = [pub / "static-bundle.json", pub / "decks" / "index.html", *course_files]
+    privacy_hits: list[str] = []
+    for f in privacy_targets:
+        if f.is_file() and machine_path_re.search(f.read_text(encoding="utf-8", errors="ignore")):
+            privacy_hits.append(str(f.relative_to(ROOT)))
+    assert not privacy_hits, f"Local machine paths leaked into public files: {privacy_hits}"
+
     print(
         f"E2E PASS: {courses['total_courses']} courses ({courses['total_mml']} MML, "
         f"{courses['total_surveys']} surveys, {courses['total_labs']} labs), "
         f"{len(js_chunks)} code-split JS chunks, entry={max_entry:,} bytes, "
-        f"guide landing pages bundled, 0 clichés across {len(scan_files)} UI files"
+        f"guide landing pages bundled, 0 clichés across {len(scan_files)} UI files, 0 private path leaks"
     )
 
 

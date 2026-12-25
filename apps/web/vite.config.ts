@@ -1,9 +1,11 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Design kit source: set DESIGN_KIT_SRC, or check the kit out at apps/web/vendor/design-kit (gitignored).
-const SD_UI_SRC = process.env.DESIGN_KIT_SRC || path.resolve(__dirname, 'vendor/design-kit/src');
+const RAW_KIT_SRC = process.env.DESIGN_KIT_SRC || path.resolve(__dirname, 'vendor/design-kit/src');
+const SD_UI_SRC = fs.existsSync(RAW_KIT_SRC) ? fs.realpathSync(RAW_KIT_SRC) : RAW_KIT_SRC;
 
 export default defineConfig({
   base: './',
